@@ -18,7 +18,8 @@ def main():
     scenario = json.loads(args.scenario.read_text(encoding="utf-8-sig"))
     control = None
     if args.controller:
-        if any("course_track_rad" in vessel for vessel in scenario["vessels"]):
+        if any("course_track_rad" in vessel or "survey_courses_rad" in vessel
+               for vessel in scenario["vessels"]):
             from .course_control import CourseController
             control = CourseController(args.controller)
         else:

@@ -1,0 +1,1148 @@
+{
+  "algorithm": "Episodic REINFORCE from public HeteroMRTA weights",
+  "scenario": "examples\\coastal_mission.json",
+  "frozen_controller": "models\\coastal_actor.pt",
+  "controller_kind": "course",
+  "training_seed": 41,
+  "selection": "Final mission-training checkpoint, reloaded for execution.",
+  "sampling": {
+    "rollouts_per_shared_case": 6,
+    "temperature": 3.0,
+    "uniform_mix": 0.2,
+    "likelihood": "(1-uniform_mix) * softmax(native_log_p / temperature) + uniform_mix / eligible_count",
+    "baseline": "Arithmetic mean of returns for all sampled schedules on this case."
+  },
+  "adam_lr": 1e-05,
+  "gradient_clip_norm": 1.0,
+  "return_definition": "-elapsed/deadline - I(failed)*(2 + unfinished_fraction) - I(clearance_violation)",
+  "scenario_variation": {
+    "axis_half_width_fraction_of_coordinate_scale": 0.025,
+    "description": "One independent fixed translation per prerecorded sampling site; vessel count and tracks retained."
+  },
+  "updates": [
+    {
+      "update": 1,
+      "scenario_seed": 3566257030,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          -0.6557662547112344,
+          -0.9127702252158865
+        ],
+        "turbidity_reference": [
+          -0.4087788933613843,
+          0.8419733860565448
+        ],
+        "drifting_salinity": [
+          -0.5950485094000142,
+          0.6102762091371134
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1669946257,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4029414653778076
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 3065001539,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4029414653778076
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 66743374,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4029414653778076
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 876949387,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.1036789417266846
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 3859730504,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4029414653778076
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1665539501,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4029414653778076
+            }
+          ],
+          "advantage": 0.0
+        }
+      ],
+      "return_baseline": -0.3611111111111111,
+      "loss": 0.0,
+      "pre_clip_gradient_norm": 0.0,
+      "parameter_change": {
+        "l2": 0.0,
+        "changed_scalars": 0
+      },
+      "duty_roster": "full_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04",
+        "survey05",
+        "survey06",
+        "survey07"
+      ]
+    },
+    {
+      "update": 2,
+      "scenario_seed": 3821838110,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          0.937938592973409,
+          -0.8238893526421012
+        ],
+        "turbidity_reference": [
+          0.4818407800819624,
+          -0.6245816397663642
+        ],
+        "drifting_salinity": [
+          0.4653160378819481,
+          -0.1870796301289661
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 3134730519,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.43795931339263916
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.6287569999694824
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 265687177,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.43795931339263916
+            },
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.7619706392288208
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 3951365727,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.43795931339263916
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.6287569999694824
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 1249416000,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.43795931339263916
+            },
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.7619706392288208
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 2830594205,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0366296768188477
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5554916858673096
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 3126471989,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0366296768188477
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5554916858673096
+            }
+          ],
+          "advantage": 0.0
+        }
+      ],
+      "return_baseline": -0.5277777777777778,
+      "loss": 0.0,
+      "pre_clip_gradient_norm": 0.0,
+      "parameter_change": {
+        "l2": 0.0,
+        "changed_scalars": 0
+      },
+      "duty_roster": "short_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04"
+      ]
+    },
+    {
+      "update": 3,
+      "scenario_seed": 3882074706,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          0.7503409369629148,
+          -0.19057571927557793
+        ],
+        "turbidity_reference": [
+          0.30294970301191904,
+          0.16347194945510202
+        ],
+        "drifting_salinity": [
+          0.6700195056162033,
+          0.7460387366111083
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1686868003,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0357871055603027
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 422961389,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0357871055603027
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 4268951114,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0357871055603027
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 2976374216,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0357871055603027
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 2473410152,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.43842267990112305
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1572522261,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.43842267990112305
+            }
+          ],
+          "advantage": 0.0
+        }
+      ],
+      "return_baseline": -0.3611111111111111,
+      "loss": 0.0,
+      "pre_clip_gradient_norm": 0.0,
+      "parameter_change": {
+        "l2": 0.0,
+        "changed_scalars": 0
+      },
+      "duty_roster": "full_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04",
+        "survey05",
+        "survey06",
+        "survey07"
+      ]
+    },
+    {
+      "update": 4,
+      "scenario_seed": 2668525587,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          0.7713781909337643,
+          -0.6557745446755672
+        ],
+        "turbidity_reference": [
+          0.22352912782238454,
+          0.18556631403568957
+        ],
+        "drifting_salinity": [
+          0.09094372079370205,
+          0.5996186482191463
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 22.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.9444444444444446,
+          "sampling_seed": 1692276124,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4357319474220276
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.637604832649231
+            }
+          ],
+          "advantage": -1.226851851851852
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 4091855196,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0406956672668457
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5455830693244934
+            }
+          ],
+          "advantage": 1.1898148148148149
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 18.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.8333333333333335,
+          "sampling_seed": 3071546705,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0406956672668457
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.8663198351860046
+            }
+          ],
+          "advantage": -1.115740740740741
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 744800788,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4357319474220276
+            },
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.7519568204879761
+            }
+          ],
+          "advantage": 1.1898148148148149
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 1844706730,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0406956672668457
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5455830693244934
+            }
+          ],
+          "advantage": 1.1898148148148149
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 22.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.9444444444444446,
+          "sampling_seed": 1015181272,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4357319474220276
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.637604832649231
+            }
+          ],
+          "advantage": -1.226851851851852
+        }
+      ],
+      "return_baseline": -1.7175925925925926,
+      "loss": 0.07108316570520401,
+      "pre_clip_gradient_norm": 9.630645751953125,
+      "parameter_change": {
+        "l2": 0.014735771345705523,
+        "changed_scalars": 2186880
+      },
+      "duty_roster": "short_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04"
+      ]
+    },
+    {
+      "update": 5,
+      "scenario_seed": 2893196941,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          0.7148523199810906,
+          0.6542473850529273
+        ],
+        "turbidity_reference": [
+          0.7549805723122456,
+          0.9568272125500079
+        ],
+        "drifting_salinity": [
+          -0.5301643998169827,
+          -0.8852243706120984
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 244302193,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0645904541015625
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 2771451431,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4229201674461365
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 3017148411,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0645904541015625
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1888892566,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0645904541015625
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1694404625,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0645904541015625
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1744191847,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4229201674461365
+            }
+          ],
+          "advantage": 0.0
+        }
+      ],
+      "return_baseline": -0.3611111111111111,
+      "loss": 0.0,
+      "pre_clip_gradient_norm": 0.0,
+      "parameter_change": {
+        "l2": 0.0,
+        "changed_scalars": 0
+      },
+      "duty_roster": "full_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04",
+        "survey05",
+        "survey06",
+        "survey07"
+      ]
+    },
+    {
+      "update": 6,
+      "scenario_seed": 1292346465,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          0.953554032096813,
+          -0.04361275956667865
+        ],
+        "turbidity_reference": [
+          -0.46102737276028494,
+          -0.6818781810700028
+        ],
+        "drifting_salinity": [
+          0.1792598003533834,
+          -0.0724394447745087
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 22.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.9444444444444446,
+          "sampling_seed": 78172701,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.49847501516342163
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.699539303779602
+            }
+          ],
+          "advantage": -1.226851851851852
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 1152323833,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.9351073503494263
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5607734322547913
+            }
+          ],
+          "advantage": 1.1898148148148149
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 18.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.8333333333333335,
+          "sampling_seed": 3431606565,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.9351073503494263
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.845756471157074
+            }
+          ],
+          "advantage": -1.115740740740741
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 2616805188,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.9351073503494263
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5607734322547913
+            }
+          ],
+          "advantage": 1.1898148148148149
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 1240579150,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.9351073503494263
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5607734322547913
+            }
+          ],
+          "advantage": 1.1898148148148149
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 22.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.9444444444444446,
+          "sampling_seed": 2348016669,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.49847501516342163
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.699539303779602
+            }
+          ],
+          "advantage": -1.226851851851852
+        }
+      ],
+      "return_baseline": -1.7175925925925926,
+      "loss": 0.06881722062826157,
+      "pre_clip_gradient_norm": 9.759464263916016,
+      "parameter_change": {
+        "l2": 0.014312691741905853,
+        "changed_scalars": 2186864
+      },
+      "duty_roster": "short_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04"
+      ]
+    },
+    {
+      "update": 7,
+      "scenario_seed": 4290002624,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          -0.1898265456492121,
+          -0.20878080333978244
+        ],
+        "turbidity_reference": [
+          0.7182056621536514,
+          0.20062614199564122
+        ],
+        "drifting_salinity": [
+          0.8755501810596653,
+          0.46500398870672854
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 1371516533,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4061017632484436
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 3079450570,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4061017632484436
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 2323147718,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4061017632484436
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 2270850137,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4061017632484436
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 4180942118,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0973402261734009
+            }
+          ],
+          "advantage": 0.0
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 13.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.3611111111111111,
+          "sampling_seed": 2039876864,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.4061017632484436
+            }
+          ],
+          "advantage": 0.0
+        }
+      ],
+      "return_baseline": -0.3611111111111111,
+      "loss": 0.0,
+      "pre_clip_gradient_norm": 0.0,
+      "parameter_change": {
+        "l2": 0.0,
+        "changed_scalars": 0
+      },
+      "duty_roster": "full_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04",
+        "survey05",
+        "survey06",
+        "survey07"
+      ]
+    },
+    {
+      "update": 8,
+      "scenario_seed": 3059307791,
+      "site_offsets_m": {
+        "oxygen_mooring": [
+          -0.2652254402355274,
+          0.9077041445260523
+        ],
+        "turbidity_reference": [
+          -0.14695131683442852,
+          -0.11786965724472154
+        ],
+        "drifting_salinity": [
+          -0.06378900889197858,
+          -0.3032489595131449
+        ]
+      },
+      "rollouts": [
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 2519279661,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0084199905395508
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5002185106277466
+            }
+          ],
+          "advantage": 1.7592592592592595
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 22.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.9444444444444446,
+          "sampling_seed": 3559456434,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.45380735397338867
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.7157497406005859
+            }
+          ],
+          "advantage": -0.6574074074074074
+        },
+        {
+          "outcome": "completed",
+          "elapsed_s": 19.0,
+          "completed_tasks": 3,
+          "total_tasks": 3,
+          "return": -0.5277777777777778,
+          "sampling_seed": 3090938748,
+          "sampled_choices": [
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -1.0084199905395508
+            },
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.5002185106277466
+            }
+          ],
+          "advantage": 1.7592592592592595
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 22.0,
+          "completed_tasks": 2,
+          "total_tasks": 3,
+          "return": -2.9444444444444446,
+          "sampling_seed": 2624711914,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.45380735397338867
+            },
+            {
+              "task": "drifting_salinity",
+              "log_probability": -0.7157497406005859
+            }
+          ],
+          "advantage": -0.6574074074074074
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 26.0,
+          "completed_tasks": 1,
+          "total_tasks": 3,
+          "return": -3.3888888888888893,
+          "sampling_seed": 204111539,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.45380735397338867
+            },
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.6710443496704102
+            }
+          ],
+          "advantage": -1.101851851851852
+        },
+        {
+          "outcome": "task_deadline",
+          "elapsed_s": 26.0,
+          "completed_tasks": 1,
+          "total_tasks": 3,
+          "return": -3.3888888888888893,
+          "sampling_seed": 1134302325,
+          "sampled_choices": [
+            {
+              "task": "turbidity_reference",
+              "log_probability": -0.45380735397338867
+            },
+            {
+              "task": "oxygen_mooring",
+              "log_probability": -0.6710443496704102
+            }
+          ],
+          "advantage": -1.101851851851852
+        }
+      ],
+      "return_baseline": -2.287037037037037,
+      "loss": 0.21526266634464264,
+      "pre_clip_gradient_norm": 7.4556074142456055,
+      "parameter_change": {
+        "l2": 0.012529204730987108,
+        "changed_scalars": 2186773
+      },
+      "duty_roster": "short_watch",
+      "available_vessels": [
+        "survey01",
+        "survey02",
+        "survey03",
+        "survey04"
+      ]
+    }
+  ],
+  "nonzero_updates": 3,
+  "final_parameter_change": {
+    "l2": 0.04047529300843283,
+    "changed_scalars": 2186861
+  },
+  "checkpoint_published": true,
+  "training_rosters": {
+    "full_watch": [
+      "survey01",
+      "survey02",
+      "survey03",
+      "survey04",
+      "survey05",
+      "survey06",
+      "survey07"
+    ],
+    "short_watch": [
+      "survey01",
+      "survey02",
+      "survey03",
+      "survey04"
+    ]
+  },
+  "policy_parameters_updated": true
+}

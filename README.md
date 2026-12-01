@@ -1,10 +1,10 @@
-# 海上多艇任务数值仿真
+# 海上多艇连续任务数值仿真
 
-本仓库在非对抗虚拟目标场景里运行两层策略。HeteroMRTA 根据当时可用的艇和任务状态分配成员。下层每 0.2 秒读取本艇运动状态、同组艇的航速和当前作业的参考航速。在弯道巡测场景中还读取本艇预定航向和实测艏摇角速度。ARBoids 原版自适应 Actor 计算学习动作及融合权重，左右推进器的实际输入交给原版 WAM-V 船模推进。达到连续合围条件才产生完成事件，释放的成员从当时的位置、航向和速度接续下一任务。
+主程序在一片虚拟海域内调度七艘观测艇。最先公布的两项作业分别服务溶氧浮标和浊度参照站，随后发布第三项漂流仪采样作业。每艘艇在整批任务中保有同一个 WAM-V 动力学实例。每项作业有自己的开工人数、连续采样时长、截止时间和预定测线。[任务输入](examples/coastal_mission.json) · [程序入口](run_mission.py)
 
-**物理场景包括定航向和有转弯的协同巡测。** 虚拟目标有独立轨迹，目标位置用于上层任务观测和几何验收。在二维巡测中，本艇按预先给定的全局时间—航向计划做反馈转向。规则侧使用巡速、组内速度对齐和航向保持，学习侧输出两个独立动作及其权重。当前结果仅适用于这类合作巡测条件。根据未预告目标的相对方位自主生成包围路线，以及 Gazebo/VRX 中的新场景验证，均尚未实现。
+这是合作式海上采样场景。仪器有独立位置记录，每艇每项作业的测线事先公布。上层使用已发布仪器的位置，下层使用本艇参考航向和实测运动状态。未知机动船舶的自主合围和本场景的 Gazebo/VRX 执行仍未实现。
 
-## 从私有仓库运行
+## 运行一场任务
 
 已验证的环境为 Python 3.11、NumPy 2.4.3、PyTorch 2.10.0 CPU、Matplotlib 3.11.0 和 Git。账号需要三个项目的读取权限。
 
@@ -12,22 +12,39 @@
 git clone https://github.com/Yanlululu/maritime-coalition-sim.git
 cd maritime-coalition-sim
 python -m pip install -r requirements.txt
-python -X utf8 run_pipeline.py
+python -X utf8 run_mission.py
 ```
 
-默认入口加载定航向和弯道巡测各自的控制及调度权重，运行五个场景、故障对照和配对策略比较，并根据逐帧记录绘制实测航迹、任务时间线和航向。结果写入 `runs/latest`。从训练开始重建整套结果使用以下命令。训练采用单个 CPU 线程，每种场景先训练控制器，再冻结控制器训练调度策略。
+默认入口载入随仓库保存的两个近岸巡测模型，执行这场任务。结果写入 `runs/mission`。原入口 `python -X utf8 run_pipeline.py` 也执行同一场任务。从这份任务配置开始重训并执行整批作业，可运行以下命令。
 
 ```text
-python -X utf8 run_pipeline.py --retrain --output runs/rebuilt
+python -X utf8 run_mission.py examples/coastal_mission.json --train --output runs/coastal-trained
 ```
 
-单独重跑弯道巡测使用 `--profile course`，单独重跑定航向使用 `--profile speed`。省略这个选项会执行两种条件。
+下层训练从各艇各工单的预定巡速及航向计划采样，使用 ARBoids 的 `ActorAdap`、双 Q 学习器、SAC 更新和 WAM-V 船模。上层从 HeteroMRTA 作者公开权重初始化，用冻结的下层执行整批作业，以实际终局更新分配策略。程序随后重新加载两套权重，保存一场从首帧至结束的完整记录。替换 JSON 可更改任务。已有控制器和调度器的权重可以分别通过 `--controller` 和 `--allocator` 传入。
+
+任务配置中的 `duty_rosters` 声明可出勤的艇，默认执行 `full_watch` 七艇班。需要执行四艇班时使用 `--roster short_watch`。两班服务同一组仪器，使用同一组时限和测线。下层已在三项作业的 88 个双艇测线片段上完成 6,385 次 SAC 更新。最初的满编训练中，各次排程都在 13 秒结束，上层参数没有变化。加入四艇值班名单后，调度训练的 8 轮中有 3 轮获得非零更新。[下层任务训练](results/coastal_mission/control_training.json) · [上层任务训练](results/coastal_mission/allocation_training.json) · [首次满编训练记录](results/development/coastal_full_watch_training.json)
+
+### 一次出航里两层怎样衔接
+
+1. 工单到达发布时间后进入调度器的观测。HeteroMRTA 根据已公开作业、空闲艇、在岗艇和未完成的连续采样时长分配成员。增派名额可以在作业中途开放。
+2. 分配结果决定每艇读取哪一项作业的巡速及测线。每 0.2 秒，控制器依据实测速度、航向和艏摇重新计算左右推力，船模更新位置和运动状态。
+3. 执行层从实际艇位计算采样覆盖、有效成员数量和安全间距。连续有效才累计采样时长，中断后重新计时。此时还差多少有效采样时间会进入下一次分配时的任务和成员特征。这是已测进度，不含对未来航行耗时的预测。
+4. 已确认任务释放成员。某个工单到期也会释放其成员，其余工单继续执行。全队间距违规则终止整批。释放时的艇位、航向、速度和艏摇状态贯穿后续空闲和接续作业。
+
+输出中的 `mission.json` 保存任务定义、模型身份、全部分配事件、逐帧推力和船模状态。`jobs.json` 给出每个工单的发布、开始、首次达标、终止时间以及每次跨工单交接两端的艇状态。`mission.png` 根据实际运行记录画出航迹、工单时间线和换班艇航向。[任务执行记录](results/coastal_mission/mission.json) · [工单与成员接续](results/coastal_mission/jobs.json) · [实测任务图](results/coastal_mission/mission.png)
+
+七艇实跑中，两座固定站在 0 秒同时开工。2 秒时溶氧站增派一艇，两站当时分别还差 6 秒和 4 秒有效采样。漂流仪工单在 3.2 秒发布，需四艇开工。浊度站在 6 秒释放三艇，溶氧站在 8 秒释放四艇。随后漂流仪收到前三艇和刚从溶氧站释放的一艇，连续采样 5 秒，于 13 秒完成。记录中可直接读到三次等待 2 秒后接续和一次同帧接续。
+
+研究方法可以在程序中更换。`marine_sim.engine.run(scene, policy=..., controller=...)` 接收控制器和分配器对象。调度模块实现 `choose`，返回当前艇的工单及分配概率。二维运动模块实现 `course_commands`，接收各艇的已知测线及实测反馈，返回左右推进输入。现有的任务时钟、成员状态和船模可以直接复用。[任务引擎](marine_sim/engine.py) · [原版注意力网络适配](marine_sim/allocation.py) · [二维控制接口](marine_sim/course_control.py)
 
 入口从同一 GitHub 账户的独立镜像检出固定版本，无须原作者仓库在线。准备脚本仅在工作目录检出所用的 ARBoids 源码目录，以处理 Windows 上仅大小写不同的原始路径。两份完整 Git 历史分别保存在 [ARBoids 镜像](https://github.com/Yanlululu/upstream-arboids-archive)（`67bfd85`）及 [HeteroMRTA 镜像](https://github.com/Yanlululu/upstream-heteromrta-archive)（`db51e29`）。
 
 HeteroMRTA 的公开仓库包含作者的调度权重。ARBoids 的固定提交含网络、学习器和船模，并未随 Git 发布示例提及的预训练权重，本仓库的两个 ARBoids Actor 均在巡测任务上从头训练。
 
-## 已执行的训练与评估
+## 早期定航向和弯道算例
+
+早期五个场景和结果保存在 `results/closed_loop`。需要重放这批既有场景时使用 `python -X utf8 run_pipeline.py --profile all`。
 
 | 组成 | 训练、重载及执行 |
 |---|---|

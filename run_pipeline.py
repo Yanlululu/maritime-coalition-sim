@@ -1,14 +1,12 @@
-"""Run the virtual survey scenarios and paired controls, optionally rebuilding their policies."""
+"""Run the continuous mission, or explicitly replay a historical development profile."""
 
 import argparse
 import json
 import math
-import os
 from pathlib import Path
-import subprocess
-import sys
 
 import prepare_sources
+from run_mission import DEFAULT_SCENE, execute, run_mission
 
 
 ROOT = Path(__file__).resolve().parent
@@ -17,13 +15,6 @@ PROFILES = {
               ("closed_loop_passage", "closed_loop_fleet", "closed_loop_staffing")),
     "course": ("course", "train_course", 53, ("course_passage", "course_fleet")),
 }
-
-
-def execute(module, *arguments):
-    env = os.environ.copy()
-    env.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
-    subprocess.run([sys.executable, "-X", "utf8", "-m", module, *map(str, arguments)],
-                   cwd=ROOT, env=env, check=True)
 
 
 def summarize(result):
@@ -52,13 +43,25 @@ def summarize(result):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "runs" / "latest")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--scene", type=Path, help="Input JSON for the continuous mission")
+    parser.add_argument("--roster", help="Duty roster for the continuous mission")
     parser.add_argument("--retrain", action="store_true",
                         help="Rebuild each selected profile's actor and allocator before evaluation")
-    parser.add_argument("--profile", choices=("all", *PROFILES), default="all")
+    parser.add_argument("--profile", choices=("all", *PROFILES),
+                        help="Explicitly replay the historical fixed scenarios")
     args = parser.parse_args()
+    if args.profile is not None and (args.scene is not None or args.roster is not None):
+        parser.error("--scene and --roster apply to a continuous mission. --profile selects historical inputs.")
     prepare_sources.main()
-    destination = args.output.resolve()
+    if args.profile is None:
+        destination = (args.output or ROOT / "runs" / "mission").resolve()
+        result = run_mission(args.scene or DEFAULT_SCENE, destination, args.retrain, roster=args.roster)
+        print(f"{result['scenario']} | {result['outcome']} | "
+              f"{result['completed_tasks']}/{result['total_tasks']} | {result['elapsed_s']:g} s")
+        print(destination / "mission.json")
+        return
+    destination = (args.output or ROOT / "runs" / "latest").resolve()
     destination.mkdir(parents=True, exist_ok=True)
     model_dir = destination / "models" if args.retrain else ROOT / "models"
     summaries = []

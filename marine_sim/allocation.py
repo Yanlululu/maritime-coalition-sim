@@ -14,6 +14,10 @@ class AgentView:
     id: str
     xy: tuple[float, float]
     busy: bool
+    remaining_sample_s: float = 0.0
+    heading_rad: float | None = None
+    velocity_xy_m_s: tuple[float, float] | None = None
+    yaw_rate_rad_s: float | None = None
 
 
 @dataclass(frozen=True)
@@ -24,6 +28,10 @@ class TaskView:
     assigned: int
     hold_seconds: float
     done: bool
+    now_s: float = 0.0
+    release_s: float = 0.0
+    deadline_s: float | None = None
+    held_s: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -70,9 +78,9 @@ class PublishedAllocator:
 
     Each observer supplies one unit of the first of the five native traits. The
     other four traits are zero. The nominal service duration is the requested
-    observation hold, known at decision time. The three per-agent time fields
-    are zero because a replay snapshot supplies no individual travel, service
-    or waiting-time estimates. A busy observer is marked assigned. The depot
+    observation hold. In a live survey, the remaining sample duration for an
+    occupied observer is measured from consecutive valid readings. Travel and
+    waiting estimates are left at zero. A busy observer is marked assigned. The depot
     token denotes the acting observer's present position and is never selectable.
     """
 
@@ -132,6 +140,8 @@ class PublishedAllocator:
             or task.hold_seconds < 0 for task in tasks
         ):
             raise ValueError("Task demand must be positive and counts and durations nonnegative.")
+        if any(not isfinite(a.remaining_sample_s) or a.remaining_sample_s < 0 for a in agents):
+            raise ValueError("Remaining sampling durations must be finite and nonnegative.")
 
         actor = agent_ids.index(agent_id)
         agent_xy = np.asarray([agent.xy for agent in agents], dtype=np.float64)
@@ -143,13 +153,14 @@ class PublishedAllocator:
 
         # Match TaskEnv.get_current_agent_status and get_current_task_status,
         # including the sign of the offsets (acting observer minus row position).
+        native_time_in_seconds = coordinate_scale * _NATIVE_SPEED / _REFERENCE_METRES_PER_SECOND
         agent_rows = np.zeros((len(agents), 11), dtype=np.float32)
         agent_rows[:, 0] = 1
+        agent_rows[:, 6] = [agent.remaining_sample_s / native_time_in_seconds for agent in agents]
         agent_rows[:, 8:10] = (agent_xy[actor] - agent_xy) / coordinate_scale
         agent_rows[:, 10] = [agent.busy for agent in agents]
 
         site_offsets = (agent_xy[actor] - task_xy) / coordinate_scale
-        native_time_in_seconds = coordinate_scale * _NATIVE_SPEED / _REFERENCE_METRES_PER_SECOND
         task_rows = np.zeros((len(tasks) + 1, 15), dtype=np.float32)
         task_rows[0, 5:10] = -1  # native depot token
         task_rows[0, 14] = 1

@@ -15,6 +15,7 @@ import torch
 
 from .allocation import CHECKPOINT_FORMAT, ChoiceInputs, PublishedAllocator
 from .engine import run
+from .mission_input import with_roster
 
 
 @dataclass(frozen=True)
@@ -181,17 +182,22 @@ def train(args):
     optimizer = torch.optim.Adam(policy.model.parameters(), lr=args.lr)
 
     eval_seed = args.eval_seed if args.eval_seed is not None else args.seed + 100_000
-    cases = [("unmodified_template", raw, None, {})]
-    for index in range(args.eval_count):
-        seed = derived_seed(eval_seed, 2, index)
-        case, offsets = variant(raw, seed, args.jitter_fraction)
-        cases.append((f"heldout_variant_{index + 1}", case, seed, offsets))
+    cases = []
+    if not args.mission_training:
+        cases.append(("unmodified_template", raw, None, {}))
+        for index in range(args.eval_count):
+            seed = derived_seed(eval_seed, 2, index)
+            case, offsets = variant(raw, seed, args.jitter_fraction)
+            cases.append((f"heldout_variant_{index + 1}", case, seed, offsets))
     original_evaluation = evaluate(cases, policy, controller)
 
     updates = []
+    rosters = list(raw.get("duty_rosters", {})) if args.mission_training else []
     for index in range(args.updates):
         case_seed = derived_seed(args.seed, 0, index)
         case, offsets = variant(raw, case_seed, args.jitter_fraction)
+        roster = rosters[index % len(rosters)] if rosters else None
+        case = with_roster(case, roster)
         rollouts = []
         for order in range(args.rollouts):
             seed = derived_seed(args.seed, 1, index * args.rollouts + order)
@@ -207,12 +213,17 @@ def train(args):
         step = reinforce_update(policy, optimizer, rollouts, args.temperature, args.uniform_mix)
         updates.append({"update": index + 1, "scenario_seed": case_seed, "site_offsets_m": offsets,
                         "rollouts": [record for record, _ in rollouts], **step})
+        if roster is not None:
+            updates[-1]["duty_roster"] = roster
+            updates[-1]["available_vessels"] = [v["id"] for v in case["vessels"]]
         print(f"update {index + 1}/{args.updates}  mean_return={step['return_baseline']:.5f}"
               f"  changed_scalars={step['parameter_change']['changed_scalars']}", flush=True)
 
     total_change = change_since(initial, policy.model)
     effective = sum(step["parameter_change"]["changed_scalars"] > 0 for step in updates)
-    published = total_change["changed_scalars"] > 0
+    # A particular mission can have only forced assignments or equal schedule returns.
+    # Its final policy is still executable; record any zero update explicitly.
+    published = args.mission_training or total_change["changed_scalars"] > 0
     metadata = {"format": CHECKPOINT_FORMAT, "seed": args.seed, "updates": args.updates,
                 "nonzero_updates": effective, "initial_weights": "HeteroMRTA published best_model"}
     with staged_path(args.output) as model_tmp, staged_path(args.metrics) as metrics_tmp:
@@ -244,15 +255,21 @@ def train(args):
                                    "description": "One independent fixed translation per prerecorded sampling site; vessel count and tracks retained."},
             "updates": updates, "nonzero_updates": effective, "final_parameter_change": total_change,
             "checkpoint_published": published,
-            "paired_greedy_evaluation": pairs,
-            "heldout_summary": {
+        }
+        if args.mission_training:
+            metrics.pop("eval_seed")
+            metrics["selection"] = "Final mission-training checkpoint, reloaded for execution."
+            metrics["training_rosters"] = {name: raw["duty_rosters"][name] for name in rosters}
+            metrics["policy_parameters_updated"] = total_change["changed_scalars"] > 0
+        else:
+            metrics["paired_greedy_evaluation"] = pairs
+            metrics["heldout_summary"] = {
                 "scope": ("Independent displacement seeds on the same survey template; template row excluded."
                           if args.jitter_fraction > 0 else
                           "Position jitter disabled; repeated evaluations of one unmodified template."),
                 "published_weights": evaluation_summary(original_evaluation[1:]),
                 "reloaded_weights": evaluation_summary(trained_evaluation[1:]),
-            },
-        }
+            }
         metrics_tmp.write_text(json.dumps(metrics, ensure_ascii=False, indent=2, allow_nan=False)
                                + "\n", encoding="utf-8")
         if published:
@@ -281,6 +298,8 @@ def main():
     parser.add_argument("--temperature", type=float, default=3.0)
     parser.add_argument("--uniform-mix", type=float, default=0.2)
     parser.add_argument("--jitter-fraction", type=float, default=0.025)
+    parser.add_argument("--mission-training", action="store_true",
+                        help="Save the final policy for mission execution without a comparative evaluation")
     args = parser.parse_args()
     if args.seed < 0 or (args.eval_seed is not None and args.eval_seed < 0):
         parser.error("Seeds must be nonnegative.")

@@ -1,0 +1,1049 @@
+{
+  "schema": "survey-absolute-course-v1",
+  "source_commit": "67bfd8577c94b1e3a52deca4e77006eba1739c82",
+  "seed": 53,
+  "steps": 6400,
+  "vessel_transitions": 12800,
+  "updates": 6385,
+  "native_learner": "SAC.learn",
+  "actor": "ActorAdap",
+  "critic": "CriticSAC",
+  "hidden_units": 32,
+  "batch_size": 32,
+  "replay_capacity": 8192,
+  "tick_s": 0.2,
+  "force_limit_n": 400.0,
+  "speed_error_reward_unit_m_s": 0.1,
+  "heading_error_reward_unit_deg": 8.0,
+  "actor_parameter_change_l2": 3.7481770515441895,
+  "critic_parameter_change_l2": 19.156503677368164,
+  "scenario": "examples/coastal_mission.json",
+  "scenario_name": "\u6f6e\u53e3\u8fd1\u5cb8\u6c34\u8d28\u4eea\u5668\u8054\u5408\u5de1\u6d4b",
+  "sampling": "One distinct vessel pair on one published job, one occurrence per shuffled job round. Global-time intervals stay inside the job release/deadline and simulation horizon.",
+  "initial_conditions": "Each third segment starts at zero speed, others start uniformly from zero to each vessel's published speed plus 0.2 m/s. Initial errors from the published heading are uniform in [-35, 35] degrees.",
+  "segments": 88,
+  "task_counts": {
+    "oxygen_mooring": {
+      "segments": 30,
+      "pair_ticks": 2169,
+      "window_s": [
+        0.0,
+        22.0
+      ],
+      "vessels": {
+        "survey01": {
+          "ticks": 437,
+          "reference_m_s": 0.19,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        },
+        "survey02": {
+          "ticks": 512,
+          "reference_m_s": 0.2,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        },
+        "survey03": {
+          "ticks": 954,
+          "reference_m_s": 0.18,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        },
+        "survey04": {
+          "ticks": 699,
+          "reference_m_s": 0.19,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        },
+        "survey05": {
+          "ticks": 627,
+          "reference_m_s": 0.21,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        },
+        "survey06": {
+          "ticks": 498,
+          "reference_m_s": 0.18,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        },
+        "survey07": {
+          "ticks": 611,
+          "reference_m_s": 0.2,
+          "course_source": "survey_courses_rad.oxygen_mooring"
+        }
+      }
+    },
+    "turbidity_reference": {
+      "segments": 29,
+      "pair_ticks": 2042,
+      "window_s": [
+        0.0,
+        18.0
+      ],
+      "vessels": {
+        "survey01": {
+          "ticks": 536,
+          "reference_m_s": 0.26,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        },
+        "survey02": {
+          "ticks": 693,
+          "reference_m_s": 0.27,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        },
+        "survey03": {
+          "ticks": 613,
+          "reference_m_s": 0.25,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        },
+        "survey04": {
+          "ticks": 795,
+          "reference_m_s": 0.26,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        },
+        "survey05": {
+          "ticks": 516,
+          "reference_m_s": 0.28,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        },
+        "survey06": {
+          "ticks": 547,
+          "reference_m_s": 0.25,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        },
+        "survey07": {
+          "ticks": 384,
+          "reference_m_s": 0.27,
+          "course_source": "survey_courses_rad.turbidity_reference"
+        }
+      }
+    },
+    "drifting_salinity": {
+      "segments": 29,
+      "pair_ticks": 2189,
+      "window_s": [
+        3.2,
+        26.0
+      ],
+      "vessels": {
+        "survey01": {
+          "ticks": 687,
+          "reference_m_s": 0.32,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        },
+        "survey02": {
+          "ticks": 431,
+          "reference_m_s": 0.33,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        },
+        "survey03": {
+          "ticks": 393,
+          "reference_m_s": 0.31,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        },
+        "survey04": {
+          "ticks": 717,
+          "reference_m_s": 0.32,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        },
+        "survey05": {
+          "ticks": 829,
+          "reference_m_s": 0.34,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        },
+        "survey06": {
+          "ticks": 662,
+          "reference_m_s": 0.31,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        },
+        "survey07": {
+          "ticks": 659,
+          "reference_m_s": 0.33,
+          "course_source": "survey_courses_rad.drifting_salinity"
+        }
+      }
+    }
+  },
+  "training_segments": [
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey02",
+        "survey04"
+      ],
+      "global_start_s": 2.0,
+      "global_end_s": 17.6,
+      "ticks": 78
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey02",
+        "survey05"
+      ],
+      "global_start_s": 7.6000000000000005,
+      "global_end_s": 25.200000000000003,
+      "ticks": 88
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey04"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 20.0,
+      "ticks": 100
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey01",
+        "survey02"
+      ],
+      "global_start_s": 3.2,
+      "global_end_s": 12.600000000000001,
+      "ticks": 47
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey05",
+        "survey07"
+      ],
+      "global_start_s": 11.0,
+      "global_end_s": 21.200000000000003,
+      "ticks": 51
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey04",
+        "survey07"
+      ],
+      "global_start_s": 4.2,
+      "global_end_s": 21.8,
+      "ticks": 88
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey04",
+        "survey05"
+      ],
+      "global_start_s": 11.0,
+      "global_end_s": 21.0,
+      "ticks": 50
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey06",
+        "survey05"
+      ],
+      "global_start_s": 3.0,
+      "global_end_s": 16.2,
+      "ticks": 66
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey07",
+        "survey03"
+      ],
+      "global_start_s": 3.6,
+      "global_end_s": 20.6,
+      "ticks": 85
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey07",
+        "survey02"
+      ],
+      "global_start_s": 8.6,
+      "global_end_s": 18.6,
+      "ticks": 50
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey01",
+        "survey03"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 16.2,
+      "ticks": 81
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey05",
+        "survey01"
+      ],
+      "global_start_s": 2.2,
+      "global_end_s": 13.4,
+      "ticks": 56
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey04",
+        "survey02"
+      ],
+      "global_start_s": 2.8000000000000003,
+      "global_end_s": 21.8,
+      "ticks": 95
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey01",
+        "survey03"
+      ],
+      "global_start_s": 5.2,
+      "global_end_s": 17.6,
+      "ticks": 62
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey02",
+        "survey07"
+      ],
+      "global_start_s": 3.2,
+      "global_end_s": 13.200000000000001,
+      "ticks": 50
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey04",
+        "survey05"
+      ],
+      "global_start_s": 0.2,
+      "global_end_s": 12.4,
+      "ticks": 61
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey06",
+        "survey02"
+      ],
+      "global_start_s": 5.800000000000001,
+      "global_end_s": 17.400000000000002,
+      "ticks": 58
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey03",
+        "survey04"
+      ],
+      "global_start_s": 4.6000000000000005,
+      "global_end_s": 20.0,
+      "ticks": 77
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey05",
+        "survey04"
+      ],
+      "global_start_s": 0.2,
+      "global_end_s": 18.0,
+      "ticks": 89
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey01",
+        "survey04"
+      ],
+      "global_start_s": 1.4000000000000001,
+      "global_end_s": 15.200000000000001,
+      "ticks": 69
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey04",
+        "survey02"
+      ],
+      "global_start_s": 10.0,
+      "global_end_s": 23.8,
+      "ticks": 69
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey06"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 13.8,
+      "ticks": 69
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey06",
+        "survey01"
+      ],
+      "global_start_s": 3.6,
+      "global_end_s": 16.6,
+      "ticks": 65
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey04",
+        "survey01"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 17.6,
+      "ticks": 88
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey02",
+        "survey06"
+      ],
+      "global_start_s": 4.2,
+      "global_end_s": 20.8,
+      "ticks": 83
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey03",
+        "survey07"
+      ],
+      "global_start_s": 2.0,
+      "global_end_s": 11.600000000000001,
+      "ticks": 48
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey04",
+        "survey07"
+      ],
+      "global_start_s": 4.800000000000001,
+      "global_end_s": 20.6,
+      "ticks": 79
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey03",
+        "survey04"
+      ],
+      "global_start_s": 6.4,
+      "global_end_s": 24.400000000000002,
+      "ticks": 90
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey07",
+        "survey02"
+      ],
+      "global_start_s": 2.8000000000000003,
+      "global_end_s": 15.8,
+      "ticks": 65
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey05",
+        "survey04"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 10.600000000000001,
+      "ticks": 53
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey07",
+        "survey03"
+      ],
+      "global_start_s": 1.6,
+      "global_end_s": 12.0,
+      "ticks": 52
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey01",
+        "survey03"
+      ],
+      "global_start_s": 4.4,
+      "global_end_s": 20.0,
+      "ticks": 78
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey01",
+        "survey06"
+      ],
+      "global_start_s": 2.6,
+      "global_end_s": 13.8,
+      "ticks": 56
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey05",
+        "survey02"
+      ],
+      "global_start_s": 4.6000000000000005,
+      "global_end_s": 20.200000000000003,
+      "ticks": 78
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey01",
+        "survey05"
+      ],
+      "global_start_s": 7.4,
+      "global_end_s": 25.8,
+      "ticks": 92
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey06",
+        "survey03"
+      ],
+      "global_start_s": 0.2,
+      "global_end_s": 15.0,
+      "ticks": 74
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey02",
+        "survey03"
+      ],
+      "global_start_s": 2.8000000000000003,
+      "global_end_s": 18.0,
+      "ticks": 76
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey02",
+        "survey05"
+      ],
+      "global_start_s": 4.0,
+      "global_end_s": 22.200000000000003,
+      "ticks": 91
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey06",
+        "survey01"
+      ],
+      "global_start_s": 8.4,
+      "global_end_s": 21.6,
+      "ticks": 66
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey06",
+        "survey02"
+      ],
+      "global_start_s": 0.8,
+      "global_end_s": 13.200000000000001,
+      "ticks": 62
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey06",
+        "survey02"
+      ],
+      "global_start_s": 6.800000000000001,
+      "global_end_s": 21.200000000000003,
+      "ticks": 72
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey04",
+        "survey06"
+      ],
+      "global_start_s": 3.6,
+      "global_end_s": 20.200000000000003,
+      "ticks": 83
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey07",
+        "survey01"
+      ],
+      "global_start_s": 5.2,
+      "global_end_s": 20.8,
+      "ticks": 78
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey01",
+        "survey04"
+      ],
+      "global_start_s": 5.6000000000000005,
+      "global_end_s": 25.0,
+      "ticks": 97
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey03",
+        "survey04"
+      ],
+      "global_start_s": 1.2000000000000002,
+      "global_end_s": 16.2,
+      "ticks": 75
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey01",
+        "survey05"
+      ],
+      "global_start_s": 6.0,
+      "global_end_s": 21.0,
+      "ticks": 75
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey04",
+        "survey02"
+      ],
+      "global_start_s": 3.2,
+      "global_end_s": 17.2,
+      "ticks": 70
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey05"
+      ],
+      "global_start_s": 4.6000000000000005,
+      "global_end_s": 21.400000000000002,
+      "ticks": 84
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey07",
+        "survey02"
+      ],
+      "global_start_s": 1.6,
+      "global_end_s": 14.600000000000001,
+      "ticks": 65
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey07",
+        "survey04"
+      ],
+      "global_start_s": 3.6,
+      "global_end_s": 18.0,
+      "ticks": 72
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey02",
+        "survey06"
+      ],
+      "global_start_s": 9.0,
+      "global_end_s": 21.200000000000003,
+      "ticks": 61
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey02",
+        "survey03"
+      ],
+      "global_start_s": 1.4000000000000001,
+      "global_end_s": 17.2,
+      "ticks": 79
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey06"
+      ],
+      "global_start_s": 0.8,
+      "global_end_s": 11.4,
+      "ticks": 53
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey01",
+        "survey07"
+      ],
+      "global_start_s": 3.6,
+      "global_end_s": 21.400000000000002,
+      "ticks": 89
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey03",
+        "survey06"
+      ],
+      "global_start_s": 10.600000000000001,
+      "global_end_s": 24.200000000000003,
+      "ticks": 68
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey01",
+        "survey04"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 18.0,
+      "ticks": 90
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey04",
+        "survey01"
+      ],
+      "global_start_s": 0.4,
+      "global_end_s": 17.8,
+      "ticks": 87
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey04",
+        "survey03"
+      ],
+      "global_start_s": 7.2,
+      "global_end_s": 23.200000000000003,
+      "ticks": 80
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey07",
+        "survey05"
+      ],
+      "global_start_s": 2.6,
+      "global_end_s": 20.400000000000002,
+      "ticks": 89
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey02",
+        "survey01"
+      ],
+      "global_start_s": 1.6,
+      "global_end_s": 14.200000000000001,
+      "ticks": 63
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey03",
+        "survey06"
+      ],
+      "global_start_s": 5.800000000000001,
+      "global_end_s": 18.0,
+      "ticks": 61
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey02"
+      ],
+      "global_start_s": 0.6000000000000001,
+      "global_end_s": 14.0,
+      "ticks": 67
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey06",
+        "survey05"
+      ],
+      "global_start_s": 12.200000000000001,
+      "global_end_s": 23.8,
+      "ticks": 58
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey07",
+        "survey06"
+      ],
+      "global_start_s": 9.8,
+      "global_end_s": 23.8,
+      "ticks": 70
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey03",
+        "survey07"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 14.200000000000001,
+      "ticks": 71
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey05",
+        "survey04"
+      ],
+      "global_start_s": 6.2,
+      "global_end_s": 19.6,
+      "ticks": 67
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey05",
+        "survey06"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 11.600000000000001,
+      "ticks": 58
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey04",
+        "survey06"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 14.600000000000001,
+      "ticks": 73
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey07",
+        "survey04"
+      ],
+      "global_start_s": 5.2,
+      "global_end_s": 25.0,
+      "ticks": 99
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey06",
+        "survey01"
+      ],
+      "global_start_s": 6.2,
+      "global_end_s": 21.200000000000003,
+      "ticks": 75
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey06",
+        "survey07"
+      ],
+      "global_start_s": 4.2,
+      "global_end_s": 17.8,
+      "ticks": 68
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey02",
+        "survey03"
+      ],
+      "global_start_s": 5.4,
+      "global_end_s": 21.6,
+      "ticks": 81
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey03",
+        "survey07"
+      ],
+      "global_start_s": 3.4000000000000004,
+      "global_end_s": 16.8,
+      "ticks": 67
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey06",
+        "survey05"
+      ],
+      "global_start_s": 3.8000000000000003,
+      "global_end_s": 22.8,
+      "ticks": 95
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey05"
+      ],
+      "global_start_s": 2.4000000000000004,
+      "global_end_s": 20.400000000000002,
+      "ticks": 90
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey03",
+        "survey07"
+      ],
+      "global_start_s": 5.4,
+      "global_end_s": 17.400000000000002,
+      "ticks": 60
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey01",
+        "survey05"
+      ],
+      "global_start_s": 1.6,
+      "global_end_s": 16.400000000000002,
+      "ticks": 74
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey05",
+        "survey01"
+      ],
+      "global_start_s": 14.0,
+      "global_end_s": 24.200000000000003,
+      "ticks": 51
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey06",
+        "survey01"
+      ],
+      "global_start_s": 10.8,
+      "global_end_s": 23.8,
+      "ticks": 65
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey04",
+        "survey02"
+      ],
+      "global_start_s": 0.0,
+      "global_end_s": 17.6,
+      "ticks": 88
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey06",
+        "survey04"
+      ],
+      "global_start_s": 6.0,
+      "global_end_s": 18.2,
+      "ticks": 61
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey05",
+        "survey07"
+      ],
+      "global_start_s": 3.6,
+      "global_end_s": 23.0,
+      "ticks": 97
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey06",
+        "survey05"
+      ],
+      "global_start_s": 0.6000000000000001,
+      "global_end_s": 18.0,
+      "ticks": 87
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey05",
+        "survey03"
+      ],
+      "global_start_s": 8.200000000000001,
+      "global_end_s": 18.6,
+      "ticks": 52
+    },
+    {
+      "task": "drifting_salinity",
+      "vessels": [
+        "survey05",
+        "survey07"
+      ],
+      "global_start_s": 9.600000000000001,
+      "global_end_s": 25.8,
+      "ticks": 81
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey07",
+        "survey03"
+      ],
+      "global_start_s": 4.800000000000001,
+      "global_end_s": 20.8,
+      "ticks": 80
+    },
+    {
+      "task": "turbidity_reference",
+      "vessels": [
+        "survey05",
+        "survey04"
+      ],
+      "global_start_s": 0.6000000000000001,
+      "global_end_s": 17.2,
+      "ticks": 83
+    },
+    {
+      "task": "oxygen_mooring",
+      "vessels": [
+        "survey01",
+        "survey05"
+      ],
+      "global_start_s": 8.8,
+      "global_end_s": 20.0,
+      "ticks": 56
+    }
+  ],
+  "checkpoint_reload": {
+    "actor": "ActorAdap",
+    "strict": true,
+    "exact_state_tensors": 18
+  }
+}

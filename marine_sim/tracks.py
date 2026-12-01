@@ -91,6 +91,14 @@ def _input_tape(values, label, dt):
     return ticks, rows[:, 1:]
 
 
+def _sample_course(values, label, grid):
+    """Sample an announced absolute heading on the global time grid, across angle wrap."""
+    rows = _samples(values, label, columns=2)
+    if rows[0, 0] != 0 or rows[-1, 0] < grid[-1]:
+        raise ValueError(f"{label} must start at zero and cover the entire scene")
+    return np.interp(grid, rows[:, 0], np.unwrap(rows[:, 1]))
+
+
 def _model_frame(model):
     # The last native substep has advanced velocity_r; refresh its world-frame cache.
     model.update_velocity()
@@ -142,7 +150,7 @@ class _TaskVessel:
 
 
 class _SurveyVessel:
-    """An offline hull with a global survey course and task-specific speed references."""
+    """One continuous hull with task speed references and preannounced global-time courses."""
 
     def __init__(self, record, task_ids, dt, grid):
         speeds = record["survey_speeds_m_s"]
@@ -155,20 +163,37 @@ class _SurveyVessel:
         self.model = _new_vessel(record, dt)
         self.previous_command = 0.0
         self.previous_pair = (0.0, 0.0)
-        self.course = None
+        self.default_course = None
         if "course_track_rad" in record:
             label = f"{record['id']}.course_track_rad"
-            rows = _samples(record["course_track_rad"], label, columns=2)
-            if rows[0, 0] != 0 or rows[-1, 0] < grid[-1]:
-                raise ValueError(f"{label} must start at zero and cover the entire scene")
-            self.course = np.interp(grid, rows[:, 0], np.unwrap(rows[:, 1]))
+            self.default_course = _sample_course(record["course_track_rad"], label, grid)
+        self.task_courses = {}
+        if "survey_courses_rad" in record:
+            label = f"{record['id']}.survey_courses_rad"
+            courses = record["survey_courses_rad"]
+            if not isinstance(courses, dict) or not set(courses).issubset(task_ids):
+                raise ValueError(f"{label} must map declared task IDs to heading schedules")
+            if self.default_course is None and set(courses) != set(task_ids):
+                raise ValueError(f"{label} must cover every task when course_track_rad is absent")
+            self.task_courses = {
+                task: _sample_course(values, f"{label}.{task}", grid)
+                for task, values in courses.items()
+            }
+        self.has_course = self.default_course is not None or bool(self.task_courses)
+        # Global-course-only records retain the original unassigned coasting behavior.
+        self.follow_idle_course = "survey_courses_rad" in record and self.default_course is not None
+
+    def course_reference(self, task, tick):
+        if task in self.task_courses:
+            return float(self.task_courses[task][tick]), f"survey_courses_rad.{task}"
+        return float(self.default_course[tick]), "course_track_rad"
 
     def step(self, decision):
         left = right = 0.0
         self.previous_command = 0.0
         self.previous_pair = (0.0, 0.0)
         if decision is not None:
-            if self.course is None:
+            if not self.has_course:
                 left = right = decision["force_n"]
                 self.previous_command = decision["command"]
             else:
@@ -176,7 +201,7 @@ class _SurveyVessel:
                 self.previous_pair = (decision["left"], decision["right"])
         self.model.step((left, right))
         if decision is not None:
-            if self.course is None:
+            if not self.has_course:
                 decision["force_n"] = float(self.model.left_thrust)
             else:
                 decision["left_n"] = float(self.model.left_thrust)
@@ -215,8 +240,9 @@ class TraceScene:
             if len(modes) != 1:
                 raise ValueError(f"Vessel {name} must specify one motion mode: "
                                  "inputs, task_inputs, track or survey_speeds_m_s")
-            if "course_track_rad" in vessel and "survey_speeds_m_s" not in vessel:
-                raise ValueError(f"{name}.course_track_rad requires survey_speeds_m_s")
+            course_fields = {"course_track_rad", "survey_courses_rad"}.intersection(vessel)
+            if course_fields and "survey_speeds_m_s" not in vessel:
+                raise ValueError(f"{name}: a course schedule requires survey_speeds_m_s")
             if "track" in vessel:
                 self._vessels[name] = _sample_xy(vessel, grid)
                 backends.add("sampled_xy")
@@ -231,15 +257,15 @@ class TraceScene:
                 else:
                     live = _SurveyVessel(vessel, self.task_ids, self.dt, grid)
                     self._survey_vessels[name] = live
-                    backends.add("arboids_wamv_adaptive_sac" if live.course is None
+                    backends.add("arboids_wamv_adaptive_sac" if not live.has_course
                                  else "arboids_wamv_adaptive_course_sac")
                 positions = np.empty((len(grid), 6), dtype=float)
                 positions[0] = _model_frame(live.model)
                 self._vessels[name] = positions
-        course_flags = {survey.course is not None for survey in self._survey_vessels.values()}
+        course_flags = {survey.has_course for survey in self._survey_vessels.values()}
         if len(course_flags) > 1:
             raise ValueError("All survey-feedback vessels must use the same controller mode; "
-                             "supply course_track_rad for all of them or for none")
+                             "supply course schedules for all of them or for none")
         self._course_feedback = True in course_flags
         self.backend = "+".join(sorted(backends))
         self._needs_advance = bool(self._task_vessels or self._survey_vessels)
@@ -261,7 +287,8 @@ class TraceScene:
         return float(np.linalg.norm(samples[tick] - samples[tick - 1]) / self.dt) if tick else 0.0
 
     def _survey_controls(self, tick, assignments):
-        active = [name for name in self._survey_vessels if name in assignments]
+        active = [name for name, vessel in self._survey_vessels.items()
+                  if name in assignments or vessel.follow_idle_course]
         if not active:
             return {}
         speeds = {name: self._course_speed(name, tick) for name in assignments}
@@ -272,18 +299,20 @@ class TraceScene:
         records = {}
         for name in active:
             vessel = self._survey_vessels[name]
-            task = assignments[name]
-            peers = [speeds[other] for other in groups[task] if other != name]
+            task = assignments.get(name)
+            speed = speeds[name] if task is not None else self._course_speed(name, tick)
+            peers = [speeds[other] for other in groups.get(task, ()) if other != name]
             records[name] = {
                 "vessel_id": name, "task_id": task,
-                "speed_m_s": speeds[name], "reference_m_s": vessel.references[task],
-                "peer_speed_m_s": sum(peers) / len(peers) if peers else speeds[name],
+                "speed_m_s": speed, "reference_m_s": vessel.references[task] if task is not None else 0.0,
+                "peer_speed_m_s": sum(peers) / len(peers) if peers else speed,
             }
             if self._course_feedback:
                 measured = float(self._vessels[name][tick, 2])
-                reference = float(vessel.course[tick])
+                reference, source = vessel.course_reference(task, tick)
                 error = math.remainder(reference - measured, math.tau)
                 records[name].update({
+                    "course_source": source,
                     "measured_heading_rad": measured,
                     "reference_heading_rad": reference,
                     "heading_error_rad": error,
@@ -311,12 +340,14 @@ class TraceScene:
         return records
 
     def advance(self, tick: int, assignments: dict[str, str]) -> None:
-        """Advance [tick, tick+1). Unassigned dynamic survey vessels coast with zero thrust.
+        """Advance [tick, tick+1) while preserving each vessel's position and motion.
 
         A change of task ID restarts its prerecorded tape at local time zero and
         preserves all physical state. Speed feedback uses the current assignment's
-        reference and measured speeds. Heading references, when present, use only
-        global simulation time and remain the same across task changes.
+        reference and measured speeds. Declared task-specific heading tables are
+        selected by assignment and indexed by global simulation time. With a
+        task-course map, an idle vessel follows its default course at zero target
+        speed if one is present. Other unassigned vessels coast with zero thrust.
         """
         if isinstance(tick, bool) or not isinstance(tick, Integral) or not 0 <= tick < self.last_tick:
             raise IndexError(f"An advance must start at a tick from 0 through {self.last_tick - 1}")
