@@ -42,6 +42,8 @@ class _Job:
     held: float = 0.0
     first_valid: float | None = None
     last_geometry: float | None = None
+    valid_at_start: bool = False
+    valid_spans: list = field(default_factory=list)
     interruptions: list = field(default_factory=list)
     start_features: dict | None = None
     joins: list = field(default_factory=list)
@@ -57,6 +59,37 @@ class _Job:
                 break
             size = changed
         return size
+
+    def record_validity(self, now, valid, delta):
+        """Process each accepted observation in order, including zero-duration reassessments."""
+        if self.last_geometry is None:
+            self.valid_at_start = valid and _same(now, self.start)
+        if not valid:
+            if self.valid:
+                self.valid_spans[-1]["first_invalid_s"] = now
+            return
+        if self.valid and _same(now - self.last_geometry, delta):
+            span = self.valid_spans[-1]
+            span["last_valid_s"] = now
+            span["observed_duration_s"] = round(span["observed_duration_s"] + delta, 10)
+            span["valid_observation_count"] += 1
+            return
+        if self.valid_spans and self.valid_spans[-1]["first_invalid_s"] is not None:
+            previous = self.valid_spans[-1]
+            previous["next_valid_s"] = now
+            previous["recovery_delay_s"] = round(now - previous["first_invalid_s"], 10)
+        self.valid_spans.append({
+            "first_valid_s": now, "last_valid_s": now, "observed_duration_s": 0.0,
+            "valid_observation_count": 1, "first_invalid_s": None,
+            "next_valid_s": None, "recovery_delay_s": None,
+        })
+
+    def formation_at_start(self):
+        if self.start is None:
+            return "not_started"
+        if self.first_valid is None:
+            return "never_observed_valid"
+        return "valid_at_start" if self.valid_at_start else "became_valid_after_start"
 
 
 class _Frame:
@@ -109,6 +142,7 @@ class _Frame:
                 self.checks["hold_interruptions"] += 1
             elif job.first_valid is None:
                 job.first_valid = self.time
+        job.record_validity(self.time, valid, delta)
         job.valid, job.held, job.last_geometry = valid, held, self.time
         self.checks["geometric_observations"] += 1
 
@@ -318,6 +352,10 @@ def audit_episode(scene, result):
             "release_s": job.release, "available_s": job.available, "deadline_s": job.deadline, "start_s": job.start,
             "last_observed_s": last, "observed_service_s": None if job.start is None else round(last - job.start, 10),
             "last_geometry_s": job.last_geometry, "first_valid_s": job.first_valid, "confirmed_s": job.finish,
+            "formation_at_start": job.formation_at_start(),
+            "first_valid_delay_s": None if job.first_valid is None else round(job.first_valid - job.start, 10),
+            "valid_spans": job.valid_spans,
+            "observed_recoveries": sum(span["next_valid_s"] is not None for span in job.valid_spans),
             "expired_s": job.expired, "initial_staff": job.initial, "final_staff": job.staff,
             "initial_staff_count": len(job.initial), "final_staff_count": len(job.staff),
             "interruptions": len(job.interruptions), "interruption_times_s": job.interruptions,
