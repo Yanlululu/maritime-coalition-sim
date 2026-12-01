@@ -16,7 +16,7 @@
 
 ## 一键运行
 
-在拟使用的计算机器上检出整合仓库，进入 `usv_marine_monitoring_base/`。默认入口会建立本工程 `.venv`、按 `requirements.txt` 安装依赖，并把新实验写入独立的 `runs/<模式>-<时间>/`。已有同名训练权重不会被悄悄覆盖。
+在拟使用的计算机器上检出整合仓库，进入 `usv_marine_monitoring_base/`。需要 Python 3.11 或更新版本（实测 3.12）。若默认 python3 较旧，可设 USV_BOOTSTRAP_PYTHON 指向 Python 3.12。默认入口会建立本工程 `.venv`、按 `requirements.txt` 安装依赖，并把新实验写入独立的 `runs/<模式>-<时间>/`。已有同名训练权重不会被悄悄覆盖。
     
 复评交付模型前，先从 Release 下载完整权重、优化器状态与全部轨迹，在本工程目录解压（源码 Git 仓保留指标和训练日志，大文件位于发布包）：
 

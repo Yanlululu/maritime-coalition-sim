@@ -14,7 +14,21 @@ if [[ -n "${USV_PYTHON:-}" ]]; then
 else
     usv_python="$usv_root/.venv/bin/python"
     if [[ ! -x "$usv_python" ]]; then
-        python3 -m venv "$usv_root/.venv"
+        usv_bootstrap="${USV_BOOTSTRAP_PYTHON:-}"
+        if [[ -z "$usv_bootstrap" ]]; then
+            for usv_candidate in python3.12 python3.11 python3; do
+                if command -v "$usv_candidate" >/dev/null 2>&1 &&
+                   "$usv_candidate" -c 'import sys; raise SystemExit(sys.version_info < (3, 11))' 2>/dev/null; then
+                    usv_bootstrap="$usv_candidate"
+                    break
+                fi
+            done
+        fi
+        if [[ -z "$usv_bootstrap" ]]; then
+            echo "Python 3.11+ is required; set USV_BOOTSTRAP_PYTHON to Python 3.12." >&2
+            exit 2
+        fi
+        "$usv_bootstrap" -m venv "$usv_root/.venv"
     fi
 fi
 if ! "$usv_python" -X utf8 - "$usv_root/requirements.txt" <<'PY'
@@ -61,3 +75,4 @@ if [[ "$usv_mode" == evaluate ]]; then
 fi
 "$usv_python" -B -X utf8 -u run.py "$usv_stage" --config "$usv_config" --out "$usv_out" "${usv_weights[@]}" 2>&1 | tee -a "$usv_out/console.log"
 printf 'Saved run: %s\n' "$usv_out"
+
