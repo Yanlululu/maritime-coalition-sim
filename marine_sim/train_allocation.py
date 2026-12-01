@@ -165,8 +165,6 @@ def staged_path(destination):
 
 
 def train(args):
-    from .control import SurveyController
-
     torch.set_num_threads(1)
     raw = json.loads(args.scenario.read_text(encoding="utf-8-sig"))
     deadline = float(raw["duration_s"])
@@ -174,7 +172,12 @@ def train(args):
         raise ValueError("The scenario must specify a positive finite duration_s.")
     policy = PublishedAllocator()
     initial = snapshot(policy.model)
-    controller = SurveyController(args.controller)
+    if args.controller_kind == "course":
+        from .course_control import CourseController
+        controller = CourseController(args.controller)
+    else:
+        from .control import SurveyController
+        controller = SurveyController(args.controller)
     optimizer = torch.optim.Adam(policy.model.parameters(), lr=args.lr)
 
     eval_seed = args.eval_seed if args.eval_seed is not None else args.seed + 100_000
@@ -228,6 +231,7 @@ def train(args):
         metrics = {
             "algorithm": "Episodic REINFORCE from public HeteroMRTA weights",
             "scenario": str(args.scenario), "frozen_controller": str(args.controller),
+            "controller_kind": args.controller_kind,
             "training_seed": args.seed, "eval_seed": eval_seed,
             "selection": "Final update at a fixed budget; evaluation uses greedy decoding.",
             "sampling": {"rollouts_per_shared_case": args.rollouts,
@@ -264,6 +268,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario", type=Path, required=True)
     parser.add_argument("--controller", type=Path, required=True)
+    parser.add_argument("--controller-kind", choices=("speed", "course"), default="speed",
+                        help="Frozen survey controller used for training and paired evaluation.")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--metrics", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=41)

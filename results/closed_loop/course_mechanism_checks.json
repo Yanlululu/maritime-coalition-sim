@@ -1,0 +1,65 @@
+{
+  "case": "curved_survey_three_vessels_two_sites",
+  "trained_feedback": {
+    "outcome": "completed",
+    "completed_tasks": 2,
+    "total_tasks": 2,
+    "elapsed_s": 20.2,
+    "makespan_s": 20.2,
+    "max_heading_excursion_deg": 29.78059734062962,
+    "nonzero_differential_steps": 303,
+    "gate_range": [
+      7.12275505065918e-06,
+      1.1026859283447266e-05
+    ]
+  },
+  "zero_propulsion": {
+    "outcome": "deadline",
+    "completed_tasks": 0,
+    "total_tasks": 2,
+    "elapsed_s": 65.0,
+    "makespan_s": null,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
+    "gate_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "initial_separation_violation": {
+    "outcome": "clearance_violation",
+    "completed_tasks": 0,
+    "total_tasks": 2,
+    "elapsed_s": 0.0,
+    "makespan_s": null,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
+    "gate_range": null
+  },
+  "two_second_deadline": {
+    "outcome": "deadline",
+    "completed_tasks": 0,
+    "total_tasks": 2,
+    "elapsed_s": 2.0,
+    "makespan_s": null,
+    "max_heading_excursion_deg": 1.443548396558655e-05,
+    "nonzero_differential_steps": 30,
+    "gate_range": [
+      7.12275505065918e-06,
+      9.47713851928711e-06
+    ]
+  },
+  "equalized_thrust": {
+    "outcome": "completed",
+    "completed_tasks": 2,
+    "total_tasks": 2,
+    "elapsed_s": 20.4,
+    "makespan_s": 20.4,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
+    "gate_range": [
+      7.12275505065918e-06,
+      1.8596649169921875e-05
+    ]
+  }
+}

@@ -37,10 +37,10 @@ SOURCE_REVISION = "67bfd8577c94b1e3a52deca4e77006eba1739c82"
 class CompactReplay(ReplayBuffer):
     """Use the original store and sample methods with bounded float32 storage."""
 
-    def __init__(self, capacity):
+    def __init__(self, capacity, state_dim=sum(FEATURE_DIMS) + 2):
         self.max_size = capacity
         self.size = self.count = 0
-        self.s = np.empty((capacity, sum(FEATURE_DIMS) + 2), dtype=np.float32)
+        self.s = np.empty((capacity, state_dim), dtype=np.float32)
         self.s_ = np.empty_like(self.s)
         self.a = np.empty((capacity, ACTION_DIM), dtype=np.float32)
         self.r = np.empty(capacity, dtype=np.float32)

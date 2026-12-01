@@ -6,6 +6,8 @@
     "total_tasks": 2,
     "elapsed_s": 20.0,
     "makespan_s": 20.0,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
     "gate_range": [
       1.1622905731201172e-06,
       1.5169382095336914e-05
@@ -17,6 +19,8 @@
     "total_tasks": 2,
     "elapsed_s": 65.0,
     "makespan_s": null,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
     "gate_range": [
       0.0,
       0.0
@@ -28,6 +32,8 @@
     "total_tasks": 2,
     "elapsed_s": 0.0,
     "makespan_s": null,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
     "gate_range": null
   },
   "two_second_deadline": {
@@ -36,6 +42,8 @@
     "total_tasks": 2,
     "elapsed_s": 2.0,
     "makespan_s": null,
+    "max_heading_excursion_deg": 0.0,
+    "nonzero_differential_steps": 0,
     "gate_range": [
       1.1622905731201172e-06,
       7.927417755126953e-06

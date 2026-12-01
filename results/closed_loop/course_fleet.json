@@ -1,0 +1,5908 @@
+{
+  "scenario": "curved_survey_six_vessels_three_sites",
+  "motion_backend": "arboids_wamv_adaptive_course_sac",
+  "allocation_backend": "HeteroMRTA AttentionNet, survey REINFORCE checkpoint, CPU",
+  "outcome": "completed",
+  "completed_tasks": 3,
+  "total_tasks": 3,
+  "elapsed_s": 4.2,
+  "batch_makespan_s": 4.2,
+  "tasks": [
+    {
+      "id": "A",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "start_s": 0.0,
+      "finish_s": 2.0,
+      "elapsed_to_completion_s": 2.0
+    },
+    {
+      "id": "B",
+      "members": [
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "start_s": 0.0,
+      "finish_s": 4.2,
+      "elapsed_to_completion_s": 4.2
+    },
+    {
+      "id": "C",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "start_s": 2.0,
+      "finish_s": 4.0,
+      "elapsed_to_completion_s": 2.0
+    }
+  ],
+  "events": [
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "A",
+      "vessel": "v1",
+      "vessel_xy": [
+        8.0,
+        0.0
+      ],
+      "probabilities": {
+        "A": 0.3791714906692505,
+        "B": 0.26268675923347473,
+        "C": 0.3581417500972748
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "A",
+      "vessel": "v2",
+      "vessel_xy": [
+        -4.0,
+        6.93
+      ],
+      "probabilities": {
+        "A": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "A",
+      "vessel": "v3",
+      "vessel_xy": [
+        -4.0,
+        -6.93
+      ],
+      "probabilities": {
+        "A": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "started",
+      "task": "A",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "B",
+      "vessel": "v4",
+      "vessel_xy": [
+        -8.0,
+        0.0
+      ],
+      "probabilities": {
+        "B": 0.7301812171936035,
+        "C": 0.26981881260871887
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "B",
+      "vessel": "v5",
+      "vessel_xy": [
+        4.0,
+        -6.93
+      ],
+      "probabilities": {
+        "B": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "B",
+      "vessel": "v6",
+      "vessel_xy": [
+        4.0,
+        6.93
+      ],
+      "probabilities": {
+        "B": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "started",
+      "task": "B",
+      "members": [
+        "v4",
+        "v5",
+        "v6"
+      ]
+    },
+    {
+      "time_s": 0.0,
+      "kind": "hold_started",
+      "task": "A",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 2.0,
+      "kind": "completed_and_released",
+      "task": "A",
+      "member_xy": {
+        "v1": [
+          8.435547302106498,
+          -0.0032190010375165536
+        ],
+        "v2": [
+          -3.564452697893477,
+          6.926780998962484
+        ],
+        "v3": [
+          -3.5644526978935036,
+          -6.933219001037514
+        ]
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "assigned",
+      "task": "C",
+      "vessel": "v1",
+      "vessel_xy": [
+        8.435547302106498,
+        -0.0032190010375165536
+      ],
+      "probabilities": {
+        "C": 1.0
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "assigned",
+      "task": "C",
+      "vessel": "v2",
+      "vessel_xy": [
+        -3.564452697893477,
+        6.926780998962484
+      ],
+      "probabilities": {
+        "C": 1.0
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "assigned",
+      "task": "C",
+      "vessel": "v3",
+      "vessel_xy": [
+        -3.5644526978935036,
+        -6.933219001037514
+      ],
+      "probabilities": {
+        "C": 1.0
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "started",
+      "task": "C",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "kind": "hold_started",
+      "task": "C",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 2.2,
+      "kind": "hold_started",
+      "task": "B",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 4.0,
+      "kind": "completed_and_released",
+      "task": "C",
+      "member_xy": {
+        "v1": [
+          8.931739840755867,
+          -0.03667705462376201
+        ],
+        "v2": [
+          -3.068260159244112,
+          6.893322945376239
+        ],
+        "v3": [
+          -3.068260159244132,
+          -6.96667705462376
+        ]
+      }
+    },
+    {
+      "time_s": 4.2,
+      "kind": "completed_and_released",
+      "task": "B",
+      "member_xy": {
+        "v4": [
+          -7.582531487612656,
+          0.010100123585875288
+        ],
+        "v5": [
+          4.417468512387298,
+          -6.919899876414131
+        ],
+        "v6": [
+          4.417468512387349,
+          6.9401001235858715
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "time_s": 0.0,
+      "vessel_xy": {
+        "v1": [
+          8.0,
+          0.0
+        ],
+        "v2": [
+          -4.0,
+          6.93
+        ],
+        "v3": [
+          -4.0,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -1.0,
+          -0.5
+        ],
+        "B": [
+          5.0,
+          0.0
+        ],
+        "C": [
+          0.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 8.0,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 133.00068007599742,
+          "valid": true,
+          "held_s": 0.0
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 196.42222053919335,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.0,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.0,
+          "measured_heading_rad": 0.0,
+          "reference_heading_rad": 0.0,
+          "heading_error_rad": 0.0,
+          "yaw_rate_rad_s": 0.0,
+          "previous_pair": [
+            0.0,
+            0.0
+          ],
+          "left_n": 81.27980100376014,
+          "right_n": 81.27951587302157,
+          "left": 0.20319950250940036,
+          "right": 0.20319878968255392,
+          "gate": 7.12275505065918e-06,
+          "rule_left": 0.2032,
+          "rule_right": 0.2032,
+          "learned_left": 0.1342049539089203,
+          "learned_right": 0.034127555787563324
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.0,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.0,
+          "measured_heading_rad": 0.0,
+          "reference_heading_rad": 0.0,
+          "heading_error_rad": 0.0,
+          "yaw_rate_rad_s": 0.0,
+          "previous_pair": [
+            0.0,
+            0.0
+          ],
+          "left_n": 81.27980100376014,
+          "right_n": 81.27951587302157,
+          "left": 0.20319950250940036,
+          "right": 0.20319878968255392,
+          "gate": 7.12275505065918e-06,
+          "rule_left": 0.2032,
+          "rule_right": 0.2032,
+          "learned_left": 0.1342049539089203,
+          "learned_right": 0.034127555787563324
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.0,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.0,
+          "measured_heading_rad": 0.0,
+          "reference_heading_rad": 0.0,
+          "heading_error_rad": 0.0,
+          "yaw_rate_rad_s": 0.0,
+          "previous_pair": [
+            0.0,
+            0.0
+          ],
+          "left_n": 81.27980100376014,
+          "right_n": 81.27951587302157,
+          "left": 0.20319950250940036,
+          "right": 0.20319878968255392,
+          "gate": 7.12275505065918e-06,
+          "rule_left": 0.2032,
+          "rule_right": 0.2032,
+          "learned_left": 0.1342049539089203,
+          "learned_right": 0.034127555787563324
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.0,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.0,
+          "measured_heading_rad": 0.0,
+          "reference_heading_rad": 0.0,
+          "heading_error_rad": 0.0,
+          "yaw_rate_rad_s": 0.0,
+          "previous_pair": [
+            0.0,
+            0.0
+          ],
+          "left_n": 28.680267972894725,
+          "right_n": 28.679833027915137,
+          "left": 0.07170066993223681,
+          "right": 0.07169958256978784,
+          "gate": 1.099705696105957e-05,
+          "rule_left": 0.0717,
+          "rule_right": 0.0717,
+          "learned_left": 0.13242492079734802,
+          "learned_right": 0.033547334372997284
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.0,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.0,
+          "measured_heading_rad": 0.0,
+          "reference_heading_rad": 0.0,
+          "heading_error_rad": 0.0,
+          "yaw_rate_rad_s": 0.0,
+          "previous_pair": [
+            0.0,
+            0.0
+          ],
+          "left_n": 28.6802679729402,
+          "right_n": 28.67983302790377,
+          "left": 0.0717006699323505,
+          "right": 0.07169958256975942,
+          "gate": 1.099705696105957e-05,
+          "rule_left": 0.0717,
+          "rule_right": 0.0717,
+          "learned_left": 0.13242493569850922,
+          "learned_right": 0.033547330647706985
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.0,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.0,
+          "measured_heading_rad": 0.0,
+          "reference_heading_rad": 0.0,
+          "heading_error_rad": 0.0,
+          "yaw_rate_rad_s": 0.0,
+          "previous_pair": [
+            0.0,
+            0.0
+          ],
+          "left_n": 28.680267972894725,
+          "right_n": 28.679833027915137,
+          "left": 0.07170066993223681,
+          "right": 0.07169958256978784,
+          "gate": 1.099705696105957e-05,
+          "rule_left": 0.0717,
+          "rule_right": 0.0717,
+          "learned_left": 0.13242492079734802,
+          "learned_right": 0.033547334372997284
+        }
+      ]
+    },
+    {
+      "time_s": 0.2,
+      "vessel_xy": {
+        "v1": [
+          8.00635803391177,
+          -4.367421416767668e-13
+        ],
+        "v2": [
+          -3.9936419660882305,
+          6.929999999999564
+        ],
+        "v3": [
+          -3.9936419660882305,
+          -6.930000000000436
+        ],
+        "v4": [
+          -7.997755915242598,
+          -2.33920630869903e-13
+        ],
+        "v5": [
+          4.002244084757404,
+          -6.930000000000233
+        ],
+        "v6": [
+          4.002244084757402,
+          6.929999999999766
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 3.6539301130857467e-09,
+          "velocity_xy_m_s": [
+            0.08376066774484626,
+            -4.012855077896145e-11
+          ],
+          "yaw_rate_rad_s": 4.734395234658913e-08
+        },
+        "v2": {
+          "heading_rad": 3.6539301130857467e-09,
+          "velocity_xy_m_s": [
+            0.08376066774484626,
+            -4.012855077896145e-11
+          ],
+          "yaw_rate_rad_s": 4.734395234658913e-08
+        },
+        "v3": {
+          "heading_rad": 3.6539301130857467e-09,
+          "velocity_xy_m_s": [
+            0.08376066774484626,
+            -4.012855077896145e-11
+          ],
+          "yaw_rate_rad_s": 4.734395234658913e-08
+        },
+        "v4": {
+          "heading_rad": 5.57378876280313e-09,
+          "velocity_xy_m_s": [
+            0.02958356635885697,
+            -2.1504567355114925e-11
+          ],
+          "yaw_rate_rad_s": 7.221953514585243e-08
+        },
+        "v5": {
+          "heading_rad": 5.573789491247471e-09,
+          "velocity_xy_m_s": [
+            0.029583566358874554,
+            -2.1504570165582393e-11
+          ],
+          "yaw_rate_rad_s": 7.221954458429975e-08
+        },
+        "v6": {
+          "heading_rad": 5.57378876280313e-09,
+          "velocity_xy_m_s": [
+            0.02958356635885697,
+            -2.1504567355114925e-11
+          ],
+          "yaw_rate_rad_s": 7.221953514585243e-08
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.976,
+          -0.5
+        ],
+        "B": [
+          4.84,
+          0.0
+        ],
+        "C": [
+          0.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.995886050845632,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 132.75483846889279,
+          "valid": true,
+          "held_s": 0.2
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 193.78588288433377,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.08376066774484626,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.08376066774484626,
+          "measured_heading_rad": 3.6539301130857467e-09,
+          "reference_heading_rad": 0.022500000000000003,
+          "heading_error_rad": 0.02249999634606989,
+          "yaw_rate_rad_s": 4.734395234658913e-08,
+          "previous_pair": [
+            0.20319950250940036,
+            0.20319878968255392
+          ],
+          "left_n": 73.22289911176931,
+          "right_n": 59.18273736206211,
+          "left": 0.18305724777942328,
+          "right": 0.14795684340515527,
+          "gate": 7.957220077514648e-06,
+          "rule_left": 0.1830576445864061,
+          "rule_right": 0.14795775444323223,
+          "learned_left": 0.13387571275234222,
+          "learned_right": 0.03401989862322807
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.08376066774484626,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.08376066774484626,
+          "measured_heading_rad": 3.6539301130857467e-09,
+          "reference_heading_rad": 0.022500000000000003,
+          "heading_error_rad": 0.02249999634606989,
+          "yaw_rate_rad_s": 4.734395234658913e-08,
+          "previous_pair": [
+            0.20319950250940036,
+            0.20319878968255392
+          ],
+          "left_n": 73.22289911181478,
+          "right_n": 59.18273736206211,
+          "left": 0.18305724777953697,
+          "right": 0.14795684340515527,
+          "gate": 7.957220077514648e-06,
+          "rule_left": 0.1830576445864061,
+          "rule_right": 0.14795775444323223,
+          "learned_left": 0.13387572765350342,
+          "learned_right": 0.03401989862322807
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.08376066774484626,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.08376066774484626,
+          "measured_heading_rad": 3.6539301130857467e-09,
+          "reference_heading_rad": 0.022500000000000003,
+          "heading_error_rad": 0.02249999634606989,
+          "yaw_rate_rad_s": 4.734395234658913e-08,
+          "previous_pair": [
+            0.20319950250940036,
+            0.20319878968255392
+          ],
+          "left_n": 73.22289911176931,
+          "right_n": 59.18273736206211,
+          "left": 0.18305724777942328,
+          "right": 0.14795684340515527,
+          "gate": 7.957220077514648e-06,
+          "rule_left": 0.1830576445864061,
+          "rule_right": 0.14795775444323223,
+          "learned_left": 0.13387571275234222,
+          "learned_right": 0.03401989862322807
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.02958356635885697,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.029583566358865762,
+          "measured_heading_rad": 5.57378876280313e-09,
+          "reference_heading_rad": -0.016,
+          "heading_error_rad": -0.016000005573788764,
+          "yaw_rate_rad_s": 7.221953514585243e-08,
+          "previous_pair": [
+            0.07170066993223681,
+            0.07169958256978784
+          ],
+          "left_n": 18.363316656516414,
+          "right_n": 28.346822576502557,
+          "left": 0.04590829164129104,
+          "right": 0.07086705644125639,
+          "gate": 1.1324882507324219e-05,
+          "rule_left": 0.04590731134947145,
+          "rule_right": 0.07086747892755924,
+          "learned_left": 0.13246819376945496,
+          "learned_right": 0.03356145694851875
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.029583566358874554,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.02958356635885697,
+          "measured_heading_rad": 5.573789491247471e-09,
+          "reference_heading_rad": -0.016,
+          "heading_error_rad": -0.016000005573789493,
+          "yaw_rate_rad_s": 7.221954458429975e-08,
+          "previous_pair": [
+            0.0717006699323505,
+            0.07169958256975942
+          ],
+          "left_n": 18.363316656462214,
+          "right_n": 28.346822576502596,
+          "left": 0.045908291641155535,
+          "right": 0.07086705644125649,
+          "gate": 1.1324882507324219e-05,
+          "rule_left": 0.045907311349449635,
+          "rule_right": 0.07086747892755933,
+          "learned_left": 0.13246817886829376,
+          "learned_right": 0.03356145694851875
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.02958356635885697,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.029583566358865762,
+          "measured_heading_rad": 5.57378876280313e-09,
+          "reference_heading_rad": -0.016,
+          "heading_error_rad": -0.016000005573788764,
+          "yaw_rate_rad_s": 7.221953514585243e-08,
+          "previous_pair": [
+            0.07170066993223681,
+            0.07169958256978784
+          ],
+          "left_n": 18.363316656516414,
+          "right_n": 28.346822576502557,
+          "left": 0.04590829164129104,
+          "right": 0.07086705644125639,
+          "gate": 1.1324882507324219e-05,
+          "rule_left": 0.04590731134947145,
+          "rule_right": 0.07086747892755924,
+          "learned_left": 0.13246819376945496,
+          "learned_right": 0.03356145694851875
+        }
+      ]
+    },
+    {
+      "time_s": 0.4,
+      "vessel_xy": {
+        "v1": [
+          8.027909938567221,
+          -4.913869580270023e-07
+        ],
+        "v2": [
+          -3.972090061432776,
+          6.929999508613043
+        ],
+        "v3": [
+          -3.9720900614327777,
+          -6.930000491386957
+        ],
+        "v4": [
+          -7.990133918324427,
+          1.233065428923933e-07
+        ],
+        "v5": [
+          4.009866081675576,
+          -6.929999876693457
+        ],
+        "v6": [
+          4.009866081675573,
+          6.9300001233065425
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0001799327407535143,
+          "velocity_xy_m_s": [
+            0.14683456872792425,
+            -1.5397851937292297e-05
+          ],
+          "yaw_rate_rad_s": 0.002331151234234963
+        },
+        "v2": {
+          "heading_rad": 0.00017993274075409703,
+          "velocity_xy_m_s": [
+            0.14683456872794753,
+            -1.539785193734273e-05
+          ],
+          "yaw_rate_rad_s": 0.002331151234242513
+        },
+        "v3": {
+          "heading_rad": 0.0001799327407535143,
+          "velocity_xy_m_s": [
+            0.14683456872792425,
+            -1.5397851937292297e-05
+          ],
+          "yaw_rate_rad_s": 0.002331151234234963
+        },
+        "v4": {
+          "heading_rad": 6.283057390395407,
+          "velocity_xy_m_s": [
+            0.05204424257898776,
+            3.8634931358521665e-06
+          ],
+          "yaw_rate_rad_s": -0.0016575453690458692
+        },
+        "v5": {
+          "heading_rad": 6.283057390395409,
+          "velocity_xy_m_s": [
+            0.05204424257897644,
+            3.863493135854796e-06
+          ],
+          "yaw_rate_rad_s": -0.0016575453690466663
+        },
+        "v6": {
+          "heading_rad": 6.283057390395407,
+          "velocity_xy_m_s": [
+            0.05204424257898776,
+            3.8634931358521665e-06
+          ],
+          "yaw_rate_rad_s": -0.0016575453690458692
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.952,
+          -0.5
+        ],
+        "B": [
+          4.68,
+          0.0
+        ],
+        "C": [
+          0.5,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.9819561431083725,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 132.72076124773497,
+          "valid": true,
+          "held_s": 0.4
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 191.0467049822667,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.1468345635804039,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.14683456358041552,
+          "measured_heading_rad": 0.0001799327407535143,
+          "reference_heading_rad": 0.045000000000000005,
+          "heading_error_rad": 0.04482006725924649,
+          "yaw_rate_rad_s": 0.002331151234234963,
+          "previous_pair": [
+            0.18305724777942328,
+            0.14795684340515527
+          ],
+          "left_n": 67.80780881158641,
+          "right_n": 41.89138087371178,
+          "left": 0.16951952202896603,
+          "right": 0.10472845218427945,
+          "gate": 8.553266525268555e-06,
+          "rule_left": 0.16951983249337338,
+          "rule_right": 0.10472906028426576,
+          "learned_left": 0.13381274044513702,
+          "learned_right": 0.03399832546710968
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.14683456358042718,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.1468345635804039,
+          "measured_heading_rad": 0.00017993274075409703,
+          "reference_heading_rad": 0.045000000000000005,
+          "heading_error_rad": 0.04482006725924591,
+          "yaw_rate_rad_s": 0.002331151234242513,
+          "previous_pair": [
+            0.18305724777953697,
+            0.14795684340515527
+          ],
+          "left_n": 67.80780881157715,
+          "right_n": 41.8913808737209,
+          "left": 0.16951952202894285,
+          "right": 0.10472845218430224,
+          "gate": 8.553266525268555e-06,
+          "rule_left": 0.1695198324933502,
+          "rule_right": 0.10472906028426013,
+          "learned_left": 0.13381274044513702,
+          "learned_right": 0.03399832919239998
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.1468345635804039,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.14683456358041552,
+          "measured_heading_rad": 0.0001799327407535143,
+          "reference_heading_rad": 0.045000000000000005,
+          "heading_error_rad": 0.04482006725924649,
+          "yaw_rate_rad_s": 0.002331151234234963,
+          "previous_pair": [
+            0.18305724777942328,
+            0.14795684340515527
+          ],
+          "left_n": 67.80780881158641,
+          "right_n": 41.89138087371178,
+          "left": 0.16951952202896603,
+          "right": 0.10472845218427945,
+          "gate": 8.553266525268555e-06,
+          "rule_left": 0.16951983249337338,
+          "rule_right": 0.10472906028426576,
+          "learned_left": 0.13381274044513702,
+          "learned_right": 0.03399832546710968
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.05204424165898989,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.05204424165898423,
+          "measured_heading_rad": 6.283057390395407,
+          "reference_heading_rad": -0.032,
+          "heading_error_rad": -0.0318720832158208,
+          "yaw_rate_rad_s": -0.0016575453690458692,
+          "previous_pair": [
+            0.04590829164129104,
+            0.07086705644125639
+          ],
+          "left_n": 10.097756716691288,
+          "right_n": 28.526633582944385,
+          "left": 0.02524439179172822,
+          "right": 0.07131658395736096,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": 0.025243166251064146,
+          "rule_right": 0.07131701625584366,
+          "learned_left": 0.1326780617237091,
+          "learned_right": 0.033629775047302246
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.05204424165897857,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.05204424165898989,
+          "measured_heading_rad": 6.283057390395409,
+          "reference_heading_rad": -0.032,
+          "heading_error_rad": -0.03187208321582258,
+          "yaw_rate_rad_s": -0.0016575453690466663,
+          "previous_pair": [
+            0.045908291641155535,
+            0.07086705644125649
+          ],
+          "left_n": 10.097756716693883,
+          "right_n": 28.52663358292466,
+          "left": 0.02524439179173471,
+          "right": 0.07131658395731165,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": 0.025243166251070637,
+          "rule_right": 0.0713170162558512,
+          "learned_left": 0.1326780617237091,
+          "learned_right": 0.03362977132201195
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.05204424165898989,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.05204424165898423,
+          "measured_heading_rad": 6.283057390395407,
+          "reference_heading_rad": -0.032,
+          "heading_error_rad": -0.0318720832158208,
+          "yaw_rate_rad_s": -0.0016575453690458692,
+          "previous_pair": [
+            0.04590829164129104,
+            0.07086705644125639
+          ],
+          "left_n": 10.097756716691288,
+          "right_n": 28.526633582944385,
+          "left": 0.02524439179172822,
+          "right": 0.07131658395736096,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": 0.025243166251064146,
+          "rule_right": 0.07131701625584366,
+          "learned_left": 0.1326780617237091,
+          "learned_right": 0.033629775047302246
+        }
+      ]
+    },
+    {
+      "time_s": 0.6,
+      "vessel_xy": {
+        "v1": [
+          8.06085339855029,
+          -8.522472589382198e-06
+        ],
+        "v2": [
+          -3.9391466014497043,
+          6.9299914775274125
+        ],
+        "v3": [
+          -3.9391466014497096,
+          -6.930008522472587
+        ],
+        "v4": [
+          -7.9784351749448215,
+          2.1388472677700607e-06
+        ],
+        "v5": [
+          4.0215648250551785,
+          -6.929997861152732
+        ],
+        "v6": [
+          4.0215648250551785,
+          6.930002138847267
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0009547665620012501,
+          "velocity_xy_m_s": [
+            0.19374576737925342,
+            -0.00010446456413938653
+          ],
+          "yaw_rate_rad_s": 0.0063288924783817405
+        },
+        "v2": {
+          "heading_rad": 0.000954766562003031,
+          "velocity_xy_m_s": [
+            0.1937457673792749,
+            -0.00010446456413955645
+          ],
+          "yaw_rate_rad_s": 0.00632889247838525
+        },
+        "v3": {
+          "heading_rad": 0.0009547665620012501,
+          "velocity_xy_m_s": [
+            0.19374576737925342,
+            -0.00010446456413938653
+          ],
+          "yaw_rate_rad_s": 0.0063288924783817405
+        },
+        "v4": {
+          "heading_rad": 6.28250641790635,
+          "velocity_xy_m_s": [
+            0.06902231665843593,
+            2.6220953719240676e-05
+          ],
+          "yaw_rate_rad_s": -0.00450069833866083
+        },
+        "v5": {
+          "heading_rad": 6.282506417906353,
+          "velocity_xy_m_s": [
+            0.06902231665841647,
+            2.622095371927411e-05
+          ],
+          "yaw_rate_rad_s": -0.004500698338657818
+        },
+        "v6": {
+          "heading_rad": 6.28250641790635,
+          "velocity_xy_m_s": [
+            0.06902231665843593,
+            2.6220953719240676e-05
+          ],
+          "yaw_rate_rad_s": -0.00450069833866083
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.9279999999999999,
+          -0.5
+        ],
+        "B": [
+          4.52,
+          0.0
+        ],
+        "C": [
+          1.0000000000000002,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.960711426512022,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 132.84530390119372,
+          "valid": true,
+          "held_s": 0.6
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 188.22774583147853,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.19374557933269787,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.1937455793327086,
+          "measured_heading_rad": 0.0009547665620012501,
+          "reference_heading_rad": 0.06750000000000002,
+          "heading_error_rad": 0.06654523343799877,
+          "yaw_rate_rad_s": 0.0063288924783817405,
+          "previous_pair": [
+            0.16951952202896603,
+            0.10472845218427945
+          ],
+          "left_n": 64.3830970666899,
+          "right_n": 28.428261087244422,
+          "left": 0.16095774266672475,
+          "right": 0.07107065271811105,
+          "gate": 9.059906005859375e-06,
+          "rule_left": 0.1609579896557063,
+          "rule_right": 0.07107098894486805,
+          "learned_left": 0.13369622826576233,
+          "learned_right": 0.03395948186516762
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.19374557933271935,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.19374557933269787,
+          "measured_heading_rad": 0.000954766562003031,
+          "reference_heading_rad": 0.06750000000000002,
+          "heading_error_rad": 0.06654523343799698,
+          "yaw_rate_rad_s": 0.00632889247838525,
+          "previous_pair": [
+            0.16951952202894285,
+            0.10472845218430224
+          ],
+          "left_n": 64.38309706668248,
+          "right_n": 28.428261087241204,
+          "left": 0.1609577426667062,
+          "right": 0.071070652718103,
+          "gate": 9.059906005859375e-06,
+          "rule_left": 0.16095798965568775,
+          "rule_right": 0.07107098894486,
+          "learned_left": 0.13369622826576233,
+          "learned_right": 0.03395948186516762
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.19374557933269787,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.1937455793327086,
+          "measured_heading_rad": 0.0009547665620012501,
+          "reference_heading_rad": 0.06750000000000002,
+          "heading_error_rad": 0.06654523343799877,
+          "yaw_rate_rad_s": 0.0063288924783817405,
+          "previous_pair": [
+            0.16951952202896603,
+            0.10472845218427945
+          ],
+          "left_n": 64.3830970666899,
+          "right_n": 28.428261087244422,
+          "left": 0.16095774266672475,
+          "right": 0.07107065271811105,
+          "gate": 9.059906005859375e-06,
+          "rule_left": 0.1609579896557063,
+          "rule_right": 0.07107098894486805,
+          "learned_left": 0.13369622826576233,
+          "learned_right": 0.03395948186516762
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.06902228295144365,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.06902228295143392,
+          "measured_heading_rad": 6.28250641790635,
+          "reference_heading_rad": -0.04800000000000001,
+          "heading_error_rad": -0.047321110726763926,
+          "yaw_rate_rad_s": -0.00450069833866083,
+          "previous_pair": [
+            0.02524439179172822,
+            0.07131658395736096
+          ],
+          "left_n": 3.4726798014776974,
+          "right_n": 29.0396906217941,
+          "left": 0.008681699503694244,
+          "right": 0.07259922655448525,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": 0.008680274477500312,
+          "rule_right": 0.0725996708661982,
+          "learned_left": 0.13285498321056366,
+          "learned_right": 0.033687394112348557
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.06902228295142421,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.06902228295144365,
+          "measured_heading_rad": 6.282506417906353,
+          "reference_heading_rad": -0.04800000000000001,
+          "heading_error_rad": -0.04732111072676659,
+          "yaw_rate_rad_s": -0.004500698338657818,
+          "previous_pair": [
+            0.02524439179173471,
+            0.07131658395731165
+          ],
+          "left_n": 3.4726798013894014,
+          "right_n": 29.039690621789703,
+          "left": 0.008681699503473504,
+          "right": 0.07259922655447426,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": 0.008680274477506945,
+          "rule_right": 0.07259967086621563,
+          "learned_left": 0.13285496830940247,
+          "learned_right": 0.03368739038705826
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.06902228295144365,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.06902228295143392,
+          "measured_heading_rad": 6.28250641790635,
+          "reference_heading_rad": -0.04800000000000001,
+          "heading_error_rad": -0.047321110726763926,
+          "yaw_rate_rad_s": -0.00450069833866083,
+          "previous_pair": [
+            0.02524439179172822,
+            0.07131658395736096
+          ],
+          "left_n": 3.4726798014776974,
+          "right_n": 29.0396906217941,
+          "left": 0.008681699503694244,
+          "right": 0.07259922655448525,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": 0.008680274477500312,
+          "rule_right": 0.0725996708661982,
+          "learned_left": 0.13285498321056366,
+          "learned_right": 0.033687394112348557
+        }
+      ]
+    },
+    {
+      "time_s": 0.8,
+      "vessel_xy": {
+        "v1": [
+          8.102241693899483,
+          -4.434843404006484e-05
+        ],
+        "v2": [
+          -3.8977583061005063,
+          6.929955651565962
+        ],
+        "v3": [
+          -3.897758306100516,
+          -6.930044348434038
+        ],
+        "v4": [
+          -7.963658424280097,
+          1.1137371804204754e-05
+        ],
+        "v5": [
+          4.036341575719896,
+          -6.929988862628196
+        ],
+        "v6": [
+          4.036341575719903,
+          6.930011137371803
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0026172166349563127,
+          "velocity_xy_m_s": [
+            0.22831329771673708,
+            -0.0003393101592611414
+          ],
+          "yaw_rate_rad_s": 0.01146627812541442
+        },
+        "v2": {
+          "heading_rad": 0.002617216634958706,
+          "velocity_xy_m_s": [
+            0.22831329771675138,
+            -0.0003393101592613643
+          ],
+          "yaw_rate_rad_s": 0.01146627812541677
+        },
+        "v3": {
+          "heading_rad": 0.0026172166349563127,
+          "velocity_xy_m_s": [
+            0.22831329771673708,
+            -0.0003393101592611414
+          ],
+          "yaw_rate_rad_s": 0.01146627812541442
+        },
+        "v4": {
+          "heading_rad": 6.2813241180740516,
+          "velocity_xy_m_s": [
+            0.08181340133160281,
+            8.526925235992297e-05
+          ],
+          "yaw_rate_rad_s": -0.00815545212753528
+        },
+        "v5": {
+          "heading_rad": 6.281324118074053,
+          "velocity_xy_m_s": [
+            0.08181340133153696,
+            8.526925236004967e-05
+          ],
+          "yaw_rate_rad_s": -0.008155452127546587
+        },
+        "v6": {
+          "heading_rad": 6.2813241180740516,
+          "velocity_xy_m_s": [
+            0.08181340133160281,
+            8.526925235992297e-05
+          ],
+          "yaw_rate_rad_s": -0.00815545212753528
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.904,
+          -0.5
+        ],
+        "B": [
+          4.359999999999999,
+          0.0
+        ],
+        "C": [
+          1.5000000000000002,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.934099882014425,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 133.08780226553668,
+          "valid": true,
+          "held_s": 0.8
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 185.34799308827706,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.22831162771717486,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.228311627717182,
+          "measured_heading_rad": 0.0026172166349563127,
+          "reference_heading_rad": 0.09000000000000001,
+          "heading_error_rad": 0.0873827833650437,
+          "yaw_rate_rad_s": 0.01146627812541442,
+          "previous_pair": [
+            0.16095774266672475,
+            0.07107065271811105
+          ],
+          "left_n": 62.402087933722406,
+          "right_n": 17.965599269950786,
+          "left": 0.156005219834306,
+          "right": 0.044913998174876964,
+          "gate": 9.47713851928711e-06,
+          "rule_left": 0.15600543261405037,
+          "rule_right": 0.04491410244049389,
+          "learned_left": 0.13355353474617004,
+          "learned_right": 0.0339122973382473
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.22831162771718916,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.22831162771717486,
+          "measured_heading_rad": 0.002617216634958706,
+          "reference_heading_rad": 0.09000000000000001,
+          "heading_error_rad": 0.08738278336504131,
+          "yaw_rate_rad_s": 0.01146627812541677,
+          "previous_pair": [
+            0.1609577426667062,
+            0.071070652718103
+          ],
+          "left_n": 62.40208793376255,
+          "right_n": 17.965599269949028,
+          "left": 0.15600521983440638,
+          "right": 0.04491399817487257,
+          "gate": 9.47713851928711e-06,
+          "rule_left": 0.15600543261403704,
+          "rule_right": 0.044914102440489496,
+          "learned_left": 0.13355354964733124,
+          "learned_right": 0.0339122973382473
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.22831162771717486,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.228311627717182,
+          "measured_heading_rad": 0.0026172166349563127,
+          "reference_heading_rad": 0.09000000000000001,
+          "heading_error_rad": 0.0873827833650437,
+          "yaw_rate_rad_s": 0.01146627812541442,
+          "previous_pair": [
+            0.16095774266672475,
+            0.07107065271811105
+          ],
+          "left_n": 62.402087933722406,
+          "right_n": 17.965599269950786,
+          "left": 0.156005219834306,
+          "right": 0.044913998174876964,
+          "gate": 9.47713851928711e-06,
+          "rule_left": 0.15600543261405037,
+          "rule_right": 0.04491410244049389,
+          "learned_left": 0.13355353474617004,
+          "learned_right": 0.0339122973382473
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.08181310092770266,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.08181310092766975,
+          "measured_heading_rad": 6.2813241180740516,
+          "reference_heading_rad": -0.064,
+          "heading_error_rad": -0.06213881089446538,
+          "yaw_rate_rad_s": -0.00815545212753528,
+          "previous_pair": [
+            0.008681699503694244,
+            0.07259922655448525
+          ],
+          "left_n": -1.8446349907313628,
+          "right_n": 29.75236486579165,
+          "left": -0.004611587476828407,
+          "right": 0.07438091216447913,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.00461317057486408,
+          "rule_right": 0.07438137973992429,
+          "learned_left": 0.13300329446792603,
+          "learned_right": 0.03373571112751961
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.08181310092763681,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.08181310092770266,
+          "measured_heading_rad": 6.281324118074053,
+          "reference_heading_rad": -0.064,
+          "heading_error_rad": -0.062138810894467156,
+          "yaw_rate_rad_s": -0.008155452127546587,
+          "previous_pair": [
+            0.008681699503473504,
+            0.07259922655447426
+          ],
+          "left_n": -1.8446349907106518,
+          "right_n": 29.752364865803532,
+          "left": -0.00461158747677663,
+          "right": 0.07438091216450883,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.004613170574812302,
+          "rule_right": 0.07438137973995398,
+          "learned_left": 0.13300329446792603,
+          "learned_right": 0.03373571112751961
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.08181310092770266,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.08181310092766975,
+          "measured_heading_rad": 6.2813241180740516,
+          "reference_heading_rad": -0.064,
+          "heading_error_rad": -0.06213881089446538,
+          "yaw_rate_rad_s": -0.00815545212753528,
+          "previous_pair": [
+            0.008681699503694244,
+            0.07259922655448525
+          ],
+          "left_n": -1.8446349907313628,
+          "right_n": 29.75236486579165,
+          "left": -0.004611587476828407,
+          "right": 0.07438091216447913,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.00461317057486408,
+          "rule_right": 0.07438137973992429,
+          "learned_left": 0.13300329446792603,
+          "learned_right": 0.03373571112751961
+        }
+      ]
+    },
+    {
+      "time_s": 1.0,
+      "vessel_xy": {
+        "v1": [
+          8.149837679099502,
+          -0.00014197529869109678
+        ],
+        "v2": [
+          -3.850162320900483,
+          6.92985802470131
+        ],
+        "v3": [
+          -3.8501623209004965,
+          -6.93014197529869
+        ],
+        "v4": [
+          -7.946564799332774,
+          3.5695842905646183e-05
+        ],
+        "v5": [
+          4.053435200667208,
+          -6.929964304157095
+        ],
+        "v6": [
+          4.053435200667226,
+          6.930035695842904
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.005363247176236637,
+          "velocity_xy_m_s": [
+            0.2536097307706574,
+            -0.0007803240639762111
+          ],
+          "yaw_rate_rad_s": 0.017328589999163514
+        },
+        "v2": {
+          "heading_rad": 0.005363247176240012,
+          "velocity_xy_m_s": [
+            0.25360973077069,
+            -0.0007803240639765143
+          ],
+          "yaw_rate_rad_s": 0.017328589999172497
+        },
+        "v3": {
+          "heading_rad": 0.005363247176236637,
+          "velocity_xy_m_s": [
+            0.2536097307706574,
+            -0.0007803240639762111
+          ],
+          "yaw_rate_rad_s": 0.017328589999163514
+        },
+        "v4": {
+          "heading_rad": 6.279370822478,
+          "velocity_xy_m_s": [
+            0.09142571806796186,
+            0.00019647601447146022
+          ],
+          "yaw_rate_rad_s": -0.012328012428769844
+        },
+        "v5": {
+          "heading_rad": 6.279370822478,
+          "velocity_xy_m_s": [
+            0.091425718067917,
+            0.00019647601447159656
+          ],
+          "yaw_rate_rad_s": -0.01232801242877819
+        },
+        "v6": {
+          "heading_rad": 6.279370822478,
+          "velocity_xy_m_s": [
+            0.09142571806796186,
+            0.00019647601447146022
+          ],
+          "yaw_rate_rad_s": -0.012328012428769844
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.88,
+          -0.5
+        ],
+        "B": [
+          4.2,
+          0.0
+        ],
+        "C": [
+          2.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.9035975235647085,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 133.41762989473156,
+          "valid": true,
+          "held_s": 1.0
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 182.42317249828173,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.2536018982601907,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.25360189826020696,
+          "measured_heading_rad": 0.005363247176236637,
+          "reference_heading_rad": 0.1125,
+          "heading_error_rad": 0.10713675282376336,
+          "yaw_rate_rad_s": 0.017328589999163514,
+          "previous_pair": [
+            0.156005219834306,
+            0.044913998174876964
+          ],
+          "left_n": 61.433664096871254,
+          "right_n": 9.829607379451312,
+          "left": 0.15358416024217814,
+          "right": 0.02457401844862828,
+          "gate": 9.864568710327148e-06,
+          "rule_left": 0.15358436398637157,
+          "rule_right": 0.024573927579460447,
+          "learned_left": 0.13339422643184662,
+          "learned_right": 0.03385984152555466
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.2536018982602233,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.2536018982601907,
+          "measured_heading_rad": 0.005363247176240012,
+          "reference_heading_rad": 0.1125,
+          "heading_error_rad": 0.10713675282375999,
+          "yaw_rate_rad_s": 0.017328589999172497,
+          "previous_pair": [
+            0.15600521983440638,
+            0.04491399817487257
+          ],
+          "left_n": 61.43366409685819,
+          "right_n": 9.829607379448264,
+          "left": 0.15358416024214547,
+          "right": 0.02457401844862066,
+          "gate": 9.864568710327148e-06,
+          "rule_left": 0.1535843639863389,
+          "rule_right": 0.02457392757945283,
+          "learned_left": 0.13339422643184662,
+          "learned_right": 0.03385984152555466
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.2536018982601907,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.25360189826020696,
+          "measured_heading_rad": 0.005363247176236637,
+          "reference_heading_rad": 0.1125,
+          "heading_error_rad": 0.10713675282376336,
+          "yaw_rate_rad_s": 0.017328589999163514,
+          "previous_pair": [
+            0.156005219834306,
+            0.044913998174876964
+          ],
+          "left_n": 61.433664096871254,
+          "right_n": 9.829607379451312,
+          "left": 0.15358416024217814,
+          "right": 0.02457401844862828,
+          "gate": 9.864568710327148e-06,
+          "rule_left": 0.15358436398637157,
+          "rule_right": 0.024573927579460447,
+          "learned_left": 0.13339422643184662,
+          "learned_right": 0.03385984152555466
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.09142430348031695,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.09142430348029451,
+          "measured_heading_rad": 6.279370822478,
+          "reference_heading_rad": -0.08,
+          "heading_error_rad": -0.07618551529841344,
+          "yaw_rate_rad_s": -0.012328012428769844,
+          "previous_pair": [
+            -0.004611587476828407,
+            0.07438091216447913
+          ],
+          "left_n": -6.12124497260087,
+          "right_n": 30.56898301980202,
+          "left": -0.015303112431502175,
+          "right": 0.07642245754950505,
+          "gate": 1.1533498764038086e-05,
+          "rule_left": -0.015304824827260814,
+          "rule_right": 0.07642295169497051,
+          "learned_left": 0.1331271231174469,
+          "learned_right": 0.03377605974674225
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.09142430348027208,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.09142430348031695,
+          "measured_heading_rad": 6.279370822478,
+          "reference_heading_rad": -0.08,
+          "heading_error_rad": -0.07618551529841344,
+          "yaw_rate_rad_s": -0.01232801242877819,
+          "previous_pair": [
+            -0.00461158747677663,
+            0.07438091216450883
+          ],
+          "left_n": -6.121244972586098,
+          "right_n": 30.568983019832192,
+          "left": -0.015303112431465244,
+          "right": 0.07642245754958048,
+          "gate": 1.1533498764038086e-05,
+          "rule_left": -0.015304824827223881,
+          "rule_right": 0.0764229516949891,
+          "learned_left": 0.1331271231174469,
+          "learned_right": 0.03377606347203255
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.09142430348031695,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.09142430348029451,
+          "measured_heading_rad": 6.279370822478,
+          "reference_heading_rad": -0.08,
+          "heading_error_rad": -0.07618551529841344,
+          "yaw_rate_rad_s": -0.012328012428769844,
+          "previous_pair": [
+            -0.004611587476828407,
+            0.07438091216447913
+          ],
+          "left_n": -6.12124497260087,
+          "right_n": 30.56898301980202,
+          "left": -0.015303112431502175,
+          "right": 0.07642245754950505,
+          "gate": 1.1533498764038086e-05,
+          "rule_left": -0.015304824827260814,
+          "rule_right": 0.07642295169497051,
+          "learned_left": 0.1331271231174469,
+          "learned_right": 0.03377605974674225
+        }
+      ]
+    },
+    {
+      "time_s": 1.2,
+      "vessel_xy": {
+        "v1": [
+          8.201968297859496,
+          -0.0003458514940496097
+        ],
+        "v2": [
+          -3.7980317021404857,
+          6.929654148505951
+        ],
+        "v3": [
+          -3.7980317021405043,
+          -6.930345851494049
+        ],
+        "v4": [
+          -7.927731253329598,
+          8.709400979012503e-05
+        ],
+        "v5": [
+          4.0722687466703755,
+          -6.92991290599021
+        ],
+        "v6": [
+          4.072268746670402,
+          6.93008709400979
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.009312984122391697,
+          "velocity_xy_m_s": [
+            0.2720269083889247,
+            -0.0014654915618524142
+          ],
+          "yaw_rate_rad_s": 0.023593448218354345
+        },
+        "v2": {
+          "heading_rad": 0.009312984122396648,
+          "velocity_xy_m_s": [
+            0.27202690838894616,
+            -0.0014654915618531232
+          ],
+          "yaw_rate_rad_s": 0.023593448218360458
+        },
+        "v3": {
+          "heading_rad": 0.009312984122391697,
+          "velocity_xy_m_s": [
+            0.2720269083889247,
+            -0.0014654915618524142
+          ],
+          "yaw_rate_rad_s": 0.023593448218354345
+        },
+        "v4": {
+          "heading_rad": 6.27656056569541,
+          "velocity_xy_m_s": [
+            0.09863529777430062,
+            0.0003699502602794848
+          ],
+          "yaw_rate_rad_s": -0.01679023581445717
+        },
+        "v5": {
+          "heading_rad": 6.276560565695407,
+          "velocity_xy_m_s": [
+            0.09863529777428177,
+            0.0003699502602795242
+          ],
+          "yaw_rate_rad_s": -0.016790235814466953
+        },
+        "v6": {
+          "heading_rad": 6.27656056569541,
+          "velocity_xy_m_s": [
+            0.09863529777430062,
+            0.0003699502602794848
+          ],
+          "yaw_rate_rad_s": -0.01679023581445717
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.856,
+          -0.5
+        ],
+        "B": [
+          4.04,
+          0.0
+        ],
+        "C": [
+          2.5000000000000004,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.870300460719054,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 133.81198785600938,
+          "valid": true,
+          "held_s": 1.2
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 179.46642146246566,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.272001463897357,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.2720014638973678,
+          "measured_heading_rad": 0.009312984122391697,
+          "reference_heading_rad": 0.13500000000000004,
+          "heading_error_rad": 0.12568701587760833,
+          "yaw_rate_rad_s": 0.023593448218354345,
+          "previous_pair": [
+            0.15358416024217814,
+            0.02457401844862828
+          ],
+          "left_n": 61.15289015417722,
+          "right_n": 3.486606849490048,
+          "left": 0.15288222538544305,
+          "right": 0.00871651712372512,
+          "gate": 1.0162591934204102e-05,
+          "rule_left": 0.15288242059053525,
+          "rule_right": 0.008716261901845823,
+          "learned_left": 0.13322588801383972,
+          "learned_right": 0.03380455821752548
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.2720014638973785,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.272001463897357,
+          "measured_heading_rad": 0.009312984122396648,
+          "reference_heading_rad": 0.13500000000000004,
+          "heading_error_rad": 0.1256870158776034,
+          "yaw_rate_rad_s": 0.023593448218360458,
+          "previous_pair": [
+            0.15358416024214547,
+            0.02457401844862066
+          ],
+          "left_n": 61.152890154167686,
+          "right_n": 3.48660684948896,
+          "left": 0.1528822253854192,
+          "right": 0.0087165171237224,
+          "gate": 1.0162591934204102e-05,
+          "rule_left": 0.1528824205905114,
+          "rule_right": 0.008716261901843103,
+          "learned_left": 0.13322588801383972,
+          "learned_right": 0.03380455821752548
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.272001463897357,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.2720014638973678,
+          "measured_heading_rad": 0.009312984122391697,
+          "reference_heading_rad": 0.13500000000000004,
+          "heading_error_rad": 0.12568701587760833,
+          "yaw_rate_rad_s": 0.023593448218354345,
+          "previous_pair": [
+            0.15358416024217814,
+            0.02457401844862828
+          ],
+          "left_n": 61.15289015417722,
+          "right_n": 3.486606849490048,
+          "left": 0.15288222538544305,
+          "right": 0.00871651712372512,
+          "gate": 1.0162591934204102e-05,
+          "rule_left": 0.15288242059053525,
+          "rule_right": 0.008716261901845823,
+          "learned_left": 0.13322588801383972,
+          "learned_right": 0.03380455821752548
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.09863068256179967,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.09863068256179025,
+          "measured_heading_rad": 6.27656056569541,
+          "reference_heading_rad": -0.09600000000000002,
+          "heading_error_rad": -0.08937525851582429,
+          "yaw_rate_rad_s": -0.01679023581445717,
+          "previous_pair": [
+            -0.015303112431502175,
+            0.07642245754950505
+          ],
+          "left_n": -9.570174444663904,
+          "right_n": 31.4236466513184,
+          "left": -0.02392543611165976,
+          "right": 0.078559116628296,
+          "gate": 1.1533498764038086e-05,
+          "rule_left": -0.02392724939925096,
+          "rule_right": 0.07855963509362912,
+          "learned_left": 0.13323013484477997,
+          "learned_right": 0.033809635788202286
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.09863068256178081,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.09863068256179967,
+          "measured_heading_rad": 6.276560565695407,
+          "reference_heading_rad": -0.09600000000000002,
+          "heading_error_rad": -0.08937525851582073,
+          "yaw_rate_rad_s": -0.016790235814466953,
+          "previous_pair": [
+            -0.015303112431465244,
+            0.07642245754958048
+          ],
+          "left_n": -9.570174444744776,
+          "right_n": 31.4236466513404,
+          "left": -0.023925436111861938,
+          "right": 0.078559116628351,
+          "gate": 1.1533498764038086e-05,
+          "rule_left": -0.023927249399225765,
+          "rule_right": 0.07855963509362728,
+          "learned_left": 0.13323011994361877,
+          "learned_right": 0.033809639513492584
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.09863068256179967,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.09863068256179025,
+          "measured_heading_rad": 6.27656056569541,
+          "reference_heading_rad": -0.09600000000000002,
+          "heading_error_rad": -0.08937525851582429,
+          "yaw_rate_rad_s": -0.01679023581445717,
+          "previous_pair": [
+            -0.015303112431502175,
+            0.07642245754950505
+          ],
+          "left_n": -9.570174444663904,
+          "right_n": 31.4236466513184,
+          "left": -0.02392543611165976,
+          "right": 0.078559116628296,
+          "gate": 1.1533498764038086e-05,
+          "rule_left": -0.02392724939925096,
+          "rule_right": 0.07855963509362912,
+          "learned_left": 0.13323013484477997,
+          "learned_right": 0.033809635788202286
+        }
+      ]
+    },
+    {
+      "time_s": 1.4,
+      "vessel_xy": {
+        "v1": [
+          8.257396016906924,
+          -0.0007061559122385578
+        ],
+        "v2": [
+          -3.742603983093053,
+          6.929293844087763
+        ],
+        "v3": [
+          -3.7426039830930757,
+          -6.930706155912237
+        ],
+        "v4": [
+          -7.907593379013335,
+          0.00017818278143594377
+        ],
+        "v5": [
+          4.092406620986632,
+          -6.929821817218565
+        ],
+        "v6": [
+          4.092406620986665,
+          6.930178182781434
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.014527917374315285,
+          "velocity_xy_m_s": [
+            0.28538476573186455,
+            -0.00240836780355569
+          ],
+          "yaw_rate_rad_s": 0.03001440430009802
+        },
+        "v2": {
+          "heading_rad": 0.014527917374321284,
+          "velocity_xy_m_s": [
+            0.28538476573187876,
+            -0.00240836780355665
+          ],
+          "yaw_rate_rad_s": 0.030014404300101903
+        },
+        "v3": {
+          "heading_rad": 0.014527917374315285,
+          "velocity_xy_m_s": [
+            0.28538476573186455,
+            -0.00240836780355569
+          ],
+          "yaw_rate_rad_s": 0.03001440430009802
+        },
+        "v4": {
+          "heading_rad": 6.2728488750780365,
+          "velocity_xy_m_s": [
+            0.10403469800236484,
+            0.0006099035393459737
+          ],
+          "yaw_rate_rad_s": -0.021367705781025183
+        },
+        "v5": {
+          "heading_rad": 6.272848875078029,
+          "velocity_xy_m_s": [
+            0.10403469800231707,
+            0.000609903539346412
+          ],
+          "yaw_rate_rad_s": -0.021367705781050697
+        },
+        "v6": {
+          "heading_rad": 6.2728488750780365,
+          "velocity_xy_m_s": [
+            0.10403469800236484,
+            0.0006099035393459737
+          ],
+          "yaw_rate_rad_s": -0.021367705781025183
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.832,
+          -0.5
+        ],
+        "B": [
+          3.88,
+          0.0
+        ],
+        "C": [
+          3.0000000000000004,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.835010653987421,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 134.25404843982884,
+          "valid": true,
+          "held_s": 1.4
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 176.48883287823355,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.2853196622148655,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.2853196622148726,
+          "measured_heading_rad": 0.014527917374315285,
+          "reference_heading_rad": 0.15750000000000003,
+          "heading_error_rad": 0.14297208262568475,
+          "yaw_rate_rad_s": 0.03001440430009802,
+          "previous_pair": [
+            0.15288222538544305,
+            0.00871651712372512
+          ],
+          "left_n": 61.32332611283344,
+          "right_n": -1.4783343644811435,
+          "left": 0.1533083152820836,
+          "right": -0.003695835911202859,
+          "gate": 1.0460615158081055e-05,
+          "rule_left": 0.15330853172123762,
+          "rule_right": -0.003696227714614947,
+          "learned_left": 0.1330544501543045,
+          "learned_right": 0.03374834358692169
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.2853196622148797,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.2853196622148655,
+          "measured_heading_rad": 0.014527917374321284,
+          "reference_heading_rad": 0.15750000000000003,
+          "heading_error_rad": 0.14297208262567873,
+          "yaw_rate_rad_s": 0.030014404300101903,
+          "previous_pair": [
+            0.1528822253854192,
+            0.0087165171237224
+          ],
+          "left_n": 61.32332611282634,
+          "right_n": -1.478334364481077,
+          "left": 0.15330831528206584,
+          "right": -0.0036958359112026925,
+          "gate": 1.0460615158081055e-05,
+          "rule_left": 0.15330853172121986,
+          "rule_right": -0.0036962277146147804,
+          "learned_left": 0.1330544501543045,
+          "learned_right": 0.03374834358692169
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.2853196622148655,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.2853196622148726,
+          "measured_heading_rad": 0.014527917374315285,
+          "reference_heading_rad": 0.15750000000000003,
+          "heading_error_rad": 0.14297208262568475,
+          "yaw_rate_rad_s": 0.03001440430009802,
+          "previous_pair": [
+            0.15288222538544305,
+            0.00871651712372512
+          ],
+          "left_n": 61.32332611283344,
+          "right_n": -1.4783343644811435,
+          "left": 0.1533083152820836,
+          "right": -0.003695835911202859,
+          "gate": 1.0460615158081055e-05,
+          "rule_left": 0.15330853172123762,
+          "rule_right": -0.003696227714614947,
+          "learned_left": 0.1330544501543045,
+          "learned_right": 0.03374834358692169
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.10402283630889689,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.10402283630887299,
+          "measured_heading_rad": 6.2728488750780365,
+          "reference_heading_rad": -0.11200000000000002,
+          "heading_error_rad": -0.10166356789845032,
+          "yaw_rate_rad_s": -0.021367705781025183,
+          "previous_pair": [
+            -0.02392543611165976,
+            0.078559116628296
+          ],
+          "left_n": -12.360597526430436,
+          "right_n": 32.27291654718272,
+          "left": -0.030901493816076087,
+          "right": 0.0806822913679568,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.03090338294066984,
+          "rule_right": 0.08068283026265727,
+          "learned_left": 0.1333155333995819,
+          "learned_right": 0.03383747860789299
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.10402283630884909,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.10402283630889689,
+          "measured_heading_rad": 6.272848875078029,
+          "reference_heading_rad": -0.11200000000000002,
+          "heading_error_rad": -0.10166356789844322,
+          "yaw_rate_rad_s": -0.021367705781050697,
+          "previous_pair": [
+            -0.023925436111861938,
+            0.078559116628351
+          ],
+          "left_n": -12.360597526405165,
+          "right_n": 32.272916547181104,
+          "left": -0.030901493816012912,
+          "right": 0.08068229136795275,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.030903382940606666,
+          "rule_right": 0.08068283026265323,
+          "learned_left": 0.1333155333995819,
+          "learned_right": 0.03383747860789299
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.10402283630889689,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.10402283630887299,
+          "measured_heading_rad": 6.2728488750780365,
+          "reference_heading_rad": -0.11200000000000002,
+          "heading_error_rad": -0.10166356789845032,
+          "yaw_rate_rad_s": -0.021367705781025183,
+          "previous_pair": [
+            -0.02392543611165976,
+            0.078559116628296
+          ],
+          "left_n": -12.360597526430436,
+          "right_n": 32.27291654718272,
+          "left": -0.030901493816076087,
+          "right": 0.0806822913679568,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.03090338294066984,
+          "rule_right": 0.08068283026265727,
+          "learned_left": 0.1333155333995819,
+          "learned_right": 0.03383747860789299
+        }
+      ]
+    },
+    {
+      "time_s": 1.6,
+      "vessel_xy": {
+        "v1": [
+          8.315212832003597,
+          -0.0012740679066379163
+        ],
+        "v2": [
+          -3.6847871679963777,
+          6.928725932093363
+        ],
+        "v3": [
+          -3.684787167996403,
+          -6.931274067906636
+        ],
+        "v4": [
+          -7.8864790492491705,
+          0.000322238191538795
+        ],
+        "v5": [
+          4.113520950750787,
+          -6.9296777618084615
+        ],
+        "v6": [
+          4.1135209507508295,
+          6.930322238191538
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.021025024916702433,
+          "velocity_xy_m_s": [
+            0.295046581921867,
+            -0.003600580969154587
+          ],
+          "yaw_rate_rad_s": 0.03640712208710519
+        },
+        "v2": {
+          "heading_rad": 0.021025024916709073,
+          "velocity_xy_m_s": [
+            0.29504658192187627,
+            -0.00360058096915567
+          ],
+          "yaw_rate_rad_s": 0.036407122087107356
+        },
+        "v3": {
+          "heading_rad": 0.021025024916702433,
+          "velocity_xy_m_s": [
+            0.295046581921867,
+            -0.003600580969154587
+          ],
+          "yaw_rate_rad_s": 0.03640712208710519
+        },
+        "v4": {
+          "heading_rad": 6.268222792866976,
+          "velocity_xy_m_s": [
+            0.10807381386849152,
+            0.0009152005718534842
+          ],
+          "yaw_rate_rad_s": -0.025929759534161972
+        },
+        "v5": {
+          "heading_rad": 6.268222792866965,
+          "velocity_xy_m_s": [
+            0.10807381386845913,
+            0.0009152005718538987
+          ],
+          "yaw_rate_rad_s": -0.025929759534179572
+        },
+        "v6": {
+          "heading_rad": 6.268222792866976,
+          "velocity_xy_m_s": [
+            0.10807381386849152,
+            0.0009152005718534842
+          ],
+          "yaw_rate_rad_s": -0.025929759534161972
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.808,
+          -0.5
+        ],
+        "B": [
+          3.7199999999999998,
+          0.0
+        ],
+        "C": [
+          3.5000000000000004,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.7983082821283425,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 134.73146889951937,
+          "valid": true,
+          "held_s": 1.6
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 173.4998840664606,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.29490567467925705,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.29490567467926165,
+          "measured_heading_rad": 0.021025024916702433,
+          "reference_heading_rad": 0.18000000000000002,
+          "heading_error_rad": 0.15897497508329758,
+          "yaw_rate_rad_s": 0.03640712208710519,
+          "previous_pair": [
+            0.1533083152820836,
+            -0.003695835911202859
+          ],
+          "left_n": 61.777942952723144,
+          "right_n": -5.383877993511489,
+          "left": 0.15444485738180785,
+          "right": -0.013459694983778723,
+          "gate": 1.0699033737182617e-05,
+          "rule_left": 0.15444509266349127,
+          "rule_right": -0.013460199874821568,
+          "learned_left": 0.13288436830043793,
+          "learned_right": 0.03369264677166939
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.2949056746792662,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.29490567467925705,
+          "measured_heading_rad": 0.021025024916709073,
+          "reference_heading_rad": 0.18000000000000002,
+          "heading_error_rad": 0.15897497508329095,
+          "yaw_rate_rad_s": 0.036407122087107356,
+          "previous_pair": [
+            0.15330831528206584,
+            -0.0036958359112026925
+          ],
+          "left_n": 61.77794295271786,
+          "right_n": -5.383877993522108,
+          "left": 0.15444485738179464,
+          "right": -0.013459694983805271,
+          "gate": 1.0699033737182617e-05,
+          "rule_left": 0.15444509266347806,
+          "rule_right": -0.013460199874819695,
+          "learned_left": 0.13288436830043793,
+          "learned_right": 0.03369264304637909
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.29490567467925705,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.29490567467926165,
+          "measured_heading_rad": 0.021025024916702433,
+          "reference_heading_rad": 0.18000000000000002,
+          "heading_error_rad": 0.15897497508329758,
+          "yaw_rate_rad_s": 0.03640712208710519,
+          "previous_pair": [
+            0.1533083152820836,
+            -0.003695835911202859
+          ],
+          "left_n": 61.777942952723144,
+          "right_n": -5.383877993511489,
+          "left": 0.15444485738180785,
+          "right": -0.013459694983778723,
+          "gate": 1.0699033737182617e-05,
+          "rule_left": 0.15444509266349127,
+          "rule_right": -0.013460199874821568,
+          "learned_left": 0.13288436830043793,
+          "learned_right": 0.03369264677166939
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.10804802329180362,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.1080480232917874,
+          "measured_heading_rad": 6.268222792866976,
+          "reference_heading_rad": -0.128,
+          "heading_error_rad": -0.11303748568739014,
+          "yaw_rate_rad_s": -0.025929759534161972,
+          "previous_pair": [
+            -0.030901493816076087,
+            0.0806822913679568
+          ],
+          "left_n": -14.626463490658251,
+          "right_n": 33.089732298545904,
+          "left": -0.03656615872664563,
+          "right": 0.08272433074636476,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.03656811382989959,
+          "rule_right": 0.08272489286727269,
+          "learned_left": 0.13338623940944672,
+          "learned_right": 0.03386051952838898
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.1080480232917712,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.10804802329180362,
+          "measured_heading_rad": 6.268222792866965,
+          "reference_heading_rad": -0.128,
+          "heading_error_rad": -0.11303748568737859,
+          "yaw_rate_rad_s": -0.025929759534179572,
+          "previous_pair": [
+            -0.030901493816012912,
+            0.08068229136795275
+          ],
+          "left_n": -14.626463490638884,
+          "right_n": 33.08973229855395,
+          "left": -0.03656615872659721,
+          "right": 0.08272433074638487,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.03656811382985117,
+          "rule_right": 0.08272489286726438,
+          "learned_left": 0.13338623940944672,
+          "learned_right": 0.033860523253679276
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.10804802329180362,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.1080480232917874,
+          "measured_heading_rad": 6.268222792866976,
+          "reference_heading_rad": -0.128,
+          "heading_error_rad": -0.11303748568739014,
+          "yaw_rate_rad_s": -0.025929759534161972,
+          "previous_pair": [
+            -0.030901493816076087,
+            0.0806822913679568
+          ],
+          "left_n": -14.626463490658251,
+          "right_n": 33.089732298545904,
+          "left": -0.03656615872664563,
+          "right": 0.08272433074636476,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.03656811382989959,
+          "rule_right": 0.08272489286727269,
+          "learned_left": 0.13338623940944672,
+          "learned_right": 0.03386051952838898
+        }
+      ]
+    },
+    {
+      "time_s": 1.8,
+      "vessel_xy": {
+        "v1": [
+          8.374756660141475,
+          -0.002097707240463307
+        ],
+        "v2": [
+          -3.6252433398584984,
+          6.927902292759538
+        ],
+        "v3": [
+          -3.625243339858525,
+          -6.9320977072404615
+        ],
+        "v4": [
+          -7.864634465590804,
+          0.0005319673197110121
+        ],
+        "v5": [
+          4.135365534409148,
+          -6.9294680326802895
+        ],
+        "v6": [
+          4.135365534409196,
+          6.93053196731971
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.02878829385713069,
+          "velocity_xy_m_s": [
+            0.30202302994608354,
+            -0.005016255840545753
+          ],
+          "yaw_rate_rad_s": 0.04263762854015037
+        },
+        "v2": {
+          "heading_rad": 0.028788293857137805,
+          "velocity_xy_m_s": [
+            0.3020230299460839,
+            -0.005016255840547021
+          ],
+          "yaw_rate_rad_s": 0.04263762854015312
+        },
+        "v3": {
+          "heading_rad": 0.02878829385713069,
+          "velocity_xy_m_s": [
+            0.30202302994608354,
+            -0.005016255840545753
+          ],
+          "yaw_rate_rad_s": 0.04263762854015037
+        },
+        "v4": {
+          "heading_rad": 6.262692771142683,
+          "velocity_xy_m_s": [
+            0.11109290702662312,
+            0.00128038506373157
+          ],
+          "yaw_rate_rad_s": -0.03038108606622496
+        },
+        "v5": {
+          "heading_rad": 6.262692771142668,
+          "velocity_xy_m_s": [
+            0.11109290702660699,
+            0.0012803850637317694
+          ],
+          "yaw_rate_rad_s": -0.03038108606623828
+        },
+        "v6": {
+          "heading_rad": 6.262692771142683,
+          "velocity_xy_m_s": [
+            0.11109290702662312,
+            0.00128038506373157
+          ],
+          "yaw_rate_rad_s": -0.03038108606622496
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.784,
+          -0.5
+        ],
+        "B": [
+          3.5599999999999996,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.7606093197989585,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 135.23523931943822,
+          "valid": true,
+          "held_s": 1.8
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 170.50776866777818,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "A",
+          "speed_m_s": 0.3017534958997518,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.3017534958997519,
+          "measured_heading_rad": 0.02878829385713069,
+          "reference_heading_rad": 0.2025,
+          "heading_error_rad": 0.17371170614286932,
+          "yaw_rate_rad_s": 0.04263762854015037,
+          "previous_pair": [
+            0.15444485738180785,
+            -0.013459694983778723
+          ],
+          "left_n": 62.40176489941403,
+          "right_n": -8.472885832287496,
+          "left": 0.1560044122485351,
+          "right": -0.02118221458071874,
+          "gate": 1.0907649993896484e-05,
+          "rule_left": 0.15600466624238435,
+          "rule_right": -0.021182812552160937,
+          "learned_left": 0.13271881639957428,
+          "learned_right": 0.03363847732543945
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "A",
+          "speed_m_s": 0.30175349589975203,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.3017534958997518,
+          "measured_heading_rad": 0.028788293857137805,
+          "reference_heading_rad": 0.2025,
+          "heading_error_rad": 0.17371170614286222,
+          "yaw_rate_rad_s": 0.04263762854015312,
+          "previous_pair": [
+            0.15444485738179464,
+            -0.013459694983805271
+          ],
+          "left_n": 62.40176489941055,
+          "right_n": -8.472885832284131,
+          "left": 0.15600441224852638,
+          "right": -0.02118221458071033,
+          "gate": 1.0907649993896484e-05,
+          "rule_left": 0.15600466624237563,
+          "rule_right": -0.021182812552152527,
+          "learned_left": 0.13271881639957428,
+          "learned_right": 0.03363847732543945
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "A",
+          "speed_m_s": 0.3017534958997518,
+          "reference_m_s": 0.32,
+          "peer_speed_m_s": 0.3017534958997519,
+          "measured_heading_rad": 0.02878829385713069,
+          "reference_heading_rad": 0.2025,
+          "heading_error_rad": 0.17371170614286932,
+          "yaw_rate_rad_s": 0.04263762854015037,
+          "previous_pair": [
+            0.15444485738180785,
+            -0.013459694983778723
+          ],
+          "left_n": 62.40176489941403,
+          "right_n": -8.472885832287496,
+          "left": 0.1560044122485351,
+          "right": -0.02118221458071874,
+          "gate": 1.0907649993896484e-05,
+          "rule_left": 0.15600466624238435,
+          "rule_right": -0.021182812552160937,
+          "learned_left": 0.13271881639957428,
+          "learned_right": 0.03363847732543945
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11104334494054797,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11104334494053988,
+          "measured_heading_rad": 6.262692771142683,
+          "reference_heading_rad": -0.14400000000000002,
+          "heading_error_rad": -0.12350746396309731,
+          "yaw_rate_rad_s": -0.03038108606622496,
+          "previous_pair": [
+            -0.03656615872664563,
+            0.08272433074636476
+          ],
+          "left_n": -16.47364941692088,
+          "right_n": 33.85861519221887,
+          "left": -0.04118412354230219,
+          "right": 0.08464653798054718,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.04118613244161595,
+          "rule_right": 0.08464712199512095,
+          "learned_left": 0.1334446370601654,
+          "learned_right": 0.033879563212394714
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11104334494053178,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11104334494054797,
+          "measured_heading_rad": 6.262692771142668,
+          "reference_heading_rad": -0.14400000000000002,
+          "heading_error_rad": -0.12350746396308221,
+          "yaw_rate_rad_s": -0.03038108606623828,
+          "previous_pair": [
+            -0.03656615872659721,
+            0.08272433074638487
+          ],
+          "left_n": -16.473649416906294,
+          "right_n": 33.858615192223674,
+          "left": -0.041184123542265735,
+          "right": 0.08464653798055918,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.041186132441579495,
+          "rule_right": 0.08464712199510453,
+          "learned_left": 0.1334446370601654,
+          "learned_right": 0.03387956693768501
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11104334494054797,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11104334494053988,
+          "measured_heading_rad": 6.262692771142683,
+          "reference_heading_rad": -0.14400000000000002,
+          "heading_error_rad": -0.12350746396309731,
+          "yaw_rate_rad_s": -0.03038108606622496,
+          "previous_pair": [
+            -0.03656615872664563,
+            0.08272433074636476
+          ],
+          "left_n": -16.47364941692088,
+          "right_n": 33.85861519221887,
+          "left": -0.04118412354230219,
+          "right": 0.08464653798054718,
+          "gate": 1.150369644165039e-05,
+          "rule_left": -0.04118613244161595,
+          "rule_right": 0.08464712199512095,
+          "learned_left": 0.1334446370601654,
+          "learned_right": 0.033879563212394714
+        }
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "vessel_xy": {
+        "v1": [
+          8.435547302106498,
+          -0.0032190010375165536
+        ],
+        "v2": [
+          -3.564452697893477,
+          6.926780998962484
+        ],
+        "v3": [
+          -3.5644526978935036,
+          -6.933219001037514
+        ],
+        "v4": [
+          -7.842244115707445,
+          0.0008187312798315222
+        ],
+        "v5": [
+          4.157755884292505,
+          -6.929181268720169
+        ],
+        "v6": [
+          4.157755884292555,
+          6.930818731279831
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.03777802523056471,
+          "velocity_xy_m_s": [
+            0.3070585675755962,
+            -0.006616838247212685
+          ],
+          "yaw_rate_rad_s": 0.04861230029278353
+        },
+        "v2": {
+          "heading_rad": 0.037778025230572256,
+          "velocity_xy_m_s": [
+            0.30705856757559646,
+            -0.006616838247213863
+          ],
+          "yaw_rate_rad_s": 0.04861230029278476
+        },
+        "v3": {
+          "heading_rad": 0.03777802523056471,
+          "velocity_xy_m_s": [
+            0.3070585675755962,
+            -0.006616838247212685
+          ],
+          "yaw_rate_rad_s": 0.04861230029278353
+        },
+        "v4": {
+          "heading_rad": 6.256286145085764,
+          "velocity_xy_m_s": [
+            0.1133487015953563,
+            0.0016968239808394247
+          ],
+          "yaw_rate_rad_s": -0.0346546490188832
+        },
+        "v5": {
+          "heading_rad": 6.256286145085747,
+          "velocity_xy_m_s": [
+            0.11334870159535118,
+            0.0016968239808394163
+          ],
+          "yaw_rate_rad_s": -0.03465464901889307
+        },
+        "v6": {
+          "heading_rad": 6.256286145085764,
+          "velocity_xy_m_s": [
+            0.1133487015953563,
+            0.0016968239808394247
+          ],
+          "yaw_rate_rad_s": -0.0346546490188832
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.76,
+          -0.5
+        ],
+        "B": [
+          3.4,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.722209637796005,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 135.75880930460093,
+          "valid": true,
+          "held_s": 2.0
+        },
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 167.519649393654,
+          "valid": false,
+          "held_s": 0.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 137.5611970126156,
+          "valid": true,
+          "held_s": 0.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.30658956820741273,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.3065895682074128,
+          "measured_heading_rad": 0.03777802523056471,
+          "reference_heading_rad": 0.225,
+          "heading_error_rad": 0.1872219747694353,
+          "yaw_rate_rad_s": 0.04861230029278353,
+          "previous_pair": [
+            0.1560044122485351,
+            -0.02118221458071874
+          ],
+          "left_n": 36.0679526619937,
+          "right_n": -37.97925656853662,
+          "left": 0.09016988165498425,
+          "right": -0.09494814142134154,
+          "gate": 1.385807991027832e-05,
+          "rule_left": 0.09016930430476192,
+          "rule_right": -0.09494991569143338,
+          "learned_left": 0.13163702189922333,
+          "learned_right": 0.033285729587078094
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.3065895682074128,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.30658956820741273,
+          "measured_heading_rad": 0.037778025230572256,
+          "reference_heading_rad": 0.225,
+          "heading_error_rad": 0.18722197476942776,
+          "yaw_rate_rad_s": 0.04861230029278476,
+          "previous_pair": [
+            0.15600441224852638,
+            -0.02118221458071033
+          ],
+          "left_n": 36.0679526619908,
+          "right_n": -37.979256568533735,
+          "left": 0.090169881654977,
+          "right": -0.09494814142133434,
+          "gate": 1.385807991027832e-05,
+          "rule_left": 0.09016930430475466,
+          "rule_right": -0.09494991569142618,
+          "learned_left": 0.13163702189922333,
+          "learned_right": 0.033285729587078094
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.30658956820741273,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.3065895682074128,
+          "measured_heading_rad": 0.03777802523056471,
+          "reference_heading_rad": 0.225,
+          "heading_error_rad": 0.1872219747694353,
+          "yaw_rate_rad_s": 0.04861230029278353,
+          "previous_pair": [
+            0.1560044122485351,
+            -0.02118221458071874
+          ],
+          "left_n": 36.0679526619937,
+          "right_n": -37.97925656853662,
+          "left": 0.09016988165498425,
+          "right": -0.09494814142134154,
+          "gate": 1.385807991027832e-05,
+          "rule_left": 0.09016930430476192,
+          "rule_right": -0.09494991569143338,
+          "learned_left": 0.13163702189922333,
+          "learned_right": 0.033285729587078094
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11326205885654773,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11326205885654514,
+          "measured_heading_rad": 6.256286145085764,
+          "reference_heading_rad": -0.16,
+          "heading_error_rad": -0.133100837906178,
+          "yaw_rate_rad_s": -0.0346546490188832,
+          "previous_pair": [
+            -0.04118412354230219,
+            0.08464653798054718
+          ],
+          "left_n": -17.985767939576238,
+          "right_n": 34.572005180597046,
+          "left": -0.0449644198489406,
+          "right": 0.08643001295149262,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": -0.04496646613149409,
+          "rule_right": 0.08643061316060054,
+          "learned_left": 0.13349279761314392,
+          "learned_right": 0.03389527276158333
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11326205885654254,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11326205885654773,
+          "measured_heading_rad": 6.256286145085747,
+          "reference_heading_rad": -0.16,
+          "heading_error_rad": -0.13310083790616112,
+          "yaw_rate_rad_s": -0.03465464901889307,
+          "previous_pair": [
+            -0.041184123542265735,
+            0.08464653798055918
+          ],
+          "left_n": -17.985767939565346,
+          "right_n": 34.572005180588725,
+          "left": -0.04496441984891336,
+          "right": 0.08643001295147182,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": -0.044966466131466855,
+          "rule_right": 0.08643061316057973,
+          "learned_left": 0.13349279761314392,
+          "learned_right": 0.03389527276158333
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11326205885654773,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11326205885654514,
+          "measured_heading_rad": 6.256286145085764,
+          "reference_heading_rad": -0.16,
+          "heading_error_rad": -0.133100837906178,
+          "yaw_rate_rad_s": -0.0346546490188832,
+          "previous_pair": [
+            -0.04118412354230219,
+            0.08464653798054718
+          ],
+          "left_n": -17.985767939576238,
+          "right_n": 34.572005180597046,
+          "left": -0.0449644198489406,
+          "right": 0.08643001295149262,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": -0.04496646613149409,
+          "rule_right": 0.08643061316060054,
+          "learned_left": 0.13349279761314392,
+          "learned_right": 0.03389527276158333
+        }
+      ]
+    },
+    {
+      "time_s": 2.2,
+      "vessel_xy": {
+        "v1": [
+          8.495140081042846,
+          -0.00475601925216673
+        ],
+        "v2": [
+          -3.5048599189571275,
+          6.925243980747834
+        ],
+        "v3": [
+          -3.504859918957154,
+          -6.934756019252164
+        ],
+        "v4": [
+          -7.819445947609745,
+          0.0011919929323884852
+        ],
+        "v5": [
+          4.180554052390205,
+          -6.9288080070676115
+        ],
+        "v6": [
+          4.180554052390255,
+          6.931191992932388
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.04793823077508074,
+          "velocity_xy_m_s": [
+            0.28329970765880685,
+            -0.009460202560990946
+          ],
+          "yaw_rate_rad_s": 0.05426869090497141
+        },
+        "v2": {
+          "heading_rad": 0.04793823077508844,
+          "velocity_xy_m_s": [
+            0.2832997076588071,
+            -0.009460202560992175
+          ],
+          "yaw_rate_rad_s": 0.054268690904971516
+        },
+        "v3": {
+          "heading_rad": 0.04793823077508074,
+          "velocity_xy_m_s": [
+            0.28329970765880685,
+            -0.009460202560990946
+          ],
+          "yaw_rate_rad_s": 0.05426869090497141
+        },
+        "v4": {
+          "heading_rad": 6.249041934383496,
+          "velocity_xy_m_s": [
+            0.11503465268297623,
+            0.0021537801995852794
+          ],
+          "yaw_rate_rad_s": -0.03870574675107592
+        },
+        "v5": {
+          "heading_rad": 6.249041934383476,
+          "velocity_xy_m_s": [
+            0.11503465268297275,
+            0.002153780199585235
+          ],
+          "yaw_rate_rad_s": -0.03870574675108124
+        },
+        "v6": {
+          "heading_rad": 6.249041934383496,
+          "velocity_xy_m_s": [
+            0.11503465268297623,
+            0.0021537801995852794
+          ],
+          "yaw_rate_rad_s": -0.03870574675107592
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.736,
+          -0.5
+        ],
+        "B": [
+          3.2399999999999998,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.685416273034931,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 164.54184794221368,
+          "valid": true,
+          "held_s": 0.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 137.36079180331828,
+          "valid": true,
+          "held_s": 0.2
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.2825209164561971,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.28252091645619704,
+          "measured_heading_rad": 0.04793823077508074,
+          "reference_heading_rad": 0.24750000000000003,
+          "heading_error_rad": 0.19956176922491928,
+          "yaw_rate_rad_s": 0.05426869090497141,
+          "previous_pair": [
+            0.09016988165498425,
+            -0.09494814142134154
+          ],
+          "left_n": 41.76143061222985,
+          "right_n": -35.00815641048316,
+          "left": 0.10440357653057462,
+          "right": -0.0875203910262079,
+          "gate": 1.3589859008789062e-05,
+          "rule_left": 0.1044032075946798,
+          "rule_right": -0.08752203240525719,
+          "learned_left": 0.1315510869026184,
+          "learned_right": 0.03325766324996948
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.28252091645619704,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2825209164561971,
+          "measured_heading_rad": 0.04793823077508844,
+          "reference_heading_rad": 0.24750000000000003,
+          "heading_error_rad": 0.1995617692249116,
+          "yaw_rate_rad_s": 0.054268690904971516,
+          "previous_pair": [
+            0.090169881654977,
+            -0.09494814142133434
+          ],
+          "left_n": 41.761430612227414,
+          "right_n": -35.0081564104807,
+          "left": 0.10440357653056853,
+          "right": -0.08752039102620175,
+          "gate": 1.3589859008789062e-05,
+          "rule_left": 0.10440320759467371,
+          "rule_right": -0.08752203240525104,
+          "learned_left": 0.1315510869026184,
+          "learned_right": 0.03325766324996948
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.2825209164561971,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.28252091645619704,
+          "measured_heading_rad": 0.04793823077508074,
+          "reference_heading_rad": 0.24750000000000003,
+          "heading_error_rad": 0.19956176922491928,
+          "yaw_rate_rad_s": 0.05426869090497141,
+          "previous_pair": [
+            0.09016988165498425,
+            -0.09494814142134154
+          ],
+          "left_n": 41.76143061222985,
+          "right_n": -35.00815641048316,
+          "left": 0.10440357653057462,
+          "right": -0.0875203910262079,
+          "gate": 1.3589859008789062e-05,
+          "rule_left": 0.1044032075946798,
+          "rule_right": -0.08752203240525719,
+          "learned_left": 0.1315510869026184,
+          "learned_right": 0.03325766324996948
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11489408419536173,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11489408419535993,
+          "measured_heading_rad": 6.249041934383496,
+          "reference_heading_rad": -0.17600000000000002,
+          "heading_error_rad": -0.1418566272039099,
+          "yaw_rate_rad_s": -0.03870574675107592,
+          "previous_pair": [
+            -0.0449644198489406,
+            0.08643001295149262
+          ],
+          "left_n": -19.228841350925467,
+          "right_n": 35.22755643547695,
+          "left": -0.04807210337731367,
+          "right": 0.08806889108869237,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": -0.04807418568077919,
+          "rule_right": 0.08806950990495323,
+          "learned_left": 0.13353252410888672,
+          "learned_right": 0.03390821814537048
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11489408419535814,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11489408419536173,
+          "measured_heading_rad": 6.249041934383476,
+          "reference_heading_rad": -0.17600000000000002,
+          "heading_error_rad": -0.14185662720389036,
+          "yaw_rate_rad_s": -0.03870574675108124,
+          "previous_pair": [
+            -0.04496441984891336,
+            0.08643001295147182
+          ],
+          "left_n": -19.22884135091615,
+          "right_n": 35.22755643549214,
+          "left": -0.04807210337729037,
+          "right": 0.08806889108873035,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": -0.04807418568075589,
+          "rule_right": 0.08806950990493437,
+          "learned_left": 0.13353252410888672,
+          "learned_right": 0.03390822187066078
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11489408419536173,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11489408419535993,
+          "measured_heading_rad": 6.249041934383496,
+          "reference_heading_rad": -0.17600000000000002,
+          "heading_error_rad": -0.1418566272039099,
+          "yaw_rate_rad_s": -0.03870574675107592,
+          "previous_pair": [
+            -0.0449644198489406,
+            0.08643001295149262
+          ],
+          "left_n": -19.228841350925467,
+          "right_n": 35.22755643547695,
+          "left": -0.04807210337731367,
+          "right": 0.08806889108869237,
+          "gate": 1.1473894119262695e-05,
+          "rule_left": -0.04807418568077919,
+          "rule_right": 0.08806950990495323,
+          "learned_left": 0.13353252410888672,
+          "learned_right": 0.03390821814537048
+        }
+      ]
+    },
+    {
+      "time_s": 2.4,
+      "vessel_xy": {
+        "v1": [
+          8.550487957544055,
+          -0.006841292438558252
+        ],
+        "v2": [
+          -3.4495120424559182,
+          6.923158707561441
+        ],
+        "v3": [
+          -3.449512042455945,
+          -6.936841292438556
+        ],
+        "v4": [
+          -7.796342845386126,
+          0.0016589675414820267
+        ],
+        "v5": [
+          4.2036571546138255,
+          -6.928341032458518
+        ],
+        "v6": [
+          4.203657154613874,
+          6.931658967541481
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.059202246580550164,
+          "velocity_xy_m_s": [
+            0.2661472951459578,
+            -0.012024867308700306
+          ],
+          "yaw_rate_rad_s": 0.05956851189042786
+        },
+        "v2": {
+          "heading_rad": 0.05920224658055783,
+          "velocity_xy_m_s": [
+            0.26614729514595803,
+            -0.012024867308701483
+          ],
+          "yaw_rate_rad_s": 0.05956851189042714
+        },
+        "v3": {
+          "heading_rad": 0.059202246580550164,
+          "velocity_xy_m_s": [
+            0.2661472951459578,
+            -0.012024867308700306
+          ],
+          "yaw_rate_rad_s": 0.05956851189042786
+        },
+        "v4": {
+          "heading_rad": 6.241006756645863,
+          "velocity_xy_m_s": [
+            0.11629649125983373,
+            0.0026393268371146376
+          ],
+          "yaw_rate_rad_s": -0.0425070642407672
+        },
+        "v5": {
+          "heading_rad": 6.2410067566458425,
+          "velocity_xy_m_s": [
+            0.11629649125984308,
+            0.0026393268371140872
+          ],
+          "yaw_rate_rad_s": -0.042507064240772746
+        },
+        "v6": {
+          "heading_rad": 6.241006756645863,
+          "velocity_xy_m_s": [
+            0.11629649125983373,
+            0.0026393268371146376
+          ],
+          "yaw_rate_rad_s": -0.0425070642407672
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.712,
+          -0.5
+        ],
+        "B": [
+          3.0799999999999996,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.653173917623804,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 161.57998614871917,
+          "valid": true,
+          "held_s": 0.2
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 137.18347786287728,
+          "valid": true,
+          "held_s": 0.4
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.2649695373555422,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2649695373555422,
+          "measured_heading_rad": 0.059202246580550164,
+          "reference_heading_rad": 0.2700000000000001,
+          "heading_error_rad": 0.2107977534194499,
+          "yaw_rate_rad_s": 0.05956851189042786,
+          "previous_pair": [
+            0.10440357653057462,
+            -0.0875203910262079
+          ],
+          "left_n": 46.09432317467574,
+          "right_n": -33.02264173130084,
+          "left": 0.11523580793668936,
+          "right": -0.08255660432825208,
+          "gate": 1.3560056686401367e-05,
+          "rule_left": 0.11523559277770629,
+          "rule_right": -0.08255817639769425,
+          "learned_left": 0.13135597109794617,
+          "learned_right": 0.03319421783089638
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.26496953735554213,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2649695373555422,
+          "measured_heading_rad": 0.05920224658055783,
+          "reference_heading_rad": 0.2700000000000001,
+          "heading_error_rad": 0.21079775341944224,
+          "yaw_rate_rad_s": 0.05956851189042714,
+          "previous_pair": [
+            0.10440357653056853,
+            -0.08752039102620175
+          ],
+          "left_n": 46.09432317467368,
+          "right_n": -33.022641731298755,
+          "left": 0.11523580793668421,
+          "right": -0.08255660432824688,
+          "gate": 1.3560056686401367e-05,
+          "rule_left": 0.11523559277770114,
+          "rule_right": -0.08255817639768905,
+          "learned_left": 0.13135597109794617,
+          "learned_right": 0.03319421783089638
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.2649695373555422,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2649695373555422,
+          "measured_heading_rad": 0.059202246580550164,
+          "reference_heading_rad": 0.2700000000000001,
+          "heading_error_rad": 0.2107977534194499,
+          "yaw_rate_rad_s": 0.05956851189042786,
+          "previous_pair": [
+            0.10440357653057462,
+            -0.0875203910262079
+          ],
+          "left_n": 46.09432317467574,
+          "right_n": -33.02264173130084,
+          "left": 0.11523580793668936,
+          "right": -0.08255660432825208,
+          "gate": 1.3560056686401367e-05,
+          "rule_left": 0.11523559277770629,
+          "rule_right": -0.08255817639769425,
+          "learned_left": 0.13135597109794617,
+          "learned_right": 0.03319421783089638
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11608176913908655,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11608176913909116,
+          "measured_heading_rad": 6.241006756645863,
+          "reference_heading_rad": -0.19200000000000003,
+          "heading_error_rad": -0.14982144946627685,
+          "yaw_rate_rad_s": -0.0425070642407672,
+          "previous_pair": [
+            -0.04807210337731367,
+            0.08806889108869237
+          ],
+          "left_n": -20.25505918885383,
+          "right_n": 35.82621078955776,
+          "left": -0.050637647972134575,
+          "right": 0.08956552697389442,
+          "gate": 1.1444091796875e-05,
+          "rule_left": -0.05063975603144044,
+          "rule_right": 0.08956616380626359,
+          "learned_left": 0.1335652768611908,
+          "learned_right": 0.03391890227794647
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11608176913909578,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11608176913908655,
+          "measured_heading_rad": 6.2410067566458425,
+          "reference_heading_rad": -0.19200000000000003,
+          "heading_error_rad": -0.14982144946625642,
+          "yaw_rate_rad_s": -0.042507064240772746,
+          "previous_pair": [
+            -0.04807210337729037,
+            0.08806889108873035
+          ],
+          "left_n": -20.2550591888473,
+          "right_n": 35.82621078951256,
+          "left": -0.050637647972118255,
+          "right": 0.0895655269737814,
+          "gate": 1.1444091796875e-05,
+          "rule_left": -0.05063975603142412,
+          "rule_right": 0.08956616380623583,
+          "learned_left": 0.1335652768611908,
+          "learned_right": 0.033918894827365875
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11608176913908655,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11608176913909116,
+          "measured_heading_rad": 6.241006756645863,
+          "reference_heading_rad": -0.19200000000000003,
+          "heading_error_rad": -0.14982144946627685,
+          "yaw_rate_rad_s": -0.0425070642407672,
+          "previous_pair": [
+            -0.04807210337731367,
+            0.08806889108869237
+          ],
+          "left_n": -20.25505918885383,
+          "right_n": 35.82621078955776,
+          "left": -0.050637647972134575,
+          "right": 0.08956552697389442,
+          "gate": 1.1444091796875e-05,
+          "rule_left": -0.05063975603144044,
+          "rule_right": 0.08956616380626359,
+          "learned_left": 0.1335652768611908,
+          "learned_right": 0.03391890227794647
+        }
+      ]
+    },
+    {
+      "time_s": 2.6,
+      "vessel_xy": {
+        "v1": [
+          8.6027690577807,
+          -0.009418811899265692
+        ],
+        "v2": [
+          -3.3972309422192737,
+          6.9205811881007335
+        ],
+        "v3": [
+          -3.3972309422193003,
+          -6.939418811899264
+        ],
+        "v4": [
+          -7.7730112781901815,
+          0.002224442312810977
+        ],
+        "v5": [
+          4.226988721809771,
+          -6.927775557687189
+        ],
+        "v6": [
+          4.2269887218098185,
+          6.93222444231281
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0714973382048936,
+          "velocity_xy_m_s": [
+            0.25374106984301303,
+            -0.014308670558041622
+          ],
+          "yaw_rate_rad_s": 0.06449376256990953
+        },
+        "v2": {
+          "heading_rad": 0.07149733820490109,
+          "velocity_xy_m_s": [
+            0.25374106984301326,
+            -0.014308670558042672
+          ],
+          "yaw_rate_rad_s": 0.06449376256990824
+        },
+        "v3": {
+          "heading_rad": 0.0714973382048936,
+          "velocity_xy_m_s": [
+            0.25374106984301303,
+            -0.014308670558041622
+          ],
+          "yaw_rate_rad_s": 0.06449376256990953
+        },
+        "v4": {
+          "heading_rad": 6.232231663614368,
+          "velocity_xy_m_s": [
+            0.11724402918616807,
+            0.003141077556799057
+          ],
+          "yaw_rate_rad_s": -0.04604459776702521
+        },
+        "v5": {
+          "heading_rad": 6.232231663614348,
+          "velocity_xy_m_s": [
+            0.11724402918615694,
+            0.0031410775567993986
+          ],
+          "yaw_rate_rad_s": -0.04604459776702142
+        },
+        "v6": {
+          "heading_rad": 6.232231663614368,
+          "velocity_xy_m_s": [
+            0.11724402918616807,
+            0.003141077556799057
+          ],
+          "yaw_rate_rad_s": -0.04604459776702521
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.688,
+          -0.5
+        ],
+        "B": [
+          2.92,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.624228554466098,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 158.63909007764084,
+          "valid": true,
+          "held_s": 0.4
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 137.02395774561495,
+          "valid": true,
+          "held_s": 0.6
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.2520706399878093,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2520706399878092,
+          "measured_heading_rad": 0.0714973382048936,
+          "reference_heading_rad": 0.29250000000000004,
+          "heading_error_rad": 0.22100266179510644,
+          "yaw_rate_rad_s": 0.06449376256990953,
+          "previous_pair": [
+            0.11523580793668936,
+            -0.08255660432825208
+          ],
+          "left_n": 49.4329008985569,
+          "right_n": -31.717681641197053,
+          "left": 0.12358225224639226,
+          "right": -0.07929420410299264,
+          "gate": 1.3530254364013672e-05,
+          "rule_left": 0.12358214937876832,
+          "rule_right": -0.07929572536779675,
+          "learned_left": 0.13118493556976318,
+          "learned_right": 0.03313858434557915
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.25207063998780915,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2520706399878093,
+          "measured_heading_rad": 0.07149733820490109,
+          "reference_heading_rad": 0.29250000000000004,
+          "heading_error_rad": 0.22100266179509895,
+          "yaw_rate_rad_s": 0.06449376256990824,
+          "previous_pair": [
+            0.11523580793668421,
+            -0.08255660432824688
+          ],
+          "left_n": 49.432900898555175,
+          "right_n": -31.7176816411725,
+          "left": 0.12358225224638794,
+          "right": -0.07929420410293125,
+          "gate": 1.3530254364013672e-05,
+          "rule_left": 0.12358214937876401,
+          "rule_right": -0.07929572536779221,
+          "learned_left": 0.13118493556976318,
+          "learned_right": 0.033138588070869446
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.2520706399878093,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2520706399878092,
+          "measured_heading_rad": 0.0714973382048936,
+          "reference_heading_rad": 0.29250000000000004,
+          "heading_error_rad": 0.22100266179510644,
+          "yaw_rate_rad_s": 0.06449376256990953,
+          "previous_pair": [
+            0.11523580793668936,
+            -0.08255660432825208
+          ],
+          "left_n": 49.4329008985569,
+          "right_n": -31.717681641197053,
+          "left": 0.12358225224639226,
+          "right": -0.07929420410299264,
+          "gate": 1.3530254364013672e-05,
+          "rule_left": 0.12358214937876832,
+          "rule_right": -0.07929572536779675,
+          "learned_left": 0.13118493556976318,
+          "learned_right": 0.03313858434557915
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11693188321239996,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11693188321239431,
+          "measured_heading_rad": 6.232231663614368,
+          "reference_heading_rad": -0.20800000000000002,
+          "heading_error_rad": -0.15704635643478237,
+          "yaw_rate_rad_s": -0.04604459776702521,
+          "previous_pair": [
+            -0.050637647972134575,
+            0.08956552697389442
+          ],
+          "left_n": -21.10572608580222,
+          "right_n": 36.370840286410875,
+          "left": -0.05276431521450555,
+          "right": 0.09092710071602719,
+          "gate": 1.1444091796875e-05,
+          "rule_left": -0.05276644792098314,
+          "rule_right": 0.0909277530298219,
+          "learned_left": 0.13359229266643524,
+          "learned_right": 0.03392770513892174
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11693188321238865,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11693188321239996,
+          "measured_heading_rad": 6.232231663614348,
+          "reference_heading_rad": -0.20800000000000002,
+          "heading_error_rad": -0.15704635643476195,
+          "yaw_rate_rad_s": -0.04604459776702142,
+          "previous_pair": [
+            -0.050637647972118255,
+            0.0895655269737814
+          ],
+          "left_n": -21.105726085794718,
+          "right_n": 36.37084028640898,
+          "left": -0.052764315214486796,
+          "right": 0.09092710071602245,
+          "gate": 1.1444091796875e-05,
+          "rule_left": -0.05276644792096438,
+          "rule_right": 0.09092775302981715,
+          "learned_left": 0.13359229266643524,
+          "learned_right": 0.03392770513892174
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11693188321239996,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11693188321239431,
+          "measured_heading_rad": 6.232231663614368,
+          "reference_heading_rad": -0.20800000000000002,
+          "heading_error_rad": -0.15704635643478237,
+          "yaw_rate_rad_s": -0.04604459776702521,
+          "previous_pair": [
+            -0.050637647972134575,
+            0.08956552697389442
+          ],
+          "left_n": -21.10572608580222,
+          "right_n": 36.370840286410875,
+          "left": -0.05276431521450555,
+          "right": 0.09092710071602719,
+          "gate": 1.1444091796875e-05,
+          "rule_left": -0.05276644792098314,
+          "rule_right": 0.0909277530298219,
+          "learned_left": 0.13359229266643524,
+          "learned_right": 0.03392770513892174
+        }
+      ]
+    },
+    {
+      "time_s": 2.8,
+      "vessel_xy": {
+        "v1": [
+          8.652831951494404,
+          -0.012432579973182646
+        ],
+        "v2": [
+          -3.347168048505568,
+          6.917567420026817
+        ],
+        "v3": [
+          -3.3471680485055955,
+          -6.942432579973181
+        ],
+        "v4": [
+          -7.749507807064286,
+          0.002890728299090963
+        ],
+        "v5": [
+          4.250492192935663,
+          -6.9271092717009095
+        ],
+        "v6": [
+          4.250492192935714,
+          6.93289072829909
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.08474827353797727,
+          "velocity_xy_m_s": [
+            0.24477042064686183,
+            -0.0163149316465512
+          ],
+          "yaw_rate_rad_s": 0.06904065978495251
+        },
+        "v2": {
+          "heading_rad": 0.08474827353798417,
+          "velocity_xy_m_s": [
+            0.24477042064687365,
+            -0.016314931646551175
+          ],
+          "yaw_rate_rad_s": 0.06904065978494708
+        },
+        "v3": {
+          "heading_rad": 0.08474827353797727,
+          "velocity_xy_m_s": [
+            0.24477042064686183,
+            -0.0163149316465512
+          ],
+          "yaw_rate_rad_s": 0.06904065978495251
+        },
+        "v4": {
+          "heading_rad": 6.22276973511869,
+          "velocity_xy_m_s": [
+            0.11796007147731809,
+            0.0036467393263416204
+          ],
+          "yaw_rate_rad_s": -0.04931432796059154
+        },
+        "v5": {
+          "heading_rad": 6.2227697351186695,
+          "velocity_xy_m_s": [
+            0.11796007147731052,
+            0.003646739326341457
+          ],
+          "yaw_rate_rad_s": -0.04931432796058674
+        },
+        "v6": {
+          "heading_rad": 6.22276973511869,
+          "velocity_xy_m_s": [
+            0.11796007147731809,
+            0.0036467393263416204
+          ],
+          "yaw_rate_rad_s": -0.04931432796059154
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.6639999999999999,
+          -0.5
+        ],
+        "B": [
+          2.76,
+          0.0
+        ],
+        "C": [
+          3.999999999999999,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.597675693799628,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 155.72366652353594,
+          "valid": true,
+          "held_s": 0.6
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 136.87811036447238,
+          "valid": true,
+          "held_s": 0.8
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.2425109352407421,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.24251093524074788,
+          "measured_heading_rad": 0.08474827353797727,
+          "reference_heading_rad": 0.31500000000000006,
+          "heading_error_rad": 0.2302517264620228,
+          "yaw_rate_rad_s": 0.06904065978495251,
+          "previous_pair": [
+            0.12358225224639226,
+            -0.07929420410299264
+          ],
+          "left_n": 52.038685080214705,
+          "right_n": -30.88201976092611,
+          "left": 0.13009671270053677,
+          "right": -0.07720504940231528,
+          "gate": 1.3530254364013672e-05,
+          "rule_left": 0.13009670001859672,
+          "rule_right": -0.07720654173526333,
+          "learned_left": 0.1310340017080307,
+          "learned_right": 0.03308945894241333
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.24251093524075365,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2425109352407421,
+          "measured_heading_rad": 0.08474827353798417,
+          "reference_heading_rad": 0.31500000000000006,
+          "heading_error_rad": 0.2302517264620159,
+          "yaw_rate_rad_s": 0.06904065978494708,
+          "previous_pair": [
+            0.12358225224638794,
+            -0.07929420410293125
+          ],
+          "left_n": 52.03868508012114,
+          "right_n": -30.882019760929204,
+          "left": 0.13009671270030285,
+          "right": -0.077205049402323,
+          "gate": 1.3530254364013672e-05,
+          "rule_left": 0.13009670001859017,
+          "rule_right": -0.07720654173527106,
+          "learned_left": 0.1310339868068695,
+          "learned_right": 0.03308945894241333
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.2425109352407421,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.24251093524074788,
+          "measured_heading_rad": 0.08474827353797727,
+          "reference_heading_rad": 0.31500000000000006,
+          "heading_error_rad": 0.2302517264620228,
+          "yaw_rate_rad_s": 0.06904065978495251,
+          "previous_pair": [
+            0.12358225224639226,
+            -0.07929420410299264
+          ],
+          "left_n": 52.038685080214705,
+          "right_n": -30.88201976092611,
+          "left": 0.13009671270053677,
+          "right": -0.07720504940231528,
+          "gate": 1.3530254364013672e-05,
+          "rule_left": 0.13009670001859672,
+          "rule_right": -0.07720654173526333,
+          "learned_left": 0.1310340017080307,
+          "learned_right": 0.03308945894241333
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11752467154424846,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11752467154424459,
+          "measured_heading_rad": 6.22276973511869,
+          "reference_heading_rad": -0.22400000000000003,
+          "heading_error_rad": -0.16358442793910388,
+          "yaw_rate_rad_s": -0.04931432796059154,
+          "previous_pair": [
+            -0.05276431521450555,
+            0.09092710071602719
+          ],
+          "left_n": -21.81361839925198,
+          "right_n": 36.86532938053129,
+          "left": -0.05453404599812994,
+          "right": 0.09216332345132823,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.0545361952307626,
+          "rule_right": 0.09216399084093811,
+          "learned_left": 0.13361456990242004,
+          "learned_right": 0.03393496945500374
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11752467154424072,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11752467154424846,
+          "measured_heading_rad": 6.2227697351186695,
+          "reference_heading_rad": -0.22400000000000003,
+          "heading_error_rad": -0.16358442793908345,
+          "yaw_rate_rad_s": -0.04931432796058674,
+          "previous_pair": [
+            -0.052764315214486796,
+            0.09092710071602245
+          ],
+          "left_n": -21.813618399245787,
+          "right_n": 36.865329380528934,
+          "left": -0.05453404599811447,
+          "right": 0.09216332345132233,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.054536195230747125,
+          "rule_right": 0.09216399084093221,
+          "learned_left": 0.13361456990242004,
+          "learned_right": 0.03393496945500374
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11752467154424846,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11752467154424459,
+          "measured_heading_rad": 6.22276973511869,
+          "reference_heading_rad": -0.22400000000000003,
+          "heading_error_rad": -0.16358442793910388,
+          "yaw_rate_rad_s": -0.04931432796059154,
+          "previous_pair": [
+            -0.05276431521450555,
+            0.09092710071602719
+          ],
+          "left_n": -21.81361839925198,
+          "right_n": 36.86532938053129,
+          "left": -0.05453404599812994,
+          "right": 0.09216332345132823,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.0545361952307626,
+          "rule_right": 0.09216399084093811,
+          "learned_left": 0.13361456990242004,
+          "learned_right": 0.03393496945500374
+        }
+      ]
+    },
+    {
+      "time_s": 3.0,
+      "vessel_xy": {
+        "v1": [
+          8.701292237874757,
+          -0.015827478063559348
+        ],
+        "v2": [
+          -3.298707762125216,
+          6.9141725219364405
+        ],
+        "v3": [
+          -3.298707762125242,
+          -6.945827478063557
+        ],
+        "v4": [
+          -7.725873978263532,
+          0.0036577108279885863
+        ],
+        "v5": [
+          4.274126021736415,
+          -6.926342289172013
+        ],
+        "v6": [
+          4.274126021736468,
+          6.933657710827987
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.09887985894166657,
+          "velocity_xy_m_s": [
+            0.23830292958909732,
+            -0.018049559703694505
+          ],
+          "yaw_rate_rad_s": 0.07321565486217445
+        },
+        "v2": {
+          "heading_rad": 0.0988798589416713,
+          "velocity_xy_m_s": [
+            0.23830292958905921,
+            -0.018049559703698467
+          ],
+          "yaw_rate_rad_s": 0.0732156548621549
+        },
+        "v3": {
+          "heading_rad": 0.09887985894166657,
+          "velocity_xy_m_s": [
+            0.23830292958909732,
+            -0.018049559703694505
+          ],
+          "yaw_rate_rad_s": 0.07321565486217445
+        },
+        "v4": {
+          "heading_rad": 6.212674288669637,
+          "velocity_xy_m_s": [
+            0.11850709941387506,
+            0.004144510530415891
+          ],
+          "yaw_rate_rad_s": -0.05231954183506417
+        },
+        "v5": {
+          "heading_rad": 6.212674288669617,
+          "velocity_xy_m_s": [
+            0.11850709941386998,
+            0.004144510530415289
+          ],
+          "yaw_rate_rad_s": -0.05231954183505863
+        },
+        "v6": {
+          "heading_rad": 6.212674288669637,
+          "velocity_xy_m_s": [
+            0.11850709941387506,
+            0.004144510530415891
+          ],
+          "yaw_rate_rad_s": -0.05231954183506417
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.64,
+          -0.5
+        ],
+        "B": [
+          2.5999999999999996,
+          0.0
+        ],
+        "C": [
+          3.5999999999999996,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.572858851885634,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 152.83775940175224,
+          "valid": true,
+          "held_s": 0.8
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 135.11361991662312,
+          "valid": true,
+          "held_s": 1.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.23535707656111235,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2353570765610931,
+          "measured_heading_rad": 0.09887985894166657,
+          "reference_heading_rad": 0.3375,
+          "heading_error_rad": 0.23862014105833346,
+          "yaw_rate_rad_s": 0.07321565486217445,
+          "previous_pair": [
+            0.13009671270053677,
+            -0.07720504940231528
+          ],
+          "left_n": 54.100296878862316,
+          "right_n": -30.36827770180209,
+          "left": 0.1352507421971558,
+          "right": -0.07592069425450522,
+          "gate": 1.3560056686401367e-05,
+          "rule_left": 0.1352508052246055,
+          "rule_right": -0.07592217412961096,
+          "learned_left": 0.130900040268898,
+          "learned_right": 0.03304583951830864
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.23535707656107382,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.23535707656111235,
+          "measured_heading_rad": 0.0988798589416713,
+          "reference_heading_rad": 0.3375,
+          "heading_error_rad": 0.23862014105832874,
+          "yaw_rate_rad_s": 0.0732156548621549,
+          "previous_pair": [
+            0.13009671270030285,
+            -0.077205049402323
+          ],
+          "left_n": 54.10029687887897,
+          "right_n": -30.36827770177694,
+          "left": 0.13525074219719743,
+          "right": -0.07592069425444235,
+          "gate": 1.3560056686401367e-05,
+          "rule_left": 0.13525080522464716,
+          "rule_right": -0.07592217412960493,
+          "learned_left": 0.130900040268898,
+          "learned_right": 0.03304584324359894
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.23535707656111235,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.2353570765610931,
+          "measured_heading_rad": 0.09887985894166657,
+          "reference_heading_rad": 0.3375,
+          "heading_error_rad": 0.23862014105833346,
+          "yaw_rate_rad_s": 0.07321565486217445,
+          "previous_pair": [
+            0.13009671270053677,
+            -0.07720504940231528
+          ],
+          "left_n": 54.100296878862316,
+          "right_n": -30.36827770180209,
+          "left": 0.1352507421971558,
+          "right": -0.07592069425450522,
+          "gate": 1.3560056686401367e-05,
+          "rule_left": 0.1352508052246055,
+          "rule_right": -0.07592217412961096,
+          "learned_left": 0.130900040268898,
+          "learned_right": 0.03304583951830864
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.1179206328664867,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11792063286648406,
+          "measured_heading_rad": 6.212674288669637,
+          "reference_heading_rad": -0.24,
+          "heading_error_rad": -0.16948898149005132,
+          "yaw_rate_rad_s": -0.05231954183506417,
+          "previous_pair": [
+            -0.05453404599812994,
+            0.09216332345132823
+          ],
+          "left_n": -22.40481119069311,
+          "right_n": 37.31397783861067,
+          "left": -0.05601202797673278,
+          "right": 0.09328494459652667,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.05601419433358874,
+          "rule_right": 0.09328562475375012,
+          "learned_left": 0.13363295793533325,
+          "learned_right": 0.03394096717238426
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11792063286648143,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.1179206328664867,
+          "measured_heading_rad": 6.212674288669617,
+          "reference_heading_rad": -0.24,
+          "heading_error_rad": -0.1694889814900309,
+          "yaw_rate_rad_s": -0.05231954183505863,
+          "previous_pair": [
+            -0.05453404599811447,
+            0.09216332345132233
+          ],
+          "left_n": -22.404811190642402,
+          "right_n": 37.31397783860804,
+          "left": -0.056012027976606,
+          "right": 0.0932849445965201,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.056014194333575656,
+          "rule_right": 0.09328562475374355,
+          "learned_left": 0.13363297283649445,
+          "learned_right": 0.03394096717238426
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.1179206328664867,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11792063286648406,
+          "measured_heading_rad": 6.212674288669637,
+          "reference_heading_rad": -0.24,
+          "heading_error_rad": -0.16948898149005132,
+          "yaw_rate_rad_s": -0.05231954183506417,
+          "previous_pair": [
+            -0.05453404599812994,
+            0.09216332345132823
+          ],
+          "left_n": -22.40481119069311,
+          "right_n": 37.31397783861067,
+          "left": -0.05601202797673278,
+          "right": 0.09328494459652667,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.05601419433358874,
+          "rule_right": 0.09328562475375012,
+          "learned_left": 0.13363295793533325,
+          "learned_right": 0.03394096717238426
+        }
+      ]
+    },
+    {
+      "time_s": 3.2,
+      "vessel_xy": {
+        "v1": [
+          8.748599345116537,
+          -0.01954963899520719
+        ],
+        "v2": [
+          -3.2514006548834424,
+          6.910450361004792
+        ],
+        "v3": [
+          -3.251400654883462,
+          -6.949549638995205
+        ],
+        "v4": [
+          -7.7021400069812085,
+          0.0045229695397378195
+        ],
+        "v5": [
+          4.29785999301874,
+          -6.925477030460264
+        ],
+        "v6": [
+          4.2978599930187915,
+          6.934522969539736
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.113818744099664,
+          "velocity_xy_m_s": [
+            0.23367029657159993,
+            -0.01951921767290928
+          ],
+          "yaw_rate_rad_s": 0.07703230141837276
+        },
+        "v2": {
+          "heading_rad": 0.11381874409966493,
+          "velocity_xy_m_s": [
+            0.23367029657158633,
+            -0.01951921767290934
+          ],
+          "yaw_rate_rad_s": 0.07703230141835471
+        },
+        "v3": {
+          "heading_rad": 0.113818744099664,
+          "velocity_xy_m_s": [
+            0.23367029657159993,
+            -0.01951921767290928
+          ],
+          "yaw_rate_rad_s": 0.07703230141837276
+        },
+        "v4": {
+          "heading_rad": 6.201997582682726,
+          "velocity_xy_m_s": [
+            0.1189322799573884,
+            0.004623351029504274
+          ],
+          "yaw_rate_rad_s": -0.05506870155951264
+        },
+        "v5": {
+          "heading_rad": 6.201997582682705,
+          "velocity_xy_m_s": [
+            0.11893227995740824,
+            0.004623351029501517
+          ],
+          "yaw_rate_rad_s": -0.05506870155949909
+        },
+        "v6": {
+          "heading_rad": 6.201997582682726,
+          "velocity_xy_m_s": [
+            0.1189322799573884,
+            0.004623351029504274
+          ],
+          "yaw_rate_rad_s": -0.05506870155951264
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.616,
+          -0.5
+        ],
+        "B": [
+          2.4399999999999995,
+          0.0
+        ],
+        "C": [
+          3.1999999999999993,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.549299028416244,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 149.9849918321003,
+          "valid": true,
+          "held_s": 1.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 133.23423521994988,
+          "valid": true,
+          "held_s": 1.2
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.22994150565549373,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22994150565548693,
+          "measured_heading_rad": 0.113818744099664,
+          "reference_heading_rad": 0.36000000000000004,
+          "heading_error_rad": 0.24618125590033604,
+          "yaw_rate_rad_s": 0.07703230141837276,
+          "previous_pair": [
+            0.1352507421971558,
+            -0.07592069425450522
+          ],
+          "left_n": 55.754822973081986,
+          "right_n": -30.073221718611965,
+          "left": 0.13938705743270496,
+          "right": -0.07518305429652991,
+          "gate": 1.3619661331176758e-05,
+          "rule_left": 0.13938717049707913,
+          "rule_right": -0.07518452558702501,
+          "learned_left": 0.13078060746192932,
+          "learned_right": 0.0330069437623024
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.22994150565548016,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22994150565549373,
+          "measured_heading_rad": 0.11381874409966493,
+          "reference_heading_rad": 0.36000000000000004,
+          "heading_error_rad": 0.24618125590033513,
+          "yaw_rate_rad_s": 0.07703230141835471,
+          "previous_pair": [
+            0.13525074219719743,
+            -0.07592069425444235
+          ],
+          "left_n": 55.754822973093,
+          "right_n": -30.07322171861626,
+          "left": 0.1393870574327325,
+          "right": -0.07518305429654065,
+          "gate": 1.3619661331176758e-05,
+          "rule_left": 0.13938717049710667,
+          "rule_right": -0.07518452558703576,
+          "learned_left": 0.13078060746192932,
+          "learned_right": 0.0330069437623024
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.22994150565549373,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22994150565548693,
+          "measured_heading_rad": 0.113818744099664,
+          "reference_heading_rad": 0.36000000000000004,
+          "heading_error_rad": 0.24618125590033604,
+          "yaw_rate_rad_s": 0.07703230141837276,
+          "previous_pair": [
+            0.1352507421971558,
+            -0.07592069425450522
+          ],
+          "left_n": 55.754822973081986,
+          "right_n": -30.073221718611965,
+          "left": 0.13938705743270496,
+          "right": -0.07518305429652991,
+          "gate": 1.3619661331176758e-05,
+          "rule_left": 0.13938717049707913,
+          "rule_right": -0.07518452558702501,
+          "learned_left": 0.13078060746192932,
+          "learned_right": 0.0330069437623024
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11816558020099546,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11816558020100532,
+          "measured_heading_rad": 6.201997582682726,
+          "reference_heading_rad": -0.256,
+          "heading_error_rad": -0.1748122755031396,
+          "yaw_rate_rad_s": -0.05506870155951264,
+          "previous_pair": [
+            -0.05601202797673278,
+            0.09328494459652667
+          ],
+          "left_n": -22.90013342621163,
+          "right_n": 37.72112013492268,
+          "left": -0.057250333565529075,
+          "right": 0.0943028003373067,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.057252514267431845,
+          "rule_right": 0.09430349208653814,
+          "learned_left": 0.13364817202091217,
+          "learned_right": 0.033945921808481216
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11816558020101516,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11816558020099546,
+          "measured_heading_rad": 6.201997582682705,
+          "reference_heading_rad": -0.256,
+          "heading_error_rad": -0.17481227550311917,
+          "yaw_rate_rad_s": -0.05506870155949909,
+          "previous_pair": [
+            -0.056012027976606,
+            0.0932849445965201
+          ],
+          "left_n": -22.900133426216083,
+          "right_n": 37.721120134917385,
+          "left": -0.057250333565540205,
+          "right": 0.09430280033729346,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.057252514267442975,
+          "rule_right": 0.0943034920865249,
+          "learned_left": 0.13364817202091217,
+          "learned_right": 0.033945921808481216
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11816558020099546,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11816558020100532,
+          "measured_heading_rad": 6.201997582682726,
+          "reference_heading_rad": -0.256,
+          "heading_error_rad": -0.1748122755031396,
+          "yaw_rate_rad_s": -0.05506870155951264,
+          "previous_pair": [
+            -0.05601202797673278,
+            0.09328494459652667
+          ],
+          "left_n": -22.90013342621163,
+          "right_n": 37.72112013492268,
+          "left": -0.057250333565529075,
+          "right": 0.0943028003373067,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.057252514267431845,
+          "rule_right": 0.09430349208653814,
+          "learned_left": 0.13364817202091217,
+          "learned_right": 0.033945921808481216
+        }
+      ]
+    },
+    {
+      "time_s": 3.4,
+      "vessel_xy": {
+        "v1": [
+          8.795083357914613,
+          -0.023546513047182402
+        ],
+        "v2": [
+          -3.204916642085367,
+          6.906453486952818
+        ],
+        "v3": [
+          -3.204916642085384,
+          -6.95354651304718
+        ],
+        "v4": [
+          -7.678327555982951,
+          0.005481944583045831
+        ],
+        "v5": [
+          4.321672444017001,
+          -6.924518055416956
+        ],
+        "v6": [
+          4.321672444017049,
+          6.935481944583044
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.1294946545196613,
+          "velocity_xy_m_s": [
+            0.23039068773627877,
+            -0.020730262669342005
+          ],
+          "yaw_rate_rad_s": 0.08050882677440317
+        },
+        "v2": {
+          "heading_rad": 0.129494654519659,
+          "velocity_xy_m_s": [
+            0.23039068773626975,
+            -0.020730262669340756
+          ],
+          "yaw_rate_rad_s": 0.08050882677439031
+        },
+        "v3": {
+          "heading_rad": 0.1294946545196613,
+          "velocity_xy_m_s": [
+            0.23039068773627877,
+            -0.020730262669342005
+          ],
+          "yaw_rate_rad_s": 0.08050882677440317
+        },
+        "v4": {
+          "heading_rad": 6.190789910502185,
+          "velocity_xy_m_s": [
+            0.11927120117853515,
+            0.005073152263118277
+          ],
+          "yaw_rate_rad_s": -0.05757377440996816
+        },
+        "v5": {
+          "heading_rad": 6.1907899105021675,
+          "velocity_xy_m_s": [
+            0.11927120117854866,
+            0.005073152263115902
+          ],
+          "yaw_rate_rad_s": -0.0575737744099564
+        },
+        "v6": {
+          "heading_rad": 6.190789910502185,
+          "velocity_xy_m_s": [
+            0.11927120117853515,
+            0.005073152263118277
+          ],
+          "yaw_rate_rad_s": -0.05757377440996816
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.592,
+          -0.5
+        ],
+        "B": [
+          2.2799999999999994,
+          0.0
+        ],
+        "C": [
+          2.799999999999999,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.526645064196128,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 147.16859831047043,
+          "valid": true,
+          "held_s": 1.2
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 131.23083905507426,
+          "valid": true,
+          "held_s": 1.4
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.22578472841883437,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22578472841883004,
+          "measured_heading_rad": 0.1294946545196613,
+          "reference_heading_rad": 0.38250000000000006,
+          "heading_error_rad": 0.25300534548033876,
+          "yaw_rate_rad_s": 0.08050882677440317,
+          "previous_pair": [
+            0.13938705743270496,
+            -0.07518305429652991
+          ],
+          "left_n": 57.102466925908566,
+          "right_n": -29.92444664289194,
+          "left": 0.14275616731477142,
+          "right": -0.07481111660722985,
+          "gate": 1.3649463653564453e-05,
+          "rule_left": 0.14275633223434478,
+          "rule_right": -0.07481258781129671,
+          "learned_left": 0.1306738406419754,
+          "learned_right": 0.03297216445207596
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.22578472841882571,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22578472841883437,
+          "measured_heading_rad": 0.129494654519659,
+          "reference_heading_rad": 0.38250000000000006,
+          "heading_error_rad": 0.25300534548034104,
+          "yaw_rate_rad_s": 0.08050882677439031,
+          "previous_pair": [
+            0.1393870574327325,
+            -0.07518305429654065
+          ],
+          "left_n": 57.102466925917106,
+          "right_n": -29.92444664289618,
+          "left": 0.14275616731479276,
+          "right": -0.07481111660724045,
+          "gate": 1.3649463653564453e-05,
+          "rule_left": 0.14275633223436612,
+          "rule_right": -0.07481258781130731,
+          "learned_left": 0.1306738406419754,
+          "learned_right": 0.03297216445207596
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.22578472841883437,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22578472841883004,
+          "measured_heading_rad": 0.1294946545196613,
+          "reference_heading_rad": 0.38250000000000006,
+          "heading_error_rad": 0.25300534548033876,
+          "yaw_rate_rad_s": 0.08050882677440317,
+          "previous_pair": [
+            0.13938705743270496,
+            -0.07518305429652991
+          ],
+          "left_n": 57.102466925908566,
+          "right_n": -29.92444664289194,
+          "left": 0.14275616731477142,
+          "right": -0.07481111660722985,
+          "gate": 1.3649463653564453e-05,
+          "rule_left": 0.14275633223434478,
+          "rule_right": -0.07481258781129671,
+          "learned_left": 0.1306738406419754,
+          "learned_right": 0.03297216445207596
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11829439026723589,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11829439026724257,
+          "measured_heading_rad": 6.190789910502185,
+          "reference_heading_rad": -0.272,
+          "heading_error_rad": -0.1796046033225993,
+          "yaw_rate_rad_s": -0.05757377440996816,
+          "previous_pair": [
+            -0.057250333565529075,
+            0.0943028003373067
+          ],
+          "left_n": -23.316288643643258,
+          "right_n": 38.09090433530193,
+          "left": -0.05829072160910814,
+          "right": 0.09522726083825482,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.05829291436091787,
+          "rule_right": 0.09522796312040707,
+          "learned_left": 0.13366073369979858,
+          "learned_right": 0.03395002335309982
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11829439026724926,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11829439026723589,
+          "measured_heading_rad": 6.1907899105021675,
+          "reference_heading_rad": -0.272,
+          "heading_error_rad": -0.17960460332258155,
+          "yaw_rate_rad_s": -0.0575737744099564,
+          "previous_pair": [
+            -0.057250333565540205,
+            0.09430280033729346
+          ],
+          "left_n": -23.316288643646203,
+          "right_n": 38.090904335298255,
+          "left": -0.058290721609115505,
+          "right": 0.09522726083824563,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.058292914360925235,
+          "rule_right": 0.09522796312039788,
+          "learned_left": 0.13366073369979858,
+          "learned_right": 0.03395002335309982
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11829439026723589,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11829439026724257,
+          "measured_heading_rad": 6.190789910502185,
+          "reference_heading_rad": -0.272,
+          "heading_error_rad": -0.1796046033225993,
+          "yaw_rate_rad_s": -0.05757377440996816,
+          "previous_pair": [
+            -0.057250333565529075,
+            0.0943028003373067
+          ],
+          "left_n": -23.316288643643258,
+          "right_n": 38.09090433530193,
+          "left": -0.05829072160910814,
+          "right": 0.09522726083825482,
+          "gate": 1.1414289474487305e-05,
+          "rule_left": -0.05829291436091787,
+          "rule_right": 0.09522796312040707,
+          "learned_left": 0.13366073369979858,
+          "learned_right": 0.03395002335309982
+        }
+      ]
+    },
+    {
+      "time_s": 3.6,
+      "vessel_xy": {
+        "v1": [
+          8.840988167037395,
+          -0.027766764901582155
+        ],
+        "v2": [
+          -3.159011832962587,
+          6.902233235098418
+        ],
+        "v3": [
+          -3.1590118329626025,
+          -6.957766764901581
+        ],
+        "v4": [
+          -7.65445183870675,
+          0.006528130783751893
+        ],
+        "v5": [
+          4.345548161293204,
+          -6.923471869216251
+        ],
+        "v6": [
+          4.34554816129325,
+          6.936528130783751
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.14584118236671328,
+          "velocity_xy_m_s": [
+            0.22811493041651001,
+            -0.021688231830972706
+          ],
+          "yaw_rate_rad_s": 0.08366627545297092
+        },
+        "v2": {
+          "heading_rad": 0.14584118236670868,
+          "velocity_xy_m_s": [
+            0.22811493041650394,
+            -0.021688231830970617
+          ],
+          "yaw_rate_rad_s": 0.08366627545296208
+        },
+        "v3": {
+          "heading_rad": 0.14584118236671328,
+          "velocity_xy_m_s": [
+            0.22811493041651001,
+            -0.021688231830972706
+          ],
+          "yaw_rate_rad_s": 0.08366627545297092
+        },
+        "v4": {
+          "heading_rad": 6.179098999269629,
+          "velocity_xy_m_s": [
+            0.11955066664796651,
+            0.005484830655428579
+          ],
+          "yaw_rate_rad_s": -0.05984894168628375
+        },
+        "v5": {
+          "heading_rad": 6.179098999269614,
+          "velocity_xy_m_s": [
+            0.1195506666479758,
+            0.005484830655426464
+          ],
+          "yaw_rate_rad_s": -0.05984894168627357
+        },
+        "v6": {
+          "heading_rad": 6.179098999269629,
+          "velocity_xy_m_s": [
+            0.11955066664796651,
+            0.005484830655428579
+          ],
+          "yaw_rate_rad_s": -0.05984894168628375
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.5680000000000001,
+          -0.5
+        ],
+        "B": [
+          2.1199999999999997,
+          0.0
+        ],
+        "C": [
+          2.3999999999999995,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.5046383555275185,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 144.39145025456187,
+          "valid": true,
+          "held_s": 1.4
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 129.09473065094372,
+          "valid": true,
+          "held_s": 1.6
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.22254142838883192,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22254142838882918,
+          "measured_heading_rad": 0.14584118236671328,
+          "reference_heading_rad": 0.405,
+          "heading_error_rad": 0.25915881763328674,
+          "yaw_rate_rad_s": 0.08366627545297092,
+          "previous_pair": [
+            0.14275616731477142,
+            -0.07481111660722985
+          ],
+          "left_n": 58.216850733875866,
+          "right_n": -29.871256861140804,
+          "left": 0.14554212683468967,
+          "right": -0.07467814215285201,
+          "gate": 1.3709068298339844e-05,
+          "rule_left": 0.14554233198072097,
+          "rule_right": -0.07467961753067032,
+          "learned_left": 0.13057807087898254,
+          "learned_right": 0.03294095769524574
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.22254142838882646,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22254142838883192,
+          "measured_heading_rad": 0.14584118236670868,
+          "reference_heading_rad": 0.405,
+          "heading_error_rad": 0.25915881763329135,
+          "yaw_rate_rad_s": 0.08366627545296208,
+          "previous_pair": [
+            0.14275616731479276,
+            -0.07481111660724045
+          ],
+          "left_n": 58.21685073388254,
+          "right_n": -29.871256861122042,
+          "left": 0.14554212683470635,
+          "right": -0.0746781421528051,
+          "gate": 1.3709068298339844e-05,
+          "rule_left": 0.14554233198073765,
+          "rule_right": -0.07467961753068025,
+          "learned_left": 0.13057807087898254,
+          "learned_right": 0.03294096142053604
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.22254142838883192,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.22254142838882918,
+          "measured_heading_rad": 0.14584118236671328,
+          "reference_heading_rad": 0.405,
+          "heading_error_rad": 0.25915881763328674,
+          "yaw_rate_rad_s": 0.08366627545297092,
+          "previous_pair": [
+            0.14275616731477142,
+            -0.07481111660722985
+          ],
+          "left_n": 58.216850733875866,
+          "right_n": -29.871256861140804,
+          "left": 0.14554212683468967,
+          "right": -0.07467814215285201,
+          "gate": 1.3709068298339844e-05,
+          "rule_left": 0.14554233198072097,
+          "rule_right": -0.07467961753067032,
+          "learned_left": 0.13057807087898254,
+          "learned_right": 0.03294095769524574
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11833378208566256,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11833378208566717,
+          "measured_heading_rad": 6.179098999269629,
+          "reference_heading_rad": -0.28800000000000003,
+          "heading_error_rad": -0.1839136920900426,
+          "yaw_rate_rad_s": -0.05984894168628375,
+          "previous_pair": [
+            -0.05829072160910814,
+            0.09522726083825482
+          ],
+          "left_n": -23.666740210779757,
+          "right_n": 38.42717395475109,
+          "left": -0.059166850526949394,
+          "right": 0.09606793488687772,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.05916904591386872,
+          "rule_right": 0.09606864203677344,
+          "learned_left": 0.13367116451263428,
+          "learned_right": 0.03395342454314232
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11833378208567177,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11833378208566256,
+          "measured_heading_rad": 6.179098999269614,
+          "reference_heading_rad": -0.28800000000000003,
+          "heading_error_rad": -0.1839136920900284,
+          "yaw_rate_rad_s": -0.05984894168627357,
+          "previous_pair": [
+            -0.058290721609115505,
+            0.09522726083824563
+          ],
+          "left_n": -23.666740210782088,
+          "right_n": 38.42717395474886,
+          "left": -0.059166850526955216,
+          "right": 0.09606793488687215,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.05916904591387454,
+          "rule_right": 0.09606864203676788,
+          "learned_left": 0.13367116451263428,
+          "learned_right": 0.03395342454314232
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11833378208566256,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11833378208566717,
+          "measured_heading_rad": 6.179098999269629,
+          "reference_heading_rad": -0.28800000000000003,
+          "heading_error_rad": -0.1839136920900426,
+          "yaw_rate_rad_s": -0.05984894168628375,
+          "previous_pair": [
+            -0.05829072160910814,
+            0.09522726083825482
+          ],
+          "left_n": -23.666740210779757,
+          "right_n": 38.42717395475109,
+          "left": -0.059166850526949394,
+          "right": 0.09606793488687772,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.05916904591386872,
+          "rule_right": 0.09606864203677344,
+          "learned_left": 0.13367116451263428,
+          "learned_right": 0.03395342454314232
+        }
+      ]
+    },
+    {
+      "time_s": 3.8,
+      "vessel_xy": {
+        "v1": [
+          8.886495099107432,
+          -0.03216009611978549
+        ],
+        "v2": [
+          -3.1135049008925515,
+          6.8978399038802145
+        ],
+        "v3": [
+          -3.113504900892567,
+          -6.962160096119784
+        ],
+        "v4": [
+          -7.630523217194938,
+          0.007653286044624346
+        ],
+        "v5": [
+          4.369476782805016,
+          -6.922346713955379
+        ],
+        "v6": [
+          4.369476782805062,
+          6.937653286044623
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.16279624270903578,
+          "velocity_xy_m_s": [
+            0.22658874911799512,
+            -0.02239768836948417
+          ],
+          "yaw_rate_rad_s": 0.08652712862397874
+        },
+        "v2": {
+          "heading_rad": 0.16279624270902934,
+          "velocity_xy_m_s": [
+            0.22658874911800242,
+            -0.022397688369479845
+          ],
+          "yaw_rate_rad_s": 0.08652712862396926
+        },
+        "v3": {
+          "heading_rad": 0.16279624270903578,
+          "velocity_xy_m_s": [
+            0.22658874911799512,
+            -0.02239768836948417
+          ],
+          "yaw_rate_rad_s": 0.08652712862397874
+        },
+        "v4": {
+          "heading_rad": 6.166969643029553,
+          "velocity_xy_m_s": [
+            0.11979078387088574,
+            0.005850364848187749
+          ],
+          "yaw_rate_rad_s": -0.061909618786776865
+        },
+        "v5": {
+          "heading_rad": 6.16696964302954,
+          "velocity_xy_m_s": [
+            0.11979078387089206,
+            0.005850364848185809
+          ],
+          "yaw_rate_rad_s": -0.061909618786768185
+        },
+        "v6": {
+          "heading_rad": 6.166969643029553,
+          "velocity_xy_m_s": [
+            0.11979078387088574,
+            0.005850364848187749
+          ],
+          "yaw_rate_rad_s": -0.061909618786776865
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.544,
+          -0.5
+        ],
+        "B": [
+          1.9599999999999995,
+          0.0
+        ],
+        "C": [
+          1.9999999999999991,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.483087596971779,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 141.65607729748297,
+          "valid": true,
+          "held_s": 1.6
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 126.8178409631989,
+          "valid": true,
+          "held_s": 1.8
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v1",
+          "task_id": "C",
+          "speed_m_s": 0.21996260233874979,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.21996260233875392,
+          "measured_heading_rad": 0.16279624270903578,
+          "reference_heading_rad": 0.42750000000000005,
+          "heading_error_rad": 0.2647037572909643,
+          "yaw_rate_rad_s": 0.08652712862397874,
+          "previous_pair": [
+            0.14554212683468967,
+            -0.07467814215285201
+          ],
+          "left_n": 59.152271490414755,
+          "right_n": -29.87831144144814,
+          "left": 0.14788067872603688,
+          "right": -0.07469577860362035,
+          "gate": 1.3768672943115234e-05,
+          "rule_left": 0.14788091814813858,
+          "rule_right": -0.07469726025301247,
+          "learned_left": 0.13049201667308807,
+          "learned_right": 0.03291292116045952
+        },
+        {
+          "vessel_id": "v2",
+          "task_id": "C",
+          "speed_m_s": 0.21996260233875808,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.21996260233874979,
+          "measured_heading_rad": 0.16279624270902934,
+          "reference_heading_rad": 0.42750000000000005,
+          "heading_error_rad": 0.26470375729097073,
+          "yaw_rate_rad_s": 0.08652712862396926,
+          "previous_pair": [
+            0.14554212683470635,
+            -0.0746781421528051
+          ],
+          "left_n": 59.15227149050983,
+          "right_n": -29.87831144147911,
+          "left": 0.14788067872627458,
+          "right": -0.07469577860369778,
+          "gate": 1.3768672943115234e-05,
+          "rule_left": 0.1478809181481489,
+          "rule_right": -0.07469726025303305,
+          "learned_left": 0.13049203157424927,
+          "learned_right": 0.03291291743516922
+        },
+        {
+          "vessel_id": "v3",
+          "task_id": "C",
+          "speed_m_s": 0.21996260233874979,
+          "reference_m_s": 0.22,
+          "peer_speed_m_s": 0.21996260233875392,
+          "measured_heading_rad": 0.16279624270903578,
+          "reference_heading_rad": 0.42750000000000005,
+          "heading_error_rad": 0.2647037572909643,
+          "yaw_rate_rad_s": 0.08652712862397874,
+          "previous_pair": [
+            0.14554212683468967,
+            -0.07467814215285201
+          ],
+          "left_n": 59.152271490414755,
+          "right_n": -29.87831144144814,
+          "left": 0.14788067872603688,
+          "right": -0.07469577860362035,
+          "gate": 1.3768672943115234e-05,
+          "rule_left": 0.14788091814813858,
+          "rule_right": -0.07469726025301247,
+          "learned_left": 0.13049201667308807,
+          "learned_right": 0.03291292116045952
+        },
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11830436735486685,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11830436735486997,
+          "measured_heading_rad": 6.166969643029553,
+          "reference_heading_rad": -0.30400000000000005,
+          "heading_error_rad": -0.18778433584996712,
+          "yaw_rate_rad_s": -0.061909618786776865,
+          "previous_pair": [
+            -0.059166850526949394,
+            0.09606793488687772
+          ],
+          "left_n": -23.962385082976414,
+          "right_n": 38.73340806166253,
+          "left": -0.059905962707441036,
+          "right": 0.09683352015415633,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.05990816660720951,
+          "rule_right": 0.09683423598783003,
+          "learned_left": 0.1336798071861267,
+          "learned_right": 0.033956244587898254
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.1183043673548731,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11830436735486685,
+          "measured_heading_rad": 6.16696964302954,
+          "reference_heading_rad": -0.30400000000000005,
+          "heading_error_rad": -0.1877843358499538,
+          "yaw_rate_rad_s": -0.061909618786768185,
+          "previous_pair": [
+            -0.059166850526955216,
+            0.09606793488687215
+          ],
+          "left_n": -23.96238508297764,
+          "right_n": 38.73340806166067,
+          "left": -0.059905962707444096,
+          "right": 0.09683352015415167,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.05990816660721257,
+          "rule_right": 0.09683423598782537,
+          "learned_left": 0.1336798071861267,
+          "learned_right": 0.033956244587898254
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11830436735486685,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11830436735486997,
+          "measured_heading_rad": 6.166969643029553,
+          "reference_heading_rad": -0.30400000000000005,
+          "heading_error_rad": -0.18778433584996712,
+          "yaw_rate_rad_s": -0.061909618786776865,
+          "previous_pair": [
+            -0.059166850526949394,
+            0.09606793488687772
+          ],
+          "left_n": -23.962385082976414,
+          "right_n": 38.73340806166253,
+          "left": -0.059905962707441036,
+          "right": 0.09683352015415633,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.05990816660720951,
+          "rule_right": 0.09683423598783003,
+          "learned_left": 0.1336798071861267,
+          "learned_right": 0.033956244587898254
+        }
+      ]
+    },
+    {
+      "time_s": 4.0,
+      "vessel_xy": {
+        "v1": [
+          8.931739840755867,
+          -0.03667705462376201
+        ],
+        "v2": [
+          -3.068260159244112,
+          6.893322945376239
+        ],
+        "v3": [
+          -3.068260159244132,
+          -6.96667705462376
+        ],
+        "v4": [
+          -7.60654842191231,
+          0.008847643964693933
+        ],
+        "v5": [
+          4.393451578087644,
+          -6.921152356035311
+        ],
+        "v6": [
+          4.39345157808769,
+          6.938847643964692
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.18030228201238,
+          "velocity_xy_m_s": [
+            0.2256259837279724,
+            -0.022862292674587618
+          ],
+          "yaw_rate_rad_s": 0.08911429064553897
+        },
+        "v2": {
+          "heading_rad": 0.18030228201237342,
+          "velocity_xy_m_s": [
+            0.22562598372801132,
+            -0.022862292674578316
+          ],
+          "yaw_rate_rad_s": 0.0891142906455517
+        },
+        "v3": {
+          "heading_rad": 0.18030228201238,
+          "velocity_xy_m_s": [
+            0.2256259837279724,
+            -0.022862292674587618
+          ],
+          "yaw_rate_rad_s": 0.08911429064553897
+        },
+        "v4": {
+          "heading_rad": 6.154443512810717,
+          "velocity_xy_m_s": [
+            0.1200065328158959,
+            0.006162792360848456
+          ],
+          "yaw_rate_rad_s": -0.06377172163540212
+        },
+        "v5": {
+          "heading_rad": 6.154443512810705,
+          "velocity_xy_m_s": [
+            0.12000653281590026,
+            0.006162792360846629
+          ],
+          "yaw_rate_rad_s": -0.0637717216353946
+        },
+        "v6": {
+          "heading_rad": 6.154443512810717,
+          "velocity_xy_m_s": [
+            0.1200065328158959,
+            0.006162792360848456
+          ],
+          "yaw_rate_rad_s": -0.06377172163540212
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.52,
+          -0.5
+        ],
+        "B": [
+          1.7999999999999998,
+          0.0
+        ],
+        "C": [
+          1.5999999999999996,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.4618506115585275,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 138.96468601345947,
+          "valid": true,
+          "held_s": 1.8
+        },
+        {
+          "task": "C",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 124.39305766244811,
+          "valid": true,
+          "held_s": 2.0
+        }
+      ],
+      "control_for_next_interval": [
+        {
+          "vessel_id": "v4",
+          "task_id": "B",
+          "speed_m_s": 0.11822216553490296,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11822216553490511,
+          "measured_heading_rad": 6.154443512810717,
+          "reference_heading_rad": -0.32,
+          "heading_error_rad": -0.19125820563113116,
+          "yaw_rate_rad_s": -0.06377172163540212,
+          "previous_pair": [
+            -0.059905962707441036,
+            0.09683352015415633
+          ],
+          "left_n": -24.21210799810559,
+          "right_n": 39.01272333835064,
+          "left": -0.06053026999526397,
+          "right": 0.0975318083458766,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.060532481084046054,
+          "rule_right": 0.09753253210263388,
+          "learned_left": 0.13368695974349976,
+          "learned_right": 0.03395858779549599
+        },
+        {
+          "vessel_id": "v5",
+          "task_id": "B",
+          "speed_m_s": 0.11822216553490725,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11822216553490296,
+          "measured_heading_rad": 6.154443512810705,
+          "reference_heading_rad": -0.32,
+          "heading_error_rad": -0.19125820563111873,
+          "yaw_rate_rad_s": -0.0637717216353946,
+          "previous_pair": [
+            -0.059905962707444096,
+            0.09683352015415167
+          ],
+          "left_n": -24.212107998060606,
+          "right_n": 39.012723338337636,
+          "left": -0.060530269995151514,
+          "right": 0.09753180834584409,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.06053248108404728,
+          "rule_right": 0.09753253210262978,
+          "learned_left": 0.13368697464466095,
+          "learned_right": 0.03395858407020569
+        },
+        {
+          "vessel_id": "v6",
+          "task_id": "B",
+          "speed_m_s": 0.11822216553490296,
+          "reference_m_s": 0.12,
+          "peer_speed_m_s": 0.11822216553490511,
+          "measured_heading_rad": 6.154443512810717,
+          "reference_heading_rad": -0.32,
+          "heading_error_rad": -0.19125820563113116,
+          "yaw_rate_rad_s": -0.06377172163540212,
+          "previous_pair": [
+            -0.059905962707441036,
+            0.09683352015415633
+          ],
+          "left_n": -24.212107997969166,
+          "right_n": 39.01272333837338,
+          "left": -0.06053026999492291,
+          "right": 0.09753180834593345,
+          "gate": 1.138448715209961e-05,
+          "rule_left": -0.060532481084046054,
+          "rule_right": 0.09753253210263388,
+          "learned_left": 0.13368698954582214,
+          "learned_right": 0.033958591520786285
+        }
+      ]
+    },
+    {
+      "time_s": 4.2,
+      "vessel_xy": {
+        "v1": [
+          8.975677316118762,
+          -0.04147549683532402
+        ],
+        "v2": [
+          -3.0243226838812105,
+          6.888524503164679
+        ],
+        "v3": [
+          -3.0243226838812376,
+          -6.971475496835323
+        ],
+        "v4": [
+          -7.582531487612656,
+          0.010100123585875288
+        ],
+        "v5": [
+          4.417468512387298,
+          -6.919899876414131
+        ],
+        "v6": [
+          4.417468512387349,
+          6.9401001235858715
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.19715905242791545,
+          "velocity_xy_m_s": [
+            0.21008390698229873,
+            -0.02566484518148934
+          ],
+          "yaw_rate_rad_s": 0.07665508587326651
+        },
+        "v2": {
+          "heading_rad": 0.19715905242791126,
+          "velocity_xy_m_s": [
+            0.21008390698233445,
+            -0.025664845181481863
+          ],
+          "yaw_rate_rad_s": 0.07665508587327734
+        },
+        "v3": {
+          "heading_rad": 0.19715905242791545,
+          "velocity_xy_m_s": [
+            0.21008390698229873,
+            -0.02566484518148934
+          ],
+          "yaw_rate_rad_s": 0.07665508587326651
+        },
+        "v4": {
+          "heading_rad": 6.141559097636355,
+          "velocity_xy_m_s": [
+            0.12020894365941875,
+            0.006416178766569366
+          ],
+          "yaw_rate_rad_s": -0.06545113740467542
+        },
+        "v5": {
+          "heading_rad": 6.141559097636344,
+          "velocity_xy_m_s": [
+            0.12020894365943906,
+            0.006416178766565224
+          ],
+          "yaw_rate_rad_s": -0.06545113740465944
+        },
+        "v6": {
+          "heading_rad": 6.141559097636356,
+          "velocity_xy_m_s": [
+            0.12020894365949959,
+            0.006416178766558456
+          ],
+          "yaw_rate_rad_s": -0.06545113740465666
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.496,
+          -0.5
+        ],
+        "B": [
+          1.6399999999999997,
+          0.0
+        ],
+        "C": [
+          1.1999999999999993,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.441969917534047,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 136.31917722359586,
+          "valid": true,
+          "held_s": 2.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+{
+  "profile": "speed",
+  "controller_checkpoint": "models\\survey_actor.pt",
+  "allocator_checkpoint": "models\\survey_allocator.pt",
+  "scope": "Descriptive comparisons on the existing fixed survey scenarios.",
+  "protocol": {
+    "design": "Identical scenario input and completion criteria across four independently replayed cells.",
+    "rule_only": "Original normalized feedback rule applied with gate 0 and the standard force scale.",
+    "allocator": "Deterministic greedy choice with the published or profile-specific survey weights.",
+    "paired_decisions": "At non-forced decisions, the inactive allocator scores the same observations and admissible tasks. Its choice is recorded only.",
+    "rates": "Disagreements divided by the active rollout's non-forced decisions; null if no choice.",
+    "time_contrasts": "Signed changes in seconds computed only when both runs complete safely."
+  },
+  "cases": [
+    {
+      "case": "closed_loop_passage",
+      "scenario": "adaptive_survey_three_vessels_two_drifting_sites",
+      "source": "examples/closed_loop_passage.json",
+      "cells": {
+        "published": {
+          "gated": {
+            "outcome": "completed",
+            "completed_tasks": 2,
+            "total_tasks": 2,
+            "elapsed_s": 20.0,
+            "batch_makespan_s": 20.0,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "A"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v1",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v2",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v3",
+                "task": "B"
+              }
+            ],
+            "nonforced_decisions": 1,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": 0.0,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "A",
+                "alternate_choice": "A",
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "time_s": 0.0
+              }
+            ]
+          },
+          "rule_only": {
+            "outcome": "completed",
+            "completed_tasks": 2,
+            "total_tasks": 2,
+            "elapsed_s": 20.0,
+            "batch_makespan_s": 20.0,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "A"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v1",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v2",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v3",
+                "task": "B"
+              }
+            ],
+            "nonforced_decisions": 1,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": 0.0,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "A",
+                "alternate_choice": "A",
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "time_s": 0.0
+              }
+            ]
+          }
+        },
+        "survey": {
+          "gated": {
+            "outcome": "completed",
+            "completed_tasks": 2,
+            "total_tasks": 2,
+            "elapsed_s": 20.0,
+            "batch_makespan_s": 20.0,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "A"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v1",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v2",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v3",
+                "task": "B"
+              }
+            ],
+            "nonforced_decisions": 1,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": 0.0,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "A",
+                "alternate_choice": "A",
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "time_s": 0.0
+              }
+            ]
+          },
+          "rule_only": {
+            "outcome": "completed",
+            "completed_tasks": 2,
+            "total_tasks": 2,
+            "elapsed_s": 20.0,
+            "batch_makespan_s": 20.0,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "A"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v1",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v2",
+                "task": "B"
+              },
+              {
+                "time_s": 17.6,
+                "vessel": "v3",
+                "task": "B"
+              }
+            ],
+            "nonforced_decisions": 1,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": 0.0,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "A",
+                "alternate_choice": "A",
+                "eligible": [
+                  "A",
+                  "B"
+                ],
+                "time_s": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "survey_minus_published_by_controller": {
+        "gated": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        },
+        "rule_only": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        }
+      },
+      "gated_minus_rule_by_allocator": {
+        "published": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        },
+        "survey": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        }
+      }
+    },
+    {
+      "case": "closed_loop_fleet",
+      "scenario": "adaptive_survey_six_vessels_three_sites",
+      "source": "examples/closed_loop_fleet.json",
+      "cells": {
+        "published": {
+          "gated": {
+            "outcome": "completed",
+            "completed_tasks": 3,
+            "total_tasks": 3,
+            "elapsed_s": 6.0,
+            "batch_makespan_s": 6.0,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v4",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v5",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v6",
+                "task": "C"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 4.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 4.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 4.0,
+                "vessel": "v3",
+                "task": "A"
+              }
+            ],
+            "nonforced_decisions": 3,
+            "alternate_disagreements": 1,
+            "alternate_disagreement_rate": 0.3333333333333333,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "B",
+                "alternate_choice": "A",
+                "eligible": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "time_s": 0.0
+              },
+              {
+                "vessel": "v4",
+                "chosen": "C",
+                "alternate_choice": "C",
+                "eligible": [
+                  "A",
+                  "C"
+                ],
+                "time_s": 0.0
+              },
+              {
+                "vessel": "v1",
+                "chosen": "C",
+                "alternate_choice": "C",
+                "eligible": [
+                  "A",
+                  "C"
+                ],
+                "time_s": 2.0
+              }
+            ]
+          },
+          "rule_only": {
+            "outcome": "completed",
+            "completed_tasks": 3,
+            "total_tasks": 3,
+            "elapsed_s": 6.0,
+            "batch_makespan_s": 6.0,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v4",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v5",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v6",
+                "task": "C"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 4.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 4.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 4.0,
+                "vessel": "v3",
+                "task": "A"
+              }
+            ],
+            "nonforced_decisions": 3,
+            "alternate_disagreements": 1,
+            "alternate_disagreement_rate": 0.3333333333333333,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "B",
+                "alternate_choice": "A",
+                "eligible": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "time_s": 0.0
+              },
+              {
+                "vessel": "v4",
+                "chosen": "C",
+                "alternate_choice": "C",
+                "eligible": [
+                  "A",
+                  "C"
+                ],
+                "time_s": 0.0
+              },
+              {
+                "vessel": "v1",
+                "chosen": "C",
+                "alternate_choice": "C",
+                "eligible": [
+                  "A",
+                  "C"
+                ],
+                "time_s": 2.0
+              }
+            ]
+          }
+        },
+        "survey": {
+          "gated": {
+            "outcome": "completed",
+            "completed_tasks": 3,
+            "total_tasks": 3,
+            "elapsed_s": 4.2,
+            "batch_makespan_s": 4.2,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v4",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v5",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v6",
+                "task": "B"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v2",
+                "task": "C"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v3",
+                "task": "C"
+              }
+            ],
+            "nonforced_decisions": 2,
+            "alternate_disagreements": 1,
+            "alternate_disagreement_rate": 0.5,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "A",
+                "alternate_choice": "B",
+                "eligible": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "time_s": 0.0
+              },
+              {
+                "vessel": "v4",
+                "chosen": "B",
+                "alternate_choice": "B",
+                "eligible": [
+                  "B",
+                  "C"
+                ],
+                "time_s": 0.0
+              }
+            ]
+          },
+          "rule_only": {
+            "outcome": "completed",
+            "completed_tasks": 3,
+            "total_tasks": 3,
+            "elapsed_s": 4.2,
+            "batch_makespan_s": 4.2,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "A"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v4",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v5",
+                "task": "B"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v6",
+                "task": "B"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v2",
+                "task": "C"
+              },
+              {
+                "time_s": 2.0,
+                "vessel": "v3",
+                "task": "C"
+              }
+            ],
+            "nonforced_decisions": 2,
+            "alternate_disagreements": 1,
+            "alternate_disagreement_rate": 0.5,
+            "same_state_comparisons": [
+              {
+                "vessel": "v1",
+                "chosen": "A",
+                "alternate_choice": "B",
+                "eligible": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "time_s": 0.0
+              },
+              {
+                "vessel": "v4",
+                "chosen": "B",
+                "alternate_choice": "B",
+                "eligible": [
+                  "B",
+                  "C"
+                ],
+                "time_s": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "survey_minus_published_by_controller": {
+        "gated": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": -1.8
+        },
+        "rule_only": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": -1.8
+        }
+      },
+      "gated_minus_rule_by_allocator": {
+        "published": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        },
+        "survey": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        }
+      }
+    },
+    {
+      "case": "closed_loop_staffing",
+      "scenario": "adaptive_survey_four_vessels_varying_staff",
+      "source": "examples/closed_loop_staffing.json",
+      "cells": {
+        "published": {
+          "gated": {
+            "outcome": "completed",
+            "completed_tasks": 1,
+            "total_tasks": 1,
+            "elapsed_s": 9.6,
+            "batch_makespan_s": 9.6,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "C"
+              },
+              {
+                "time_s": 0.8,
+                "vessel": "v4",
+                "task": "C"
+              }
+            ],
+            "nonforced_decisions": 0,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": null,
+            "same_state_comparisons": []
+          },
+          "rule_only": {
+            "outcome": "completed",
+            "completed_tasks": 1,
+            "total_tasks": 1,
+            "elapsed_s": 9.6,
+            "batch_makespan_s": 9.6,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "C"
+              },
+              {
+                "time_s": 0.8,
+                "vessel": "v4",
+                "task": "C"
+              }
+            ],
+            "nonforced_decisions": 0,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": null,
+            "same_state_comparisons": []
+          }
+        },
+        "survey": {
+          "gated": {
+            "outcome": "completed",
+            "completed_tasks": 1,
+            "total_tasks": 1,
+            "elapsed_s": 9.6,
+            "batch_makespan_s": 9.6,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "C"
+              },
+              {
+                "time_s": 0.8,
+                "vessel": "v4",
+                "task": "C"
+              }
+            ],
+            "nonforced_decisions": 0,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": null,
+            "same_state_comparisons": []
+          },
+          "rule_only": {
+            "outcome": "completed",
+            "completed_tasks": 1,
+            "total_tasks": 1,
+            "elapsed_s": 9.6,
+            "batch_makespan_s": 9.6,
+            "assignments": [
+              {
+                "time_s": 0.0,
+                "vessel": "v1",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v2",
+                "task": "C"
+              },
+              {
+                "time_s": 0.0,
+                "vessel": "v3",
+                "task": "C"
+              },
+              {
+                "time_s": 0.8,
+                "vessel": "v4",
+                "task": "C"
+              }
+            ],
+            "nonforced_decisions": 0,
+            "alternate_disagreements": 0,
+            "alternate_disagreement_rate": null,
+            "same_state_comparisons": []
+          }
+        }
+      },
+      "survey_minus_published_by_controller": {
+        "gated": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        },
+        "rule_only": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        }
+      },
+      "gated_minus_rule_by_allocator": {
+        "published": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        },
+        "survey": {
+          "safe_completion_change": 0,
+          "confirmed_task_change": 0,
+          "makespan_change_s": 0.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "published": {
+      "gated": {
+        "standard_cases": 3,
+        "safe_completions": 3,
+        "completed_tasks": 6,
+        "total_tasks": 6,
+        "mean_successful_makespan_s": 11.866666666666667,
+        "nonforced_decisions": 4,
+        "alternate_disagreements": 1,
+        "alternate_disagreement_rate": 0.25
+      },
+      "rule_only": {
+        "standard_cases": 3,
+        "safe_completions": 3,
+        "completed_tasks": 6,
+        "total_tasks": 6,
+        "mean_successful_makespan_s": 11.866666666666667,
+        "nonforced_decisions": 4,
+        "alternate_disagreements": 1,
+        "alternate_disagreement_rate": 0.25
+      }
+    },
+    "survey": {
+      "gated": {
+        "standard_cases": 3,
+        "safe_completions": 3,
+        "completed_tasks": 6,
+        "total_tasks": 6,
+        "mean_successful_makespan_s": 11.266666666666666,
+        "nonforced_decisions": 3,
+        "alternate_disagreements": 1,
+        "alternate_disagreement_rate": 0.3333333333333333
+      },
+      "rule_only": {
+        "standard_cases": 3,
+        "safe_completions": 3,
+        "completed_tasks": 6,
+        "total_tasks": 6,
+        "mean_successful_makespan_s": 11.266666666666666,
+        "nonforced_decisions": 3,
+        "alternate_disagreements": 1,
+        "alternate_disagreement_rate": 0.3333333333333333
+      }
+    }
+  }
+}
