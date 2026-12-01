@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.mplconfig/
+.pytest_cache/
+.DS_Store
+runs/
+*.tmp
+*.partial
+# Deliverable results are intentionally not ignored. Large model/trace assets
+# can be attached to a release; their published paths belong in RESULTS.md.

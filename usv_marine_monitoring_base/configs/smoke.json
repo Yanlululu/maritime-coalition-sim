@@ -1,0 +1,19 @@
+{
+  "lower": {
+    "seed": 17, "steps": 96, "warmup": 16, "update_every": 4,
+    "batch_size": 16, "capacity": 1024, "horizon": 16.0,
+    "agility_start": 0.35, "agility_end": 1.0,
+    "theta_init": 0.1, "trim_action": -0.3333333333333333,
+    "threads": 1, "log_every": 24, "device": "cpu"
+  },
+  "upper": {
+    "seed": 29, "updates": 2, "beta": 2, "scenarios": [[6,3],[9,4]],
+    "horizon": 28.0, "period": 8.0, "agility": 1.0, "lr": 0.00003,
+    "threads": 1, "device": "cpu"
+  },
+  "evaluate": {
+    "seed_start": 90401, "trials": 1, "single_sizes": [3,4,5,6],
+    "multi_scenarios": [[6,3],[9,4]], "single_horizon": 32.0, "batch_horizon": 36.0,
+    "period": 8.0, "agility": 1.0, "threads": 1, "device": "cpu"
+  }
+}

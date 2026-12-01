@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/usv_marine_monitoring/work/controller_pilot.py", line 15, in <module>
+    w.step(o['boids'] if mode=='boids' else actor.act(o))
+  File "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/marine/world.py", line 436, in step
+    before, start_time = self._potential(), self.time
+                         ^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/marine/world.py", line 393, in _potential
+    potential = (-0.65 * radial_error - 0.55 * berth_distance / self.radius + 0.95 * coverage +
+                                               ^^^^^^^^^^^^^^
+NameError: name 'berth_distance' is not defined
+{"mode": "boids", "n": 3, "seed": 12001, "reason": "success", "t": 12.55, "gap": 2.3526418828117746, "valid": 3, "min_dist": 15.64272424166613}
+{"mode": "boids", "n": 3, "seed": 12002, "reason": "success", "t": 9.3, "gap": 2.375682931037529, "valid": 3, "min_dist": 18.945633052608326}
+{"mode": "boids", "n": 3, "seed": 12003, "reason": "success", "t": 11.25, "gap": 2.383806108847158, "valid": 3, "min_dist": 17.246257872675482}
+{"mode": "boids", "n": 3, "seed": 12004, "reason": "success", "t": 14.15, "gap": 2.2914979186549655, "valid": 3, "min_dist": 15.389346086178737}
+{"mode": "boids", "n": 4, "seed": 12001, "reason": "success", "t": 6.9, "gap": 2.199986815010857, "valid": 4, "min_dist": 12.674877541689531}
+{"mode": "boids", "n": 4, "seed": 12002, "reason": "success", "t": 9.399999999999995, "gap": 2.152385599062857, "valid": 4, "min_dist": 10.676602165456156}
+{"mode": "boids", "n": 4, "seed": 12003, "reason": "success", "t": 7.800000000000001, "gap": 2.045549721943142, "valid": 4, "min_dist": 7.891082291301066}
+{"mode": "boids", "n": 4, "seed": 12004, "reason": "success", "t": 7.300000000000001, "gap": 1.872189678194895, "valid": 4, "min_dist": 11.960532008503522}
+{"mode": "boids", "n": 5, "seed": 12001, "reason": "success", "t": 6.8500000000000005, "gap": 2.357351516171421, "valid": 4, "min_dist": 9.841916120186083}
+{"mode": "boids", "n": 5, "seed": 12002, "reason": "success", "t": 13.100000000000001, "gap": 1.8922248504610657, "valid": 4, "min_dist": 6.105341232506239}
+{"mode": "boids", "n": 5, "seed": 12003, "reason": "success", "t": 6.95, "gap": 1.7789113077543734, "valid": 5, "min_dist": 7.501585674485661}
+{"mode": "boids", "n": 5, "seed": 12004, "reason": "success", "t": 12.799999999999983, "gap": 1.4026251177878128, "valid": 5, "min_dist": 7.058415803422203}
+{"mode": "boids", "n": 6, "seed": 12001, "reason": "success", "t": 7.8500000000000005, "gap": 2.468739959100967, "valid": 5, "min_dist": 6.715264659207403}
+{"mode": "boids", "n": 6, "seed": 12002, "reason": "collision", "t": 3.35, "gap": 6.283185307179586, "valid": 1, "min_dist": 4.9723554725619055}
+{"mode": "boids", "n": 6, "seed": 12003, "reason": "collision", "t": 3.2, "gap": 6.283185307179586, "valid": 1, "min_dist": 4.966838058339937}
+{"mode": "boids", "n": 6, "seed": 12004, "reason": "collision", "t": 3.5, "gap": 3.1294035078219773, "valid": 4, "min_dist": 4.97096331726535}
+{"mode": "initial_sac", "n": 3, "seed": 12001, "reason": "success", "t": 12.9, "gap": 2.3420207835074303, "valid": 3, "min_dist": 15.718584869319564}
+{"mode": "initial_sac", "n": 3, "seed": 12002, "reason": "success", "t": 9.5, "gap": 2.3698067557145963, "valid": 3, "min_dist": 18.849510689246614}
+{"mode": "initial_sac", "n": 3, "seed": 12003, "reason": "success", "t": 11.5, "gap": 2.4023733762468233, "valid": 3, "min_dist": 17.22246339048204}
+{"mode": "initial_sac", "n": 3, "seed": 12004, "reason": "success", "t": 14.5, "gap": 2.234791586124458, "valid": 3, "min_dist": 15.397909563397358}
+{"mode": "initial_sac", "n": 4, "seed": 12001, "reason": "success", "t": 7.050000000000001, "gap": 2.1938967421439144, "valid": 4, "min_dist": 12.783112675967084}
+{"mode": "initial_sac", "n": 4, "seed": 12002, "reason": "success", "t": 9.700000000000001, "gap": 2.1789482965892533, "valid": 4, "min_dist": 10.566444977651932}
+{"mode": "initial_sac", "n": 4, "seed": 12003, "reason": "success", "t": 8.0, "gap": 2.06365580927218, "valid": 4, "min_dist": 8.011558719942109}
+{"mode": "initial_sac", "n": 4, "seed": 12004, "reason": "success", "t": 7.5, "gap": 1.8842924732833457, "valid": 4, "min_dist": 11.96627727462434}
+{"mode": "initial_sac", "n": 5, "seed": 12001, "reason": "success", "t": 7.0, "gap": 1.7026054392088579, "valid": 5, "min_dist": 9.891622525821798}
+{"mode": "initial_sac", "n": 5, "seed": 12002, "reason": "success", "t": 13.850000000000001, "gap": 1.8884539403475988, "valid": 4, "min_dist": 6.106727382005262}
+{"mode": "initial_sac", "n": 5, "seed": 12003, "reason": "success", "t": 7.15, "gap": 1.7849290369836197, "valid": 5, "min_dist": 7.500252165510276}
+{"mode": "initial_sac", "n": 5, "seed": 12004, "reason": "success", "t": 13.700000000000001, "gap": 1.3529207786226864, "valid": 5, "min_dist": 6.832968875525265}
+{"mode": "initial_sac", "n": 6, "seed": 12001, "reason": "success", "t": 8.1, "gap": 2.4825112924868735, "valid": 5, "min_dist": 6.717112295404608}
+{"mode": "initial_sac", "n": 6, "seed": 12002, "reason": "collision", "t": 3.5500000000000003, "gap": 6.283185307179586, "valid": 1, "min_dist": 4.952682769951622}
+{"mode": "initial_sac", "n": 6, "seed": 12003, "reason": "collision", "t": 3.3000000000000003, "gap": 6.283185307179586, "valid": 1, "min_dist": 4.973669114373515}
+{"mode": "initial_sac", "n": 6, "seed": 12004, "reason": "collision", "t": 3.75, "gap": 3.106910161383742, "valid": 4, "min_dist": 4.973959578073427}

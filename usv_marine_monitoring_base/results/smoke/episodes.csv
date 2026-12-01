@@ -1,0 +1,9 @@
+level,n_usv,n_targets,method,seed,reason,confirmed,elapsed_s,makespan_s,policy_steps,max_parallel_coalitions,physics_substeps,min_usv_distance_m,min_buoy_distance_m,completion_times_s,track,events
+single,3,1,shared_SAC,90401,success,1,14.15,14.15,71,1,283,15.500347872649852,9.001397177820875,[14.15],traces/3usv_1buoy_shared_SAC_90401.npz,traces/3usv_1buoy_shared_SAC_90401.jsonl
+single,4,1,shared_SAC,90401,success,1,6.9,6.9,35,1,138,12.527448712209884,10.858950517339865,[6.9],traces/4usv_1buoy_shared_SAC_90401.npz,traces/4usv_1buoy_shared_SAC_90401.jsonl
+single,5,1,shared_SAC,90401,success,1,7.25,7.25,37,1,145,8.26549201591302,10.426418592197084,[7.25],traces/5usv_1buoy_shared_SAC_90401.npz,traces/5usv_1buoy_shared_SAC_90401.jsonl
+single,6,1,shared_SAC,90401,success,1,9.950000000000001,9.950000000000001,50,1,199,7.756861681586567,7.818768254908615,[9.950000000000001],traces/6usv_1buoy_shared_SAC_90401.npz,traces/6usv_1buoy_shared_SAC_90401.jsonl
+batch,6,3,attention,90401,collision,0,8.85,,45,1,177,15.129413544674115,4.983478696967006,"[null, null, null]",traces/6usv_3buoy_attention_90401.npz,traces/6usv_3buoy_attention_90401.jsonl
+batch,6,3,nearest,90401,timeout,2,36.0,,181,2,720,7.664048017221642,5.189664867381863,"[7.25, 8.599999999999998, null]",traces/6usv_3buoy_nearest_90401.npz,traces/6usv_3buoy_nearest_90401.jsonl
+batch,9,4,attention,90401,collision,0,7.300000000000001,,37,3,146,11.489161351524809,4.9781146492177495,"[null, null, null, null]",traces/9usv_4buoy_attention_90401.npz,traces/9usv_4buoy_attention_90401.jsonl
+batch,9,4,nearest,90401,collision,3,31.55,,159,3,631,10.619704903864355,4.971003083041315,"[null, 6.3500000000000005, 24.199999999999942, 7.8500000000000005]",traces/9usv_4buoy_nearest_90401.npz,traces/9usv_4buoy_nearest_90401.jsonl

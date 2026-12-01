@@ -1,0 +1,12 @@
+Starting lower (cpu)
+Completed lower in 5.1 s
+Starting upper (cpu)
+Completed upper in 2.2 s
+Starting evaluate (cpu)
+Evaluated single 3 USVs, 1 buoys, 1 seeds
+Evaluated single 4 USVs, 1 buoys, 1 seeds
+Evaluated single 5 USVs, 1 buoys, 1 seeds
+Evaluated single 6 USVs, 1 buoys, 1 seeds
+Evaluated batch 6 USVs, 3 buoys, 1 seeds
+Evaluated batch 9 USVs, 4 buoys, 1 seeds
+Completed evaluate in 4.4 s

@@ -1,0 +1,41 @@
+{
+  "stage": "evaluate",
+  "settings": {
+    "seed_start": 90401,
+    "trials": 1,
+    "single_sizes": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "multi_scenarios": [
+      [
+        6,
+        3
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "single_horizon": 32.0,
+    "batch_horizon": 36.0,
+    "period": 8.0,
+    "agility": 1.0,
+    "threads": 1,
+    "device": "cpu"
+  },
+  "python": "3.12.3",
+  "platform": "Linux-5.15.0-25-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "1.26.4",
+    "torch": "2.12.1+cu130",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.0"
+  },
+  "device": "cpu",
+  "lower_weights": "lower.pt",
+  "upper_weights": "upper.pt",
+  "wall_seconds": 4.401974696666002
+}

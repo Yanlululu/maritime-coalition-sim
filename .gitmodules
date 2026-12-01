@@ -4,3 +4,10 @@
 [submodule "heteromrta"]
 	path = third_party/heteromrta
 	url = ../upstream-heteromrta-archive.git
+
+[submodule "refs/ARBoids"]
+	path = refs/ARBoids
+	url = https://github.com/Yanlululu/upstream-arboids-archive.git
+[submodule "refs/HeteroMRTA"]
+	path = refs/HeteroMRTA
+	url = https://github.com/Yanlululu/upstream-heteromrta-archive.git

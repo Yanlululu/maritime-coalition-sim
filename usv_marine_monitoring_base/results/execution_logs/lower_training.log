@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/usv_marine_monitoring/work/train_lower.py", line 5, in <module>
+    train_lower(json.loads((b/'configs/research.json').read_text())['lower'],b/'results/research')
+  File "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/marine/lower_train.py", line 232, in train_lower
+    assignment[nearest] = target
+    ~~~~~~~~~~^^^^^^^^^
+IndexError: index 5 is out of bounds for axis 0 with size 5
