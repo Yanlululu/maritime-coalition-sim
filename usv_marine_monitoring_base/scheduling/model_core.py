@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from math import hypot, isfinite
+from math import fsum, hypot, isfinite
 from typing import Any, Mapping, Sequence
 
 from .base import ScheduleDecision
@@ -204,22 +204,43 @@ def nominal_usv_speed(state: Mapping[str, Any], usv: Mapping[str, Any]) -> float
     return max(0.1, float(speed))
 
 
+def target_motion_features(state, target, members):
+    """Observable physical motion descriptors; no capped categorical agility.
+
+    The environment applies L_agi * target.agility to target speed and turn
+    bounds. Keep that same unit convention in planning, including multipliers
+    above one. Ratios are dimensionless; turn_over_hold is radians per hold.
+    """
+    usvs, _ = state_maps(state)
+    config = state.get("config", {})
+    scale = max(0.0, float(config.get("L_agi", 1.0))) * max(0.0, float(target.get("agility", 1.0)))
+    vessel_speed = sum(nominal_usv_speed(state, usvs[int(uid)]) for uid in members) / max(1, len(members))
+    observed_speed = hypot(*target.get("velocity", [0.0, 0.0]))
+    effective_speed = max(observed_speed, max(0.0, float(target.get("max_speed", observed_speed))) * scale)
+    effective_turn = max(0.0, float(target.get("max_turn_rate", 0.0))) * scale
+    required_hold = max(0.0, float(target.get("T_hold", config.get("T_hold", 10.0))))
+    return {"effective_max_speed": effective_speed, "effective_max_turn_rate": effective_turn,
+            "vessel_nominal_speed": vessel_speed, "speed_ratio": effective_speed / max(vessel_speed, 0.1),
+            "turn_over_hold": effective_turn * required_hold}
+
+
 class AnalyticEfficacyEstimator(BaseEfficacyEstimator):
     """Transparent, uncalibrated placeholder; no learned or hidden weights.
 
-    More members and speed margin increase the proxy. Agility and late arrival
-    decrease it. Remaining hold / proxy estimates service with retry overhead.
+    More members and speed margin increase the uncalibrated proxy. Effective
+    angular travel during a hold and late arrival decrease it. Remaining hold /
+    proxy estimates service with retry overhead. A fitted size/motion estimator
+    can overturn this placeholder's size ranking using development observations.
     These values must not be reported as measured success probabilities.
     """
 
     def estimate(self, global_state, target_id, members, *, start_time, arrival_times):
         usvs, targets = state_maps(global_state)
         target = targets[int(target_id)]
-        speed = sum(nominal_usv_speed(global_state, usvs[int(i)]) for i in members) / len(members)
-        target_speed = max(0.0, float(target.get("max_speed", hypot(*target.get("velocity", [0.0, 0.0])))))
-        margin = max(-1.0, min(1.0, (speed - target_speed) / max(speed, 0.1)))
-        agility = max(0.0, min(1.0, float(target.get("agility", 0.5))))
-        probability = 0.42 + 0.065 * len(members) + 0.20 * margin - 0.10 * agility
+        motion = target_motion_features(global_state, target, members)
+        margin = max(-1.0, min(1.0, 1.0 - motion["speed_ratio"]))
+        turn_burden = motion["turn_over_hold"] / (1.0 + motion["turn_over_hold"])
+        probability = 0.42 + 0.065 * len(members) + 0.20 * margin - 0.12 * turn_burden
         deadline = target.get("deadline")
         if deadline is not None and isfinite(float(deadline)):
             horizon = max(1.0, float(deadline) - float(global_state.get("time", 0.0)))
@@ -230,11 +251,12 @@ class AnalyticEfficacyEstimator(BaseEfficacyEstimator):
         return EfficacyEstimate(
             probability=probability,
             service_time=remaining_hold / max(0.2, probability),
-            diagnostics={"kind": "analytic_placeholder", "calibrated": False, "remaining_hold": remaining_hold},
+            diagnostics={"kind": "analytic_placeholder", "calibrated": False, "remaining_hold": remaining_hold,
+                         "motion_features": motion},
         )
 
     def cache_key(self):
-        return (type(self).__module__, type(self).__qualname__, 1)
+        return (type(self).__module__, type(self).__qualname__, 2)
 
 
 @dataclass(frozen=True, order=True)
@@ -249,7 +271,7 @@ class LexicographicObjective:
 
 
 def lexicographic_objective(probabilities: Sequence[float], makespan: float, p_min: float) -> LexicographicObjective:
-    return LexicographicObjective(sum(max(0.0, float(p_min) - float(p)) for p in probabilities), float(makespan))
+    return LexicographicObjective(fsum(max(0.0, float(p_min) - float(p)) for p in probabilities), float(makespan))
 
 
 @dataclass(frozen=True)

@@ -94,8 +94,18 @@ def collect_jobs(worker, jobs, workers, out):
                 print(json.dumps({"completed_states": len(records), "total_states": len(jobs),
                                   "labels": sum(r["count"] for r in records)}), flush=True)
     out = Path(out)
+    # Every shard shares one immutable definition, but owns disjoint state IDs.
+    # Rebuild the aggregate from all atomically completed samples, not only the
+    # states assigned to the current process. A final merge-only invocation is
+    # safe after simultaneous shards finish.
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    fingerprint = manifest["fingerprint"]
+    records = []
+    for marker in sorted((out / "samples").glob("*.complete.json")):
+        name = marker.name.removesuffix(".complete.json")
+        records.append(completed_sample(out, name, fingerprint))
     target = out / "dataset.jsonl"
-    temp = out / "dataset.jsonl.tmp"
+    temp = out / f"dataset.jsonl.{os.getpid()}.tmp"
     with temp.open("wb") as stream:
         for record in sorted(records, key=lambda r: r["records"]):
             with (out / record["records"]).open("rb") as source:

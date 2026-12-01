@@ -16,6 +16,7 @@ def _initialize(weights, settings):
     torch.set_num_interop_threads(1)
     _settings = dict(settings, device='cpu')
     actor = LowerPolicy(theta_noise=settings['theta_noise'])
+    actor.policy_mode = settings.get('policy_mode', 'fusion')
     actor.load_state_dict(weights)
     actor.eval()
     baseline = 'SAC' if settings.get('policy_mode') == 'sac' else 'ARBoids'
@@ -29,7 +30,10 @@ def _episode(job):
     slot = _factory(_settings, np.random.default_rng(0), index, step, validation=True)
     world = slot['world']
     while not world.done:
-        reward = world.step(_controller.act(world))
+        details = _controller.action_details(world)
+        slot['theta_sum'] = slot.get('theta_sum', 0.) + float(details['theta'].sum())
+        slot['theta_count'] = slot.get('theta_count', 0) + details['theta'].size
+        reward = world.step(details['action'])
         slot['return'] += float(np.mean(reward))
         slot['steps'] += 1
     return _episode_record(slot, step, event='validation_episode')

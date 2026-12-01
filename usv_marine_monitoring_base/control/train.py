@@ -33,7 +33,9 @@ DEFAULTS = {
     "batch_size": 256, "capacity": 120000, "warmup": 1024,
     "update_every": 1, "updates_per_step": 1, "learning_rate": 1e-4,
     "gamma": 0.99, "tau": 0.005, "grad_clip": 10.0,
-    "theta_init": 0.1, "trim_action": -1.0 / 3.0, "theta_noise": "uniform",
+    "theta_init": 0.5, "trim_action": -1.0 / 3.0, "theta_noise": "gaussian",
+    "initial_adapter_log_std": -1.0, "initial_adapter_alpha": 0.1,
+    "adapter_target_entropy": -0.5, "decision_target_entropy": -2.0,
     "initial_alpha": 1.0, "initial_log_std": 0.0,
     "worlds": 8, "workers": 8, "horizon": 420.0, "difficulty": None,
     "agility_start": 0.35, "agility_end": 1.0, "agility_jitter": 0.05,
@@ -91,15 +93,17 @@ class Replay:
 
 
 def _factory(settings, rng, episode_id, step, *, validation=False):
-    from env.scenarios import EVAL_SEED_START, EVAL_SEED_STOP, generate_scene
+    from env.scenarios import EVAL_SEED_START, EVAL_SEED_STOP, DEV_SEED_START, DEV_SEED_STOP, generate_scene
     from env.world import World
     if validation:
         size = 3 + episode_id % 4
         n_targets = 1
         mode = MODES[(episode_id // 4) % len(MODES)]
         tiers = settings["validation_difficulties"]
-        difficulty = tiers[(episode_id // (4 * len(MODES))) % len(tiers)]
-        seed = int(settings["seed"] + 10000000 + episode_id)
+        difficulty = tiers[(episode_id // 4) % len(tiers)]
+        # Paired independent development conditions are identical for all
+        # training seeds. This reservation is rejected by training sampling.
+        seed = int(DEV_SEED_START + 1000 + episode_id)
         agility = settings["agility_end"]
         split = "validation"
         horizon = settings["validation_horizon"]
@@ -108,7 +112,8 @@ def _factory(settings, rng, episode_id, step, *, validation=False):
         size, n_targets = (6, 2) if mixed else (3 + episode_id % 5, 1)
         mode = MODES[(episode_id // 5) % len(MODES)]
         seed = int(rng.integers(0, 2**31 - 1))
-        while EVAL_SEED_START <= seed < EVAL_SEED_STOP:
+        while (EVAL_SEED_START <= seed < EVAL_SEED_STOP or DEV_SEED_START <= seed < DEV_SEED_STOP
+               or 8_100_000 <= seed < 8_160_000):
             seed = int(rng.integers(0, 2**31 - 1))
         budget = settings["curriculum_steps"] or settings["steps"]
         stage = min(3, 4 * step // budget)
@@ -118,8 +123,9 @@ def _factory(settings, rng, episode_id, step, *, validation=False):
         split, horizon = "train", settings["horizon"]
         difficulty = settings["difficulty"]
     scene = generate_scene(size, n_targets, seed, split=split, difficulty=difficulty)
-    for target in scene["targets"]:
-        target["mode"] = mode
+    # The generator owns mode-specific parameters. Overwriting just mode here
+    # would create inactive/missing fields and change the declared motion.
+    mode = scene['targets'][0]['mode']
     scene["initial_assignments"] = [0] * size if n_targets == 1 else [0, 0, 0, -1, -1, -1]
     config = {**settings["world_config"], "horizon": horizon, "L_agi": agility}
     world = World(scene, config=config)
@@ -147,7 +153,10 @@ def _episode_record(slot, step, event="episode"):
             "difficulty": slot["difficulty"],
             "n_usv": world.n_usv, "n_targets": world.n_targets, "return": slot["return"],
             "policy_steps": slot["steps"], "elapsed_s": float(world.time), "reason": world.reason,
-            "terminal": bool(world.done), "confirmed": int(world.confirmed.sum())}
+            "terminal": bool(world.done), "confirmed": int(world.confirmed.sum()),
+            "safety_interventions": int(world.safety_filter.interventions),
+            "fusion_weight_mean": (slot['theta_sum'] / slot['theta_count']) if slot.get('theta_count', 0) else None,
+            "hold_resets": world.hold_resets.tolist()}
 
 
 def validate(actor, settings, step):
@@ -163,7 +172,10 @@ def validate(actor, settings, step):
             slot = _factory(settings, rng, index, step, validation=True)
             world = slot["world"]
             while not world.done:
-                reward = world.step(controller.act(world))
+                details = controller.action_details(world)
+                slot['theta_sum'] = slot.get('theta_sum', 0.) + float(details['theta'].sum())
+                slot['theta_count'] = slot.get('theta_count', 0) + details['theta'].size
+                reward = world.step(details['action'])
                 slot["return"] += float(np.mean(reward))
                 slot["steps"] += 1
             records.append(_episode_record(slot, step, event="validation_episode"))
@@ -175,6 +187,7 @@ def validate(actor, settings, step):
             "safe_completion_rate": len(success) / count,
             "success_mean_completion_s": float(np.mean([x["elapsed_s"] for x in success])) if success else None,
             "mean_return": float(np.mean([x["return"] for x in records])),
+            "fusion_weight_mean": float(np.mean([x['fusion_weight_mean'] for x in records])),
             "final_curriculum": bool(step >= 0.75 * (settings["curriculum_steps"] or settings["steps"])),
             "records": records, "split": "validation", "independent_test_claim": False,
             "validation_workers": int(settings.get('validation_workers', 1)),
@@ -222,6 +235,8 @@ def train(config, out, resume=None):
     out.mkdir(parents=True, exist_ok=True)
     checkpoint_path, log_path = out / "lower.pt", out / "train.jsonl"
     restored = read_checkpoint(resume, memory_map=False) if resume else None
+    if restored and restored.get('checkpoint_kind') == 'inference_only':
+        raise ValueError('Resume from lower.pt: selected policy snapshots intentionally omit optimizers/replay')
     settings = {**DEFAULTS, **(restored["config"] if restored else {}), **config}
     if settings["policy_mode"] not in ("fusion", "sac"):
         raise ValueError("policy_mode must be fusion or sac")
@@ -277,10 +292,16 @@ def train(config, out, resume=None):
         def emit(record):
             log.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
 
-        def save(path=checkpoint_path, include_replay=None):
+        def save(path=checkpoint_path, include_replay=None, inference_only=False):
             use_replay = settings["save_replay"] if include_replay is None else include_replay
+            learning_state = sac.training_state()
+            if inference_only:
+                learning_state = {key: learning_state[key] for key in (
+                    'actor', 'actor_config', 'policy_distribution', 'policy_mode',
+                    'updates', 'target_entropy', 'decision_target_entropy', 'adapter_target_entropy')}
             state = {"format": CHECKPOINT_FORMAT, "observation_dims": [EGO_DIM, BOIDS_FEATURES, NEIGHBOR_DIM],
-                     "width": WIDTH, "training": sac.training_state(), "config": settings,
+                     "width": WIDTH, "training": learning_state, "config": settings,
+                     "checkpoint_kind": 'inference_only' if inference_only else 'full_training_state',
                      "step": step, "episodes_started": episode_id, "vessel_transitions": vessel_transitions,
                      "imitation_env_steps": imitation_env_steps, "imitation_updates": imitation_updates,
                      "numpy_rng": rng.bit_generator.state, "torch_cpu_rng": torch.get_rng_state(),
@@ -310,9 +331,14 @@ def train(config, out, resume=None):
                 _continue_training_coalition(slot)
                 packed = pack_observation(observe(world))
                 boids = packed[:, EGO_DIM:BOIDS_END].copy()
-                joint = np.column_stack((boids, np.zeros(world.n_usv, dtype=np.float32)))
+                # a_DRL == a_Boids gives exactly the executed teacher thrust
+                # for every sampled lambda. Cover its full interval so critic
+                # prefill does not spuriously identify all good returns with 0.
+                joint = np.column_stack((boids, rng.uniform(0., 1., world.n_usv).astype(np.float32)))
                 if settings["policy_mode"] == "sac":
                     joint[:, 2] = 1.0
+                slot['theta_sum'] = slot.get('theta_sum', 0.) + float(joint[:, 2].sum())
+                slot['theta_count'] = slot.get('theta_count', 0) + len(joint)
                 reward = world.step(boids)
                 _continue_training_coalition(slot)
                 replay.add(packed, joint, reward, pack_observation(observe(world)), world.done)
@@ -347,7 +373,7 @@ def train(config, out, resume=None):
             with (out/'initial_validation.json').open('w', encoding='utf8') as output:
                 json.dump(measured, output, allow_nan=False)
             emit({key:value for key,value in measured.items() if key != 'records'})
-            save(out/'initial.pt', include_replay=False)
+            save(out/'initial.pt', include_replay=False, inference_only=True)
 
         losses = {}
         collector = None
@@ -379,6 +405,8 @@ def train(config, out, resume=None):
                         joint = sac.actor.behavior(packed, explore=True)
                     if settings["policy_mode"] == "sac":
                         joint[:, 2] = 1.0
+                    slot['theta_sum'] = slot.get('theta_sum', 0.) + float(joint[:, 2].sum())
+                    slot['theta_count'] = slot.get('theta_count', 0) + len(joint)
                     rewards = world.step(fuse_actions(packed[:, EGO_DIM:BOIDS_END], joint))
                     slot["return"] += float(np.mean(rewards))
                     slot["steps"] += 1
@@ -433,11 +461,11 @@ def train(config, out, resume=None):
                     emit({**compact, "empirical_plateau": plateau})
                     checkpoint_directory = out / "checkpoints"
                     checkpoint_directory.mkdir(exist_ok=True)
-                    save(checkpoint_directory / f"validation_{step:09d}.pt", include_replay=False)
+                    save(checkpoint_directory / f"validation_{step:09d}.pt", include_replay=False, inference_only=True)
                     if compact["final_curriculum"] and (best_previous is None or _validation_rank(compact) > best_previous):
-                        save(out / "best.pt", include_replay=False)
+                        save(out / "best.pt", include_replay=False, inference_only=True)
                     elif not compact["final_curriculum"]:
-                        save(out / "preliminary.pt", include_replay=False)
+                        save(out / "preliminary.pt", include_replay=False, inference_only=True)
                     if plateau["met"]:
                         eligible = [row for row in validations if row.get("final_curriculum", False)]
                         winner = max(eligible[-settings["plateau_window"]:], key=_validation_rank)

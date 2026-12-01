@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import datetime, timezone
 import copy
 import csv
 import hashlib
@@ -40,13 +41,18 @@ class _TimedController:
         self.decision_only = bool(decision_only)
         self.latencies = []
         self.fusion_weights = []
+        self.fusion_weight_frames = []
+        self.coalition_history = []
 
     def act(self, world):
         started = perf_counter()
         details = self.controller.action_details(world)
         result = details['decision'] if self.decision_only else details['action']
         weights = np.ones_like(details['theta']) if self.decision_only else details['theta']
-        self.fusion_weights.extend(np.asarray(weights).ravel().tolist())
+        weights = np.asarray(weights).ravel()
+        self.fusion_weight_frames.append(weights.copy())
+        self.fusion_weights.extend(weights[np.asarray(world.assignments) >= 0].tolist())
+        self.coalition_history.append((float(world.time), [len(ids) for ids in world._crews if len(ids)]))
         self.latencies.append(perf_counter() - started)
         return result
 
@@ -132,7 +138,11 @@ def _run_episode(job):
     else:
         cls = {"NearestDistance": NearestDistance, "Fixed3Parallel": Fixed3Parallel,
                "NoReinforcement": NoReinforcement, "GenericALNS": GenericALNS}[job["method"]]
-        scheduler = cls(seed=job["trained_seed"], iterations=job["alns_iterations"]) if cls is GenericALNS else cls()
+        scheduler_kwargs = {}
+        if job.get("efficacy_calibration"):
+            from scheduling import CalibratedEfficacyEstimator
+            scheduler_kwargs["estimator"] = CalibratedEfficacyEstimator.from_json(job["efficacy_calibration"])
+        scheduler = cls(seed=job["trained_seed"], iterations=job["alns_iterations"], **scheduler_kwargs) if cls is GenericALNS else cls(**scheduler_kwargs)
         result = run_mission(world, timed, scheduler, event_callback=events.append,
                              step_callback=lambda *_: frames.append(_frame(world)), raise_on_violation=True)
         mission = result.to_dict()
@@ -160,6 +170,7 @@ def _run_episode(job):
     events_path = str(stem) + ".events.jsonl"
     arrays = {key: np.asarray([frame[key] for frame in frames]) for key in frames[0]}
     atomic_npz(out / trajectory, **arrays, completion_times=completed,
+               fusion_weights=np.asarray(timed.fusion_weight_frames),
                r_min=world.r_min, r_max=world.r_max, r_safe=world.r_safe,
                phi_gap_max=world.phi_gap_max, T_hold=world.T_hold)
     event_file = out / events_path
@@ -167,10 +178,21 @@ def _run_episode(job):
     temporary.write_bytes(b"".join(canonical_json(event) for event in events))
     os.replace(temporary, event_file)
     latencies = np.asarray(timed.latencies)
+    reinforced = [event for event in events if event["kind"] == "task_reinforced"]
+    sizes = {str(m): 0.0 for m in range(3, 7)}
+    for k, (start, counts) in enumerate(timed.coalition_history):
+        end = timed.coalition_history[k + 1][0] if k + 1 < len(timed.coalition_history) else float(world.time)
+        for count in counts:
+            sizes[str(count)] += end - start
+    size_total = sum(sizes.values())
+    operator_history = [row for event in events if event["kind"] == "schedule"
+                        for row in event["decision"].get("metadata", {}).get("alns_operator_history", [])]
     record = {"schema": "usv-foundation-evaluation-v1", "complete": True,
               "run_fingerprint": job["fingerprint"], "scene_id": job["scene"]["id"],
               "scene_sha256": job["scene_sha256"], "scene_seed": job["scene"]["seed"],
               "difficulty": job["scene"]["design"]["difficulty"], "group": job["group"],
+              "geometry": job["scene"]["design"]["geometry"],
+              "target_difficulties": [spec.get("difficulty", job["scene"]["design"]["difficulty"]) for spec in job["scene"]["targets"]],
               "mode": job["mode"], "method": job["method"], "controller_baseline": control_baseline,
               "controller_role": job.get("controller_role", ("untrained_deterministic" if control_baseline == "Boids" else
                                   "shared_actor_lambda_one_ablation" if control_baseline == "SAC" else
@@ -190,7 +212,24 @@ def _run_episode(job):
               "constraint_violations": 0, "wall_seconds": wall_seconds,
               "fusion_weight_mean": float(np.mean(timed.fusion_weights)) if timed.fusion_weights else None,
               "fusion_weight_max": float(np.max(timed.fusion_weights)) if timed.fusion_weights else None,
+              "fusion_weight_min": float(np.min(timed.fusion_weights)) if timed.fusion_weights else None,
+              "fusion_weight_std": float(np.std(timed.fusion_weights)) if timed.fusion_weights else None,
+              "fusion_weight_samples": len(timed.fusion_weights),
+              "fusion_weight_scope": "assigned_vessels_only",
+              "reinforcement_count": len(reinforced),
+              "reinforced_member_count": sum(len(event["members"]) for event in reinforced),
+              "coalition_size_seconds": sizes,
+              "mean_active_coalition_size": sum(int(m) * duration for m, duration in sizes.items()) / size_total if size_total else None,
+              "alns_operator_iterations": len(operator_history),
+              "alns_destroy_counts": {name: sum(row["destroy"] == name for row in operator_history) for name in sorted({r["destroy"] for r in operator_history})},
+              "alns_repair_counts": {name: sum(row["repair"] == name for row in operator_history) for name in sorted({r["repair"] for r in operator_history})},
               "safety_interventions": int(world.safety_filter.interventions),
+              "safety_filter_calls": int(world.safety_filter.calls),
+              "safety_rejections": int(world.safety_filter.rejections),
+              "safety_prediction_calls": int(world.safety_filter.prediction_calls),
+              "safety_predicted_candidates": int(world.safety_filter.predicted_candidates),
+              "safety_risk_activations": int(world.safety_filter.risk_activations),
+              "safety_infeasible_predictions": int(world.safety_filter.infeasible_predictions),
               "minimum_separation": float(world.minimum_separation),
               "effective_world_config": copy.deepcopy(world.config),
               "trajectory": trajectory, "events": events_path}
@@ -258,7 +297,7 @@ def _write_csv(path, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("single", "multi"))
-    parser.add_argument("--dataset", type=Path, default=ROOT / "data/benchmarks")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "data/benchmarks_v11/eval")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--checkpoint", action="append", default=[], metavar="[METHOD:]SEED=PATH",
                         help="shared fusion checkpoint or method override, e.g. SAC:17=weights/sac17.pt")
@@ -274,6 +313,8 @@ def main():
     parser.add_argument("--sac-endpoint-ablation", action="store_true",
                         help="Explicitly evaluate fusion-trained Decision at lambda=1 instead of independently trained SAC")
     parser.add_argument("--alns-iterations", type=int, default=16)
+    parser.add_argument("--efficacy-calibration", action="append", default=[], metavar="[SEED=]PATH",
+                        help="Shared or per-seed dev-only measured calibration artifact; planning never advances the clock")
     args = parser.parse_args()
     allowed = SINGLE_METHODS if args.mode == "single" else MULTI_METHODS
     methods = args.methods or list(allowed)
@@ -308,7 +349,7 @@ def main():
     default_groups = ["3_1", "4_1", "5_1", "6_1"] if args.mode == "single" else ["6_3", "9_4"]
     groups = args.groups or default_groups
     partial = bool(args.limit or args.scene_seeds or set(methods) != set(allowed) or set(groups) != set(default_groups)
-                   or (args.mode == "single" and learned and len(seeds) < 3))
+                   or (learned and len(seeds) < 3))
     if partial and not args.allow_partial:
         parser.error("a reduced scene/method/seed set requires --allow-partial")
     info, method_info, loaded_info = {}, {}, {}
@@ -322,6 +363,9 @@ def main():
                     checkpoint = read_checkpoint(path)
                     config = checkpoint.get("config", {})
                     loaded_info[path] = {"path": path, "sha256": file_sha256(path),
+                                         "checkpoint_kind": checkpoint.get("checkpoint_kind", "legacy_unspecified"),
+                                         "checkpoint_format": checkpoint["format"],
+                                         "policy_distribution": checkpoint.get("training", {}).get("policy_distribution"),
                                          "saved_seed": config.get("seed"), "training_baseline": config.get("baseline", "ARBoids"),
                                          "sac_updates": int(checkpoint.get("training", {}).get("updates", 0))}
                     del checkpoint
@@ -337,6 +381,34 @@ def main():
                 info.setdefault(seed, metadata)
             if len({row["sha256"] for row in method_info[baseline].values()}) != len(seeds):
                 parser.error(f"{baseline}: different trained seeds cannot reuse identical checkpoint files")
+    declared_calibrations = {}
+    for value in args.efficacy_calibration:
+        tag, separator, path = value.partition("=")
+        key = int(tag) if separator else "*"
+        path = path if separator else tag
+        if key in declared_calibrations:
+            parser.error(f"duplicate efficacy calibration for {key}")
+        declared_calibrations[key] = str(Path(path).resolve())
+    calibration_info = {}
+    for seed in seeds:
+        path = declared_calibrations.get(seed, declared_calibrations.get("*"))
+        if path is None:
+            continue
+        document = json.loads(Path(path).read_text(encoding="utf-8"))
+        provenance = document.get("provenance", {})
+        if document.get("schema") != "usv-planning-efficacy-calibration-v1" or not set(provenance.get("splits", [])) <= {"dev", "development", "validation"} or not provenance.get("splits"):
+            parser.error("efficacy calibration requires the dev-only provenance contract")
+        bins = document.get("parameters", {}).get("bins", {})
+        required_bins = {f"{m}:{tier}" for m in range(3, 7) for tier in ("low", "medium", "high")}
+        if document.get("artifact_version") != 2 or document.get("method") != "size_motion_beta_shrinkage" or set(bins) != required_bins or any(cell.get("n", 0) < 1 for cell in bins.values()):
+            parser.error("v1.1 needs measured size-by-maneuver calibration in all 12 cells; legacy global Platt is not sufficient")
+        controller_hash = method_info.get(args.controller_baseline, {}).get(seed, {}).get("sha256")
+        if args.mode == "multi" and learned and controller_hash not in provenance.get("checkpoint_sha256", []):
+            parser.error(f"seed {seed}: controller was not represented in the supplied development calibration")
+        calibration_info[seed] = {"path": path, "sha256": file_sha256(path), "provenance": provenance,
+                                  "prediction_horizon_s": document["prediction_horizon_s"],
+                                  "artifact_version": document["artifact_version"], "method": document["method"],
+                                  "cell_sample_counts": {key: int(cell["n"]) for key, cell in bins.items()}}
     scenes = list(benchmark_scenes(args.dataset, groups))
     if args.scene_seeds:
         scenes = [(entry, scene) for entry, scene in scenes if scene["seed"] in args.scene_seeds]
@@ -359,13 +431,19 @@ def main():
                 "controller_baseline": args.controller_baseline, "device": args.device,
                 "sac_endpoint_ablation": args.sac_endpoint_ablation,
                 "alns_iterations": args.alns_iterations, "partial": partial,
+                "efficacy_calibrations": calibration_info,
                 "implementation": implementation_fingerprint(ROOT)}
     fingerprint = hashlib.sha256(canonical_json(identity)).hexdigest()
     manifest_path = args.out / "evaluation_manifest.json"
-    if manifest_path.exists() and json.loads(manifest_path.read_text())["fingerprint"] != fingerprint:
+    prior_manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+    if prior_manifest and prior_manifest["fingerprint"] != fingerprint:
         raise FileExistsError("this output directory belongs to a different evaluation definition")
+    started_at = prior_manifest.get("evaluation_started_at_utc") if prior_manifest else datetime.now(timezone.utc).isoformat()
+    if prior_manifest and not started_at:
+        raise ValueError("Legacy evaluation lacks immutable start-time provenance; use a new output directory")
     atomic_json(manifest_path, {"schema": "usv-evaluation-manifest-v1", "fingerprint": fingerprint,
-                                "definition": identity, "workers": args.workers})
+                                "definition": identity, "workers": args.workers,
+                                "evaluation_started_at_utc": started_at})
     jobs = []
     for seed in seeds:
         for method in methods:
@@ -386,6 +464,7 @@ def main():
                              "controller_role": role,
                              "controller_baseline": args.controller_baseline, "device": args.device,
                              "alns_iterations": args.alns_iterations, "fingerprint": fingerprint,
+                             "efficacy_calibration": calibration_info.get(seed, {}).get("path"),
                              "out": str(args.out.resolve()), "record_path": filename})
     records = []
     if args.workers == 1:

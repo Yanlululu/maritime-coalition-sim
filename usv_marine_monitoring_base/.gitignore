@@ -10,3 +10,4 @@ runs/
 # Full foundation evidence is shipped as release assets. Small canonical
 # reports/check logs are explicitly tracked; training weights stay out of Git.
 results/foundation/
+results/v11/

@@ -14,8 +14,40 @@
     "midtask_reinforcement": {"type": "boolean"},
     "target_confirmed": {"type": "boolean"},
     "censored": {"type": "boolean"},
+    "label_status": {"enum": ["safe_confirmation", "observed_collision", "deadline_failure", "episode_horizon_censored", "label_horizon_censored"]},
+    "right_censored": {"type": "boolean"},
+    "observed_task_failure": {"type": "boolean"},
+    "sampling_protocol": {"enum": ["natural", "pressure-v1", "pressure-v2"]},
+    "natural_distribution_calibration_eligible": {"type": "boolean"},
+    "actual_sampling_stage": {"enum": ["approaching", "holding"]},
     "future_elapsed_s": {"type": "number", "minimum": 0},
     "remaining_confirmation_time_s": {"type": ["number", "null"], "minimum": 0},
     "physics_steps": {"type": "integer", "minimum": 1}
-  }
+  },
+  "allOf": [{
+    "if": {"required": ["sampling_protocol"], "properties": {"sampling_protocol": {"enum": ["pressure-v1", "pressure-v2"]}}},
+    "then": {
+      "required": ["sampling_design", "source_scene_sha256", "configured_scene_sha256", "natural_distribution_calibration_eligible", "actual_sampling_stage", "future_horizon_s"],
+      "properties": {
+        "natural_distribution_calibration_eligible": {"const": false},
+        "future_horizon_s": {"const": 180.0},
+        "source_scene_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "configured_scene_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "sampling_design": {
+          "type": "object",
+          "required": ["absolute_deadline_s", "source_deadline_s", "stage", "design_cell_probability", "natural_importance_weight", "holding_wait_cap_s", "reinforcement_arm", "planned_reinforcement"],
+          "properties": {
+            "absolute_deadline_s": {"enum": [30.0, 60.0, 120.0, 180.0]},
+            "source_deadline_s": {"type": "number", "exclusiveMinimum": 0},
+            "stage": {"enum": ["early", "holding"]},
+            "design_cell_probability": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "natural_importance_weight": {"type": "null"},
+            "holding_wait_cap_s": {"enum": [15.0, 30.0]},
+            "reinforcement_arm": {"enum": [0, 1]},
+            "planned_reinforcement": {"type": "boolean"}
+          }
+        }
+      }
+    }
+  }]
 }

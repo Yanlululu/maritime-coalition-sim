@@ -42,19 +42,22 @@ def _done(world) -> bool:
     return bool(value() if callable(value) else value)
 
 
-def _risk_details(state, estimator):
+def _risk_details(state, estimator, scheduler=None):
     usvs, targets = state_maps(state)
     idle = tuple(sorted(uid for uid, u in usvs.items() if str(u.get("status", "IDLE")).upper() == "IDLE"))
     threshold = float(state.get("config", {}).get("p_min", 0.8))
-    risks = []
-    for tid, target in targets.items():
-        members = target.get("members", [])
-        if target.get("confirmed", False) or not members:
-            continue
-        probability = estimate_current_efficacy(state, tid, members, estimator).probability
-        if probability < threshold:
-            risks.append({"target_id": tid, "probability": probability, "members": len(members)})
-    signature = (tuple((r["target_id"], r["members"], floor(r["probability"] * 20.0)) for r in risks), idle)
+    if scheduler is not None and callable(getattr(scheduler, "risk_assessment", None)):
+        risks = scheduler.risk_assessment(state)
+    else:
+        risks = []
+        for tid, target in targets.items():
+            members = target.get("members", [])
+            if target.get("confirmed", False) or not members:
+                continue
+            probability = estimate_current_efficacy(state, tid, members, estimator).probability
+            if probability < threshold:
+                risks.append({"target_id": tid, "probability": probability, "members": len(members)})
+    signature = (tuple((r["target_id"], r["members"], floor(r["probability"] * 20.0), tuple(r.get("reasons", []))) for r in risks), idle)
     return risks, signature
 
 
@@ -114,7 +117,7 @@ def run_mission(
             pending_triggers.append("periodic")
             next_periodic = origin + (floor((now - origin + 1e-9) / period) + 1) * period
         if now + 1e-9 >= next_risk:
-            risks, signature = _risk_details(state, estimator)
+            risks, signature = _risk_details(state, estimator, scheduler)
             if risks and signature != risk_signature:
                 pending_triggers.append("risk")
                 emit("risk_detected", targets=risks)

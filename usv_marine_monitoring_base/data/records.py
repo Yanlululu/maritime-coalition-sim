@@ -189,6 +189,56 @@ def validate_efficacy_record(record):
         raise ValueError("negative measured confirmation time")
     if record["physics_steps"] < 1 or record["state_hash_before"] != record["state_hash_after"]:
         raise ValueError("physical future label or state restoration missing")
+    if "added_member_ids" in record:
+        added = record["added_member_ids"]
+        if len(set(added)) != len(added) or record["members_before"] + len(added) != record["members_after"]:
+            raise ValueError("reinforcement IDs disagree with coalition size")
+        if record["midtask_reinforcement"] != bool(added and record["snapshot_time_s"] > 0):
+            raise ValueError("a t=0 allocation cannot count as midtask reinforcement")
+    if record.get("safe_target_confirmation", False) != bool(record["target_confirmed"] and not record.get("collision", False)):
+        raise ValueError("safe confirmation disagrees with physical terminal label")
+    if record["censored"] != (not record["target_confirmed"]):
+        raise ValueError("censoring indicator disagrees with observed confirmation")
+    if "label_status" in record:
+        status = record["label_status"]
+        right_censored = status in {"episode_horizon_censored", "label_horizon_censored"}
+        observed_failure = status in {"observed_collision", "deadline_failure"}
+        if status not in {"safe_confirmation", "observed_collision", "deadline_failure", "episode_horizon_censored", "label_horizon_censored"}:
+            raise ValueError("unknown efficacy label status")
+        if record["right_censored"] != right_censored or record["observed_task_failure"] != observed_failure:
+            raise ValueError("right censoring and observed failure must be distinguished")
+        if (status == "safe_confirmation") != record["safe_target_confirmation"]:
+            raise ValueError("efficacy label status disagrees with safe outcome")
+        if status == "label_horizon_censored" and (record["stopped_on"] != "label_horizon" or record["future_reason"] != "running"):
+            raise ValueError("a label-window truncation is not a terminal deadline failure")
+        if status in {"deadline_failure", "episode_horizon_censored"} and record["future_reason"] != "timeout":
+            raise ValueError("deadline/episode horizon status requires physical timeout")
+        if status == "observed_collision" and not record["collision"]:
+            raise ValueError("collision label lacks actual collision")
+    if record.get("sampling_protocol") in {"pressure-v1", "pressure-v2"}:
+        protocol = record["sampling_protocol"]
+        design = record.get("sampling_design", {})
+        deadline = design.get("absolute_deadline_s")
+        probability = 1. / 192. if protocol == "pressure-v1" else 1. / 96. if deadline == 30. else 1. / 288.
+        if (deadline not in (30., 60., 120., 180.) or record.get("future_horizon_s") != 180. or
+                record.get("natural_distribution_calibration_eligible") is not False or
+                record.get("target_spec", {}).get("deadline") != deadline):
+            raise ValueError(protocol + " deadline/horizon or natural-calibration exclusion violated")
+        if (design.get("stage") not in {"early", "holding"} or
+                design.get("holding_wait_cap_s") != min(30., .5 * deadline) or
+                design.get("design_cell_probability") != probability or
+                design.get("natural_importance_weight", "missing") is not None):
+            raise ValueError(protocol + " requires its preregistered stage rules and design probabilities")
+        if protocol == "pressure-v2" and (design.get("allocation_block_size") != 288 or design.get("allocation_slot_probability") != 1. / 288.):
+            raise ValueError("pressure-v2 allocation slots must not be confused with its 192 distinct factor cells")
+        if record.get("terminal_before_requested_phase") is not None:
+            raise ValueError(protocol + " must not rewind an already terminal trajectory")
+        if record["snapshot_time_s"] > design["holding_wait_cap_s"] + 1e-8:
+            raise ValueError(protocol + " sampled after its predeclared landmark cap")
+        for key in ("source_scene_sha256", "configured_scene_sha256"):
+            value = record.get(key)
+            if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
+                raise ValueError(protocol + " requires source and configured scene content hashes")
     members = record["member_features"]
     task = record["task_features"]
     if len(members) != record["members_after"] or task["members_count"] != len(members):

@@ -42,6 +42,8 @@ def _physics_worker(connection, settings):
                     if slot is None or slot["world"].done:
                         raise RuntimeError("A process world must be reset before stepping")
                     world = slot["world"]
+                    slot['theta_sum'] = slot.get('theta_sum', 0.) + float(joint[:, 2].sum())
+                    slot['theta_count'] = slot.get('theta_count', 0) + len(joint)
                     rewards = world.step(fuse_actions(packed[:, EGO_DIM:BOIDS_END], joint))
                     slot["return"] += float(np.mean(rewards))
                     slot["steps"] += 1

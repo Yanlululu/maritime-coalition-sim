@@ -19,6 +19,11 @@ usv_marine_monitoring_base/test_data_contracts.py -text
 usv_marine_monitoring_base/source_manifest.json -text
 usv_marine_monitoring_base/requirements.txt -text
 usv_marine_monitoring_base/FOUNDATION*.md -text
+usv_marine_monitoring_base/acceptance_gates.json -text
+usv_marine_monitoring_base/report.json -text
+usv_marine_monitoring_base/release_evidence_audit.json -text
+usv_marine_monitoring_base/checksums.json -text
+usv_marine_monitoring_base/checksums.sha256 -text
 *.pt -text
 *.npz -text
 *.pdf -text

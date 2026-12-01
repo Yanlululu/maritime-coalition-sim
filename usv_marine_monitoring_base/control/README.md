@@ -5,7 +5,7 @@
 ```python
 from control.controller import FusionController
 
-controller = FusionController(checkpoint="runs/seed41/lower.pt", baseline="ARBoids")
+controller = FusionController(checkpoint="runs/fusion-seed41/lower.pt", baseline="ARBoids")
 while not world.done:
     world.step(controller.act(world))
 ```
@@ -20,38 +20,41 @@ The Boids field contains separate inverse-square separation, velocity alignment,
 
 ## Networks and learning
 
-`sac.py` retains ARBoids' complete architecture: masked mean neighbor embedding, independent self/Boids branches, 640→512→512 Decision backbone, two-dimensional squashed Gaussian, action-conditioned Adapter, and independent twin critics with 768→512→512→1 layers and joint `(a_DRL_left,a_DRL_right,theta)` encoding. SAC uses real replay, reparameterization, corrected tanh log density, entropy adaptation and target-network updates. New observation dimensions are 27 ego/features, up to five 7-dimensional neighbors, five mask entries, and two Boids actions: 69 packed values per vessel.
+`sac.py` retains the complete MOE/Decision/Adapter/twin-Q backbone: independent self/Boids branches, masked mean neighbor embedding, a 640→512→512 Decision network, two-dimensional squashed Gaussian actions, an action-conditioned Adapter mean head, and independent critics with 768→512→512→1 layers and joint `(a_DRL_left,a_DRL_right,theta)` encoding. New observation dimensions are 27 ego/features, up to five 7-dimensional neighbors, five mask entries, and two Boids actions: 69 packed values per vessel.
+
+Version 1.1 repairs the Adapter's sampling and entropy objective. Its existing mean head is augmented by one learned scalar `adapter_log_std`: `theta=(tanh(z_A)+1)/2`, with `z_A` Gaussian conditional on the state and sampled Decision action. Each vessel receives an independent reparameterized sample. Behavior, Actor optimization and Bellman targets use the same distribution. Its exact log density includes `log[0.5*(1-tanh(z_A)^2)]`; the joint log density is the Decision term plus the conditional Adapter term. Separate learned temperatures regulate the two components, with default entropy targets −2.0 and −0.5. Deterministic evaluation transforms the latent means. There is no fixed mixture or clamp to an acceptance interval.
+
+The original deterministic Adapter plus externally added, batch-shared noise is retained only for explicit legacy checkpoint loading. The `theta_noise` key selects that legacy noise behavior; it does not switch v2 away from its conditional Gaussian. This is a documented training-consistency repair of the preserved architecture, not a claim of unchanged original-paper numerical behavior. See `docs/LOWER_MAPPING.md` for the full module mapping and audit boundaries.
 
 ```bash
 # Small real learning/serialization diagnostic, not a performance experiment.
 python -m control.train --out runs/control-smoke --steps 48 --warmup 8 \
   --batch-size 16 --capacity 256 --threads 1 --workers 1 --validation-every 0
 
-# Example long run; compute resources must be scheduled by the caller.
-python -m control.train --out runs/seed41 --seed 41 --steps 200000 \
-  --device cuda:0 --threads 2 --workers 8 --worlds 8 --batch-size 256 --validation-every 10000
+# Stored v1.1 experiment configurations; schedule resources before launching.
+python -m control.train --config configs/foundation_v11_fusion.json \
+  --out runs/fusion-seed41 --seed 41
+python -m control.train --config configs/foundation_v11_sac.json \
+  --out runs/sac-seed41 --seed 41
 
-# Optional explicitly labelled Boids imitation before genuine SAC.
-python -m control.train --out runs/seed42 --seed 42 --steps 200000 \
-  --device cuda:0 --imitation-steps 2000 --imitation-updates 1000
-
-# Independently optimize the pure SAC baseline, with the same full network.
-python -m control.train --out runs/sac-seed41 --seed 41 --steps 200000 \
-  --device cuda:0 --policy-mode sac --workers 8 --worlds 8 \
-  --initial-alpha 0.1 --initial-log-std -1.5
-
-python -m control.train --out runs/seed41 --resume runs/seed41/lower.pt --steps 300000
+# Resume a full v2 training checkpoint, retaining its recorded curriculum.
+python -m control.train --out runs/fusion-seed41 \
+  --resume runs/fusion-seed41/lower.pt --steps 200000
 ```
 
-The trainer cycles 3–6-vessel single coalitions and six-vessel/two-target episodes with idle vessels and real post-completion reassignment. Target modes cover linear, circle, sine, APF and bearing response. Training difficulty randomly includes low, medium and high by default. A four-stage curriculum changes the environment's `L_agi` only; target capability fields are not scaled twice. Reserved evaluation seeds are excluded. The default 60-case validation grid covers all five motion modes, four coalition sizes and three difficulty levels on separate validation seeds.
+The trainer cycles 3–6-vessel single coalitions and six-vessel/two-target episodes with idle vessels and real post-completion reassignment. Target modes cover linear, circle, sine, APF and bearing response. Training difficulty randomly includes low, medium and high by default. A four-stage curriculum changes the environment's `L_agi`; target dynamics combine it with each scene's `agility` without repeatedly modifying the stored capability parameters. Training excludes both reserved dev and eval seeds. The default 60-case validation grid covers all five motion modes, four coalition sizes and three difficulty levels on separate dev seeds. Repeat the stored configurations with independent seeds 41, 73 and 109 for the three-seed comparison.
 
 By default eight persistent worker processes own their physics worlds. Each uses one numerical thread; the parent batches every worker's observations for one GPU Actor inference and performs all SAC updates on that device. `steps` counts actual World.step calls summed across workers, not process rounds or vessel rows. `update_every` retains that same unit. `--workers 1` uses the sequential collector. The worker count and learner threads are explicit so the caller can stay within its measured CPU/memory allocation.
 
-`policy_mode=sac` fixes theta to one in behavior, replay generation, target-Q actions and Actor-Q actions. The Adapter layers are retained but do not affect this ablation. Its temperature target is −2 for the two stochastic controls; fusion retains the original −3 target. Optional imitation initializes the Decision branch in either mode and is still followed by independent genuine SAC training. Initial temperature and log standard deviation are explicit hyperparameters; defaults remain 1 and 0. The conservative pure-SAC example above changes them and records the values in its configuration.
+`policy_mode=sac` fixes theta to one in behavior, replay generation, target-Q actions and Actor-Q actions. The Adapter layers are retained but receive no update from this ablation, and no Adapter entropy or temperature enters its objective. Optional Boids imitation trains the Decision branch before genuine SAC in either mode; imitation interactions and updates remain separately labelled. The stored configuration records the actual initialization and learning settings. Adapter-specific settings (`initial_adapter_log_std`, `initial_adapter_alpha`, `adapter_target_entropy`) and `decision_target_entropy` are supplied through the JSON/YAML configuration.
 
-`lower.pt` contains networks, optimizer states, temperature, RNG states and optionally replay. Each validation preserves `checkpoints/validation_<step>.pt`. `best.pt` selects only final-curriculum candidates, ranked by success rate, fewer collisions, then shorter successful completion time. `stable_best.pt` is created only from a window satisfying the empirical plateau criterion; `selection.json` records that evidence. The criterion uses the last five final-curriculum points, a success floor, collision ceiling, success-rate span, relative mean-return span and relative completion-time span. These thresholds are configurable and are not mathematical convergence claims. Budget termination is explicitly `budget_exhausted`; optional `--early-stop-plateau` stops only when the criterion passes and records `empirical_plateau_criterion` instead.
+Current checkpoints use `marine-foundation-sac-v2` and record `conditional-squashed-gaussian-v2` plus the Actor constructor metadata. `lower.pt` contains the full networks, optimizers, both temperature states for fusion, RNG states and optionally replay. Validation checkpoints, `best.pt` and `stable_best.pt` are marked `inference_only` and cannot be used to resume training. `load_actor` also accepts foundation-v1 checkpoints through an explicit `legacy-deterministic-v1` path for historical comparison; training refuses silent v1→v2 continuation, policy-mode mismatches or changed entropy objectives. Original upstream weights require their original interface or an explicit diagnostic mapping.
 
-`train.jsonl`, `validation.jsonl`, `config.json` and `summary.json` record actual execution, including `policy_mode`, physical workers and updates. Imitation interactions and updates are counted separately from SAC updates. Resuming restores replay/optimizers/RNGs, preserves the original curriculum schedule and starts fresh physical episodes; it is not bitwise continuation of an interrupted active world.
+Each validation preserves `checkpoints/validation_<step>.pt`. `best.pt` selects only final-curriculum candidates, ranked by success rate, fewer collisions, then shorter successful completion time. `stable_best.pt` is created only from a window satisfying the empirical plateau criterion; `selection.json` records that evidence. The criterion uses the configured window of final-curriculum points, a success floor, collision ceiling, success-rate span, relative mean-return span and relative completion-time span. These thresholds are empirical stability checks, not mathematical convergence claims. Budget termination is explicitly `budget_exhausted`; `--early-stop-plateau` stops only when the criterion passes and records `empirical_plateau_criterion` instead.
+
+`train.jsonl`, `validation.jsonl`, `config.json` and `summary.json` record actual execution, including `policy_mode`, physical workers and updates. Training diagnostics include both entropies and temperatures, Adapter/Decision gradient norms, sampled mixture variation and deterministic state-dependent mixture variation. Resuming a full checkpoint restores saved replay/optimizers/RNGs, preserves the recorded curriculum schedule and starts fresh physical episodes; it is not bitwise continuation of an interrupted active world.
+
+The execution kernel in `env/dynamics.py` is the corrected Fossen model described in `docs/LOWER_MAPPING.md`. Its mass/drag/thruster parameters derive from ARBoids WAMV, but its Coriolis, velocity-frame and current semantics are explicitly revised. The historical `source_check.py` imports `marine.*`; its old equal-weight and dynamics results do not establish equivalence for the current physical kernel or v2 policy distribution. Current safety prediction uses the same hull and target integrators, including batched reactive targets, and remains an empirical filter rather than a formal safety guarantee.
 
 ## Candidate rollouts and future extensions
 
@@ -71,8 +74,9 @@ Candidate ranking combines geometric ETA and segment-crossing features, includes
 
 `AbstractFutureCostEstimator` and `CEMPlanner` are unimplemented extension points. Neither is called by the delivered baselines.
 
-Requested controller checks:
+Current controller and distribution checks:
 
 ```bash
-python -m unittest discover -s tests -p 'test_control*.py' -v
+python -m pytest tests/test_control_contract.py tests/test_v11_fusion.py \
+  tests/test_v11_predictive_safety.py tests/test_v11_batched_targets.py
 ```

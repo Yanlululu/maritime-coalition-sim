@@ -1,4 +1,4 @@
-"""Unified v1.0-foundation CLI. No upper-RL training entry is exposed."""
+"""Unified v1.1-foundation CLI. No upper-RL training entry is exposed."""
 import argparse
 from pathlib import Path
 import subprocess

@@ -13,13 +13,14 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 
 from data.collecting import collect_jobs, completed_sample, finish_sample, prepare_collection, save_snapshot
-from data.records import json_value, snapshot_hash, validate_cost_record
+from data.records import atomic_json, file_sha256, json_value, snapshot_hash, validate_cost_record
+from data.quality import cost_information
 from env.scenarios import generate_scene
 
 
 def collect_state(job):
     from control.controller import FusionController
-    from control.matching import top_k_matchings
+    from control.matching import top_k_matchings, arrival_cost_matrix, reference_slots, crossing_count
     from control.rollout import RolloutCost
     from env.world import World
 
@@ -28,7 +29,7 @@ def collect_state(job):
     if completed:
         return completed
     m = 3 + job["index"] % 4
-    scene = generate_scene(m, 1, job["seed"], split="train", difficulty=("low", "medium", "high")[job["index"] % 3])
+    scene = generate_scene(m, 1, job["seed"], split=job.get("split", "train"), difficulty=("low", "medium", "high")[job["index"] % 3])
     world = World(scene)
     controller = FusionController(checkpoint=job["checkpoint"], baseline=job["baseline"],
                                   device="cpu", seed=job["seed"])
@@ -36,8 +37,16 @@ def collect_state(job):
     while not world.done and world.time < warmup - 1e-9:
         world.step(controller.act(world), max_dt=warmup - world.time)
     if world.done:
-        return finish_sample(out, name, job["fingerprint"], [], "terminal_before_snapshot",
-                             {"reason": world.reason, "time": float(world.time), "scene_seed": job["seed"]})
+        # A predeclared sampling time cannot be silently replaced by C-dt.
+        # Retain the real terminal evidence rather than manufacturing a late
+        # decision sample with almost no remaining configuration influence.
+        terminal_path = "unavailable/" + name + ".json"
+        save_snapshot(out / terminal_path, scene, world.save_state(), world.global_state())
+        return finish_sample(out, name, job["fingerprint"], [], status="unavailable_before_snapshot",
+            details={"warmup_requested_s": warmup, "terminal_time_s": float(world.time),
+                     "terminal_reason": str(world.reason), "physics_steps": int(world.physics_steps),
+                     "terminal_snapshot": terminal_path,
+                     "terminal_snapshot_sha256": file_sha256(out / terminal_path)})
     state = world.save_state()
     state_identity = snapshot_hash(state)
     snapshot_path = "snapshots/" + name + ".json"
@@ -45,6 +54,15 @@ def collect_state(job):
     configurations = top_k_matchings(world, target_id=0, k=job["pi_count"])
     lambda_vectors = [[value] * m for value in job["lambda_grid"]]
     rng = np.random.default_rng(np.random.SeedSequence([job["seed"], 4]))
+    used = {tuple(c["pi"]) for c in configurations}
+    arrival_matrix, slots = arrival_cost_matrix(world, 0), reference_slots(world, 0)
+    for _ in range(job.get("random_pi_count", 0)):
+        permutation = tuple(int(i) for i in rng.permutation(m))
+        if permutation not in used:
+            configurations.append({"pi": list(permutation), "source": "unfiltered_random",
+                                   "geometric_cost": float(arrival_matrix[np.arange(m), permutation].sum()),
+                                   "crossings": crossing_count(world.state[:, :2], slots[list(permutation)])})
+            used.add(permutation)
     lambda_vectors += rng.uniform(0.0, 1.0, (job["random_lambda_vectors"], m)).tolist()
     scorer = RolloutCost(world, controller)
     records = []
@@ -59,7 +77,9 @@ def collect_state(job):
             record = {
                 "schema": "usv-ch4-rollout-v1", "run_fingerprint": job["fingerprint"],
                 "state_id": name, "scene_id": scene["id"], "scene_seed": job["seed"],
-                "split": "train", "snapshot": snapshot_path, "snapshot_time_s": float(world.time),
+                "split": job.get("split", "train"), "snapshot": snapshot_path, "snapshot_time_s": float(world.time),
+                "geometry": scene["design"]["geometry"], "warmup_requested_s": warmup,
+                "sampling_protocol": "fixed-early-times-v2",
                 "state_hash_before": before, "state_hash_after": after,
                 "checkpoint_sha256": job["checkpoint_sha256"], "baseline": job["baseline"],
                 "target_mode": scene["targets"][0]["mode"], "difficulty": scene["design"]["difficulty"],
@@ -84,31 +104,45 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--baseline", choices=("ARBoids", "ArrivalCost+Fusion", "Boids"), default="ARBoids")
-    parser.add_argument("--states", type=int, default=40)
+    parser.add_argument("--states", type=int, default=240)
+    parser.add_argument("--split", choices=("train", "dev"), default="train")
     parser.add_argument("--seed-start", type=int, default=40_000)
     parser.add_argument("--horizon", type=float, default=20.0)
     parser.add_argument("--pi-count", type=int, default=6)
+    parser.add_argument("--random-pi-count", type=int, default=4, help="Also retain unfiltered candidate permutations to expose risky configurations")
     parser.add_argument("--lambda-grid", type=float, nargs="+", default=[0.0, 0.25, 0.5, 0.75, 1.0])
     parser.add_argument("--random-lambda-vectors", type=int, default=4)
-    parser.add_argument("--warmup-times", type=float, nargs="+", default=[0.0, 4.0, 12.0, 24.0, 40.0])
+    parser.add_argument("--warmup-times", type=float, nargs="+", default=[0.0, 3.0, 6.0, 9.0, 12.0],
+                        help="Predeclared physical sample times; terminal episodes remain unavailable, never backfilled at C-dt")
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--shard-index", type=int, default=0)
+    parser.add_argument("--shard-count", type=int, default=1)
+    parser.add_argument("--merge-only", action="store_true")
     args = parser.parse_args()
     if args.baseline != "Boids" and args.checkpoint is None:
         parser.error("a learned fusion collector requires an on-disk trained checkpoint")
-    if args.states < 1 or args.pi_count < 1 or args.horizon <= 0 or args.random_lambda_vectors < 0:
+    if args.states < 1 or args.pi_count < 1 or args.horizon <= 0 or min(args.random_lambda_vectors, args.random_pi_count) < 0:
         parser.error("positive state/candidate counts and horizon are required")
     if any(not 0 <= value <= 1 for value in args.lambda_grid) or any(value < 0 for value in args.warmup_times):
         parser.error("lambda values must be in [0,1], warmup times nonnegative")
+    if len(set(args.lambda_grid)) != len(args.lambda_grid) or not 0 <= args.shard_index < args.shard_count:
+        parser.error("lambda grid must be unique and 0 <= shard-index < shard-count")
     checkpoint = str(args.checkpoint.resolve()) if args.checkpoint else None
-    definition = {k: v for k, v in vars(args).items() if k not in ("out", "checkpoint", "workers")}
+    definition = {k: v for k, v in vars(args).items() if k not in ("out", "checkpoint", "workers", "shard_index", "shard_count", "merge_only")}
     definition["schema"] = "usv-ch4-rollout-v1"
+    definition["sampling_protocol"] = "fixed-early-times-v2"
     fingerprint, digest = prepare_collection(args.out, definition, checkpoint)
     jobs = [{"out": str(args.out.resolve()), "index": i, "seed": args.seed_start + i,
              "checkpoint": checkpoint, "checkpoint_sha256": digest, "fingerprint": fingerprint,
              "baseline": args.baseline, "horizon": args.horizon, "pi_count": args.pi_count,
+             "split": args.split, "random_pi_count": args.random_pi_count,
              "lambda_grid": args.lambda_grid, "random_lambda_vectors": args.random_lambda_vectors,
-             "warmup_times": args.warmup_times} for i in range(args.states)]
+             "warmup_times": args.warmup_times} for i in range(args.states)
+            if not args.merge_only and i % args.shard_count == args.shard_index]
     summary = collect_jobs(collect_state, jobs, args.workers, args.out)
+    rows = [json.loads(line) for line in (args.out / "dataset.jsonl").read_text(encoding="utf-8").splitlines()]
+    summary["information_quality"] = cost_information(rows)
+    atomic_json(args.out / "collection_summary.json", summary)
     print(json.dumps({"out": str(args.out), "states": summary["states"], "labels": summary["labels"]}))
 
 

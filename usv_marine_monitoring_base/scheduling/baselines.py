@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from math import hypot
+from math import hypot, isfinite, pi
 from typing import Any, Mapping, Sequence
 
 from .base import BaseScheduler, ScheduleDecision
@@ -33,12 +33,20 @@ def _idle_ids(state: Mapping[str, Any]) -> list[int]:
 
 
 def coalition_candidates(state, tid, *, decoded: DecodedSchedule | None = None, fixed_size: int | None = None) -> list[list[int]]:
-    """Ordinary nearest/earliest-available candidate coalitions for greedy repair."""
+    """Generic nearest, earliest-arrival and ready-resource candidate coalitions.
+
+    ``decoded`` describes only the tasks before the proposed insertion. A
+    ready-only ranking preserves feasible parallel choices even when waiting
+    for a nearby busy vessel has a smaller individual arrival estimate.
+    """
     usvs, targets = state_maps(state)
     target = targets[int(tid)]
     by_distance = sorted(usvs, key=lambda uid: (_distance(usvs[uid], target), uid))
     rankings = [by_distance]
+    ready = set(_idle_ids(state))
     if decoded is not None:
+        now = float(state.get("time", 0.0))
+        ready.intersection_update(uid for uid, release in decoded.resource_release.items() if release <= now + 1e-9)
         by_available = sorted(
             usvs,
             key=lambda uid: (
@@ -49,6 +57,9 @@ def coalition_candidates(state, tid, *, decoded: DecodedSchedule | None = None, 
         )
         if by_available != by_distance:
             rankings.append(by_available)
+    by_ready = [uid for uid in by_distance if uid in ready]
+    if len(by_ready) >= MIN_COALITION and by_ready not in rankings:
+        rankings.append(by_ready)
     sizes = [fixed_size] if fixed_size is not None else range(MIN_COALITION, min(MAX_COALITION, len(usvs)) + 1)
     candidates: list[list[int]] = []
     seen: set[tuple[int, ...]] = set()
@@ -78,6 +89,118 @@ class NearestDistance(BaseScheduler):
     def __init__(self, estimator: BaseEfficacyEstimator | None = None):
         self.estimator = estimator or AnalyticEfficacyEstimator()
 
+    def _difficulty(self, state, tid, members):
+        """Use observed service progress as well as the planning risk estimate."""
+        _, targets = state_maps(state)
+        target = targets[tid]
+        config = state.get("config", {})
+        now = float(state.get("time", 0.0))
+        started = target.get("started_at")
+        age = max(0.0, now - float(started)) if started is not None else 0.0
+        required = max(1e-6, float(target.get("T_hold", config.get("T_hold", 10.0))))
+        hold = max(0.0, float(target.get("hold", 0.0)))
+        effective = len(set(int(i) for i in target.get("effective", [])) & set(members))
+        gap = float(target.get("max_gap", 2.0 * pi))
+        gap_limit = float(config.get("phi_gap_max", 160.0 * pi / 180.0))
+        resets = int(target.get("hold_resets", 0))
+        estimate = estimate_current_efficacy(state, tid, members, self.estimator)
+        reasons = []
+        if estimate.probability < float(config.get("p_min", 0.8)):
+            reasons.append("predicted_risk")
+        valid_now = effective >= MIN_COALITION and gap <= gap_limit
+        progressing = valid_now and hold >= float(config.get("reinforcement_progress_fraction", 0.5)) * required
+        stalled = age >= float(config.get("reinforcement_stall_s", 2.0 * required))
+        tried_service = effective > 0 or resets > 0 or hold > 0.0
+        if not progressing:
+            if resets >= int(config.get("reinforcement_reset_threshold", 1)):
+                reasons.append("observed_hold_resets")
+            if stalled and tried_service and effective < MIN_COALITION:
+                reasons.append("insufficient_effective_members")
+            if stalled and tried_service and gap > gap_limit:
+                reasons.append("angular_gap_stall")
+            if stalled and valid_now and hold <= 0.0:
+                reasons.append("holding_stall")
+        physical_reasons = [r for r in reasons if r != "predicted_risk"]
+        physical_budget = max(1, MIN_COALITION - effective) if physical_reasons else 0
+        return {"target_id": tid, "probability": float(estimate.probability), "service_time": float(estimate.service_time),
+                "members": len(members), "effective": effective, "hold": hold, "hold_required": required,
+                "max_gap": gap, "gap_limit": gap_limit, "hold_resets": resets, "active_age_s": age,
+                "valid_now": valid_now, "reasons": reasons, "physical_budget": physical_budget}
+
+    def risk_assessment(self, state):
+        """Event-loop hook; physical difficulty is actionable when help is idle."""
+        _, targets = state_maps(state)
+        can_help = bool(_idle_ids(state)) and self.allow_reinforcement
+        risks = []
+        for tid, target in targets.items():
+            if target.get("confirmed", False) or not target.get("members"):
+                continue
+            detail = self._difficulty(state, tid, target["members"])
+            actionable_reasons = [reason for reason in detail["reasons"]
+                                  if reason == "predicted_risk" or (can_help and len(target["members"]) < MAX_COALITION)]
+            if actionable_reasons:
+                risks.append({**detail, "reasons": actionable_reasons})
+        return risks
+
+    def _reinforce(self, state, decision, idle):
+        usvs, targets = state_maps(state)
+        now = float(state.get("time", 0.0))
+        threshold = float(state.get("config", {}).get("p_min", 0.8))
+        assessments = []
+        active = [tid for tid, t in targets.items() if t.get("members") and not t.get("confirmed", False)]
+        initial = {tid: self._difficulty(state, tid, targets[tid]["members"]) for tid in active}
+        active.sort(key=lambda tid: (-bool(initial[tid]["physical_budget"]), initial[tid]["probability"], tid))
+        for tid in active:
+            members = [int(i) for i in targets[tid]["members"]]
+            detail = initial[tid]
+            if not detail["reasons"] or len(members) >= MAX_COALITION:
+                continue
+            added, candidate_log = [], []
+            physical_budget = detail["physical_budget"]
+            while idle and len(members) < MAX_COALITION:
+                before = estimate_current_efficacy(state, tid, members, self.estimator)
+                if before.probability >= threshold and len(added) >= physical_budget:
+                    break
+                options = []
+                deadline = targets[tid].get("deadline")
+                remaining_deadline = float(deadline) - now if deadline is not None and isfinite(float(deadline)) else None
+                for uid in idle:
+                    eta = estimated_travel_time(state, usvs[uid], targets[tid], usvs[uid].get("position", [0.0, 0.0]), now)
+                    record = {"usv_id": uid, "estimated_arrival_delay_s": eta}
+                    if remaining_deadline is not None and eta + max(0.0, detail["hold_required"] - detail["hold"]) > remaining_deadline:
+                        candidate_log.append({**record, "eligible": False, "reason": "arrives_too_late_for_deadline"})
+                        continue
+                    if detail["valid_now"] and detail["hold"] > 0.0 and eta >= detail["hold_required"] - detail["hold"]:
+                        candidate_log.append({**record, "eligible": False, "reason": "arrives_after_current_hold_would_finish"})
+                        continue
+                    configured_limit = state.get("config", {}).get("reinforcement_max_eta_s")
+                    if configured_limit is not None and eta > float(configured_limit):
+                        candidate_log.append({**record, "eligible": False, "reason": "exceeds_configured_arrival_limit"})
+                        continue
+                    after = estimate_current_efficacy(state, tid, [*members, uid], self.estimator)
+                    gain = float(after.probability - before.probability)
+                    service_gain = float(before.service_time - after.service_time)
+                    physical_help = len(added) < physical_budget
+                    useful = gain > 1e-8 or service_gain > 1e-8 or physical_help
+                    record.update(eligible=useful, probability_before=float(before.probability),
+                                  probability_after=float(after.probability), probability_gain=gain,
+                                  remaining_service_gain_s=service_gain,
+                                  reason="observed_coverage_support" if physical_help else "predicted_marginal_gain" if useful else "no_predicted_gain")
+                    candidate_log.append(record)
+                    if useful:
+                        options.append((eta, -gain, uid))
+                if not options:
+                    break
+                _, _, uid = min(options)
+                idle.remove(uid)
+                members.append(uid)
+                added.append(uid)
+            assessments.append({**detail, "selected_members": added, "candidates": candidate_log,
+                                "physical_time": now, "decision": "reinforce" if added else "no_arrivable_help"})
+            if added:
+                decision.reinforcements.append({"target_id": tid, "members": added})
+        decision.metadata["reinforcement_assessments"] = assessments
+
     def _size_members(self, state, tid: int, ranking: Sequence[int]) -> list[int]:
         members = list(ranking[:self.fixed_size or MIN_COALITION])
         if self.fixed_size is not None:
@@ -93,20 +216,8 @@ class NearestDistance(BaseScheduler):
         usvs, targets = state_maps(state)
         idle = _idle_ids(state)
         decision = ScheduleDecision()
-        threshold = float(state.get("config", {}).get("p_min", 0.8))
         if self.allow_reinforcement:
-            active = [tid for tid, t in targets.items() if t.get("members") and not t.get("confirmed", False)]
-            active.sort(key=lambda tid: (estimate_current_efficacy(state, tid, targets[tid]["members"], self.estimator).probability, tid))
-            for tid in active:
-                members = [int(i) for i in targets[tid]["members"]]
-                added: list[int] = []
-                while idle and len(members) < MAX_COALITION and estimate_current_efficacy(state, tid, members, self.estimator).probability < threshold:
-                    uid = min(idle, key=lambda i: (_distance(usvs[i], targets[tid]), i))
-                    idle.remove(uid)
-                    members.append(uid)
-                    added.append(uid)
-                if added:
-                    decision.reinforcements.append({"target_id": tid, "members": added})
+            self._reinforce(state, decision, idle)
         waiting = {tid for tid, t in targets.items() if not t.get("confirmed", False) and not t.get("members")}
         while len(idle) >= MIN_COALITION and waiting:
             tid = min(waiting, key=lambda j: (sum(sorted(_distance(usvs[i], targets[j]) for i in idle)[:MIN_COALITION]), j))
@@ -147,6 +258,8 @@ class NearestDistance(BaseScheduler):
             "scheduler": type(self).__name__,
             "objective": list(decoded.objective.as_tuple()),
             "estimate_kind": "planning_surrogate",
+            "efficacy_estimator": type(self.estimator).__name__,
+            "efficacy_calibration": deepcopy(getattr(self.estimator, "calibration_identity", None)),
             "physical_time_advanced": False,
         })
         return decision

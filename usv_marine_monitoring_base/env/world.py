@@ -39,6 +39,12 @@ class World:
         self.target_heading = np.array(scene['target_heading'], dtype=np.float64)
         self.initial_target_heading = self.target_heading.copy()
         self.target_specs = copy.deepcopy(scene['targets'])
+        if scene.get('design', {}).get('generator_version', 1) >= 2:
+            from .targets import validate_target_parameters
+            for j, spec in enumerate(self.target_specs):
+                validate_target_parameters(spec)
+                if spec['id'] != j:
+                    raise ValueError('Target identifier must match its array index')
         self.current = np.array(scene.get('current', [0., 0.]), dtype=np.float64)
         if self.state.shape != (self.n_usv, 6) or self.target_pos.shape != (self.n_targets, 2):
             raise ValueError('Malformed physical scene dimensions')

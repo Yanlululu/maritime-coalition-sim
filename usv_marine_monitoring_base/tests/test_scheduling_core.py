@@ -311,7 +311,8 @@ def test_generic_alns_preserves_reinforcements_and_never_worsens_objective():
     searched = GenericALNS(estimator, iterations=3, seed=123).schedule(state)
     assert searched.reinforcements == baseline.reinforcements
     assert decode_plan(state, searched, estimator).objective <= decode_plan(state, baseline, estimator).objective
-    assert searched.metadata["operators"] == ["random_remove", "greedy_repair"]
+    assert set(searched.metadata["operators"]) == {"random_remove", "worst_remove", "related_remove", "greedy_repair", "regret2_repair"}
+    assert any(row["weights_before"] != row["weights_after"] for row in searched.metadata["alns_operator_history"])
     replay = GenericALNS(estimator, iterations=3, seed=123).schedule(state)
     assert replay.to_dict() == searched.to_dict()
 
@@ -344,7 +345,8 @@ def test_generic_search_changes_current_dispatch_when_lexicographically_better()
     assert optimized_decode.makespan > nearest_decode.makespan  # Risk remains the first objective.
     assert optimized.metadata["objective"] == optimized.metadata["search_objective"]
     assert optimized.metadata["search_scope"] == "all_unstarted_tasks"
-    assert optimized.metadata["adaptive_operator_weights"] is False
+    assert optimized.metadata["adaptive_operator_weights"] is True
+    assert optimized.metadata["initial_operator_weights"] != optimized.metadata["final_operator_weights"]
     validate_decision(state, optimized, require_complete_plan=True)
     assert state == original
 

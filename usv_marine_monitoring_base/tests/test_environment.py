@@ -48,7 +48,11 @@ def stationary_scene(n=3, m=1, *, radius=16.0, required_hold=0.4):
     scene["target_heading"] = [0.0 for _ in range(m)]
     scene["target_pos"] = [[100.0 * j, 0.0] for j in range(m)]
     for spec in scene["targets"]:
-        spec.update(mode="linear", max_speed=0.0, max_turn_rate=0.0, cruise_heading=0.0, deadline=20.0)
+        # The v2 contract rejects inactive maneuver fields. This fixture is an
+        # explicit stationary physical boundary case, with a zero speed cap.
+        for key in ('turn_sign', 'phase', 'sine_frequency', 'bearing_amplitude', 'rho_target', 'apf_gain'):
+            spec.pop(key, None)
+        spec.update(mode="linear", max_speed=0.0, cruise_speed=0.0, max_turn_rate=0.0, cruise_heading=0.0, deadline=20.0)
     state = np.zeros((n, 6))
     if m == 1:
         state[:, :2] = polar(np.full(n, radius), np.arange(n) * 360.0 / n)
@@ -418,9 +422,10 @@ def test_target_speed_and_wrapped_turn_rate_obey_declared_bounds(mode, scale):
         previous_speed = np.linalg.norm(world.target_vel[0])
         advance_targets(world, h)
         speed = np.linalg.norm(world.target_vel[0])
-        assert speed <= spec["max_speed"] * scale + 1e-12
-        assert abs(wrap(world.target_heading[0] - previous_heading[0])) <= spec["max_turn_rate"] * scale * h + 1e-12
-        assert abs(speed - previous_speed) <= spec["acceleration_max"] * scale * h + 1e-12
+        effective_scale = scale * spec['agility']
+        assert speed <= spec["max_speed"] * effective_scale + 1e-12
+        assert abs(wrap(world.target_heading[0] - previous_heading[0])) <= spec["max_turn_rate"] * effective_scale * h + 1e-12
+        assert abs(speed - previous_speed) <= spec["acceleration_max"] * effective_scale * h + 1e-12
         np.testing.assert_allclose(world.target_pos - previous_position, h * world.target_vel, rtol=0, atol=1e-12)
         world.time += h
 
