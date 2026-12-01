@@ -1,0 +1,3574 @@
+{
+  "scenario": "six_vessels_three_virtual_sites",
+  "motion_backend": "arboids_wamv_task_replay",
+  "allocation_backend": "HeteroMRTA AttentionNet, published best_model, CPU",
+  "outcome": "completed",
+  "completed_tasks": 3,
+  "total_tasks": 3,
+  "elapsed_s": 5.4,
+  "batch_makespan_s": 5.4,
+  "tasks": [
+    {
+      "id": "A",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "start_s": 2.0,
+      "finish_s": 4.0,
+      "elapsed_to_completion_s": 2.0
+    },
+    {
+      "id": "B",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "start_s": 0.0,
+      "finish_s": 2.0,
+      "elapsed_to_completion_s": 2.0
+    },
+    {
+      "id": "C",
+      "members": [
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "start_s": 0.0,
+      "finish_s": 5.4,
+      "elapsed_to_completion_s": 5.4
+    }
+  ],
+  "events": [
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "B",
+      "vessel": "v1",
+      "vessel_xy": [
+        8.0,
+        0.0
+      ],
+      "probabilities": {
+        "A": 0.31564468145370483,
+        "B": 0.35976678133010864,
+        "C": 0.3245885372161865
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "B",
+      "vessel": "v2",
+      "vessel_xy": [
+        -4.0,
+        6.93
+      ],
+      "probabilities": {
+        "B": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "B",
+      "vessel": "v3",
+      "vessel_xy": [
+        -4.0,
+        -6.93
+      ],
+      "probabilities": {
+        "B": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "started",
+      "task": "B",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "C",
+      "vessel": "v4",
+      "vessel_xy": [
+        -8.0,
+        0.0
+      ],
+      "probabilities": {
+        "A": 0.42000317573547363,
+        "C": 0.5799968242645264
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "C",
+      "vessel": "v5",
+      "vessel_xy": [
+        4.0,
+        -6.93
+      ],
+      "probabilities": {
+        "C": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "assigned",
+      "task": "C",
+      "vessel": "v6",
+      "vessel_xy": [
+        4.0,
+        6.93
+      ],
+      "probabilities": {
+        "C": 1.0
+      }
+    },
+    {
+      "time_s": 0.0,
+      "kind": "started",
+      "task": "C",
+      "members": [
+        "v4",
+        "v5",
+        "v6"
+      ]
+    },
+    {
+      "time_s": 0.0,
+      "kind": "hold_started",
+      "task": "B",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 0.0,
+      "kind": "hold_started",
+      "task": "C",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 1.6,
+      "kind": "hold_interrupted",
+      "task": "C",
+      "previous_hold_s": 1.4
+    },
+    {
+      "time_s": 2.0,
+      "kind": "completed_and_released",
+      "task": "B",
+      "member_xy": {
+        "v1": [
+          8.052134464662542,
+          0.0
+        ],
+        "v2": [
+          -3.9478655353374554,
+          6.93
+        ],
+        "v3": [
+          -3.9478655353374554,
+          -6.93
+        ]
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "assigned",
+      "task": "A",
+      "vessel": "v1",
+      "vessel_xy": [
+        8.052134464662542,
+        0.0
+      ],
+      "probabilities": {
+        "A": 1.0
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "assigned",
+      "task": "A",
+      "vessel": "v2",
+      "vessel_xy": [
+        -3.9478655353374554,
+        6.93
+      ],
+      "probabilities": {
+        "A": 1.0
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "assigned",
+      "task": "A",
+      "vessel": "v3",
+      "vessel_xy": [
+        -3.9478655353374554,
+        -6.93
+      ],
+      "probabilities": {
+        "A": 1.0
+      }
+    },
+    {
+      "time_s": 2.0,
+      "kind": "started",
+      "task": "A",
+      "members": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "kind": "hold_started",
+      "task": "A",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 3.4,
+      "kind": "hold_started",
+      "task": "C",
+      "previous_hold_s": 0.0
+    },
+    {
+      "time_s": 4.0,
+      "kind": "completed_and_released",
+      "task": "A",
+      "member_xy": {
+        "v1": [
+          8.212292146307368,
+          0.0
+        ],
+        "v2": [
+          -3.7877078536926265,
+          6.93
+        ],
+        "v3": [
+          -3.7877078536926265,
+          -6.93
+        ]
+      }
+    },
+    {
+      "time_s": 5.4,
+      "kind": "completed_and_released",
+      "task": "C",
+      "member_xy": {
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      }
+    }
+  ],
+  "frames": [
+    {
+      "time_s": 0.0,
+      "vessel_xy": {
+        "v1": [
+          8.0,
+          0.0
+        ],
+        "v2": [
+          -4.0,
+          6.93
+        ],
+        "v3": [
+          -4.0,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -1.0,
+          -0.5
+        ],
+        "B": [
+          5.0,
+          0.0
+        ],
+        "C": [
+          0.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 8.0,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 142.40372885278802,
+          "valid": true,
+          "held_s": 0.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 120.01286591269464,
+          "valid": true,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 0.2,
+      "vessel_xy": {
+        "v1": [
+          8.000469528154158,
+          0.0
+        ],
+        "v2": [
+          -3.999530471845843,
+          6.93
+        ],
+        "v3": [
+          -3.999530471845843,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.004674545806576682,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.004674545806576682,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.004674545806576682,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.9714285714285714,
+          -0.5
+        ],
+        "B": [
+          4.84,
+          0.0
+        ],
+        "C": [
+          0.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.999530471845842,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 141.9043242379625,
+          "valid": true,
+          "held_s": 0.2
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 120.01286591269464,
+          "valid": true,
+          "held_s": 0.2
+        }
+      ]
+    },
+    {
+      "time_s": 0.4,
+      "vessel_xy": {
+        "v1": [
+          8.002152844395297,
+          0.0
+        ],
+        "v2": [
+          -3.9978471556047017,
+          6.93
+        ],
+        "v3": [
+          -3.9978471556047017,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.010621595642102251,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.010621595642102251,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.010621595642102251,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.9428571428571428,
+          -0.5
+        ],
+        "B": [
+          4.68,
+          0.0
+        ],
+        "C": [
+          0.5,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.997847155604702,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 141.3896551955228,
+          "valid": true,
+          "held_s": 0.4
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 126.40783741205307,
+          "valid": true,
+          "held_s": 0.4
+        }
+      ]
+    },
+    {
+      "time_s": 0.6,
+      "vessel_xy": {
+        "v1": [
+          8.004985916203049,
+          0.0
+        ],
+        "v2": [
+          -3.9950140837969492,
+          6.93
+        ],
+        "v3": [
+          -3.9950140837969492,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.01625288851994568,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.01625288851994568,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.01625288851994568,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.9142857142857143,
+          -0.5
+        ],
+        "B": [
+          4.52,
+          0.0
+        ],
+        "C": [
+          1.0000000000000002,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.995014083796949,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 140.85935449217496,
+          "valid": true,
+          "held_s": 0.6
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 133.18438530132477,
+          "valid": true,
+          "held_s": 0.6
+        }
+      ]
+    },
+    {
+      "time_s": 0.8,
+      "vessel_xy": {
+        "v1": [
+          8.00890707997128,
+          0.0
+        ],
+        "v2": [
+          -3.9910929200287173,
+          6.93
+        ],
+        "v3": [
+          -3.9910929200287173,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.021580349987223465,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.021580349987223465,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.021580349987223465,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.8857142857142857,
+          -0.5
+        ],
+        "B": [
+          4.359999999999999,
+          0.0
+        ],
+        "C": [
+          1.5000000000000002,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.991092920028717,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 140.31304352557774,
+          "valid": true,
+          "held_s": 0.8
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 140.32614562820007,
+          "valid": true,
+          "held_s": 0.8
+        }
+      ]
+    },
+    {
+      "time_s": 1.0,
+      "vessel_xy": {
+        "v1": [
+          8.013857075967655,
+          0.0
+        ],
+        "v2": [
+          -3.986142924032343,
+          6.93
+        ],
+        "v3": [
+          -3.986142924032343,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.026616043934327635,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.026616043934327635,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.026616043934327635,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.8571428571428572,
+          -0.5
+        ],
+        "B": [
+          4.2,
+          0.0
+        ],
+        "C": [
+          2.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.986142924032343,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 139.7503324229336,
+          "valid": true,
+          "held_s": 1.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 147.80368962548457,
+          "valid": true,
+          "held_s": 1.0
+        }
+      ]
+    },
+    {
+      "time_s": 1.2,
+      "vessel_xy": {
+        "v1": [
+          8.019779064713376,
+          0.0
+        ],
+        "v2": [
+          -3.980220935286622,
+          6.93
+        ],
+        "v3": [
+          -3.980220935286622,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.03137208356528977,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.03137208356528977,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.03137208356528977,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.8285714285714285,
+          -0.5
+        ],
+        "B": [
+          4.04,
+          0.0
+        ],
+        "C": [
+          2.5000000000000004,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.9802209352866225,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 139.17082025276943,
+          "valid": true,
+          "held_s": 1.2
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 155.5734469071212,
+          "valid": true,
+          "held_s": 1.2
+        }
+      ]
+    },
+    {
+      "time_s": 1.4,
+      "vessel_xy": {
+        "v1": [
+          8.026618626824161,
+          0.0
+        ],
+        "v2": [
+          -3.973381373175836,
+          6.93
+        ],
+        "v3": [
+          -3.973381373175836,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.03586055246394638,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.03586055246394638,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.03586055246394638,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.8,
+          -0.5
+        ],
+        "B": [
+          3.88,
+          0.0
+        ],
+        "C": [
+          3.0000000000000004,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.973381373175836,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 138.57409536115784,
+          "valid": true,
+          "held_s": 1.4
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 163.57777946080668,
+          "valid": true,
+          "held_s": 1.4
+        }
+      ]
+    },
+    {
+      "time_s": 1.6,
+      "vessel_xy": {
+        "v1": [
+          8.034323748284626,
+          0.0
+        ],
+        "v2": [
+          -3.9656762517153714,
+          6.93
+        ],
+        "v3": [
+          -3.9656762517153714,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04009343536595024,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04009343536595024,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04009343536595024,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.7714285714285715,
+          -0.5
+        ],
+        "B": [
+          3.7199999999999998,
+          0.0
+        ],
+        "C": [
+          3.5000000000000004,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.965676251715371,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 137.95973584466557,
+          "valid": true,
+          "held_s": 1.6
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 171.74651246389988,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 1.8,
+      "vessel_xy": {
+        "v1": [
+          8.042844793037537,
+          0.0
+        ],
+        "v2": [
+          -3.9571552069624603,
+          6.93
+        ],
+        "v3": [
+          -3.9571552069624603,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04408255814858545,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04408255814858545,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04408255814858545,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.7428571428571429,
+          -0.5
+        ],
+        "B": [
+          3.5599999999999996,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.95715520696246,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 137.32731017340902,
+          "valid": true,
+          "held_s": 1.8
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 180.0,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 2.0,
+      "vessel_xy": {
+        "v1": [
+          8.052134464662542,
+          0.0
+        ],
+        "v2": [
+          -3.9478655353374554,
+          6.93
+        ],
+        "v3": [
+          -3.9478655353374554,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04783953647919906,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04783953647919906,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.04783953647919906,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.7142857142857143,
+          -0.5
+        ],
+        "B": [
+          3.4,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.947865535337455,
+      "observations": [
+        {
+          "task": "B",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 136.67637797872305,
+          "valid": true,
+          "held_s": 2.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 180.0,
+          "valid": false,
+          "held_s": 0.0
+        },
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 129.78369519872348,
+          "valid": true,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 2.2,
+      "vessel_xy": {
+        "v1": [
+          8.062460367648177,
+          0.0
+        ],
+        "v2": [
+          -3.9375396323518217,
+          6.93
+        ],
+        "v3": [
+          -3.9375396323518217,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.054485949387299226,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.054485949387299226,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.054485949387299226,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.6857142857142857,
+          -0.5
+        ],
+        "B": [
+          3.2399999999999998,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.937539632351822,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 129.53589250464205,
+          "valid": true,
+          "held_s": 0.2
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 180.0,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 2.4,
+      "vessel_xy": {
+        "v1": [
+          8.074271425429764,
+          0.0
+        ],
+        "v2": [
+          -3.9257285745702353,
+          6.93
+        ],
+        "v3": [
+          -3.9257285745702353,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.06174053814623676,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.06174053814623676,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.06174053814623676,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.657142857142857,
+          -0.5
+        ],
+        "B": [
+          3.0799999999999996,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.925728574570235,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 129.30870897159804,
+          "valid": true,
+          "held_s": 0.4
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 180.0,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 2.6,
+      "vessel_xy": {
+        "v1": [
+          8.08747796600074,
+          0.0
+        ],
+        "v2": [
+          -3.912522033999259,
+          6.93
+        ],
+        "v3": [
+          -3.912522033999259,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0685541050827902,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0685541050827902,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0685541050827902,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.6285714285714286,
+          -0.5
+        ],
+        "B": [
+          2.92,
+          0.0
+        ],
+        "C": [
+          4.0,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.9125220339992595,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 129.10081870324098,
+          "valid": true,
+          "held_s": 0.6
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 180.0,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 2.8,
+      "vessel_xy": {
+        "v1": [
+          8.101994252478473,
+          0.0
+        ],
+        "v2": [
+          -3.8980057475215255,
+          6.93
+        ],
+        "v3": [
+          -3.8980057475215255,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07494641157517723,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07494641157517723,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07494641157517723,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.6,
+          -0.5
+        ],
+        "B": [
+          2.76,
+          0.0
+        ],
+        "C": [
+          3.999999999999999,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.898005747521525,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.91096641852187,
+          "valid": true,
+          "held_s": 0.8
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 180.0,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 3.0,
+      "vessel_xy": {
+        "v1": [
+          8.117738513382788,
+          0.0
+        ],
+        "v2": [
+          -3.8822614866172107,
+          6.93
+        ],
+        "v3": [
+          -3.8822614866172107,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08093730214898451,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08093730214898451,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08093730214898451,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.5714285714285714,
+          -0.5
+        ],
+        "B": [
+          2.5999999999999996,
+          0.0
+        ],
+        "C": [
+          3.5999999999999996,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.88226148661721,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.73796570126862,
+          "valid": true,
+          "held_s": 1.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 173.39309928618374,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 3.2,
+      "vessel_xy": {
+        "v1": [
+          8.134632938505428,
+          0.0
+        ],
+        "v2": [
+          -3.8653670614945708,
+          6.93
+        ],
+        "v3": [
+          -3.8653670614945708,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08654654132563845,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08654654132563845,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08654654132563845,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.5428571428571429,
+          -0.5
+        ],
+        "B": [
+          2.4399999999999995,
+          0.0
+        ],
+        "C": [
+          3.1999999999999993,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.86536706149457,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.58069698845026,
+          "valid": true,
+          "held_s": 1.2
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 166.82983445134232,
+          "valid": false,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 3.4,
+      "vessel_xy": {
+        "v1": [
+          8.152603645022271,
+          0.0
+        ],
+        "v2": [
+          -3.8473963549777266,
+          6.93
+        ],
+        "v3": [
+          -3.8473963549777266,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09179367330116278,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09179367330116278,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09179367330116278,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.5142857142857142,
+          -0.5
+        ],
+        "B": [
+          2.2799999999999994,
+          0.0
+        ],
+        "C": [
+          2.799999999999999,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.847396354977727,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.43810535213305,
+          "valid": true,
+          "held_s": 1.4
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 160.35213655316826,
+          "valid": true,
+          "held_s": 0.0
+        }
+      ]
+    },
+    {
+      "time_s": 3.6,
+      "vessel_xy": {
+        "v1": [
+          8.17158061824828,
+          0.0
+        ],
+        "v2": [
+          -3.8284193817517163,
+          6.93
+        ],
+        "v3": [
+          -3.8284193817517163,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09669790309687305,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09669790309687305,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09669790309687305,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.48571428571428577,
+          -0.5
+        ],
+        "B": [
+          2.1199999999999997,
+          0.0
+        ],
+        "C": [
+          2.3999999999999995,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.828419381751717,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.30919812437028,
+          "valid": true,
+          "held_s": 1.6
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 153.9986901638114,
+          "valid": true,
+          "held_s": 0.2
+        }
+      ]
+    },
+    {
+      "time_s": 3.8,
+      "vessel_xy": {
+        "v1": [
+          8.191497631137894,
+          0.0
+        ],
+        "v2": [
+          -3.8085023688621007,
+          6.93
+        ],
+        "v3": [
+          -3.8085023688621007,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10127799762956283,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10127799762956283,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10127799762956283,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.4571428571428572,
+          -0.5
+        ],
+        "B": [
+          1.9599999999999995,
+          0.0
+        ],
+        "C": [
+          1.9999999999999991,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.808502368862101,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.19304240867808,
+          "valid": true,
+          "held_s": 1.8
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 147.80368962548457,
+          "valid": true,
+          "held_s": 0.4
+        }
+      ]
+    },
+    {
+      "time_s": 4.0,
+      "vessel_xy": {
+        "v1": [
+          8.212292146307368,
+          0.0
+        ],
+        "v2": [
+          -3.7877078536926265,
+          6.93
+        ],
+        "v3": [
+          -3.7877078536926265,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10555220503153989,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10555220503153989,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10555220503153989,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.4285714285714286,
+          -0.5
+        ],
+        "B": [
+          1.7999999999999998,
+          0.0
+        ],
+        "C": [
+          1.5999999999999996,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.787707853692627,
+      "observations": [
+        {
+          "task": "A",
+          "members": [
+            "v1",
+            "v2",
+            "v3"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 128.08876251640854,
+          "valid": true,
+          "held_s": 2.0
+        },
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 141.79597889552272,
+          "valid": true,
+          "held_s": 0.6
+        }
+      ]
+    },
+    {
+      "time_s": 4.2,
+      "vessel_xy": {
+        "v1": [
+          8.233124820481803,
+          0.0
+        ],
+        "v2": [
+          -3.766875179518191,
+          6.93
+        ],
+        "v3": [
+          -3.766875179518191,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10177959211496726,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10177959211496726,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.10177959211496726,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.4,
+          -0.5
+        ],
+        "B": [
+          1.6399999999999997,
+          0.0
+        ],
+        "C": [
+          1.1999999999999993,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.766875179518191,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 135.9986032989188,
+          "valid": true,
+          "held_s": 0.8
+        }
+      ]
+    },
+    {
+      "time_s": 4.4,
+      "vessel_xy": {
+        "v1": [
+          8.25272200592089,
+          0.0
+        ],
+        "v2": [
+          -3.7472779940791026,
+          6.93
+        ],
+        "v3": [
+          -3.7472779940791026,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09576157808241101,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09576157808241101,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09576157808241101,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.37142857142857144,
+          -0.5
+        ],
+        "B": [
+          1.4799999999999995,
+          0.0
+        ],
+        "C": [
+          0.7999999999999989,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.747277994079102,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 130.42874868066409,
+          "valid": true,
+          "held_s": 1.0
+        }
+      ]
+    },
+    {
+      "time_s": 4.6,
+      "vessel_xy": {
+        "v1": [
+          8.27116587602383,
+          0.0
+        ],
+        "v2": [
+          -3.728834123976165,
+          6.93
+        ],
+        "v3": [
+          -3.728834123976165,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09014177118191131,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09014177118191131,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.09014177118191131,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.34285714285714286,
+          -0.5
+        ],
+        "B": [
+          1.3199999999999994,
+          0.0
+        ],
+        "C": [
+          0.3999999999999986,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.728834123976165,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 125.09800445813552,
+          "valid": true,
+          "held_s": 1.2
+        }
+      ]
+    },
+    {
+      "time_s": 4.8,
+      "vessel_xy": {
+        "v1": [
+          8.288532131199197,
+          0.0
+        ],
+        "v2": [
+          -3.7114678688007974,
+          6.93
+        ],
+        "v3": [
+          -3.7114678688007974,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08488903881336352,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08488903881336352,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.08488903881336352,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.31428571428571417,
+          -0.5
+        ],
+        "B": [
+          1.1599999999999993,
+          0.0
+        ],
+        "C": [
+          9.654113257610058e-17,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.711467868800797,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 120.01286591269464,
+          "valid": true,
+          "held_s": 1.4
+        }
+      ]
+    },
+    {
+      "time_s": 5.0,
+      "vessel_xy": {
+        "v1": [
+          8.30489062299286,
+          0.0
+        ],
+        "v2": [
+          -3.6951093770071344,
+          6.93
+        ],
+        "v3": [
+          -3.6951093770071344,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07997522316740063,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07997522316740063,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07997522316740063,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.2857142857142858,
+          -0.5
+        ],
+        "B": [
+          1.0,
+          0.0
+        ],
+        "C": [
+          0.02173913043478263,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.695109377007134,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 120.28286889672248,
+          "valid": true,
+          "held_s": 1.6
+        }
+      ]
+    },
+    {
+      "time_s": 5.2,
+      "vessel_xy": {
+        "v1": [
+          8.320305905064133,
+          0.0
+        ],
+        "v2": [
+          -3.679694094935861,
+          6.93
+        ],
+        "v3": [
+          -3.679694094935861,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07537479580200258,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07537479580200258,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07537479580200258,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.2571428571428571,
+          -0.5
+        ],
+        "B": [
+          1.0222222222222221,
+          0.0
+        ],
+        "C": [
+          0.04347826086956526,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.679694094935861,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 120.55360428385072,
+          "valid": true,
+          "held_s": 1.8
+        }
+      ]
+    },
+    {
+      "time_s": 5.4,
+      "vessel_xy": {
+        "v1": [
+          8.334837721114974,
+          0.0
+        ],
+        "v2": [
+          -3.6651622788850218,
+          6.93
+        ],
+        "v3": [
+          -3.6651622788850218,
+          -6.93
+        ],
+        "v4": [
+          -8.0,
+          0.0
+        ],
+        "v5": [
+          4.0,
+          -6.93
+        ],
+        "v6": [
+          4.0,
+          6.93
+        ]
+      },
+      "vessel_motion": {
+        "v1": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07106455950309136,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v2": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07106455950309136,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v3": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.07106455950309136,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v4": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v5": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        },
+        "v6": {
+          "heading_rad": 0.0,
+          "velocity_xy_m_s": [
+            0.0,
+            0.0
+          ],
+          "yaw_rate_rad_s": 0.0
+        }
+      },
+      "site_xy": {
+        "A": [
+          -0.22857142857142854,
+          -0.5
+        ],
+        "B": [
+          1.0444444444444445,
+          0.0
+        ],
+        "C": [
+          0.0652173913043479,
+          0.0
+        ]
+      },
+      "closest_separation_m": 7.665162278885022,
+      "observations": [
+        {
+          "task": "C",
+          "members": [
+            "v4",
+            "v5",
+            "v6"
+          ],
+          "qualifying_members": 3,
+          "largest_gap_deg": 120.82507202341539,
+          "valid": true,
+          "held_s": 2.0
+        }
+      ]
+    }
+  ]
+}

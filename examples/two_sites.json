@@ -1,0 +1,27 @@
+{
+  "name": "three_vessels_two_virtual_sites",
+  "dt_s": 0.2,
+  "duration_s": 16.0,
+  "coordinate_scale_m": 30.0,
+  "criteria": {
+    "min_members": 3,
+    "max_members": 6,
+    "radius_min_m": 2.0,
+    "radius_max_m": 13.0,
+    "gap_max_deg": 168.0,
+    "clearance_m": 3.0,
+    "hold_s": 2.0
+  },
+  "vessels": [
+    {"id": "v1", "xy0": [-6.0,-5.0], "heading_rad": 0.0,
+     "task_inputs": {"A": [[0,15,15],[6,0,0]], "B": [[0,8,8],[6,0,0]]}},
+    {"id": "v2", "xy0": [6.0,-5.0], "heading_rad": 0.0,
+     "task_inputs": {"A": [[0,15,15],[6,0,0]], "B": [[0,8,8],[6,0,0]]}},
+    {"id": "v3", "xy0": [0.0,7.0], "heading_rad": 0.0,
+     "task_inputs": {"A": [[0,15,15],[6,0,0]], "B": [[0,8,8],[6,0,0]]}}
+  ],
+  "tasks": [
+    {"id": "A", "track": [[0,0.0,-0.5],[16,3.0,-0.5]]},
+    {"id": "B", "track": [[0,10.0,1.0],[6,0.5,0.5],[16,3.5,0.5]]}
+  ]
+}
