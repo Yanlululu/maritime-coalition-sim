@@ -1,0 +1,25 @@
+# Preserve the exact bytes used for frozen scene, source and evidence SHA256.
+# Python accepts LF and CRLF; automatic checkout conversion must not invalidate
+# the recorded identities on Windows.
+* whitespace=trailing-space,space-before-tab,cr-at-eol
+usv_marine_monitoring_base/env/** -text
+usv_marine_monitoring_base/control/** -text
+usv_marine_monitoring_base/scheduling/** -text
+usv_marine_monitoring_base/scripts/** -text
+usv_marine_monitoring_base/data/** -text
+usv_marine_monitoring_base/tests/** -text
+usv_marine_monitoring_base/figures/** -text
+usv_marine_monitoring_base/results/foundation/** -text
+# Historical formatting is preserved verbatim, including pre-existing spaces.
+usv_marine_monitoring_base/baselines/archived_rl_scheduler/** -text -whitespace
+usv_marine_monitoring_base/configs/foundation*.json -text
+usv_marine_monitoring_base/evaluate_foundation.py -text
+usv_marine_monitoring_base/foundation.py -text
+usv_marine_monitoring_base/test_data_contracts.py -text
+usv_marine_monitoring_base/source_manifest.json -text
+usv_marine_monitoring_base/requirements.txt -text
+usv_marine_monitoring_base/FOUNDATION*.md -text
+*.pt -text
+*.npz -text
+*.pdf -text
+*.png -text

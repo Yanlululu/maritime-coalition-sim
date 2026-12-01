@@ -7,5 +7,6 @@ __pycache__/
 runs/
 *.tmp
 *.partial
-# Deliverable results are intentionally not ignored. Large model/trace assets
-# can be attached to a release; their published paths belong in RESULTS.md.
+# Full foundation evidence is shipped as release assets. Small canonical
+# reports/check logs are explicitly tracked; training weights stay out of Git.
+results/foundation/

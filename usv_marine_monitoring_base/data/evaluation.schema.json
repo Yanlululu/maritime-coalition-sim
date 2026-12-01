@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usv-foundation-evaluation-v1",
+  "type": "object",
+  "required": ["schema", "complete", "scene_id", "scene_sha256", "group", "mode", "method", "trained_seed", "reason", "safe_success", "elapsed_s", "makespan_s", "completion_times", "confirmation_checks", "physics_steps", "constraint_violations", "trajectory", "events"],
+  "properties": {
+    "schema": {"const": "usv-foundation-evaluation-v1"},
+    "complete": {"const": true},
+    "mode": {"enum": ["single", "multi"]},
+    "reason": {"enum": ["safe_success", "intra_collision", "inter_collision", "target_collision", "timeout"]},
+    "safe_success": {"type": "boolean"},
+    "elapsed_s": {"type": "number", "minimum": 0},
+    "makespan_s": {"type": ["number", "null"], "minimum": 0},
+    "physics_steps": {"type": "integer", "minimum": 1},
+    "constraint_violations": {"type": "integer", "minimum": 0}
+  },
+  "allOf": [
+    {"if": {"properties": {"safe_success": {"const": true}}}, "then": {"properties": {"reason": {"const": "safe_success"}, "makespan_s": {"type": "number"}}}, "else": {"properties": {"makespan_s": {"type": "null"}}}}
+  ]
+}
