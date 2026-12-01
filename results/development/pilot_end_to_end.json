@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "adaptive_survey_three_vessels_two_drifting_sites",
+    "outcome": "deadline",
+    "completed_tasks": 1,
+    "total_tasks": 2,
+    "elapsed_s": 65.0,
+    "makespan_s": null,
+    "motion_backend": "arboids_wamv_adaptive_sac",
+    "allocation_backend": "HeteroMRTA AttentionNet, published best_model, CPU",
+    "vehicle_feedback_steps": 975,
+    "gate_range": [
+      0.9967434406280518,
+      0.998781681060791
+    ],
+    "assigned": 6,
+    "additional_members": 0,
+    "hold_interruptions": 1
+  },
+  {
+    "scenario": "adaptive_survey_six_vessels_three_sites",
+    "outcome": "completed",
+    "completed_tasks": 3,
+    "total_tasks": 3,
+    "elapsed_s": 6.0,
+    "makespan_s": 6.0,
+    "motion_backend": "arboids_wamv_adaptive_sac",
+    "allocation_backend": "HeteroMRTA AttentionNet, published best_model, CPU",
+    "vehicle_feedback_steps": 130,
+    "gate_range": [
+      0.9960348010063171,
+      0.9986981153488159
+    ],
+    "assigned": 10,
+    "additional_members": 1,
+    "hold_interruptions": 1
+  }
+]

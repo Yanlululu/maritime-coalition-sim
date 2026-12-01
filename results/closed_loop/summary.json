@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "adaptive_survey_three_vessels_two_drifting_sites",
+    "outcome": "completed",
+    "completed_tasks": 2,
+    "total_tasks": 2,
+    "elapsed_s": 20.0,
+    "makespan_s": 20.0,
+    "motion_backend": "arboids_wamv_adaptive_sac",
+    "allocation_backend": "HeteroMRTA AttentionNet, survey REINFORCE checkpoint, CPU",
+    "vehicle_feedback_steps": 300,
+    "gate_range": [
+      1.1622905731201172e-06,
+      1.5169382095336914e-05
+    ],
+    "assigned": 6,
+    "additional_members": 0,
+    "hold_interruptions": 0
+  },
+  {
+    "scenario": "adaptive_survey_six_vessels_three_sites",
+    "outcome": "completed",
+    "completed_tasks": 3,
+    "total_tasks": 3,
+    "elapsed_s": 4.2,
+    "makespan_s": 4.2,
+    "motion_backend": "arboids_wamv_adaptive_sac",
+    "allocation_backend": "HeteroMRTA AttentionNet, survey REINFORCE checkpoint, CPU",
+    "vehicle_feedback_steps": 123,
+    "gate_range": [
+      1.1622905731201172e-06,
+      1.952052116394043e-05
+    ],
+    "assigned": 9,
+    "additional_members": 0,
+    "hold_interruptions": 0
+  },
+  {
+    "scenario": "adaptive_survey_four_vessels_varying_staff",
+    "outcome": "completed",
+    "completed_tasks": 1,
+    "total_tasks": 1,
+    "elapsed_s": 9.6,
+    "makespan_s": 9.6,
+    "motion_backend": "arboids_wamv_adaptive_sac",
+    "allocation_backend": "HeteroMRTA AttentionNet, survey REINFORCE checkpoint, CPU",
+    "vehicle_feedback_steps": 188,
+    "gate_range": [
+      2.9802322387695312e-06,
+      1.2099742889404297e-05
+    ],
+    "assigned": 4,
+    "additional_members": 1,
+    "hold_interruptions": 1
+  }
+]

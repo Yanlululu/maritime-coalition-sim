@@ -24,12 +24,20 @@ def main():
             if name == "arboids":
                 # Two upstream directories differ only in case. A sparse checkout
                 # keeps the required dynamics usable on Windows and macOS.
-                git(target, "sparse-checkout", "set", "--cone", "train/envs")
+                git(target, "sparse-checkout", "set", "--cone", "train/envs", "train/policy")
             git(target, "checkout", "--detach", pin)
             git(ROOT, "submodule", "absorbgitdirs", "--", subpath)
         actual = git(target, "rev-parse", "HEAD")
         if actual != pin:
             raise RuntimeError(f"{subpath} is at {actual}; expected {pin}. Check local work.")
+        if name == "arboids" and not (target / "train" / "policy" / "SAC.py").is_file():
+            git(target, "sparse-checkout", "add", "train/policy")
+        exclude = Path(git(target, "rev-parse", "--path-format=absolute", "--git-path", "info/exclude"))
+        exclude.parent.mkdir(parents=True, exist_ok=True)
+        existing = exclude.read_text(encoding="utf-8") if exclude.exists() else ""
+        if "__pycache__/" not in existing.splitlines():
+            with exclude.open("a", encoding="utf-8") as stream:
+                stream.write("\n__pycache__/\n")
         print(f"{subpath} {pin}")
 
 

@@ -1,8 +1,8 @@
-"""Read sampled positions or replay prerecorded inputs in the offline WAM-V model.
+"""Read sampled positions or run offline WAM-V observation trials.
 
 Each input tape contains time, left thrust and right thrust. A vessel can use a
-single global tape or select a predefined observation tape by task ID. Times
-are in seconds, positions in metres, headings in radians and thrust in newtons.
+global tape, a task-specific tape, or speed feedback on its fixed survey course.
+Times are in seconds, positions in metres, headings in radians and thrust in newtons.
 """
 
 import importlib.util
@@ -92,6 +92,8 @@ def _input_tape(values, label, dt):
 
 
 def _model_frame(model):
+    # The last native substep has advanced velocity_r; refresh its world-frame cache.
+    model.update_velocity()
     return np.array([model.pos[0], model.pos[1], model.theta, *model.velocity], dtype=float)
 
 
@@ -139,10 +141,25 @@ class _TaskVessel:
         return _model_frame(self.model)
 
 
-class TraceScene:
-    """Read recorded frames, advancing task-dependent tapes one assigned tick at a time."""
+class _SurveyVessel:
+    """An offline hull with one fixed survey heading and task-specific speed references."""
 
-    def __init__(self, raw: dict):
+    def __init__(self, record, task_ids, dt):
+        speeds = record["survey_speeds_m_s"]
+        label = f"{record['id']}.survey_speeds_m_s"
+        if not isinstance(speeds, dict) or set(speeds) != set(task_ids):
+            raise ValueError(f"{label} must have one reference speed for every declared task")
+        self.references = {task: _number(speed, f"{label}.{task}") for task, speed in speeds.items()}
+        if any(speed < 0.0 for speed in self.references.values()):
+            raise ValueError(f"{label} reference speeds must be nonnegative")
+        self.model = _new_vessel(record, dt)
+        self.previous_command = 0.0
+
+
+class TraceScene:
+    """Read recorded frames and advance task-dependent survey modes one tick at a time."""
+
+    def __init__(self, raw: dict, controller=None):
         self.dt = _number(raw.get("dt_s"), "dt_s")
         self.duration = _number(raw.get("duration_s"), "duration_s")
         if self.dt <= 0 or self.duration <= 0:
@@ -158,14 +175,18 @@ class TraceScene:
         self.task_ids = list(sites)
         self._vessels = {}
         self._task_vessels = {}
+        self._survey_vessels = {}
+        self._controller = controller
+        self._control_history = {}
         self._advanced_tick = 0
         self._failed = False
         self._sites = {name: _sample_xy(site, grid) for name, site in sites.items()}
         backends = set()
         for name, vessel in vessels.items():
-            modes = {"inputs", "task_inputs", "track"}.intersection(vessel)
+            modes = {"inputs", "task_inputs", "track", "survey_speeds_m_s"}.intersection(vessel)
             if len(modes) != 1:
-                raise ValueError(f"Vessel {name} must specify one of inputs, task_inputs or track")
+                raise ValueError(f"Vessel {name} must specify one motion mode: "
+                                 "inputs, task_inputs, track or survey_speeds_m_s")
             if "track" in vessel:
                 self._vessels[name] = _sample_xy(vessel, grid)
                 backends.add("sampled_xy")
@@ -173,20 +194,68 @@ class TraceScene:
                 self._vessels[name] = _replay_inputs(vessel, grid, self.dt)
                 backends.add("arboids_wamv")
             else:
-                playback = _TaskVessel(vessel, self.task_ids, self.dt)
-                self._task_vessels[name] = playback
+                if "task_inputs" in vessel:
+                    live = _TaskVessel(vessel, self.task_ids, self.dt)
+                    self._task_vessels[name] = live
+                    backends.add("arboids_wamv_task_replay")
+                else:
+                    live = _SurveyVessel(vessel, self.task_ids, self.dt)
+                    self._survey_vessels[name] = live
+                    backends.add("arboids_wamv_adaptive_sac")
                 positions = np.empty((len(grid), 6), dtype=float)
-                positions[0] = _model_frame(playback.model)
+                positions[0] = _model_frame(live.model)
                 self._vessels[name] = positions
-                backends.add("arboids_wamv_task_replay")
         self.backend = "+".join(sorted(backends))
+        self._needs_advance = bool(self._task_vessels or self._survey_vessels)
+        if self._survey_vessels and self._controller is None:
+            from .control import SurveyController
+            self._controller = SurveyController()
+
+    def _course_speed(self, name, tick):
+        samples = self._vessels[name]
+        if samples.shape[1] == 6:
+            heading = samples[0, 2]
+            return (float(samples[tick, 3]) * math.cos(heading)
+                    + float(samples[tick, 4]) * math.sin(heading))
+        # A recorded XY peer has no velocity field. Use the last observed displacement.
+        return float(np.linalg.norm(samples[tick] - samples[tick - 1]) / self.dt) if tick else 0.0
+
+    def _survey_controls(self, tick, assignments):
+        active = [name for name in self._survey_vessels if name in assignments]
+        if not active:
+            return {}
+        speeds = {name: self._course_speed(name, tick) for name in assignments}
+        groups = {}
+        for name, task in assignments.items():
+            groups.setdefault(task, []).append(name)
+
+        records = {}
+        for name in active:
+            vessel = self._survey_vessels[name]
+            task = assignments[name]
+            peers = [speeds[other] for other in groups[task] if other != name]
+            records[name] = {
+                "vessel_id": name, "task_id": task,
+                "speed_m_s": speeds[name], "reference_m_s": vessel.references[task],
+                "peer_speed_m_s": sum(peers) / len(peers) if peers else speeds[name],
+                "previous_command": vessel.previous_command,
+            }
+        features = [[r[key] for r in records.values()]
+                    for key in ("reference_m_s", "speed_m_s", "peer_speed_m_s", "previous_command")]
+        decisions = self._controller.commands(*features)
+        if len(decisions) != len(active):
+            raise ValueError("Survey controller must return one decision per active vessel")
+        for name, decision in zip(active, decisions):
+            for key in ("force_n", "command", "gate", "rule", "learned"):
+                records[name][key] = _number(decision.get(key), f"{name} control.{key}")
+        return records
 
     def advance(self, tick: int, assignments: dict[str, str]) -> None:
-        """Advance [tick, tick+1). An unassigned vessel on task tapes coasts with zero thrust.
+        """Advance [tick, tick+1). Unassigned dynamic survey vessels coast with zero thrust.
 
         A change of task ID restarts its prerecorded tape at local time zero and
-        preserves all physical state. Only task IDs and elapsed ticks select inputs.
-        Sampled XY and global-input tracks are already materialized.
+        preserves all physical state. Speed feedback uses the current assignment's
+        reference, the vessel's and its peers' course speeds, and its previous command.
         """
         if isinstance(tick, bool) or not isinstance(tick, Integral) or not 0 <= tick < self.last_tick:
             raise IndexError(f"An advance must start at a tick from 0 through {self.last_tick - 1}")
@@ -195,13 +264,25 @@ class TraceScene:
         for name, task in assignments.items():
             if name not in self._vessels or task not in self._sites:
                 raise ValueError(f"Unknown assignment {name!r} -> {task!r}")
-        if not self._task_vessels:
+        if not self._needs_advance:
             return
         if self._failed:
             raise RuntimeError("The input replay failed. Rebuild the scene to restart.")
         if tick != self._advanced_tick:
             raise ValueError(f"Expected advance from tick {self._advanced_tick}, got {tick}")
         try:
+            controls = self._survey_controls(tick, assignments)
+            for name, survey in self._survey_vessels.items():
+                decision = controls.get(name)
+                force = decision["force_n"] if decision else 0.0
+                survey.previous_command = decision["command"] if decision else 0.0
+                survey.model.step((force, force))
+                if decision:
+                    decision["force_n"] = float(survey.model.left_thrust)
+                sample = _model_frame(survey.model)
+                if not np.isfinite(sample).all():
+                    raise ValueError(f"Non-finite WAM-V state for {name} at tick {tick + 1}")
+                self._vessels[name][tick + 1] = sample
             for name, playback in self._task_vessels.items():
                 sample = playback.step(tick, assignments.get(name))
                 if not np.isfinite(sample).all():
@@ -210,13 +291,23 @@ class TraceScene:
         except Exception:
             self._failed = True
             raise
+        if controls:
+            self._control_history[tick] = list(controls.values())
         self._advanced_tick = tick + 1
+
+    def control_step_records(self, tick: int) -> list[dict]:
+        """Return the actual speed-controller calls for the interval starting at tick."""
+        if isinstance(tick, bool) or not isinstance(tick, Integral) or not 0 <= tick < self.last_tick:
+            raise IndexError("Expected the start tick of an in-range interval")
+        if self._needs_advance and tick >= self._advanced_tick:
+            raise ValueError(f"Control records for interval {tick} are pending")
+        return [record.copy() for record in self._control_history.get(tick, [])]
 
     def frame(self, tick: int) -> tuple[dict[str, tuple[float, float]], dict[str, tuple[float, float]]]:
         """Return a new snapshot. Tick 0 is the initial state; the last is inclusive."""
         if isinstance(tick, bool) or not isinstance(tick, Integral) or not 0 <= tick <= self.last_tick:
             raise IndexError(f"Tick must be an integer from 0 through {self.last_tick}")
-        if self._task_vessels and tick > self._advanced_tick:
+        if self._needs_advance and tick > self._advanced_tick:
             raise ValueError(f"Frame {tick} is pending. Last advanced tick is {self._advanced_tick}.")
         vessels = {key: (float(xy[tick, 0]), float(xy[tick, 1])) for key, xy in self._vessels.items()}
         sites = {key: (float(xy[tick, 0]), float(xy[tick, 1])) for key, xy in self._sites.items()}

@@ -1,47 +1,54 @@
-# 海上多艇任务仿真
+# 海上多艇任务数值仿真
 
-这个仓库联调虚拟机动目标、艇队分配、持续合围判定和跨目标接续。两个示例均在 CPU 数值仿真中运行。调度选择会改变各艇随后回放的试验输入，任务何时完成则由模拟位置和连续保持时间决定。
+本仓库在非对抗虚拟目标场景里运行两层策略。HeteroMRTA 根据当时可用的艇和任务状态分配成员。下层每 0.2 秒读取实际航速、同组艇的航速和当前作业的参考航速，用 ARBoids 原版自适应 Actor 计算融合动作，并交给原版 WAM-V 船模推进。达到连续合围条件才产生完成事件，释放的成员从当时的位置、航向和速度接续下一任务。
 
-## 运行
+**本版的物理场景是预设航向的协同巡测。** 虚拟目标有独立轨迹，目标位置用于上层任务观测和几何验收。船速由反馈控制生成，航向由试验预先给定。下层的规则项采用适配巡测的速度对齐规则。自由转向、依据目标相对方位主动形成合围构型，以及 Gazebo/VRX 上的新场景验证均尚未实现。
 
-已有记录使用 Python 3.11、NumPy 2.4.3 和 PyTorch 2.10.0 CPU 生成。需要 Git 以及对本人三个私有仓库的读取权限。
+## 从私有仓库运行
+
+已验证的环境为 Python 3.11、NumPy 2.4.3、PyTorch 2.10.0 CPU 和 Git。账号需要三个项目的读取权限。
 
 ```text
 git clone https://github.com/Yanlululu/maritime-coalition-sim.git
 cd maritime-coalition-sim
-python prepare_sources.py
 python -m pip install -r requirements.txt
-python -m marine_sim examples/two_sites.json --output results/two_sites.json
-python -m marine_sim examples/six_vessels_three_sites.json --output results/six_vessels_three_sites.json
+python -X utf8 run_pipeline.py
 ```
 
-`prepare_sources.py` 从同一账户的备份检出项目固定的两个提交。ARBoids 原始树包含仅大小写不同的目录。准备脚本在工作目录检出本例使用的动力学路径，完整历史和原始文件树保存在独立镜像中。
+这条入口使用仓库随附的两个已训练模型，重新运行三个场景和故障对照。默认结果写入 `runs/latest`。从训练开始重建整套结果使用以下命令。训练采用单个 CPU 线程，控制和调度训练依次进行。
 
-## 两套上游实际承担的计算
+```text
+python -X utf8 run_pipeline.py --retrain --output runs/rebuilt
+```
 
-| 来源 | 本仓库的一次调度或仿真步如何使用它 |
+入口从同一 GitHub 账户的独立镜像检出固定版本，无须原作者仓库在线。准备脚本仅在工作目录检出所用的 ARBoids 源码目录，以处理 Windows 上仅大小写不同的原始路径。两份完整 Git 历史分别保存在 [ARBoids 镜像](https://github.com/Yanlululu/upstream-arboids-archive)（`67bfd85`）及 [HeteroMRTA 镜像](https://github.com/Yanlululu/upstream-heteromrta-archive)（`db51e29`）。
+
+## 已执行的训练与评估
+
+| 组成 | 训练、重载及执行 |
 |---|---|
-| [HeteroMRTA 个人镜像](https://github.com/Yanlululu/upstream-heteromrta-archive) · `db51e29` | 用原版 `AttentionNet` 加载仓库随附的 `best_model`，对当时允许分配的虚拟目标进行打分并选取。艇同型，每艇提供一个成员单位。已知保持时长、当前艇和目标位置、任务剩余成员数进入网络，未来完成时间不作为输入。 |
-| [ARBoids 个人镜像](https://github.com/Yanlululu/upstream-arboids-archive) · `67bfd85` | 原版 `WAMV` 船模积分位置、航向和速度。示例按上层分配选用预先给定的双推进器输入记录。切换任务时更换输入记录，保留同一艘艇的运动状态。 |
-| 本仓库 | 根据实际仿真帧计算有效成员数、环向最大缺口、艇队最小间距和连续保持时间。确认完成即释放成员，相同仿真时刻可以开始下一任务。 |
+| 巡测速控 | 原版 `ActorAdap`、双 Q 网络、`SAC.learn` 与 `WAMV`。从头训练 6,400 个双艇时步，共 12,800 条艇级经验和 6,385 次参数更新。独立进程重载[巡测 Actor](models/survey_actor.pt)。四个留出巡速条件的平均绝对误差为 0.01486 m/s，纯规则为 0.01485 m/s。[训练记录](results/control_training.json) |
+| 成员调度 | 加载作者 `AttentionNet` 的 `best_model`，使用同场景多轨迹回报均值作基线，用仿真实际结果进行 REINFORCE 更新。8 轮、每轮 6 条采样轨迹，8 轮都有非零参数更新。独立进程重载[巡测调度模型](models/survey_allocator.pt)。同一模板的 6 个留出位置扰动中，原权重和微调权重均完成 6/6，成功样例平均完工时间分别为 5.43 秒和 4.60 秒。[训练与逐例配对结果](results/allocation_training.json) |
 
-**当前验证范围是离线、非对抗虚拟目标联调。** 示例中的目标沿给定轨迹运动。下层使用预设输入回放，尚未接入按实时目标状态生成动作的 Boids–SAC 融合策略。HeteroMRTA 使用作者权重和适配后的观测，尚未在该任务上训练。示例的完成时间可用于复核数据流、判据和任务切换。算法性能需要另行评估。
+当前三个联调样例的下层学习动作权重约为 0.000001 至 0.000020，实际动作几乎全部来自规则项。航速留出误差也相近。这些数据证明训练、推理和融合执行链路有效，不能据此主张 SAC 比规则控制更好。上层的六个扰动同属一个模板，尚无跨任务性能结论。第一轮探索训练的速度控制误差为 0.347 m/s，三艇两目标只完成其一，原权重及不利结果保存在[开发记录](results/development)。
 
-## 可复算的样例结果
+## 端到端结果
 
 | 场景 | 实际事件 | 整批完工时间 |
 |---|---|---|
-| [三艇、两目标](examples/two_sites.json) | 三艇先执行 B，6.8 秒确认后，同一时刻从原位置接续 A。 | [8.8 秒](results/two_sites.json) |
-| [六艇、三目标](examples/six_vessels_three_sites.json) | B、C 同时开始。2.0 秒完成 B，释放的三艇接续 A。C 在 1.6 秒处中断，之前累计的 1.4 秒清零，随后重新保持到确认。 | [5.4 秒](results/six_vessels_three_sites.json) |
+| [三艇、两个漂移目标](examples/closed_loop_passage.json) | A 在 17.6 秒完成，三艇当时转入 B。两个目标都达到保持要求。 | [20.0 秒](results/closed_loop/closed_loop_passage.json) |
+| [六艇、三个目标](examples/closed_loop_fleet.json) | 两个联盟并行，A 在 2.0 秒完成，其成员转入 C。最后完成的是 B。 | [4.2 秒](results/closed_loop/closed_loop_fleet.json) |
+| [四艇、运行中增派成员](examples/closed_loop_staffing.json) | 初始三艇在岗，第四艇在 0.8 秒加入。2.2 秒保持中断，重新连续达标后完成。 | [9.6 秒](results/closed_loop/closed_loop_staffing.json) |
 
-这两组是为联调构造的算例。三个成员是示例最低有效成员数。距离区间、周向缺口、安全距离和保持时长都是配置项，示例数值不代表实船参数或定稿实验条件。
+三组分别实际执行 300、123、188 次艇级反馈计算。在三艇场景中保持同一调度模型、初态和目标轨迹，只将推进力置零，65 秒内完成 0/2。另两次运行分别触发初始间距违规和任务超时。[场景汇总](results/closed_loop/summary.json) · [故障与零推进对照](results/closed_loop/mechanism_checks.json)
 
-## 使用自己的虚拟场景
+## 场景与结果接口
 
-- 在 `tasks` 写入目标 ID 和时间、横坐标、纵坐标三列轨迹，单位为秒和米。任务可以指定 `team_size`，范围由 `criteria.min_members` 和 `criteria.max_members` 约束。
-- 各艇可以给出 `task_inputs`，按任务 ID 选择预录的试验输入。每行是任务内时间和左右推力值。也可给出整段统一的 `inputs`，或用 `track` 回放已有仿真位置。每艘艇选用一种格式。两个示例都使用 `task_inputs`。船模输入以 0.2 秒为一步，已记录的位置和目标轨迹按时间插值。
-- 调度先补齐已开始组队的任务，再在剩余资源能组成联盟的任务中选择。达到预设队伍规模后开始执行。当前基础策略在本次任务完成前保持这组成员。
-- 输出中的 `events` 保存每次选择的可选目标概率、分配、保持中断、完成和释放。`frames` 保存每个采样时刻的艇位、虚拟目标位置、几何判据，并为 WAM-V 船模记录航向、世界坐标速度和艏摇角速度。
-- 持续保持按连续合格采样区间累计，中断立即清零。艇队间距违规优先终止整批任务，超时也保留为失败记录。两种情况下 `batch_makespan_s` 均为空，并保留实际已执行时间。
+- `tasks[].track` 是虚拟目标的时间、横坐标和纵坐标序列。时限、保持时长、距离区间、有效成员数、最大周向缺口及安全间距写在场景配置中。示例值用于数值联调。
+- `vessels[].survey_speeds_m_s` 给出每项巡测作业开始前已知的参考航速。选择作业会改变速度参考。反馈控制只读取参考航速、实测航速、同伴航速和上一命令，左右推进器等推力。每艘艇的物理状态贯穿整批任务。
+- 基础调度先填满已开始组建的联盟，再在可用成员足够的任务间选择。任务可设置 `team_size`，并通过 `staffing_updates` 声明任务开始后何时增加人员需求。由策略在合法选项中给空闲艇分配工作，资源不足时等待。
+- 从连续合格的相邻采样时刻累计保持时长，中断后清零。全艇队安全间距违规优先终止整批任务。输出保留超时、间距违规及未完成任务，失败批次的完工时间为空。
+- 每个算例的 JSON 包含 `events` 和 `frames`。可查成员选择概率、加入和释放时间、位置、航向、速度、保持进度，以及每艇每步的实际融合系数与两类动作。记录是离散仿真采样的证据。
+- 还可回放已有位置记录，或用预录输入推进 WAM-V。最初的[三艇](examples/two_sites.json)和[六艇](examples/six_vessels_three_sites.json)算例保留为对照。上表三个正式联调算例使用在线速度反馈。
 
-两份上游保留自己的许可证及提交历史。原作者项目为 [taojy687/ARBoids](https://github.com/taojy687/ARBoids) 和 [marmotlab/HeteroMRTA](https://github.com/marmotlab/HeteroMRTA)。
+两份上游保留原许可证及提交历史。原作者项目为 [taojy687/ARBoids](https://github.com/taojy687/ARBoids) 和 [marmotlab/HeteroMRTA](https://github.com/marmotlab/HeteroMRTA)。

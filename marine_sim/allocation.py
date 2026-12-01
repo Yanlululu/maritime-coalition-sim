@@ -26,9 +26,22 @@ class TaskView:
     done: bool
 
 
+@dataclass(frozen=True)
+class ChoiceInputs:
+    """A small CPU snapshot kept for policy-gradient training, without an autograd graph."""
+
+    task_rows: torch.Tensor
+    agent_rows: torch.Tensor
+    mask: torch.Tensor
+    actor: torch.Tensor
+    columns: torch.Tensor
+    ids: tuple[str, ...]
+
+
 _UPSTREAM = Path(__file__).resolve().parents[1] / "third_party" / "heteromrta"
 _NATIVE_SPEED = 0.2  # TaskEnv's fixed speed on its unit square
 _REFERENCE_METRES_PER_SECOND = 1.0  # conversion of durations into native time units
+CHECKPOINT_FORMAT = "marine_sim.survey_allocator.v1"
 
 
 def _make_network():
@@ -63,35 +76,45 @@ class PublishedAllocator:
     token denotes the acting observer's present position and is never selectable.
     """
 
-    def __init__(self):
-        checkpoint = _UPSTREAM / "model" / "save" / "checkpoint.pth"
-        if not checkpoint.is_file() or not (_UPSTREAM / "attention.py").is_file():
+    def __init__(self, checkpoint: Path | str | None = None):
+        public_path = _UPSTREAM / "model" / "save" / "checkpoint.pth"
+        path = public_path if checkpoint is None else Path(checkpoint)
+        if not (_UPSTREAM / "attention.py").is_file():
             raise FileNotFoundError(
-                "Missing HeteroMRTA submodule or checkpoint. Run git submodule update --init."
+                "Missing HeteroMRTA submodule. Run git submodule update --init."
             )
-        # The public archive also holds a NumPy float64 metric. Permit only the
-        # scalar/dtype constructors it uses while retaining the restricted loader.
-        try:
-            from numpy._core.multiarray import scalar
-        except ImportError:
-            from numpy.core.multiarray import scalar
-        safe_types = [(scalar, "numpy.core.multiarray.scalar"), np.dtype, type(np.dtype("float64"))]
-        with torch.serialization.safe_globals(safe_types):
-            archive = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing HeteroMRTA checkpoint: {path}")
+        if path.resolve() == public_path.resolve():
+            # The released archive also holds a NumPy float64 metric. Permit its
+            # scalar/dtype constructors while retaining the restricted loader.
+            try:
+                from numpy._core.multiarray import scalar
+            except ImportError:
+                from numpy.core.multiarray import scalar
+            safe_types = [(scalar, "numpy.core.multiarray.scalar"), np.dtype, type(np.dtype("float64"))]
+            with torch.serialization.safe_globals(safe_types):
+                weights = torch.load(path, map_location="cpu", weights_only=True)["best_model"]
+            self.backend = "HeteroMRTA AttentionNet, published best_model, CPU"
+        else:
+            payload = torch.load(path, map_location="cpu", weights_only=True)
+            if payload.get("format") != CHECKPOINT_FORMAT:
+                raise ValueError(f"Unexpected survey allocator checkpoint format in {path}")
+            weights = payload["state_dict"]
+            self.backend = "HeteroMRTA AttentionNet, survey REINFORCE checkpoint, CPU"
         self.model = _make_network()
-        self.model.load_state_dict(archive["best_model"], strict=True)
+        self.model.load_state_dict(weights, strict=True)
         self.model.eval()
 
-    @torch.inference_mode()
-    def choose(
-        self,
+    @staticmethod
+    def prepare(
         agent_id: str,
         agents: list[AgentView],
         tasks: list[TaskView],
         allowed: list[str],
         coordinate_scale: float,
-    ) -> tuple[str, dict[str, float]]:
-        """Score eligible observation records. Positions and coordinate_scale use metres."""
+    ) -> ChoiceInputs:
+        """Encode an observation without looking ahead. Coordinates use metres."""
         agent_ids = [agent.id for agent in agents]
         task_ids = [task.id for task in tasks]
         if len(set(agent_ids)) != len(agents) or len(set(task_ids)) != len(tasks):
@@ -137,18 +160,34 @@ class PublishedAllocator:
         task_rows[1:, 12:14] = site_offsets
         task_rows[1:, 14] = [task.done or task.assigned >= task.required for task in tasks]
 
-        mask = torch.tensor([[True, *(task.id not in allowed_ids for task in tasks)]])
-        selected_agent = torch.tensor([[[actor]]], dtype=torch.long)
-        probabilities, _ = self.model(
-            torch.from_numpy(task_rows).unsqueeze(0),
-            torch.from_numpy(agent_rows).unsqueeze(0),
-            mask,
-            selected_agent,
+        candidates = [(index, task.id) for index, task in enumerate(tasks, 1) if task.id in allowed_ids]
+        return ChoiceInputs(
+            task_rows=torch.from_numpy(task_rows).unsqueeze(0),
+            agent_rows=torch.from_numpy(agent_rows).unsqueeze(0),
+            mask=torch.tensor([[True, *(task.id not in allowed_ids for task in tasks)]]),
+            actor=torch.tensor([[[actor]]], dtype=torch.long),
+            columns=torch.tensor([index for index, _ in candidates], dtype=torch.long),
+            ids=tuple(task_id for _, task_id in candidates),
         )
-        scores = {
-            task.id: float(probabilities[0, index])
-            for index, task in enumerate(tasks, start=1) if task.id in allowed_ids
-        }
-        if not all(isfinite(value) for value in scores.values()):
-            raise RuntimeError("HeteroMRTA returned a non-finite probability.")
+
+    def log_probabilities(self, inputs: ChoiceInputs) -> torch.Tensor:
+        """Return differentiable native log probabilities in the feasible ID order."""
+        _, log_probs = self.model(inputs.task_rows, inputs.agent_rows, inputs.mask, inputs.actor)
+        values = log_probs[0].index_select(0, inputs.columns)
+        if not torch.isfinite(values).all():
+            raise RuntimeError("HeteroMRTA returned a non-finite policy score.")
+        return values
+
+    @torch.inference_mode()
+    def choose(
+        self,
+        agent_id: str,
+        agents: list[AgentView],
+        tasks: list[TaskView],
+        allowed: list[str],
+        coordinate_scale: float,
+    ) -> tuple[str, dict[str, float]]:
+        """Apply the upstream greedy decoder to the current feasible observation jobs."""
+        inputs = self.prepare(agent_id, agents, tasks, allowed, coordinate_scale)
+        scores = dict(zip(inputs.ids, self.log_probabilities(inputs).exp().tolist()))
         return max(scores, key=scores.__getitem__), scores
