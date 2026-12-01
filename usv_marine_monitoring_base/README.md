@@ -12,11 +12,19 @@
 | ARBoids 原始备份 | [upstream-arboids-archive](https://github.com/Yanlululu/upstream-arboids-archive) | `67bfd8577c94b1e3a52deca4e77006eba1739c82` |
 | HeteroMRTA 原始备份 | [upstream-heteromrta-archive](https://github.com/Yanlululu/upstream-heteromrta-archive) | `db51e29535e34bcaa8cb75f70be3fd28b0027988` |
 
-计算环境内，`archive_refs.py` 从[作者 ARBoids 仓库](https://github.com/taojy687/ARBoids)及[作者 HeteroMRTA 仓库](https://github.com/marmotlab/HeteroMRTA)检出上述提交至同级 `refs/`，禁止覆盖已有不同版本，并将跟踪文件设为只读。新工程不向原始归档写文件。版本记录位于 `source_manifest.json`。Linux 原生保留 ARBoids 的 `train/Utils` 与 `train/utils` 两个大小写不同的目录；Windows 归档脚本需要文件系统允许启用该目录的大小写区分，无法启用时可在 WSL/Linux 建立归档。
+计算环境内，`archive_refs.py` 从上表中账号自己的两份完整 GitHub 备份检出上述提交至同级 `refs/`，禁止覆盖已有不同版本，并将跟踪文件设为只读。新工程不向原始归档写文件。版本记录位于 `source_manifest.json`。Linux 原生保留 ARBoids 的 `train/Utils` 与 `train/utils` 两个大小写不同的目录；Windows 归档脚本需要文件系统允许启用该目录的大小写区分，无法启用时可在 WSL/Linux 建立归档。
 
 ## 一键运行
 
 在拟使用的计算机器上检出整合仓库，进入 `usv_marine_monitoring_base/`。默认入口会建立本工程 `.venv`、按 `requirements.txt` 安装依赖，并把新实验写入独立的 `runs/<模式>-<时间>/`。已有同名训练权重不会被悄悄覆盖。
+    
+复评交付模型前，先从 Release 下载完整权重、优化器状态与全部轨迹，在本工程目录解压（源码 Git 仓保留指标和训练日志，大文件位于发布包）：
+
+    gh release download apf-ring-base-20261201 --repo Yanlululu/maritime-coalition-sim --pattern usv-marine-monitoring-artifacts.tar.gz
+    tar -xzf usv-marine-monitoring-artifacts.tar.gz
+
+下载需要此私有仓库的读取权限。随后可直接运行下方的 evaluate；smoke/research/long 会自行训练。
+
 
 ```bash
 bash reproduce.sh archive       # 固定版本原始源码归档
@@ -155,3 +163,4 @@ PowerShell 7 入口使用同一 Python CLI：
 ## 来源与许可
 
 底层来自 Tao 等的 [ARBoids 论文](https://arxiv.org/abs/2502.18549)及公开实现，上层来自 Dai 等的 [HeteroMRTA 论文](https://www.marmotlab.org/publications/73-RAL2025-HetMRTA.pdf)及公开实现。原始源码及本移植保留 Apache License 2.0；引用研究时应同时引用两个原始方法，并单独说明本任务的观测/奖励/APF/物理调度适配。原仓环境和网络最小执行是实现核查，实际算法表现只由本任务训练与留出评估决定。
+
