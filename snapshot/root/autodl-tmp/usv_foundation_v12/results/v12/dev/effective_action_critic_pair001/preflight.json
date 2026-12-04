@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "initial_padded_learner_identical": true,
+  "initial_physical_actions_and_snapshots_identical": true,
+  "Q_max_abs_error_vs_parent": 0.0,
+  "World_steps": 4,
+  "private_functional_RL_updates": 2,
+  "no_preflight_weights_saved": true,
+  "arm_sha256": {
+    "masked_effective_action": "1b719ef3d896f049f2dbf7dcd4362ed899a9bbf754177e5e71041173f64739c2",
+    "observed_effective_action": "baeda0f1210a0a6b94d752fbc2c0a9283efc4af8925700df6f702d515e702ad1"
+  }
+}

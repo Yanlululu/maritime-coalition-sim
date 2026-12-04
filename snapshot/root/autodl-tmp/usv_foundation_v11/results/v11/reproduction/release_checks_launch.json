@@ -1,0 +1,13 @@
+{
+  "pid": 468173,
+  "command": [
+    "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+    "-u",
+    "scripts/check_foundation.py",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/reproduction/checks",
+    "--checkpoint",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/main_training/fusion_seed_41/stable_best.pt"
+  ],
+  "log": "/root/autodl-tmp/usv_foundation_v11/results/v11/reproduction/console/release_checks.log"
+}

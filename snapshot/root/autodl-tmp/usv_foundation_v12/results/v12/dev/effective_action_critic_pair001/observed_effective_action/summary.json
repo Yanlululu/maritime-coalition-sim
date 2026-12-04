@@ -1,0 +1,6 @@
+{
+  "World_steps": 80000,
+  "new_RL_updates": 40000,
+  "new_BC_updates": 0,
+  "final_full_sha256": "556caa72b0d8b12fced19ea69280d44f0c361ec9e9cac12b0ef9dd96e182f56e"
+}

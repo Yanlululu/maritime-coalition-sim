@@ -1,0 +1,115 @@
+{
+  "at_utc": "2026-12-03T20:49:57.161458+00:00",
+  "protocol_sha256": "638cc12062b7d3ceec78ae5564812e8d3e46578b0f141c4d63fdea32e7aaba7b",
+  "points": [
+    {
+      "step": 20000,
+      "control_safe": 0,
+      "control_collisions": 48,
+      "candidate_safe": 0,
+      "candidate_collisions": 80,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 40000,
+      "control_safe": 0,
+      "control_collisions": 28,
+      "candidate_safe": 0,
+      "candidate_collisions": 28,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 60000,
+      "control_safe": 0,
+      "control_collisions": 22,
+      "candidate_safe": 0,
+      "candidate_collisions": 51,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 80000,
+      "control_safe": 0,
+      "control_collisions": 19,
+      "candidate_safe": 0,
+      "candidate_collisions": 24,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 100000,
+      "control_safe": 0,
+      "control_collisions": 16,
+      "candidate_safe": 0,
+      "candidate_collisions": 20,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 120000,
+      "control_safe": 0,
+      "control_collisions": 23,
+      "candidate_safe": 0,
+      "candidate_collisions": 38,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 140000,
+      "control_safe": 0,
+      "control_collisions": 32,
+      "candidate_safe": 0,
+      "candidate_collisions": 21,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 160000,
+      "control_safe": 1,
+      "control_collisions": 48,
+      "candidate_safe": 0,
+      "candidate_collisions": 18,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 180000,
+      "control_safe": 0,
+      "control_collisions": 22,
+      "candidate_safe": 0,
+      "candidate_collisions": 11,
+      "distinct_safe_scenes": 0,
+      "successful_sizes": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 200000,
+      "control_safe": 0,
+      "control_collisions": 27,
+      "candidate_safe": 1,
+      "candidate_collisions": 39,
+      "distinct_safe_scenes": 1,
+      "successful_sizes": 1,
+      "screen_passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "formal_release_eligible": false,
+  "automatic_adoption": false,
+  "automatic_extension": false,
+  "convergence_claim": false,
+  "final_weights_sha256": {
+    "masked_geometry": "7d078e6a79690b4deefa8a1c0407e9d2fcbde64f833fb40ee9c005f31932787d",
+    "observed_geometry": "c629d41e90ed5e747a337b0079884d142962dfd2f1b27cff50ff7536d2cc5105"
+  }
+}

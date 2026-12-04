@@ -1,0 +1,31 @@
+{
+  "initial_parameters": {
+    "actor": "c2871065232349517ae7841d30976a617a0d610ba92271b80d1dbddd3e446358",
+    "critic": "86a12fc482aa0700979fe7749e01ef770d152aba273662592c1ec8ab80879a31",
+    "target": "86a12fc482aa0700979fe7749e01ef770d152aba273662592c1ec8ab80879a31"
+  },
+  "physical_snapshots": [
+    {
+      "before": "6df803065766ecb7facd2ad6383275b201a3675ff7a2f1df44521bdedea706a7",
+      "after": "0141a45aaaf98c024226f91340a3f8c997a3a0601905c5a2c02b2a21883536a8"
+    },
+    {
+      "before": "1fb0ce49ebbfb80594f4868707522d4c50cd751782c13c869317406d549042bf",
+      "after": "200a7b140b7fe786b6c6f6e2e41c78d113f155d42558e99ef261e438ee56b0e7"
+    },
+    {
+      "before": "a7caa7c2b19a6c15708c5b4dd449585bee21bced86dd923f0fc1ad44d0e5a809",
+      "after": "7ae340300f4c0bab0d914dacbac4a141fb540aa33b62f240701e5c86a4db162c"
+    },
+    {
+      "before": "69b4d99c2af39c8f4bcf820732402ed37f320d65a9a9ad120178d19be7edab63",
+      "after": "7ba4f3fe8759443d99439ca51cbd820fecada984284355e73e9c92d991ae55ea"
+    }
+  ],
+  "World_steps": 4,
+  "private_functional_optimizer_updates": 1,
+  "Boids_calls": 0,
+  "BC_updates": 0,
+  "inputs_sha256": "e16664db4ae5d398b2b9b5ed7f7a6d637b8a1068c5dd04d7d60d1733894c1b0c",
+  "no_preflight_weights_saved": true
+}

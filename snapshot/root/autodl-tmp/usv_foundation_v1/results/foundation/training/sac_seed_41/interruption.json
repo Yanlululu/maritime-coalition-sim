@@ -1,0 +1,8 @@
+{
+  "time_unix": 1796140371.472991,
+  "own_process": 437675,
+  "reason": "Initial independent SAC validation 0/60; preserve attempt and diagnose policy drift plus serial validation bottleneck",
+  "saved_checkpoint": "checkpoints/validation_000005000.pt",
+  "last_logged_world_step": 10000,
+  "count_as_converged": false
+}

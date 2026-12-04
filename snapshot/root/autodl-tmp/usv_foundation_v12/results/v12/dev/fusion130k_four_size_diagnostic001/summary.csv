@@ -1,0 +1,5 @@
+mode,group,method,seed_count,episodes,constraint_violations,safe_completion_rate_across_seeds_mean,safe_completion_rate_across_seeds_std,collision_rate_across_seeds_mean,collision_rate_across_seeds_std,success_time_mean_s_across_seeds_mean,success_time_mean_s_across_seeds_std,success_time_median_s_across_seeds_mean,success_time_median_s_across_seeds_std,inference_mean_ms_across_seeds_mean,inference_mean_ms_across_seeds_std,pooled_success_time_mean_s,pooled_success_time_median_s,pooled_success_time_std_s
+single,3_1,ARBoids,1,1,0,0.0,0.0,0.0,0.0,,,,,1.5421673050446876,0.0,,,
+single,4_1,ARBoids,1,1,0,0.0,0.0,0.0,0.0,,,,,1.6170320439205808,0.0,,,
+single,5_1,ARBoids,1,1,0,0.0,0.0,1.0,0.0,,,,,1.6439550130044,0.0,,,
+single,6_1,ARBoids,1,1,0,0.0,0.0,0.0,0.0,,,,,1.6472594290497198,0.0,,,

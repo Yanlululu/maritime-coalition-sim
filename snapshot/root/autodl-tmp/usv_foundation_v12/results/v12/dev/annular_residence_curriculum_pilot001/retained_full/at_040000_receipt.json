@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T09:34:28.404788+00:00",
+  "actual_step": 40000,
+  "checkpoint_sha256": "449681a1e917cd102cc9e4a61868b11ddb099c956d4f94eefb64439dd547a978",
+  "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/annular_residence_curriculum_pilot001/run/lower.pt",
+  "retained": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/annular_residence_curriculum_pilot001/retained_full/at_040000_full.pt",
+  "source_inode": 16106274942,
+  "bytes": 139801074,
+  "SAC_updates": 18001,
+  "Replay_size": 200000,
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "checkpoint_file_descriptor_pinned": true
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "usv-foundation-gates-v1",
+  "foundation_version": "v1.2",
+  "generated_at_utc": "2026-12-02T21:43:18.389574+00:00",
+  "work_status": "IN_PROGRESS",
+  "overall_status": "FAIL",
+  "release_ready": false,
+  "evidence_status": "INCOMPLETE",
+  "formal_single_episodes": 0,
+  "formal_multi_episodes": 0,
+  "final_datasets_executed": false,
+  "measured_formal_performance_status": "NOT_EVALUATED",
+  "interpretation": "Seven fail-closed release groups generated with no submitted current formal evidence. FAIL here blocks release; missing evidence is not an observed benchmark-performance failure. Existing engineering checks and development diagnostics are not replaced or counted as formal evaluation.",
+  "generation": {
+    "call": "data.foundation_gates.grouped_acceptance({}, {}, release_ready=False)",
+    "details": {},
+    "interface_audit": {},
+    "release_ready": false
+  },
+  "progress": {
+    "main_training_runs_started": 8,
+    "main_training_runs_completed": 6,
+    "fusion_400k_runs_without_plateau": [
+      "fusion_seed_41",
+      "fusion_seed_73",
+      "fusion_seed_109"
+    ],
+    "pure_sac_600k_runs_without_plateau": [
+      "sac_seed_41",
+      "sac_seed_73",
+      "sac_seed_109"
+    ],
+    "formal_evaluation_executed": false,
+    "attempt003": {
+      "started_seeds": [
+        41,
+        73
+      ],
+      "registered_pending_seeds": [
+        109
+      ],
+      "steps_per_seed": 1200000,
+      "completed_seeds": [],
+      "protocol_sha256": "8dfc8f1cc772cdbdb0e3c428c3cc468856133b52ba031aeecc1728dc624f55f0",
+      "convergence_claim": false
+    },
+    "updated_at_utc": "2026-12-03T11:20:31.451393+00:00"
+  },
+  "gates": {
+    "lean_core_tests_and_smoke": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "40–60 actual passing core tests, zero skips, plus weight-loaded functional smoke.",
+      "checks": {
+        "pytest": null,
+        "smoke": null
+      }
+    },
+    "anti_cheating_safety_and_sac": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Source plus real-runtime evidence: bounded CV-only emergency projection; removed confirmed targets; independent zero-BC pure SAC; complete training identity.",
+      "interface_audit": {}
+    },
+    "single_target_goldilocks_zone": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Required measured evidence is missing"
+    },
+    "arboids_own_capability_gradient": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Required measured evidence is missing"
+    },
+    "multi_target_goldilocks_and_separation": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Required measured evidence is missing"
+    },
+    "final_spec_interfaces_and_natural_data": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "All six interface contracts, honest attention wrapper smoke, frozen three-split protocol and actual natural-deadline datasets.",
+      "interfaces": {},
+      "data": null
+    },
+    "release_integrity": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "All raw evidence reconciled, source/results SHA-bound, credential scan passed; publication remains forbidden until every mandatory group passes.",
+      "component_status": {
+        "evaluation_records": "MISSING",
+        "categorical_partition": "MISSING",
+        "physical_holding_duration": "MISSING",
+        "evaluation_provenance": "MISSING",
+        "single_complete_grid": "MISSING",
+        "multi_complete_grid": "MISSING",
+        "zero_constraint_violations": "MISSING",
+        "shared_multi_controller": "MISSING",
+        "frozen_dataset_manifest": "MISSING",
+        "release_evidence_integrity": "MISSING",
+        "measured_report_figures": "MISSING"
+      }
+    }
+  },
+  "historical_release": {
+    "foundation_version": "v1.1",
+    "files": {
+      "acceptance_gates.json": {
+        "path": "baselines/archived_v11_release/acceptance_gates.json",
+        "sha256": "9c09219a80d07f4677cf28fe1f62d0c00fa4366fa9df64e8ad52fbfa89bc5336",
+        "bytes": 255194
+      },
+      "FOUNDATION_REPORT.md": {
+        "path": "baselines/archived_v11_release/FOUNDATION_REPORT.md",
+        "sha256": "756884252f7dac5a61fd143e30fe0eba1555244b4d4751639174482faa223e2e",
+        "bytes": 48433
+      }
+    },
+    "interpretation": "Archived v1.1 PASS applies only to its original evidence and cannot satisfy v1.2 acceptance."
+  },
+  "research_plan": "RESEARCH_PLAN.md",
+  "replacement_policy": "The measured report builder replaces these in-progress publication files after collecting and auditing the actual v1.2 evidence."
+}

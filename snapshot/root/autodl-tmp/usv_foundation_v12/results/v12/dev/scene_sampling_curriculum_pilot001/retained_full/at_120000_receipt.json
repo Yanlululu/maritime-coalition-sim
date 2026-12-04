@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T09:23:41.027965+00:00",
+  "actual_step": 120000,
+  "checkpoint_sha256": "725001f97832634edf3c1da503d2fb447a790707c1eefa1e2e3fdbf196fe165f",
+  "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/scene_sampling_curriculum_pilot001/run/lower.pt",
+  "retained": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/scene_sampling_curriculum_pilot001/retained_full/at_120000_full.pt",
+  "source_inode": 3221818811,
+  "bytes": 139801842,
+  "SAC_updates": 58001,
+  "Replay_size": 200000,
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "checkpoint_file_descriptor_pinned": true
+}

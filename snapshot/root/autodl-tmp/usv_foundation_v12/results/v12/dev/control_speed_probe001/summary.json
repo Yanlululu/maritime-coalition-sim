@@ -1,0 +1,122 @@
+{
+  "at_utc": "2026-12-03T21:05:32.869673+00:00",
+  "summaries": {
+    "Boids": {
+      "control": {
+        "single": {
+          "episodes": 24,
+          "safe": 13,
+          "collisions": 5,
+          "confirmed": 13,
+          "terminal_counts": {
+            "safe_success": 13,
+            "intra_collision": 2,
+            "timeout": 6,
+            "target_collision": 3
+          },
+          "constraint_violations": 0
+        },
+        "multi": {
+          "episodes": 8,
+          "safe": 0,
+          "collisions": 5,
+          "confirmed": 7,
+          "terminal_counts": {
+            "target_collision": 3,
+            "intra_collision": 1,
+            "timeout": 3,
+            "inter_collision": 1
+          },
+          "constraint_violations": 0
+        }
+      },
+      "candidate": {
+        "single": {
+          "episodes": 24,
+          "safe": 19,
+          "collisions": 3,
+          "confirmed": 19,
+          "terminal_counts": {
+            "safe_success": 19,
+            "intra_collision": 3,
+            "timeout": 2
+          },
+          "constraint_violations": 0
+        },
+        "multi": {
+          "episodes": 8,
+          "safe": 0,
+          "collisions": 4,
+          "confirmed": 14,
+          "terminal_counts": {
+            "intra_collision": 1,
+            "timeout": 4,
+            "inter_collision": 2,
+            "target_collision": 1
+          },
+          "constraint_violations": 0
+        }
+      }
+    },
+    "ARBoids": {
+      "control": {
+        "single": {
+          "episodes": 24,
+          "safe": 15,
+          "collisions": 1,
+          "confirmed": 15,
+          "terminal_counts": {
+            "safe_success": 15,
+            "timeout": 8,
+            "target_collision": 1
+          },
+          "constraint_violations": 0
+        },
+        "multi": {
+          "episodes": 8,
+          "safe": 0,
+          "collisions": 4,
+          "confirmed": 4,
+          "terminal_counts": {
+            "target_collision": 4,
+            "timeout": 4
+          },
+          "constraint_violations": 0
+        }
+      },
+      "candidate": {
+        "single": {
+          "episodes": 24,
+          "safe": 19,
+          "collisions": 0,
+          "confirmed": 19,
+          "terminal_counts": {
+            "safe_success": 19,
+            "timeout": 5
+          },
+          "constraint_violations": 0
+        },
+        "multi": {
+          "episodes": 8,
+          "safe": 0,
+          "collisions": 2,
+          "confirmed": 7,
+          "terminal_counts": {
+            "timeout": 6,
+            "target_collision": 2
+          },
+          "constraint_violations": 0
+        }
+      }
+    }
+  },
+  "diagnostic_screen_met": true,
+  "candidate_episodes": 64,
+  "World_steps": 21703,
+  "physics_steps": 86693,
+  "optimizer_updates": 0,
+  "protocol_sha256": "a029bc1f59c6643f40541779cdfe32a8dfa5d40908fd606c1324c13e9048d9a3",
+  "candidate_records_sha256": "f4950d33a87671259f304c44e3dbd71ba45d6cbf58a6fd2cf6ec704cab42cb61",
+  "formal_release_eligible": false,
+  "automatic_adoption": false
+}

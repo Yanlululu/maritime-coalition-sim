@@ -1,0 +1,124 @@
+{
+  "at_utc": "2026-12-03T16:45:06.555280+00:00",
+  "protocol_sha256": "bd81943e793fc41455cdfbc0be47378a80f797045832287a52a6550bbe15939b",
+  "paired_comparison_sha256": "218f0328d4639c7a8358e4f939c18fa74e2b71d141bd7f605ee05c5ce63d26db",
+  "admission": {
+    "memory_available": 34979684352,
+    "disk_free": 10787127296,
+    "other_idle_stage_cores": 8.115551651547749,
+    "stage": "read_only_terminal_fit",
+    "at_utc": "2026-12-03T16:45:01.650421+00:00"
+  },
+  "records": [
+    {
+      "arm": "parent",
+      "checkpoint_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+      "total_SAC_updates": 298001,
+      "strata": [
+        {
+          "stratum": "collision_reward",
+          "vessel_rows": 202,
+          "signed_error_mean": 22.927284240722656,
+          "RMSE": 26.761489868164062,
+          "twin_disagreement_mean": 1.5822659730911255
+        },
+        {
+          "stratum": "collision_own_CV_risk",
+          "vessel_rows": 68,
+          "signed_error_mean": 11.915314674377441,
+          "RMSE": 17.65814781188965,
+          "twin_disagreement_mean": 1.4936000108718872
+        },
+        {
+          "stratum": "collision_without_own_CV_risk",
+          "vessel_rows": 134,
+          "signed_error_mean": 28.51544761657715,
+          "RMSE": 30.354217529296875,
+          "twin_disagreement_mean": 1.6272605657577515
+        },
+        {
+          "stratum": "other_terminal_reward",
+          "vessel_rows": 433,
+          "signed_error_mean": -0.9206748604774475,
+          "RMSE": 1.9676072597503662,
+          "twin_disagreement_mean": 0.43578022718429565
+        }
+      ]
+    },
+    {
+      "arm": "original_half_update",
+      "checkpoint_sha256": "7db1eda3d4c9a279279765336cce588613b03b2cf3d92dea486140c434e22db3",
+      "total_SAC_updates": 313001,
+      "strata": [
+        {
+          "stratum": "collision_reward",
+          "vessel_rows": 202,
+          "signed_error_mean": 21.697765350341797,
+          "RMSE": 26.928865432739258,
+          "twin_disagreement_mean": 2.7265655994415283
+        },
+        {
+          "stratum": "collision_own_CV_risk",
+          "vessel_rows": 68,
+          "signed_error_mean": 9.004656791687012,
+          "RMSE": 19.004535675048828,
+          "twin_disagreement_mean": 3.5851564407348633
+        },
+        {
+          "stratum": "collision_without_own_CV_risk",
+          "vessel_rows": 134,
+          "signed_error_mean": 28.1390438079834,
+          "RMSE": 30.164152145385742,
+          "twin_disagreement_mean": 2.290862560272217
+        },
+        {
+          "stratum": "other_terminal_reward",
+          "vessel_rows": 433,
+          "signed_error_mean": -0.9520277976989746,
+          "RMSE": 3.43239164352417,
+          "twin_disagreement_mean": 0.7634258270263672
+        }
+      ]
+    },
+    {
+      "arm": "two_updates_per_world",
+      "checkpoint_sha256": "670a6d51e5ad24e2dcb3ddbdfd8bde8ca576f257faa9a86f8bda7c1076fcd611",
+      "total_SAC_updates": 358001,
+      "strata": [
+        {
+          "stratum": "collision_reward",
+          "vessel_rows": 202,
+          "signed_error_mean": 19.83802032470703,
+          "RMSE": 24.649391174316406,
+          "twin_disagreement_mean": 3.9316956996917725
+        },
+        {
+          "stratum": "collision_own_CV_risk",
+          "vessel_rows": 68,
+          "signed_error_mean": 11.802290916442871,
+          "RMSE": 17.13357925415039,
+          "twin_disagreement_mean": 5.486532688140869
+        },
+        {
+          "stratum": "collision_without_own_CV_risk",
+          "vessel_rows": 134,
+          "signed_error_mean": 23.915855407714844,
+          "RMSE": 27.693906784057617,
+          "twin_disagreement_mean": 3.1426734924316406
+        },
+        {
+          "stratum": "other_terminal_reward",
+          "vessel_rows": 433,
+          "signed_error_mean": -0.24293135106563568,
+          "RMSE": 3.789940357208252,
+          "twin_disagreement_mean": 1.1374366283416748
+        }
+      ]
+    }
+  ],
+  "predictions_sha256": "9985529fc7639a40b5dd4bbe890e30db06face01db285b11ddcaf8116e76ac03",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "formal_performance_claim": false,
+  "interpretation_limit": "Training-Replay fit, not held-out calibration, independent episode risk or proof of causality. Shared event penalties and partial observability remain. No selection gate is changed."
+}

@@ -1,0 +1,36 @@
+{
+  "samples": 240,
+  "source": "actual 180-second development futures; window design diagnostic, no generated labels",
+  "windows": [
+    {
+      "H": 30.0,
+      "observed_safe_within_window": 199,
+      "failure_or_censor_fraction": 0.17083333333333328
+    },
+    {
+      "H": 45.0,
+      "observed_safe_within_window": 209,
+      "failure_or_censor_fraction": 0.12916666666666665
+    },
+    {
+      "H": 60.0,
+      "observed_safe_within_window": 215,
+      "failure_or_censor_fraction": 0.10416666666666663
+    },
+    {
+      "H": 90.0,
+      "observed_safe_within_window": 224,
+      "failure_or_censor_fraction": 0.06666666666666665
+    },
+    {
+      "H": 120.0,
+      "observed_safe_within_window": 225,
+      "failure_or_censor_fraction": 0.0625
+    },
+    {
+      "H": 180.0,
+      "observed_safe_within_window": 225,
+      "failure_or_censor_fraction": 0.0625
+    }
+  ]
+}

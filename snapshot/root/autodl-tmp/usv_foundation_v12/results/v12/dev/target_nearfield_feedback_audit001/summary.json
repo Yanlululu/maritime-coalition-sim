@@ -1,0 +1,982 @@
+{
+  "schema": "usv-recorded-nearfield-feedback-audit-v1",
+  "at_utc": "2026-12-03T16:17:45.778652+00:00",
+  "summaries": [
+    {
+      "step": 100000,
+      "episodes": 32,
+      "target_collisions": 11,
+      "assigned": 5,
+      "external": 6,
+      "collision_boats_with_no_hull_near_cost_last10s": 11,
+      "last_sampled_13m_entry_to_terminal_s": [
+        3.6500000000000057,
+        3.7999999999999865,
+        3.4000000000000057,
+        12.950000000000017,
+        5.700000000000003,
+        5.0,
+        3.75,
+        16.449999999999996,
+        13.100000000000065,
+        16.449999999999996,
+        5.450000000000024
+      ]
+    },
+    {
+      "step": 400000,
+      "episodes": 32,
+      "target_collisions": 11,
+      "assigned": 4,
+      "external": 7,
+      "collision_boats_with_no_hull_near_cost_last10s": 11,
+      "last_sampled_13m_entry_to_terminal_s": [
+        5.25,
+        3.9999999999997726,
+        4.6000000000000085,
+        4.6000000000000085,
+        4.6000000000000085,
+        6.5,
+        6.5,
+        22.850000000000087,
+        6.75,
+        13.900000000000006,
+        20.549999999999997
+      ]
+    }
+  ],
+  "records": [
+    {
+      "step": 100000,
+      "scene_id": "dev-6_3-29140001",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 107.05000000000001,
+      "vessel": 3,
+      "target": 0,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 103.4,
+          "range_m": 12.705081313436821,
+          "sampled_entry_to_terminal_s": 3.6500000000000057
+        },
+        "10.0": {
+          "time_s": 104.60000000000001,
+          "range_m": 9.977375803232876,
+          "sampled_entry_to_terminal_s": 2.450000000000003
+        },
+        "8.0": {
+          "time_s": 105.60000000000001,
+          "range_m": 7.743904637822379,
+          "sampled_entry_to_terminal_s": 1.4500000000000028
+        },
+        "7.0": {
+          "time_s": 106.0,
+          "range_m": 6.891491796109934,
+          "sampled_entry_to_terminal_s": 1.0500000000000114
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 19,
+      "target_inside_7m_boundaries": 6,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150000",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 20.599999999999955,
+      "vessel": 8,
+      "target": 0,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 16.79999999999997,
+          "range_m": 12.922032272849679,
+          "sampled_entry_to_terminal_s": 3.7999999999999865
+        },
+        "10.0": {
+          "time_s": 18.599999999999962,
+          "range_m": 9.7039447932289,
+          "sampled_entry_to_terminal_s": 1.999999999999993
+        },
+        "8.0": {
+          "time_s": 19.39999999999996,
+          "range_m": 7.744598696155553,
+          "sampled_entry_to_terminal_s": 1.1999999999999957
+        },
+        "7.0": {
+          "time_s": 19.799999999999958,
+          "range_m": 6.69180727845688,
+          "sampled_entry_to_terminal_s": 0.7999999999999972
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 19,
+      "target_inside_7m_boundaries": 4,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150000",
+      "method": "NoReinforcement",
+      "collision_time_s": 64.60000000000001,
+      "vessel": 0,
+      "target": 2,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 61.2,
+          "range_m": 12.633560890813099,
+          "sampled_entry_to_terminal_s": 3.4000000000000057
+        },
+        "10.0": {
+          "time_s": 62.400000000000006,
+          "range_m": 9.716578093480083,
+          "sampled_entry_to_terminal_s": 2.200000000000003
+        },
+        "8.0": {
+          "time_s": 63.2,
+          "range_m": 7.808227831424781,
+          "sampled_entry_to_terminal_s": 1.4000000000000057
+        },
+        "7.0": {
+          "time_s": 63.6,
+          "range_m": 6.873110930886674,
+          "sampled_entry_to_terminal_s": 1.000000000000007
+        }
+      },
+      "last10s_control_boundaries": 49,
+      "target_inside_rmin_boundaries": 17,
+      "target_inside_7m_boundaries": 5,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150000",
+      "method": "GenericALNS",
+      "collision_time_s": 49.75,
+      "vessel": 2,
+      "target": 0,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 36.79999999999998,
+          "range_m": 12.708081856154482,
+          "sampled_entry_to_terminal_s": 12.950000000000017
+        },
+        "10.0": {
+          "time_s": 38.6,
+          "range_m": 9.984748071551959,
+          "sampled_entry_to_terminal_s": 11.149999999999999
+        },
+        "8.0": {
+          "time_s": 40.2,
+          "range_m": 7.901085065449365,
+          "sampled_entry_to_terminal_s": 9.549999999999997
+        },
+        "7.0": {
+          "time_s": 41.2,
+          "range_m": 6.942281806656882,
+          "sampled_entry_to_terminal_s": 8.549999999999997
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 43,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150001",
+      "method": "NearestDistance",
+      "collision_time_s": 101.95,
+      "vessel": 1,
+      "target": 3,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 96.25,
+          "range_m": 12.735903440911013,
+          "sampled_entry_to_terminal_s": 5.700000000000003
+        },
+        "10.0": {
+          "time_s": 98.25,
+          "range_m": 9.965517366144708,
+          "sampled_entry_to_terminal_s": 3.700000000000003
+        },
+        "8.0": {
+          "time_s": 99.85000000000001,
+          "range_m": 7.72904882743927,
+          "sampled_entry_to_terminal_s": 2.0999999999999943
+        },
+        "7.0": {
+          "time_s": 100.45,
+          "range_m": 6.889939786984297,
+          "sampled_entry_to_terminal_s": 1.5
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 29,
+      "target_inside_7m_boundaries": 8,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150002",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 75.5,
+      "vessel": 4,
+      "target": 3,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 70.5,
+          "range_m": 12.760501383077349,
+          "sampled_entry_to_terminal_s": 5.0
+        },
+        "10.0": {
+          "time_s": 72.3,
+          "range_m": 9.842208634082523,
+          "sampled_entry_to_terminal_s": 3.200000000000003
+        },
+        "8.0": {
+          "time_s": 73.5,
+          "range_m": 7.914748409647157,
+          "sampled_entry_to_terminal_s": 2.0
+        },
+        "7.0": {
+          "time_s": 74.10000000000001,
+          "range_m": 6.9662318933192005,
+          "sampled_entry_to_terminal_s": 1.3999999999999915
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 25,
+      "target_inside_7m_boundaries": 7,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150002",
+      "method": "GenericALNS",
+      "collision_time_s": 83.15,
+      "vessel": 1,
+      "target": 2,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 79.4,
+          "range_m": 12.813341446378276,
+          "sampled_entry_to_terminal_s": 3.75
+        },
+        "10.0": {
+          "time_s": 80.80000000000001,
+          "range_m": 9.777483905152751,
+          "sampled_entry_to_terminal_s": 2.3499999999999943
+        },
+        "8.0": {
+          "time_s": 81.60000000000001,
+          "range_m": 7.930258750329158,
+          "sampled_entry_to_terminal_s": 1.5499999999999972
+        },
+        "7.0": {
+          "time_s": 82.2,
+          "range_m": 6.55675113382148,
+          "sampled_entry_to_terminal_s": 0.9500000000000028
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 19,
+      "target_inside_7m_boundaries": 5,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150003",
+      "method": "NearestDistance",
+      "collision_time_s": 55.85,
+      "vessel": 7,
+      "target": 2,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 39.400000000000006,
+          "range_m": 12.94282357903266,
+          "sampled_entry_to_terminal_s": 16.449999999999996
+        },
+        "10.0": {
+          "time_s": 44.6,
+          "range_m": 9.945730319434364,
+          "sampled_entry_to_terminal_s": 11.25
+        },
+        "8.0": {
+          "time_s": 48.6,
+          "range_m": 7.982528075010524,
+          "sampled_entry_to_terminal_s": 7.25
+        },
+        "7.0": {
+          "time_s": 50.6,
+          "range_m": 6.950603716571542,
+          "sampled_entry_to_terminal_s": 5.25
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 27,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150003",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 39.1,
+      "vessel": 6,
+      "target": 2,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 25.999999999999936,
+          "range_m": 12.768658008033906,
+          "sampled_entry_to_terminal_s": 13.100000000000065
+        },
+        "10.0": {
+          "time_s": 28.799999999999926,
+          "range_m": 9.891289870029178,
+          "sampled_entry_to_terminal_s": 10.300000000000075
+        },
+        "8.0": {
+          "time_s": 33.99999999999994,
+          "range_m": 7.930471829950633,
+          "sampled_entry_to_terminal_s": 5.100000000000058
+        },
+        "7.0": {
+          "time_s": 35.599999999999966,
+          "range_m": 6.895697216597318,
+          "sampled_entry_to_terminal_s": 3.5000000000000355
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 18,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150003",
+      "method": "NoReinforcement",
+      "collision_time_s": 55.85,
+      "vessel": 7,
+      "target": 2,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 39.400000000000006,
+          "range_m": 12.94282357903266,
+          "sampled_entry_to_terminal_s": 16.449999999999996
+        },
+        "10.0": {
+          "time_s": 44.6,
+          "range_m": 9.945730319434364,
+          "sampled_entry_to_terminal_s": 11.25
+        },
+        "8.0": {
+          "time_s": 48.6,
+          "range_m": 7.982528075010524,
+          "sampled_entry_to_terminal_s": 7.25
+        },
+        "7.0": {
+          "time_s": 50.6,
+          "range_m": 6.950603716571542,
+          "sampled_entry_to_terminal_s": 5.25
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 27,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 100000,
+      "scene_id": "dev-9_4-29150003",
+      "method": "GenericALNS",
+      "collision_time_s": 41.85,
+      "vessel": 6,
+      "target": 2,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 36.39999999999998,
+          "range_m": 12.646377492717274,
+          "sampled_entry_to_terminal_s": 5.450000000000024
+        },
+        "10.0": {
+          "time_s": 37.8,
+          "range_m": 9.660717005180851,
+          "sampled_entry_to_terminal_s": 4.050000000000004
+        },
+        "8.0": {
+          "time_s": 38.800000000000004,
+          "range_m": 7.661448569693136,
+          "sampled_entry_to_terminal_s": 3.049999999999997
+        },
+        "7.0": {
+          "time_s": 39.2,
+          "range_m": 6.929796966899403,
+          "sampled_entry_to_terminal_s": 2.6499999999999986
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 28,
+      "target_inside_7m_boundaries": 14,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140000",
+      "method": "NoReinforcement",
+      "collision_time_s": 79.65,
+      "vessel": 2,
+      "target": 0,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 74.4,
+          "range_m": 12.996710289542271,
+          "sampled_entry_to_terminal_s": 5.25
+        },
+        "10.0": {
+          "time_s": 76.2,
+          "range_m": 9.759481348455191,
+          "sampled_entry_to_terminal_s": 3.450000000000003
+        },
+        "8.0": {
+          "time_s": 77.4,
+          "range_m": 7.831687823255381,
+          "sampled_entry_to_terminal_s": 2.25
+        },
+        "7.0": {
+          "time_s": 78.0,
+          "range_m": 6.9431426686756765,
+          "sampled_entry_to_terminal_s": 1.6500000000000057
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 27,
+      "target_inside_7m_boundaries": 9,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140001",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 135.39999999999958,
+      "vessel": 0,
+      "target": 0,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 131.3999999999998,
+          "range_m": 12.645343782805988,
+          "sampled_entry_to_terminal_s": 3.9999999999997726
+        },
+        "10.0": {
+          "time_s": 132.79999999999973,
+          "range_m": 9.813676563329327,
+          "sampled_entry_to_terminal_s": 2.599999999999852
+        },
+        "8.0": {
+          "time_s": 133.79999999999967,
+          "range_m": 7.925440326669041,
+          "sampled_entry_to_terminal_s": 1.599999999999909
+        },
+        "7.0": {
+          "time_s": 134.39999999999964,
+          "range_m": 6.796249054142628,
+          "sampled_entry_to_terminal_s": 0.9999999999999432
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 20,
+      "target_inside_7m_boundaries": 5,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140002",
+      "method": "NearestDistance",
+      "collision_time_s": 119.85000000000001,
+      "vessel": 5,
+      "target": 0,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 115.25,
+          "range_m": 12.882743656883092,
+          "sampled_entry_to_terminal_s": 4.6000000000000085
+        },
+        "10.0": {
+          "time_s": 116.85000000000001,
+          "range_m": 9.90323509823976,
+          "sampled_entry_to_terminal_s": 3.0
+        },
+        "8.0": {
+          "time_s": 118.05000000000001,
+          "range_m": 7.7562217690751485,
+          "sampled_entry_to_terminal_s": 1.7999999999999972
+        },
+        "7.0": {
+          "time_s": 118.65,
+          "range_m": 6.715674674934106,
+          "sampled_entry_to_terminal_s": 1.2000000000000028
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 23,
+      "target_inside_7m_boundaries": 6,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140002",
+      "method": "NoReinforcement",
+      "collision_time_s": 119.85000000000001,
+      "vessel": 5,
+      "target": 0,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 115.25,
+          "range_m": 12.882743656883092,
+          "sampled_entry_to_terminal_s": 4.6000000000000085
+        },
+        "10.0": {
+          "time_s": 116.85000000000001,
+          "range_m": 9.90323509823976,
+          "sampled_entry_to_terminal_s": 3.0
+        },
+        "8.0": {
+          "time_s": 118.05000000000001,
+          "range_m": 7.7562217690751485,
+          "sampled_entry_to_terminal_s": 1.7999999999999972
+        },
+        "7.0": {
+          "time_s": 118.65,
+          "range_m": 6.715674674934106,
+          "sampled_entry_to_terminal_s": 1.2000000000000028
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 23,
+      "target_inside_7m_boundaries": 6,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140002",
+      "method": "GenericALNS",
+      "collision_time_s": 119.85000000000001,
+      "vessel": 5,
+      "target": 0,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 115.25,
+          "range_m": 12.882743656883092,
+          "sampled_entry_to_terminal_s": 4.6000000000000085
+        },
+        "10.0": {
+          "time_s": 116.85000000000001,
+          "range_m": 9.90323509823976,
+          "sampled_entry_to_terminal_s": 3.0
+        },
+        "8.0": {
+          "time_s": 118.05000000000001,
+          "range_m": 7.7562217690751485,
+          "sampled_entry_to_terminal_s": 1.7999999999999972
+        },
+        "7.0": {
+          "time_s": 118.65,
+          "range_m": 6.715674674934106,
+          "sampled_entry_to_terminal_s": 1.2000000000000028
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 23,
+      "target_inside_7m_boundaries": 6,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140003",
+      "method": "NearestDistance",
+      "collision_time_s": 65.9,
+      "vessel": 1,
+      "target": 2,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 59.400000000000006,
+          "range_m": 12.831762961979445,
+          "sampled_entry_to_terminal_s": 6.5
+        },
+        "10.0": {
+          "time_s": 61.6,
+          "range_m": 9.985149873442335,
+          "sampled_entry_to_terminal_s": 4.300000000000004
+        },
+        "8.0": {
+          "time_s": 63.2,
+          "range_m": 7.898865097403265,
+          "sampled_entry_to_terminal_s": 2.700000000000003
+        },
+        "7.0": {
+          "time_s": 64.0,
+          "range_m": 6.869199418150884,
+          "sampled_entry_to_terminal_s": 1.9000000000000057
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 33,
+      "target_inside_7m_boundaries": 10,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-6_3-29140003",
+      "method": "NoReinforcement",
+      "collision_time_s": 65.9,
+      "vessel": 1,
+      "target": 2,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 59.400000000000006,
+          "range_m": 12.831762961979445,
+          "sampled_entry_to_terminal_s": 6.5
+        },
+        "10.0": {
+          "time_s": 61.6,
+          "range_m": 9.985149873442335,
+          "sampled_entry_to_terminal_s": 4.300000000000004
+        },
+        "8.0": {
+          "time_s": 63.2,
+          "range_m": 7.898865097403265,
+          "sampled_entry_to_terminal_s": 2.700000000000003
+        },
+        "7.0": {
+          "time_s": 64.0,
+          "range_m": 6.869199418150884,
+          "sampled_entry_to_terminal_s": 1.9000000000000057
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 33,
+      "target_inside_7m_boundaries": 10,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-9_4-29150000",
+      "method": "NearestDistance",
+      "collision_time_s": 53.650000000000006,
+      "vessel": 3,
+      "target": 1,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 30.79999999999992,
+          "range_m": 12.933489081066122,
+          "sampled_entry_to_terminal_s": 22.850000000000087
+        },
+        "10.0": {
+          "time_s": 34.799999999999955,
+          "range_m": 9.893918579495137,
+          "sampled_entry_to_terminal_s": 18.85000000000005
+        },
+        "8.0": {
+          "time_s": 38.800000000000004,
+          "range_m": 7.978370952186333,
+          "sampled_entry_to_terminal_s": 14.850000000000001
+        },
+        "7.0": {
+          "time_s": 43.800000000000004,
+          "range_m": 6.898304699695152,
+          "sampled_entry_to_terminal_s": 9.850000000000001
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 50,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-9_4-29150000",
+      "method": "GenericALNS",
+      "collision_time_s": 65.75,
+      "vessel": 1,
+      "target": 2,
+      "relationship": "external",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 59.0,
+          "range_m": 12.984533790550188,
+          "sampled_entry_to_terminal_s": 6.75
+        },
+        "10.0": {
+          "time_s": 63.0,
+          "range_m": 9.670345909382613,
+          "sampled_entry_to_terminal_s": 2.75
+        },
+        "8.0": {
+          "time_s": 64.0,
+          "range_m": 7.823915879904134,
+          "sampled_entry_to_terminal_s": 1.75
+        },
+        "7.0": {
+          "time_s": 64.60000000000001,
+          "range_m": 6.700927678350684,
+          "sampled_entry_to_terminal_s": 1.1499999999999915
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 34,
+      "target_inside_7m_boundaries": 6,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-9_4-29150001",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 136.8,
+      "vessel": 0,
+      "target": 0,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 122.9,
+          "range_m": 12.985097183591773,
+          "sampled_entry_to_terminal_s": 13.900000000000006
+        },
+        "10.0": {
+          "time_s": 133.2999999999997,
+          "range_m": 9.946944886565056,
+          "sampled_entry_to_terminal_s": 3.5000000000003126
+        },
+        "8.0": {
+          "time_s": 135.29999999999959,
+          "range_m": 7.655965965397861,
+          "sampled_entry_to_terminal_s": 1.5000000000004263
+        },
+        "7.0": {
+          "time_s": 135.69999999999956,
+          "range_m": 6.885586489157047,
+          "sampled_entry_to_terminal_s": 1.100000000000449
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 6,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    },
+    {
+      "step": 400000,
+      "scene_id": "dev-9_4-29150003",
+      "method": "Fixed3Parallel",
+      "collision_time_s": 69.75,
+      "vessel": 6,
+      "target": 2,
+      "relationship": "assigned",
+      "confirmed_before_collision": false,
+      "sampled_last_entries": {
+        "13.0": {
+          "time_s": 49.2,
+          "range_m": 12.984671947432732,
+          "sampled_entry_to_terminal_s": 20.549999999999997
+        },
+        "10.0": {
+          "time_s": 54.0,
+          "range_m": 9.903657447457029,
+          "sampled_entry_to_terminal_s": 15.75
+        },
+        "8.0": {
+          "time_s": 56.800000000000004,
+          "range_m": 7.905166477432088,
+          "sampled_entry_to_terminal_s": 12.949999999999996
+        },
+        "7.0": {
+          "time_s": 59.0,
+          "range_m": 6.974488957978281,
+          "sampled_entry_to_terminal_s": 10.75
+        }
+      },
+      "last10s_control_boundaries": 50,
+      "target_inside_rmin_boundaries": 50,
+      "target_inside_7m_boundaries": 50,
+      "existing_hull_near_cost_active_boundaries": 0,
+      "r_safe_m": 5.0,
+      "r_min_m": 13.0
+    }
+  ],
+  "sources_sha256": {
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/evaluation_manifest.json": "bc2557393cf12856bdb134545b1da41b411e8711f9cddfd41e1e17b4577d34e0",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/000_NearestDistance.json": "ec9eab18510f940b49ba6298c07863f1a705d92244771f659d6d2c6fe5d5529f",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/001_Fixed3Parallel.json": "e4f93a360343708cebbadb5c6c095216de95492b9cb75923c0661adbd24073db",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/002_NoReinforcement.json": "96dd01a60f5a73e035577989cd768d6cafd7bd3bbe3ffdb321a3af551fcf0e42",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/003_GenericALNS.json": "6608ad0510401c17c79f1d45c174345079cec0592829f00da4c1a299d039a07d",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/004_NearestDistance.json": "2fe27113142691f0186753a48d4aade52efd81f7cb599169e5e830060fdaf76f",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/005_Fixed3Parallel.json": "8357459b27f7560d412eac67139085d4d4e27d1b39f07fa9198660177dad8adf",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/005_Fixed3Parallel.npz": "8bca1b9ec2f64bb4e4aedb0b7dd21576547f5a1ea543587d10485341d15fb3bb",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/006_NoReinforcement.json": "2407052bc9bd0c2063d2596987cae6aa708342c60f5b0efa032a3ac1367d2ebf",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/007_GenericALNS.json": "721f9e305ae0591224a51111fbcd4080e040546e00d04f1342eee287c935db83",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/008_NearestDistance.json": "1ed1c7d495d1083f9edc265e9529fb92f577ef0b2fb562b0d95650bb390715b3",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/009_Fixed3Parallel.json": "94925396dde741ecc4b9cf991405a37c248dea7e890aef9e673f432f3c3f94e7",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/010_NoReinforcement.json": "97459b5defd3cd78af1afd79f93f6b116b99e673626d4b782c10a8eebe1e3ccc",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/011_GenericALNS.json": "5a2ed5f09eba6b2ebb8c86fe0b7d0b762e9c47b58193d02e9a655e93f046bc69",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/012_NearestDistance.json": "e25bea0ab8e1f913d5fbede725bb0b639d80d9932c925d4722b447ef47ea3a90",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/013_Fixed3Parallel.json": "ae493be48267b66349fd2e001f117efa8963f2ef47dc4c9976bcd561ea63aa1a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/014_NoReinforcement.json": "1f68df04b3e12ef4b053b3b656f3da8fab8b8e60d6bb376e0f38432200dcf536",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/015_GenericALNS.json": "0e9d185efa65d7254630f5da9120a154cb490b5dd27ca5f9a9009a0b1e778ab9",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/016_NearestDistance.json": "b6d2c6c44c903373aec65401fbb983f6ce062528ae8098a9c1dc10aafc1ee3e3",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/017_Fixed3Parallel.json": "6ed2ee1f2acb56417535308ce2e32ed185cb9b438d48fc125276afa5d8246fa0",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/017_Fixed3Parallel.npz": "de12e237c38446b63731841b4e97ac929c59a4340cca3b780089df8f9e4ebbbf",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/018_NoReinforcement.json": "5a045f7db67a7a3589e6c066fc465420874cc4e4f2e8705b0e7a466dd24cbed1",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/018_NoReinforcement.npz": "c603bb4beb9e9851fed868cb70ea00c784763f1a809a26835e0b04b6582b79b4",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/019_GenericALNS.json": "394f10787002b7d8e38c2fa68bdb52133e8fa6fcd1e21b2575d47f10c0257451",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/019_GenericALNS.npz": "0a367ed312f1745e16be53fc0ffb5ba1208351477caff5e644ea1fbc614ef37f",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/020_NearestDistance.json": "ae4a69cd523ad165fd1d39a559d31ae3115ab051b22d1baae9e7cb201632bfb9",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/020_NearestDistance.npz": "0774eba9a45982edf98efb6f8abab601bff7baf2911035665cdca2eddac62c07",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/021_Fixed3Parallel.json": "9e09a2811482a1aec882c50cb7de1c2f249268fa426195454a8f6ab86aa8f628",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/022_NoReinforcement.json": "fc378cb798deaca5d163064a17e4e6eaae8e647cc58a09a3ba5aa6549efc3084",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/023_GenericALNS.json": "7249287db0298c2905c645c41509e4cdc394f949f61c047a2eb5b3dc7147cdd9",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/024_NearestDistance.json": "243ca9387cdb1d0bbc439dec286aaccc353a2284611ad1b3b66dc3b953cc613e",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/025_Fixed3Parallel.json": "1182c84c6c9b90f8645481fc8b5531dea7b4c41aa4eca70e18fd4609d4cb92bc",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/025_Fixed3Parallel.npz": "ec0dd0d04d71bf05f28714337432e3320b6c9eaec20cae0a18bfa71f476f1b47",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/026_NoReinforcement.json": "acb2c4db9d6c4f4ba51c261a143d1bdc1f2201da269bb30f9b435e5f822d2826",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/027_GenericALNS.json": "93afed84388038acce73a81ef359d195f503a026c9e5fdbdad268a70d414de1d",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/027_GenericALNS.npz": "236407b53075983374778973f3bb0882e4a5d9d3871bfd066646ce9704b56b3d",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/028_NearestDistance.json": "5598c48aa18f7b60d07d05aad120f690dd9f511a887ebe3b016a99dafce464a4",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/028_NearestDistance.npz": "3d060f8fcf9638253a1131204ac652c19aab39828906e692e3bbf19319b6c304",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/029_Fixed3Parallel.json": "14e5e1b7369d4c2d40e07e465eab6e0ba08b923f64af38e77abba574050c961e",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/029_Fixed3Parallel.npz": "1beb28b28dde1658e3ba6ca548e2f143a23697bb00d30ad6a8929ca02be21752",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/030_NoReinforcement.json": "c2730381e1cdfc1e500cf729972552e714aef3839a983e474b1cd70d503d155d",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/030_NoReinforcement.npz": "3d060f8fcf9638253a1131204ac652c19aab39828906e692e3bbf19319b6c304",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/031_GenericALNS.json": "19c51192418b898c715edb01df540888417b0e90da20b4b8f0e5d6ef68af791a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000100000/records/031_GenericALNS.npz": "fad552f28b5289e1d541db537ad0b51b27f609d28961b845197920e131d00046",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/evaluation_manifest.json": "f7775fef0886777f3aec862e4fff8ca3cfafcbd65b0e2e41d586b668a3d7a708",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/000_NearestDistance.json": "c5fc7537389905d65ca1420b811ab7769b96ed23a5513f4b7fed1aaba02b22a4",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/001_Fixed3Parallel.json": "210e8c1912de629e6b9895ce7935046f56d456d105c50318e29005467fcece3f",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/002_NoReinforcement.json": "5a5fd2995d8f743960107bc5560d4aded65ca51e027e1171599bbc3bb3a12e00",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/002_NoReinforcement.npz": "178b152973416e3ee708727ed9fb5154ef65169b63d473323628ae35ea5f560b",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/003_GenericALNS.json": "e5f8b445f60ecf0b856bf302e07c9324da7332cc531499dd59c86f38f067fae4",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/004_NearestDistance.json": "c03b076cf490b382c41cf40af91fdfb11d56b2bcb5d9484a8ca7394aebca81a1",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/005_Fixed3Parallel.json": "fdab78ee62952cf651231d3dab7e52795068f1c9ca7680c14d26f83ee9b099e1",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/005_Fixed3Parallel.npz": "a5d10200244dc2bdf408a5a83218f33e86e05f0126203ded2171be142346e083",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/006_NoReinforcement.json": "4197389722816f376d28e1c61b9e12dfadcfca0f1db7f1ef764cc87ffa7d27c6",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/007_GenericALNS.json": "4e3f74a22d7ab30bb99d88053d665d81ed897784a18af42927540b849f1f2c2e",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/008_NearestDistance.json": "00667b54b9fcde17a3c43fb7642951ca3c9f911594778a59061518645774ae8d",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/008_NearestDistance.npz": "0dc0e10ffc75207d29af38d21ccde5f80c6f0565e395c587915bc01e23f19f1a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/009_Fixed3Parallel.json": "c81733429bf6ffb8e43738d28899b381fd6ee4c833a78c2e33baead366ffee55",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/010_NoReinforcement.json": "5aaeb1b120fd1e3aac4e6c0470ccee55d38e75f4a21853a2ff1002ff333ddf58",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/010_NoReinforcement.npz": "0dc0e10ffc75207d29af38d21ccde5f80c6f0565e395c587915bc01e23f19f1a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/011_GenericALNS.json": "0a97bb36d4a4b483f7d4a66239e6b0634bab86816dc8c2365f105e389aa1694f",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/011_GenericALNS.npz": "0dc0e10ffc75207d29af38d21ccde5f80c6f0565e395c587915bc01e23f19f1a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/012_NearestDistance.json": "59dbdfe31b3f0fb9f7afb6ada5578cf75e8463faa04bb2ed566fa2f83b5a2817",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/012_NearestDistance.npz": "a4461baee715e52b37d506d9333d0288a44fba966dc734b6716e4e02b57efd94",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/013_Fixed3Parallel.json": "61f80bd2c0124dabb0d9c9d9e633a78eac0ced8fe9121c53f46b5b5f837f052b",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/014_NoReinforcement.json": "a0ffd91630b78864a07457e65466009991662a506216599f035d0db594c9d526",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/014_NoReinforcement.npz": "a4461baee715e52b37d506d9333d0288a44fba966dc734b6716e4e02b57efd94",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/015_GenericALNS.json": "a4d1df7d7da035688105f6847ae7e576fc11ce8a596a9f079e6b2a28bb828216",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/016_NearestDistance.json": "85569ffcb0efb70108a1974194159c5183bc5c47b3afc3c1936ae7f74d733b0f",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/016_NearestDistance.npz": "f549c7975f37bd2d1c491c4c7e11f71c9489d6a1e5998bbd535b5850ad424788",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/017_Fixed3Parallel.json": "76479eb3f549955d5b6e26e0e4fc3f02d706c9badd1f6369a6da405c6e3ae595",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/018_NoReinforcement.json": "47151d8c53343949f7476b359c2ac9072a6c04f770bd043c4405bfd47f3761f2",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/019_GenericALNS.json": "e8b1db7c6129c5488449c9706b93ae3bace040bd587ac676852a0e231662056c",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/019_GenericALNS.npz": "6727f14f93b7bab370822cdaa7908192f554393e65fc9bb9ec116707dc1978bb",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/020_NearestDistance.json": "adad377d0c1e68b39e361e4c9168e6768bbe5f2b5f54e7debf9bfce8f8def4a7",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/021_Fixed3Parallel.json": "f77620f538fef233d33ad87e4244e0981efc39d9979f56c5081d1b9b60cf3fc3",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/021_Fixed3Parallel.npz": "108a9aa2533ec80941f3793334341299a5c8e17c2e69de580ce57c5508a3368a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/022_NoReinforcement.json": "1b3e9f4103d97faf2d99845853dd28646cf721f63665edb0fd90199a9a70c570",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/023_GenericALNS.json": "d74a4b62a59d87a34365b2034fe5ba14c791b7ff3f40ace9fad722ee78e56773",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/024_NearestDistance.json": "37dfc30153419c839667de927a619f6402d63c95b676f8ecb43176d8a030bbd4",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/025_Fixed3Parallel.json": "8870afbce4a8a5341dbf82bdceaf6ff1a1647c7d5301df26b1659305452c5dee",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/026_NoReinforcement.json": "512c3cbb2153fd28816dad4f9132358610a183489f122c3f1af1d877ae28a9b0",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/027_GenericALNS.json": "a8bada4ccb7b4c76da099e07a6c45b303e0286b69cd5efa194cf7ad2f327e306",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/028_NearestDistance.json": "4ffb734789c725017ddb4f9292882891a2fb7ad5815b59c5a95054f941572ecd",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/029_Fixed3Parallel.json": "280b5fb9682b2c16cd60261533982c2342357fb43044bbc8cce188bc089324e8",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/029_Fixed3Parallel.npz": "21bb9690a83862e57f8aaf57d1799fc30bb8caeff90df7c5c83f3c82f62b15a6",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/030_NoReinforcement.json": "93c8eecc725fca2f9df8a8d56e7f9e5185170afc6291a144e1d8cda9e07a9fb2",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000400000/records/031_GenericALNS.json": "acf16c5a8ad8134c88feff89dbe225ac9ede8e25dbdd5e3fbc31872e6d871b89"
+  },
+  "harness_sha256": "67f2487fb84beddeda5b6c140806e08114a35c8ef6928fb8e6f6cd1c18b6bbf1",
+  "world_source_sha256": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "interpretation": "Source has hull-pair dense near cost and global terminal collision cost; no dense target-near term. These recorded precollision distances motivate a possible local-credit experiment, not a claim that a reward change improves safety.",
+  "limitations": "One seed, repeated eight dev scenes under four schedulers, correlated control-frame samples. Distances are measured endpoints, not exact threshold crossings or braking feasibility. No training, physics, safety, deadline or gate changes."
+}

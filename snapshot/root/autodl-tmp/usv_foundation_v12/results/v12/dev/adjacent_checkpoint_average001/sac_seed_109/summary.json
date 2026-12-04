@@ -1,0 +1,14 @@
+{
+  "run": "sac_seed_109",
+  "mode": "sac",
+  "seed": 109,
+  "episodes": 100,
+  "safe": 0,
+  "collisions": 28,
+  "reference_safe": 1,
+  "reference_collisions": 37,
+  "constraint_violations": 0,
+  "checkpoint_sha256": "ca70dd37ebf36ed1ce5dd110b4d50faa1c43950c9291d4b0a6260b7a6c9dd389",
+  "new_training_updates": 0,
+  "not_convergence_evidence": true
+}

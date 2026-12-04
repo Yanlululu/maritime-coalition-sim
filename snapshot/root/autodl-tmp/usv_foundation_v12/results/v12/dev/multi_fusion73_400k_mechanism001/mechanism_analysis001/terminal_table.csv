@@ -1,0 +1,9 @@
+label,group,method,episodes,safe_success,intra_collision,inter_collision,target_collision,timeout,confirmed_count,n_targets,constraint_violations,real_wait_segments,real_wait_seconds,waits_with_busy_crew,real_reinforcements,reinforced_members,unstarted_targets,expired_unconfirmed_targets,three_valid_gap_bad_targets,three_valid_gap_bad_frames,visible_hold_resets
+400k,6_3,Fixed3Parallel,4,0,0,0,0,4,6,12,0,0,0,0,0,0,1,4,8,695,6
+400k,6_3,GenericALNS,4,0,1,0,0,3,4,12,0,42,716.1929135650589,42,1,1,3,3,6,383,1
+400k,6_3,NearestDistance,4,0,1,0,1,2,6,12,0,22,847.0206770298782,22,3,3,2,2,6,458,3
+400k,6_3,NoReinforcement,4,0,0,0,1,3,6,12,0,21,943.6206770298784,21,0,0,2,3,6,706,6
+400k,9_4,Fixed3Parallel,4,0,0,0,3,1,2,16,0,0,0,0,0,0,3,1,2,305,0
+400k,9_4,GenericALNS,4,0,1,0,2,1,4,16,0,52,650.3499999999999,51,1,1,5,1,7,493,6
+400k,9_4,NearestDistance,4,0,0,1,1,2,6,16,0,67,972.6422254636924,63,5,5,5,2,6,797,2
+400k,9_4,NoReinforcement,4,0,0,0,2,2,4,16,0,46,801.5922254636924,42,0,0,7,2,4,584,3

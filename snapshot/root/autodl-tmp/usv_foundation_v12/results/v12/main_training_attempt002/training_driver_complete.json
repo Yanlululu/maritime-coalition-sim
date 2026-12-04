@@ -1,0 +1,48 @@
+{
+  "status": "FINISHED",
+  "scope": "execution only; scientific acceptance remains separate",
+  "jobs": [
+    {
+      "event": "job_exit",
+      "mode": "fusion",
+      "seed": 73,
+      "returncode": 0,
+      "unix_time": 1796243417.507927
+    },
+    {
+      "event": "job_exit",
+      "mode": "fusion",
+      "seed": 41,
+      "returncode": 0,
+      "unix_time": 1796244313.595948
+    },
+    {
+      "event": "job_exit",
+      "mode": "sac",
+      "seed": 41,
+      "returncode": 0,
+      "unix_time": 1796255706.705993
+    },
+    {
+      "event": "job_exit",
+      "mode": "sac",
+      "seed": 73,
+      "returncode": 0,
+      "unix_time": 1796256065.740096
+    },
+    {
+      "event": "job_exit",
+      "mode": "fusion",
+      "seed": 109,
+      "returncode": 0,
+      "unix_time": 1796263899.4302628
+    },
+    {
+      "event": "job_exit",
+      "mode": "sac",
+      "seed": 109,
+      "returncode": 0,
+      "unix_time": 1796270844.0172994
+    }
+  ]
+}

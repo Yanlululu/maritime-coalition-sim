@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-12-03T18:23:00.103700+00:00",
+  "pid": 323543,
+  "pgid": 323543,
+  "cpus": [
+    193
+  ],
+  "GPU": 0,
+  "resource_admission_inside_harness": true
+}

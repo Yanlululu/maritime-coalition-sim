@@ -1,0 +1,226 @@
+[
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "6_3/000.json",
+    "sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "id": "dev-6_3-29140000"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "6_3/000.json",
+    "sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "id": "dev-6_3-29140000"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "6_3/000.json",
+    "sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "id": "dev-6_3-29140000"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "6_3/000.json",
+    "sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "id": "dev-6_3-29140000"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "6_3/001.json",
+    "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "id": "dev-6_3-29140001"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "6_3/001.json",
+    "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "id": "dev-6_3-29140001"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "6_3/001.json",
+    "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "id": "dev-6_3-29140001"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "6_3/001.json",
+    "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "id": "dev-6_3-29140001"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "6_3/002.json",
+    "sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "id": "dev-6_3-29140002"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "6_3/002.json",
+    "sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "id": "dev-6_3-29140002"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "6_3/002.json",
+    "sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "id": "dev-6_3-29140002"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "6_3/002.json",
+    "sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "id": "dev-6_3-29140002"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "6_3/003.json",
+    "sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "id": "dev-6_3-29140003"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "6_3/003.json",
+    "sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "id": "dev-6_3-29140003"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "6_3/003.json",
+    "sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "id": "dev-6_3-29140003"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "6_3/003.json",
+    "sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "id": "dev-6_3-29140003"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "9_4/000.json",
+    "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "id": "dev-9_4-29150000"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "9_4/000.json",
+    "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "id": "dev-9_4-29150000"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "9_4/000.json",
+    "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "id": "dev-9_4-29150000"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "9_4/000.json",
+    "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "id": "dev-9_4-29150000"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "9_4/001.json",
+    "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "id": "dev-9_4-29150001"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "9_4/001.json",
+    "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "id": "dev-9_4-29150001"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "9_4/001.json",
+    "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "id": "dev-9_4-29150001"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "9_4/001.json",
+    "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "id": "dev-9_4-29150001"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "9_4/002.json",
+    "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "id": "dev-9_4-29150002"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "9_4/002.json",
+    "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "id": "dev-9_4-29150002"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "9_4/002.json",
+    "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "id": "dev-9_4-29150002"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "9_4/002.json",
+    "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "id": "dev-9_4-29150002"
+  },
+  {
+    "mode": "multi",
+    "method": "NearestDistance",
+    "relative": "9_4/003.json",
+    "sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "id": "dev-9_4-29150003"
+  },
+  {
+    "mode": "multi",
+    "method": "Fixed3Parallel",
+    "relative": "9_4/003.json",
+    "sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "id": "dev-9_4-29150003"
+  },
+  {
+    "mode": "multi",
+    "method": "NoReinforcement",
+    "relative": "9_4/003.json",
+    "sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "id": "dev-9_4-29150003"
+  },
+  {
+    "mode": "multi",
+    "method": "GenericALNS",
+    "relative": "9_4/003.json",
+    "sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "id": "dev-9_4-29150003"
+  }
+]

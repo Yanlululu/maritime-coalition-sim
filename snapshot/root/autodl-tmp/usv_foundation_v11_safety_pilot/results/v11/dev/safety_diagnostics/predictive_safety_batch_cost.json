@@ -1,0 +1,23 @@
+[
+  {
+    "mode": "circle",
+    "candidates": 102,
+    "n_usv": 6,
+    "horizon_s": 4.5,
+    "wall_ms": 24.436023086309433
+  },
+  {
+    "mode": "apf",
+    "candidates": 102,
+    "n_usv": 6,
+    "horizon_s": 4.5,
+    "wall_ms": 263.88440653681755
+  },
+  {
+    "mode": "bearing",
+    "candidates": 102,
+    "n_usv": 6,
+    "horizon_s": 4.5,
+    "wall_ms": 273.2579465955496
+  }
+]

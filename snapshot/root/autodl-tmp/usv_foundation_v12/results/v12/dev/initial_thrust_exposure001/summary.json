@@ -1,0 +1,78 @@
+{
+  "at_utc": "2026-12-03T11:42:09.362036+00:00",
+  "protocol_sha256": "66318f94aaf50386a20526f273a2892ecd6da4e91404baf1f0f86a9d56cfb097",
+  "episodes": 144,
+  "World_steps": 27976,
+  "RL_updates": 0,
+  "BC_updates": 0,
+  "wall_seconds": 244.35355051979423,
+  "by_arm_and_agility": [
+    {
+      "arm": "zero_N",
+      "L_agi": 0.4,
+      "episodes": 24,
+      "successes": 0,
+      "collisions": 12,
+      "member_annulus_seconds": 33.03493255508789,
+      "valid_at_least3_seconds": 0.0,
+      "maximum_actual_hold_seconds": 0.0
+    },
+    {
+      "arm": "positive_250N",
+      "L_agi": 0.4,
+      "episodes": 24,
+      "successes": 0,
+      "collisions": 13,
+      "member_annulus_seconds": 51.856666666666655,
+      "valid_at_least3_seconds": 2.3999999999999915,
+      "maximum_actual_hold_seconds": 0.0
+    },
+    {
+      "arm": "positive_400N",
+      "L_agi": 0.4,
+      "episodes": 24,
+      "successes": 0,
+      "collisions": 15,
+      "member_annulus_seconds": 39.66466842048564,
+      "valid_at_least3_seconds": 2.79999999999999,
+      "maximum_actual_hold_seconds": 0.0
+    },
+    {
+      "arm": "zero_N",
+      "L_agi": 1.0,
+      "episodes": 24,
+      "successes": 0,
+      "collisions": 13,
+      "member_annulus_seconds": 16.92833333333333,
+      "valid_at_least3_seconds": 0.0,
+      "maximum_actual_hold_seconds": 0.0
+    },
+    {
+      "arm": "positive_250N",
+      "L_agi": 1.0,
+      "episodes": 24,
+      "successes": 0,
+      "collisions": 15,
+      "member_annulus_seconds": 24.186666666666618,
+      "valid_at_least3_seconds": 0.0,
+      "maximum_actual_hold_seconds": 0.0
+    },
+    {
+      "arm": "positive_400N",
+      "L_agi": 1.0,
+      "episodes": 24,
+      "successes": 0,
+      "collisions": 15,
+      "member_annulus_seconds": 21.56833333333328,
+      "valid_at_least3_seconds": 0.0,
+      "maximum_actual_hold_seconds": 0.0
+    }
+  ],
+  "exposure_screen_met": {
+    "positive_250N": true,
+    "positive_400N": false
+  },
+  "formal_evaluation": false,
+  "main_change_adopted": false,
+  "records_sha256": "2da66bf179c16fc3063e4e4c2fa1617d954f77e15f49815bb5db3ecd200eb00e"
+}

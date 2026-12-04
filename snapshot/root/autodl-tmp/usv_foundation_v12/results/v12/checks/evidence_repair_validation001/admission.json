@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-12-03T11:56:33.272935+00:00",
+  "cpu": 193,
+  "used_cores_before": 16.045785266453116,
+  "available_RAM_bytes": 32193060864,
+  "local_memory_pressure": true,
+  "interpretation": "Remote requested core pytest and functional smoke; not a claim that the local full suite completed."
+}

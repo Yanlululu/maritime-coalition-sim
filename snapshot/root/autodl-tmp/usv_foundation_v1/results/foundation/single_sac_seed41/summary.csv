@@ -1,0 +1,5 @@
+mode,group,method,seed_count,episodes,constraint_violations,safe_completion_rate_across_seeds_mean,safe_completion_rate_across_seeds_std,collision_rate_across_seeds_mean,collision_rate_across_seeds_std,success_time_mean_s_across_seeds_mean,success_time_mean_s_across_seeds_std,success_time_median_s_across_seeds_mean,success_time_median_s_across_seeds_std,inference_mean_ms_across_seeds_mean,inference_mean_ms_across_seeds_std,pooled_success_time_mean_s,pooled_success_time_median_s,pooled_success_time_std_s
+single,3_1,SAC,1,100,0,1.0,0.0,0.0,0.0,17.92099999999999,0.0,17.700000000000003,0.0,1.335776082422945,0.0,17.92099999999999,17.700000000000003,1.8605986328940636
+single,4_1,SAC,1,100,0,1.0,0.0,0.0,0.0,18.145499999999995,0.0,18.225,0.0,1.4030623406697027,0.0,18.145499999999995,18.225,2.034613295598516
+single,5_1,SAC,1,100,0,1.0,0.0,0.0,0.0,17.057999999999993,0.0,17.0,0.0,1.434715492153063,0.0,17.057999999999993,17.0,1.776057374630616
+single,6_1,SAC,1,100,0,1.0,0.0,0.0,0.0,16.95799999999999,0.0,16.9,0.0,1.4337906419058948,0.0,16.95799999999999,16.9,1.6723044041686959

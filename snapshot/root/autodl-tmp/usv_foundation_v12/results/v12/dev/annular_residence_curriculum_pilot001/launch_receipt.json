@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T09:09:30.813902+00:00",
+  "pid": 140953,
+  "pgid": 140953,
+  "cpus": [
+    194,
+    204
+  ],
+  "protocol_sha256": "22e084c2d01f5e1f46380c0a2b063a440d90ee082e3ec959e691623aafbe4051",
+  "from_scratch": true,
+  "checkpoint_loaded": false,
+  "BC_updates": 0,
+  "formal_release_eligible": false
+}

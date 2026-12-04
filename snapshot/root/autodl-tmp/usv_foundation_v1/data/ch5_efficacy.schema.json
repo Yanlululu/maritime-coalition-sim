@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usv-ch5-efficacy-v1",
+  "type": "object",
+  "required": ["schema", "run_fingerprint", "state_id", "snapshot", "state_hash_before", "state_hash_after", "members_before", "members_after", "hold_fraction", "target_mode", "midtask_reinforcement", "future_elapsed_s", "target_confirmed", "remaining_confirmation_time_s", "censored", "physics_steps"],
+  "properties": {
+    "schema": {"const": "usv-ch5-efficacy-v1"},
+    "state_hash_before": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "state_hash_after": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "members_before": {"type": "integer", "minimum": 3, "maximum": 6},
+    "members_after": {"type": "integer", "minimum": 3, "maximum": 6},
+    "hold_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+    "target_mode": {"enum": ["linear", "circle", "sine", "apf", "bearing"]},
+    "midtask_reinforcement": {"type": "boolean"},
+    "target_confirmed": {"type": "boolean"},
+    "censored": {"type": "boolean"},
+    "future_elapsed_s": {"type": "number", "minimum": 0},
+    "remaining_confirmation_time_s": {"type": ["number", "null"], "minimum": 0},
+    "physics_steps": {"type": "integer", "minimum": 1}
+  }
+}

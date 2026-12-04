@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-12-03T18:05:00.170086+00:00",
+  "harness_sha256": "7d219ca728a833db591dac7eb4a764b14b8b8c8167dfb265c0170d2b2bedb147",
+  "cpus": [
+    192,
+    193
+  ],
+  "devices": [
+    "cpu",
+    "cuda:0"
+  ],
+  "private_optimizer_updates_per_device": 110,
+  "warmup_updates_per_device": 10,
+  "measured_updates_per_device": 100,
+  "inference_calls_per_device": 200,
+  "inference_vessels": 9,
+  "batch_size": 256,
+  "World_steps": 0,
+  "main_optimizer_updates": 0,
+  "BC_updates": 0,
+  "scientific_training": false,
+  "checkpoint_saved": false,
+  "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/lower.pt",
+  "source_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+  "resource_limits": {
+    "min_available_RAM_GiB": 4,
+    "min_GPU_free_MiB": 6144,
+    "max_preexisting_GPU_utilization_percent": 20,
+    "max_total_CPU_cores": 18,
+    "min_remaining_GPU_free_MiB": 4096
+  },
+  "source_files": {
+    "control/sac.py": "73858ea31fb6f1927d72b04cca37d600978d75150fa7c09cdbca2d96158d6e07",
+    "control/observations.py": "16aefa26befebfecfe332665db7ae493e33b261d8b4eda612091c010145a964a"
+  },
+  "interpretation": "Timing only; different backend RNG draws and updated private weights are not a controlled efficacy comparison. No physical experiment or production checkpoint is modified."
+}

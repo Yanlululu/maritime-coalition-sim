@@ -1,0 +1,213 @@
+{
+  "diagnostic": "frozen-action candidate sensitivity, all other filtered commands held constant",
+  "current_mps": [
+    0.03650231892225938,
+    -0.006740135317001491
+  ],
+  "rows": [
+    {
+      "time": 48.0,
+      "boat2_nearest_hull": 3,
+      "boat2_hull_distance": 7.900723337010019,
+      "boat2_raw_thrust": [
+        -429.16281521320343,
+        -67.77527183294296
+      ],
+      "boat2_filtered_thrust": [
+        -22.7985892605426,
+        37.848610761584496
+      ],
+      "candidate_predictions_3s": [
+        {
+          "name": "raw",
+          "minimum_boat_m": 4.581834625512411,
+          "minimum_target_m": 11.915572796095145,
+          "minimum_global_m": 4.581834625512411
+        },
+        {
+          "name": "filtered",
+          "minimum_boat_m": 7.900723337010019,
+          "minimum_target_m": 8.447850170965204,
+          "minimum_global_m": 7.900723337010019
+        },
+        {
+          "name": "reverse",
+          "minimum_boat_m": 4.671908919570427,
+          "minimum_target_m": 13.915779968361953,
+          "minimum_global_m": 4.671908919570427
+        },
+        {
+          "name": "turn_port",
+          "minimum_boat_m": 7.900723337010019,
+          "minimum_target_m": 6.999229094542699,
+          "minimum_global_m": 6.999229094542699
+        },
+        {
+          "name": "turn_starboard",
+          "minimum_boat_m": 7.900723337010019,
+          "minimum_target_m": 6.672713913267162,
+          "minimum_global_m": 6.672713913267162
+        },
+        {
+          "name": "accelerate",
+          "minimum_boat_m": 7.900723337010019,
+          "minimum_target_m": 1.250170134680947,
+          "minimum_global_m": 1.250170134680947
+        }
+      ]
+    },
+    {
+      "time": 49.0,
+      "boat2_nearest_hull": 3,
+      "boat2_hull_distance": 7.938203898628574,
+      "boat2_raw_thrust": [
+        -450.4318833351135,
+        -67.38659739494324
+      ],
+      "boat2_filtered_thrust": [
+        -87.4236052629447,
+        17.47764607088746
+      ],
+      "candidate_predictions_3s": [
+        {
+          "name": "raw",
+          "minimum_boat_m": 3.8915339802507853,
+          "minimum_target_m": 10.090644391026537,
+          "minimum_global_m": 3.8915339802507853
+        },
+        {
+          "name": "filtered",
+          "minimum_boat_m": 7.938203898628574,
+          "minimum_target_m": 7.1301092242790105,
+          "minimum_global_m": 7.1301092242790105
+        },
+        {
+          "name": "reverse",
+          "minimum_boat_m": 4.801633213161592,
+          "minimum_target_m": 11.80643522766751,
+          "minimum_global_m": 4.801633213161592
+        },
+        {
+          "name": "turn_port",
+          "minimum_boat_m": 7.938203898628574,
+          "minimum_target_m": 4.755297279119462,
+          "minimum_global_m": 4.755297279119462
+        },
+        {
+          "name": "turn_starboard",
+          "minimum_boat_m": 7.938203898628574,
+          "minimum_target_m": 4.733809055488986,
+          "minimum_global_m": 4.733809055488986
+        },
+        {
+          "name": "accelerate",
+          "minimum_boat_m": 7.938203898628574,
+          "minimum_target_m": 0.200364607226957,
+          "minimum_global_m": 0.200364607226957
+        }
+      ]
+    },
+    {
+      "time": 50.0,
+      "boat2_nearest_hull": 3,
+      "boat2_hull_distance": 7.893295578969637,
+      "boat2_raw_thrust": [
+        -451.82475447654724,
+        -53.09518426656723
+      ],
+      "boat2_filtered_thrust": [
+        -500.0,
+        789.8544592097211
+      ],
+      "candidate_predictions_3s": [
+        {
+          "name": "raw",
+          "minimum_boat_m": 2.9840894900078565,
+          "minimum_target_m": 8.104434750932542,
+          "minimum_global_m": 2.9840894900078565
+        },
+        {
+          "name": "filtered",
+          "minimum_boat_m": 7.887076164817081,
+          "minimum_target_m": 3.2902442954811812,
+          "minimum_global_m": 3.2902442954811812
+        },
+        {
+          "name": "reverse",
+          "minimum_boat_m": 4.2584910715214,
+          "minimum_target_m": 9.816831322833304,
+          "minimum_global_m": 4.2584910715214
+        },
+        {
+          "name": "turn_port",
+          "minimum_boat_m": 7.888257195228499,
+          "minimum_target_m": 2.9012534915354022,
+          "minimum_global_m": 2.9012534915354022
+        },
+        {
+          "name": "turn_starboard",
+          "minimum_boat_m": 7.888257195228499,
+          "minimum_target_m": 3.017562932512224,
+          "minimum_global_m": 3.017562932512224
+        },
+        {
+          "name": "accelerate",
+          "minimum_boat_m": 7.889117815251326,
+          "minimum_target_m": 0.32857246712544175,
+          "minimum_global_m": 0.32857246712544175
+        }
+      ]
+    },
+    {
+      "time": 51.0,
+      "boat2_nearest_hull": 3,
+      "boat2_hull_distance": 7.975766142781846,
+      "boat2_raw_thrust": [
+        -405.68315982818604,
+        79.6421654522419
+      ],
+      "boat2_filtered_thrust": [
+        -460.18604704238123,
+        423.85341493346743
+      ],
+      "candidate_predictions_3s": [
+        {
+          "name": "raw",
+          "minimum_boat_m": 6.22718281298968,
+          "minimum_target_m": 4.583066904765552,
+          "minimum_global_m": 4.583066904765552
+        },
+        {
+          "name": "filtered",
+          "minimum_boat_m": 7.823241883912032,
+          "minimum_target_m": 2.7176372725738434,
+          "minimum_global_m": 2.7176372725738434
+        },
+        {
+          "name": "reverse",
+          "minimum_boat_m": 3.0103389868063175,
+          "minimum_target_m": 7.294878034692202,
+          "minimum_global_m": 3.0103389868063175
+        },
+        {
+          "name": "turn_port",
+          "minimum_boat_m": 7.975766142781846,
+          "minimum_target_m": 2.4771538097595998,
+          "minimum_global_m": 2.4771538097595998
+        },
+        {
+          "name": "turn_starboard",
+          "minimum_boat_m": 7.975766142781846,
+          "minimum_target_m": 0.2809191433345019,
+          "minimum_global_m": 0.2809191433345019
+        },
+        {
+          "name": "accelerate",
+          "minimum_boat_m": 7.975766142781846,
+          "minimum_target_m": 2.6780965691846412,
+          "minimum_global_m": 2.6780965691846412
+        }
+      ]
+    }
+  ]
+}

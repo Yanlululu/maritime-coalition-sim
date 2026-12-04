@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "World_steps": 16,
+  "optimizer_updates": 0,
+  "nonzero_penalty_vessel_steps": 4,
+  "physical_snapshots_bit_identical": true,
+  "synthetic_fixture_only": true,
+  "source_sha256": {
+    "original_reward": "293f817bd8f3c86ec9a7eb877f226a9d9a5d62fbd0945104643d7f899ca8a0b5",
+    "target_near_cost": "a9414a3c0d983ab23f14f2971e6cee83b592b6b8d74f545c2a32cf3040486897"
+  }
+}

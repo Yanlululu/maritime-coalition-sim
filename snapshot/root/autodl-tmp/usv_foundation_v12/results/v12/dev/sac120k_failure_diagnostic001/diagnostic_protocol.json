@@ -1,0 +1,139 @@
+{
+  "schema": "v12-sac120k-two-failure-diagnostic-v1",
+  "split": "dev",
+  "partial": true,
+  "formal_evaluation": false,
+  "main_acceptance_eligible": false,
+  "overall_failure_rate_claim": false,
+  "checkpoint_origin": "attempt002 SAC seed41 exact 120000-step validation inference checkpoint; not a selected release policy",
+  "checkpoint_sha256": "a9526129fb042fefdae6f24cb2bf24f489fe992fc6b4c7e621dfc51bd6650559",
+  "validation_step": 120000,
+  "validation_records": 100,
+  "validation_source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/validation.jsonl",
+  "validation_line_sha256": "afc67829cd83a0efe7fcb73dff216748d1d8f4e1c7690136203ce4d20eb8c810",
+  "validation_SAC_updates": 58001,
+  "selected": [
+    {
+      "difficulty": "low",
+      "original_index": 13,
+      "selection_rule": "first m=4 match in the original validation record order",
+      "record": {
+        "event": "validation_episode",
+        "step": 120000,
+        "episode_id": 13,
+        "scenario_seed": 29100003,
+        "mode": "apf",
+        "L_agi": 1.0,
+        "difficulty": "low",
+        "n_usv": 4,
+        "n_targets": 1,
+        "return": -49.26957014173968,
+        "policy_steps": 359,
+        "elapsed_s": 71.65,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "safety_interventions": 4,
+        "fusion_weight_mean": 1.0,
+        "fusion_weight_std": 0.0,
+        "fusion_weight_temporal_std_mean": 0.0,
+        "fusion_weight_member_std": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fusion_weight_sample_count": 1436,
+        "scenario_id": "dev-4_1-29100003",
+        "scenario_sha256": "8b02d5c642b253021cc2140b7e4bbc30ec52f50e9cf372cbba8d06130d3799a6",
+        "scenario_path": "4_1/003.json",
+        "library_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+        "hold_resets": [
+          0
+        ]
+      }
+    },
+    {
+      "difficulty": "medium",
+      "original_index": 41,
+      "selection_rule": "first m=4 match in the original validation record order",
+      "record": {
+        "event": "validation_episode",
+        "step": 120000,
+        "episode_id": 41,
+        "scenario_seed": 29100010,
+        "mode": "linear",
+        "L_agi": 1.0,
+        "difficulty": "medium",
+        "n_usv": 4,
+        "n_targets": 1,
+        "return": -48.71970153134316,
+        "policy_steps": 137,
+        "elapsed_s": 27.3,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "safety_interventions": 4,
+        "fusion_weight_mean": 1.0,
+        "fusion_weight_std": 0.0,
+        "fusion_weight_temporal_std_mean": 0.0,
+        "fusion_weight_member_std": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fusion_weight_sample_count": 548,
+        "scenario_id": "dev-4_1-29100010",
+        "scenario_sha256": "33154de53c1e968dc0d58ee3a3a6ee0ebf1b5af019e987ddbbff5bdc543a57d7",
+        "scenario_path": "4_1/010.json",
+        "library_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+        "hold_resets": [
+          0
+        ]
+      }
+    }
+  ],
+  "command": [
+    "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+    "-u",
+    "/root/autodl-tmp/usv_foundation_v12/evaluate_foundation.py",
+    "single",
+    "--dataset",
+    "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/sac120k_failure_diagnostic001",
+    "--checkpoint",
+    "SAC:41=/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/checkpoints/validation_000120000.pt",
+    "--trained-seeds",
+    "41",
+    "--scene-seeds",
+    "29100003",
+    "29100010",
+    "--groups",
+    "4_1",
+    "--methods",
+    "SAC",
+    "--workers",
+    "1",
+    "--device",
+    "cpu",
+    "--allow-partial"
+  ],
+  "cwd": "/root/autodl-tmp/usv_foundation_v12",
+  "cpu_affinity": [
+    0
+  ],
+  "started_utc": "2026-12-02T16:01:38.069078+00:00",
+  "fixed_analysis_window_s": 10.0,
+  "analysis": "Recorded physical distances, measured radial velocities, u/v/r, geometric heading errors, raw/applied thrust. No new reward, entropy, dynamics or controller modification.",
+  "source_sha256": {
+    "evaluate_foundation.py": "570bb9e8dc82e4bb4c59b9bcdb58f0ac454a91cd1081a8d8fa11616f95999c2d",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+    "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11"
+  }
+}

@@ -1,0 +1,16 @@
+--- reference/env/world.py
++++ pilot/env/world.py
+@@ -320,6 +320,13 @@
+         self.control_steps += 1
+         self.done = self.reason != 'running'
+         self._cached_obs = None
++        # Development reward arm: measured endpoint annular residence only.
++        # No teacher, desired slot, future target model, or physical-time change.
++        # Collision terminals never receive this positive component.
++        if not self.reason.endswith('collision'):
++            current_ranges = np.linalg.norm(self.state[:, :2] - self.target_pos[np.maximum(original, 0)], axis=1)
++            resident = (original >= 0) & (current_ranges >= self.r_min) & (current_ranges <= self.r_max)
++            reward += .2 * elapsed * resident
+         return reward.astype(np.float32)
+ 
+     def global_state(self):

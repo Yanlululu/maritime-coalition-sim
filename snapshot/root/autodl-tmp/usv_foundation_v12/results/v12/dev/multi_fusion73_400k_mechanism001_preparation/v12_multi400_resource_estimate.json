@@ -1,0 +1,8 @@
+{
+  "maximum_32_episode_control_calls_from_frozen_horizons": 33576,
+  "old_32_episode_disk_bytes": 18296780,
+  "linear_storage_scale_bytes_estimate": 33713790.214027,
+  "old_sum_episode_wall_seconds": 135.834027973935,
+  "control_count_scaled_wall_seconds_estimate": 250.28884443271002,
+  "warning": "Planning estimates only; current scheduling/IDLE cost, terminal mix, compression and CPU contention may differ."
+}

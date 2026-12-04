@@ -1,0 +1,51 @@
+{
+  "event": "start",
+  "foundation_version": "v1.2-foundation",
+  "run_role": "main",
+  "mode": "sac",
+  "seed": 41,
+  "source_sha256": {
+    "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+    "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+    "control/collectors.py": "023e1d4e5809e07c1bc2de504ea8ff0fc007afe7289a3ca9e9ef811f31579e43",
+    "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+    "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+    "control/features.py": "4d9bee9d0d39995e5aec5b9b9eff5a0d1c6bfc749d26ab0737e0887e5bcba5c2",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+    "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+    "control/observations.py": "506da46005ee703861f9bfaf6f7035608eacef6e561c1d85c9a69e56848b6f84",
+    "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+    "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+    "control/train.py": "96e4c26a8ceb40f3542cc8f3177a3abab9e96a64b3ae85b796ea8c1f378e1dd4",
+    "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c",
+    "scheduling/__init__.py": "a79e93ed6d93729cfc2dba5b595984c57c04f8691c999469beff52cf04a57617",
+    "scheduling/alns.py": "e7e91446b5a0f3fcdcf3526985e6cff7b2d87088400c85e4481c7e6c9aceb836",
+    "scheduling/attention_baselines.py": "d0c9f6e0850a9c75a530a13e56e1bd3762d87ba0722a2ba413f6324d50f02651",
+    "scheduling/attention_smoke.py": "739452bbfc907cbb59de06a9d4fa7467da8dd2332d25a1e032525c9243e9c64e",
+    "scheduling/base.py": "ee057880d3360e1618fe644f80a5bca0a2f1b806e82a23174f7e6ebbbe1c9f95",
+    "scheduling/baselines.py": "d582ef44b28c1dd72f21ab369d519b5ff67f72be81b28524570ae0fbd9c7d6d3",
+    "scheduling/calibration.py": "7b719f68b53ae2d632cee7ca18ffcb9ab95382869ba70911e184fc420031edab",
+    "scheduling/engine.py": "c6cdc3ed1283ee66712d3eba08c709a9444c74dc30869ab05b9058bd3471377a",
+    "scheduling/model_core.py": "3f85261b310b95d9c27fecf8363002d957db396bbcb7d92268c000237bb64236"
+  },
+  "library_digests": {
+    "train": "cf9c1810a7dedf05323b9773b116eb0a5fb1c96b4091af9165f1813dfe5bbb98",
+    "dev": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+    "eval": "d3765bf3a27833f977f3c6e5b74ad5af7b4a1625877ceaebf206294a9da39bdf"
+  },
+  "requested_config_sha256": "bb01d0973d1f9e7394dd1600372f3a991a513fe0fa674d4d4b441760f060c8e3",
+  "resources": {
+    "memory.current": "60928307200",
+    "memory.max": "96636764160",
+    "cpu.max": "2000000 100000",
+    "gpu": "15693 MiB, 24564 MiB, 100 %"
+  },
+  "started_at_unix": 1796220505.5944593
+}

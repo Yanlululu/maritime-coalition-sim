@@ -1,0 +1,34 @@
+{
+  "local_step": 0,
+  "absolute_step": 400000,
+  "checkpoint_sha256": "6d6d14c9a2ffbcd3430744b68eea66409195d6d76e4e2a8146b1b0f319586cf2",
+  "formal_evaluation": false,
+  "single": {
+    "episodes": 100,
+    "terminal_counts": {
+      "safe_success": 72,
+      "timeout": 24,
+      "target_collision": 3,
+      "intra_collision": 1
+    },
+    "safe_successes": 72,
+    "collisions": 4,
+    "confirmed_targets": 72,
+    "constraint_violations": 0,
+    "reinforcements": 0
+  },
+  "multi": {
+    "episodes": 32,
+    "terminal_counts": {
+      "intra_collision": 3,
+      "timeout": 18,
+      "target_collision": 10,
+      "inter_collision": 1
+    },
+    "safe_successes": 0,
+    "collisions": 14,
+    "confirmed_targets": 38,
+    "constraint_violations": 0,
+    "reinforcements": 10
+  }
+}

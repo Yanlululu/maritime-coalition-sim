@@ -1,0 +1,45 @@
+{
+  "points": [
+    {
+      "local_step": 20000,
+      "uniform_safe": 0,
+      "uniform_collision": 13,
+      "bank_safe": 2,
+      "bank_collision": 28,
+      "safe_scene_seeds": 2,
+      "screen_passed": false
+    },
+    {
+      "local_step": 40000,
+      "uniform_safe": 0,
+      "uniform_collision": 8,
+      "bank_safe": 2,
+      "bank_collision": 34,
+      "safe_scene_seeds": 2,
+      "screen_passed": false
+    },
+    {
+      "local_step": 60000,
+      "uniform_safe": 0,
+      "uniform_collision": 12,
+      "bank_safe": 0,
+      "bank_collision": 17,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "local_step": 80000,
+      "uniform_safe": 1,
+      "uniform_collision": 13,
+      "bank_safe": 0,
+      "bank_collision": 18,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "automatic_adoption": false,
+  "convergence_claim": false,
+  "formal_evaluation": false,
+  "protocol_sha256": "25a839b15cbff0812e353685cd0f452dbbcea3e77fa884f6123e2229ceca0803"
+}

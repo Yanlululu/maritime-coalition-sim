@@ -1,0 +1,9 @@
+mode,group,method,trained_seed,episodes,safe_success,intra_collision,inter_collision,target_collision,timeout,safe_completion_rate,collision_rate,success_time_mean_s,success_time_median_s,success_time_std_s,mean_stop_time_s,inference_mean_ms,constraint_violations
+multi,6_3,Fixed3Parallel,41,4,1,1,0,0,2,0.25,0.25,157.3,157.3,0.0,152.18863558733148,1.8624247422857332,0
+multi,6_3,GenericALNS,41,4,0,1,0,0,3,0.0,0.25,,,,142.32034487526687,1.769658213980712,0
+multi,6_3,NearestDistance,41,4,0,2,0,1,1,0.0,0.75,,,,92.58068229552987,1.6537856216036073,0
+multi,6_3,NoReinforcement,41,4,0,2,0,1,1,0.0,0.75,,,,92.58068229552987,1.6965541390027437,0
+multi,9_4,Fixed3Parallel,41,4,0,0,1,1,2,0.0,0.5,,,,121.57620880945316,2.1973507775944574,0
+multi,9_4,GenericALNS,41,4,1,0,0,3,0,0.25,0.75,190.49999999999645,190.49999999999645,0.0,77.69999999999912,1.9169560932314427,0
+multi,9_4,NearestDistance,41,4,0,2,0,0,2,0.0,0.5,,,,93.17132296120192,1.8127091491128637,0
+multi,9_4,NoReinforcement,41,4,0,1,0,0,3,0.0,0.25,,,,137.77330044499945,1.8373378465794743,0

@@ -1,0 +1,10 @@
+{
+  "final_terminal_counts.csv": "edc30058adae83c10ab3bda9c865a366788f3209a0f7bb1dfcfaf760e1a79109",
+  "gen_fig_v12_main_development.py": "b97982601af0bd0a3e560a3c0b0a44ce86d915276ba35a4d4e8a5cb8d6776110",
+  "source_manifest.json": "51222d0892fbabb2e6ab4a79e9d0f735534fe6fcfb204486e268720c6783e746",
+  "training_curves.pdf": "8ccbe5909b961ef9ac77715bd31853802e2e520a3cc5081d57bb01b5c0d3b6b9",
+  "training_curves_page1.png": "b09ea9bf1f7dd6568813eda6b230dc5220af4541f775cc0bd1499dfed0b69acf",
+  "training_curves_page2.png": "053b0423ecbef7e7b5ac10494c9deaeae9cb970b81e27d7ca0c6e82dcdad3b65",
+  "training_curves_page3.png": "475929fa3a7da3ed9362cf818d91926d7dd6dae6e91368535f7eb27250a0dc79",
+  "validation_points.csv": "f9115e8b4268f51c71e52a236bc573632c5df7b6b471e1076cfa2017072b2666"
+}

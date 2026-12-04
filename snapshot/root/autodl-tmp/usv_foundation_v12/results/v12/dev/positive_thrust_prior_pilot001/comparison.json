@@ -1,0 +1,101 @@
+{
+  "at_utc": "2026-12-03T15:16:11.099503+00:00",
+  "protocol_sha256": "8ffb6f173959ae34262e20092f6f13adbf07d381c689b720a197e1d64c151845",
+  "points": [
+    {
+      "step": 20000,
+      "pilot_safe": 0,
+      "pilot_collisions": 60,
+      "reference_safe": 0,
+      "reference_collisions": 60,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 40000,
+      "pilot_safe": 0,
+      "pilot_collisions": 29,
+      "reference_safe": 0,
+      "reference_collisions": 38,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 60000,
+      "pilot_safe": 0,
+      "pilot_collisions": 8,
+      "reference_safe": 0,
+      "reference_collisions": 23,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 80000,
+      "pilot_safe": 0,
+      "pilot_collisions": 34,
+      "reference_safe": 0,
+      "reference_collisions": 26,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 100000,
+      "pilot_safe": 0,
+      "pilot_collisions": 23,
+      "reference_safe": 0,
+      "reference_collisions": 59,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 120000,
+      "pilot_safe": 0,
+      "pilot_collisions": 7,
+      "reference_safe": 0,
+      "reference_collisions": 27,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 140000,
+      "pilot_safe": 0,
+      "pilot_collisions": 9,
+      "reference_safe": 0,
+      "reference_collisions": 14,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 160000,
+      "pilot_safe": 0,
+      "pilot_collisions": 10,
+      "reference_safe": 0,
+      "reference_collisions": 19,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 180000,
+      "pilot_safe": 0,
+      "pilot_collisions": 27,
+      "reference_safe": 0,
+      "reference_collisions": 25,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 200000,
+      "pilot_safe": 0,
+      "pilot_collisions": 15,
+      "reference_safe": 0,
+      "reference_collisions": 12,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "initial_bias_still_trainable": true,
+  "formal_release_eligible": false,
+  "main_change_adopted": false,
+  "automatic_extension": false
+}

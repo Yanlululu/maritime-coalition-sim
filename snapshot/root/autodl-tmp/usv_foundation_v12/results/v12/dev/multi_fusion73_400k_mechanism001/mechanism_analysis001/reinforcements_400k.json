@@ -1,0 +1,182 @@
+[
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 0,
+    "dispatched_at_s": 95.10000000000001,
+    "added_members": [
+      3
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 3,
+        "first_recorded_effective_time_s": null
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 2,
+    "dispatched_at_s": 1.0,
+    "added_members": [
+      4
+    ],
+    "crew_size_after_dispatch": 5,
+    "arrivals": [
+      {
+        "member": 4,
+        "first_recorded_effective_time_s": 40.800000000000004
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 2,
+    "dispatched_at_s": 31.999999999999915,
+    "added_members": [
+      3
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 3,
+        "first_recorded_effective_time_s": null
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "dispatched_at_s": 122.0,
+    "added_members": [
+      5
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 5,
+        "first_recorded_effective_time_s": null
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 1,
+    "dispatched_at_s": 16.999999999999968,
+    "added_members": [
+      7
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 7,
+        "first_recorded_effective_time_s": 32.19999999999992
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 1,
+    "dispatched_at_s": 16.999999999999968,
+    "added_members": [
+      7
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 7,
+        "first_recorded_effective_time_s": 32.19999999999992
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "dispatched_at_s": 1.0,
+    "added_members": [
+      4
+    ],
+    "crew_size_after_dispatch": 5,
+    "arrivals": [
+      {
+        "member": 4,
+        "first_recorded_effective_time_s": null
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "dispatched_at_s": 18.99999999999996,
+    "added_members": [
+      7
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 7,
+        "first_recorded_effective_time_s": null
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "dispatched_at_s": 50.050000000000004,
+    "added_members": [
+      5
+    ],
+    "crew_size_after_dispatch": 5,
+    "arrivals": [
+      {
+        "member": 5,
+        "first_recorded_effective_time_s": 71.85000000000001
+      }
+    ]
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "dispatched_at_s": 66.05,
+    "added_members": [
+      4
+    ],
+    "crew_size_after_dispatch": 6,
+    "arrivals": [
+      {
+        "member": 4,
+        "first_recorded_effective_time_s": null
+      }
+    ]
+  }
+]

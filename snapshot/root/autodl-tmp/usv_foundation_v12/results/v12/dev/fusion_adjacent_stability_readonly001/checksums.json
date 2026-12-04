@@ -1,0 +1,17 @@
+{
+  "files": {
+    "analyze_adjacent_checkpoints.py": "d0528a2211be51b1e84e35b6ed0c647b01b5389261675ba29dc5118c6c289321",
+    "summary.json": "41675491aefb039d35572f4e8d571f11c92b3b57d3d5ccd844c91255dcb7a687",
+    "paired_cases.csv": "0422070847122185d257f24c607d2d947b4d6a5b20475dda5edc235dbd378559",
+    "progress_points.csv": "68217d69459b58bef6b208190213a9a3b888be3faaaccd5bd5a58521c9303245",
+    "summary.md": "3746afab2b8838ba62ef4cda228a8e3c57f797efac03d78e3e3546a6794bab11",
+    "inputs/fusion_41_config.json": "e806bd9be2c849102ccc373a079f196e3813677759a6378070088879922272de",
+    "inputs/fusion_41_validation_350000.jsonl": "e9e191efabae6bf369a0e68278c940966b9cd3331df8bfa54acad7aa71be009e",
+    "inputs/fusion_41_validation_360000.jsonl": "ddf2982c96b0bad28d8ccb9314bafb9399fffbd6845a3a45839da2186059e4fc",
+    "inputs/fusion_41_progress_350000_360000.jsonl": "a65c8a14288f5d844b8630eb94010291f409addc22d43151de244071099f7761",
+    "inputs/fusion_73_config.json": "344f3d5f25b14daff941eff63c14a2af8dcac5eee91e2f3167c710d991c83e46",
+    "inputs/fusion_73_validation_360000.jsonl": "ac36d15956d8d5a05bc338afe2541c7a607a7e6a1120ea33271e446f3b684014",
+    "inputs/fusion_73_validation_370000.jsonl": "4073b993ecd00c91022f2588a3c9c6b58e2e3c41c2a50d1bf713237a321e29d0",
+    "inputs/fusion_73_progress_360000_370000.jsonl": "97cc7c1beabc17db1aada75ab449bb3929b31c8c413955c2d5aaeedb1b67fb55"
+  }
+}

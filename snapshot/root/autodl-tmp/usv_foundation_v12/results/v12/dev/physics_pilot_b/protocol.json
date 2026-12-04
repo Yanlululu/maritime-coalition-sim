@@ -1,0 +1,23 @@
+{
+  "created_at_utc": "2026-12-02T13:16:55.003397+00:00",
+  "command": [
+    "scripts/calibrate_v12_physics.py",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/physics_pilot_b",
+    "--count",
+    "100",
+    "--workers",
+    "4",
+    "--seed-start",
+    "20210000"
+  ],
+  "source_sha256": {
+    "env/world.py": "7b20f07224118b03fd8325f822b16e3d4536537259134f2f5ecc5768e5f40b96",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+    "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9"
+  },
+  "purpose": "independent physics calibration, never formal evaluation",
+  "count_per_size": 100
+}

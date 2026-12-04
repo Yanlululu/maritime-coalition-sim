@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-03T20:36:43.389401+00:00",
+  "harness_sha256": "99d10e8e10f54ad779a9a02a7c6734909cc733d12c25592e90116a602ada7fb1",
+  "parent_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+  "initial_sha256": "58ddbc9603caed93487680b55aba264bd0da95eaa9b2e4d9149f5ea5f6a421b7",
+  "sample_seed": 126143,
+  "vessel_rows": 1024,
+  "scope": "Same1024 real600k FIFO Replay observations for both saved initial and trained pure-SAC41 actors. BC0, no teacher, no observation edit or new rollout.",
+  "limitations": "Input gradients are coordinate-dependent local sensitivity, not causal evidence of a training bottleneck; initial actor evaluated on later Replay states is an out-of-initial-distribution representation probe.",
+  "World_steps": 0,
+  "optimizer_updates": 0
+}

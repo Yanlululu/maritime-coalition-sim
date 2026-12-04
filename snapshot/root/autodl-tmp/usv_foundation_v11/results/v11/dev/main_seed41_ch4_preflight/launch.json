@@ -1,0 +1,23 @@
+{
+  "pid": 459323,
+  "command": [
+    "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+    "-u",
+    "scripts/collect_ch4_rollout_data.py",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_ch4_preflight",
+    "--checkpoint",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/main_training/fusion_seed_41/stable_best.pt",
+    "--states",
+    "48",
+    "--horizon",
+    "20",
+    "--workers",
+    "4",
+    "--split",
+    "dev",
+    "--seed-start",
+    "41000"
+  ],
+  "purpose": "pre-registered configuration information diagnostic"
+}

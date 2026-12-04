@@ -1,0 +1,16 @@
+{
+  "retained_at_utc": "2026-12-02T18:25:10.226744+00:00",
+  "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/lower.pt",
+  "archive": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/sac300k_replay_diagnostic001/source_checkpoint.pt",
+  "expected_sha256": "c14ce7251b400f6ed6105b9e90e4546ceea731fe55a275adb5ca14245b2fd8a5",
+  "observed_sha256": "c14ce7251b400f6ed6105b9e90e4546ceea731fe55a275adb5ca14245b2fd8a5",
+  "size": 139807538,
+  "inode": 8092326010,
+  "expected_step": 300000,
+  "sha256_matched": true,
+  "retained": true,
+  "storage": "hardlink to atomically replaced checkpoint inode",
+  "model_loaded": false,
+  "optimizer_updates": 0,
+  "rollout_steps": 0
+}

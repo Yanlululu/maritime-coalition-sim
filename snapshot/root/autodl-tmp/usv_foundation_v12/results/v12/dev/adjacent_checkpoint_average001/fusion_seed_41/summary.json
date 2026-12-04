@@ -1,0 +1,14 @@
+{
+  "run": "fusion_seed_41",
+  "mode": "fusion",
+  "seed": 41,
+  "episodes": 100,
+  "safe": 60,
+  "collisions": 5,
+  "reference_safe": 48,
+  "reference_collisions": 4,
+  "constraint_violations": 0,
+  "checkpoint_sha256": "a4462b25a45b48498429fb0b30172e9cf8d0e91df1f7e730e010893cc64db203",
+  "new_training_updates": 0,
+  "not_convergence_evidence": true
+}

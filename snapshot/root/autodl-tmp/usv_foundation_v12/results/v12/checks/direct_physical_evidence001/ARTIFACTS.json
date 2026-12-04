@@ -1,0 +1,66 @@
+{
+  "files": {
+    "deployment_intent.json": {
+      "bytes": 6131,
+      "sha256": "e0f58756eca63a907927977d95a62dad6a2e7ef7956fadf4f280dd2293c99755"
+    },
+    "deployment_operations.jsonl": {
+      "bytes": 986,
+      "sha256": "aa2941ffce5b59b3f55b227756eec6a14d7cb69bd26ec3eb7f7d406af3f674b6"
+    },
+    "deployment_payload.json": {
+      "bytes": 279024,
+      "sha256": "012e45c70f1f1861b1dd4abd30e913b804c9417cf6beb453abfda36bbbdbd441"
+    },
+    "deployment_program.py": {
+      "bytes": 7922,
+      "sha256": "7481949c0ba144cbabe7b9253ac4c61765727d87902fe4d235cffbbdd650ad59"
+    },
+    "deployment_receipt.json": {
+      "bytes": 10506,
+      "sha256": "8200570a562b2a7c9e8df62a3f62c83820f831a53a335089aa58c84bd9fa52b8"
+    },
+    "old/RESEARCH_PLAN.md": {
+      "bytes": 77005,
+      "sha256": "b73b56ceae9bc71bbd92defa07bdba57d8e40fcf56127ada6cdc1ead23b313dc"
+    },
+    "old/data/README.md": {
+      "bytes": 6013,
+      "sha256": "2a0357524c0e8305b5427f1a61612ce1c992f85042ff5a8b944dab7ccbee2884"
+    },
+    "old/data/evaluation.schema.json": {
+      "bytes": 1171,
+      "sha256": "e3766568ebcdfb55d122b5bc815f31ee2b6995c9fa747912cc807d4404fe2e7b"
+    },
+    "old/evaluate_foundation.py": {
+      "bytes": 33239,
+      "sha256": "570bb9e8dc82e4bb4c59b9bcdb58f0ac454a91cd1081a8d8fa11616f95999c2d"
+    },
+    "old/scripts/audit_release_evidence.py": {
+      "bytes": 45214,
+      "sha256": "27f754b1e217c6ab6ee7257c638955751dae5b6ce282bb1d9d8deab2fadbfb5c"
+    },
+    "old/tests/test_v12_data_gates.py": {
+      "bytes": 21603,
+      "sha256": "2a1ef437a9567052f81922951d337a29352b8431fba0602b16015ea83012a2ea"
+    },
+    "pytest-junit.xml": {
+      "bytes": 391,
+      "sha256": "71a83e5be1d1e31daa240bf6029f1f2036a8f57298465a5be9e7cff055f8be59"
+    },
+    "pytest.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pytest.stdout.log": {
+      "bytes": 702,
+      "sha256": "e4525b51b2c07c59ceec1160f660a928c564bb650492a47b769063dc8e967067"
+    },
+    "remote_test_receipt.json": {
+      "bytes": 14934,
+      "sha256": "cee48e75e9d46aa92534ec2798a2788417ca8c6ab3506f016a38d9251eec9e26"
+    }
+  },
+  "passed": true,
+  "source_and_core_receipts": "remote_test_receipt.json"
+}

@@ -1,0 +1,106 @@
+{
+  "runs": [
+    {
+      "run": "fusion_seed_41",
+      "mode": "fusion",
+      "seed": 41,
+      "episodes": 100,
+      "safe": 60,
+      "collisions": 5,
+      "reference_safe": 48,
+      "reference_collisions": 4,
+      "constraint_violations": 0,
+      "checkpoint_sha256": "a4462b25a45b48498429fb0b30172e9cf8d0e91df1f7e730e010893cc64db203",
+      "new_training_updates": 0,
+      "not_convergence_evidence": true
+    },
+    {
+      "run": "fusion_seed_73",
+      "mode": "fusion",
+      "seed": 73,
+      "episodes": 100,
+      "safe": 75,
+      "collisions": 2,
+      "reference_safe": 72,
+      "reference_collisions": 4,
+      "constraint_violations": 0,
+      "checkpoint_sha256": "ff28f602d7d63cde9befc9308b00ac10a38a8252c163513da7932b7394b1a252",
+      "new_training_updates": 0,
+      "not_convergence_evidence": true
+    },
+    {
+      "run": "fusion_seed_109",
+      "mode": "fusion",
+      "seed": 109,
+      "episodes": 100,
+      "safe": 70,
+      "collisions": 1,
+      "reference_safe": 61,
+      "reference_collisions": 2,
+      "constraint_violations": 0,
+      "checkpoint_sha256": "ff1c7491c78a8c7dfead14e9867660dc4084b62a9ccb4f4ebd9e2b2368d2d77e",
+      "new_training_updates": 0,
+      "not_convergence_evidence": true
+    },
+    {
+      "run": "sac_seed_41",
+      "mode": "sac",
+      "seed": 41,
+      "episodes": 100,
+      "safe": 0,
+      "collisions": 21,
+      "reference_safe": 0,
+      "reference_collisions": 42,
+      "constraint_violations": 0,
+      "checkpoint_sha256": "516af736f239656c7595ab8037044ee0001cacd4785dec41594a3ab865b2a729",
+      "new_training_updates": 0,
+      "not_convergence_evidence": true
+    },
+    {
+      "run": "sac_seed_73",
+      "mode": "sac",
+      "seed": 73,
+      "episodes": 100,
+      "safe": 0,
+      "collisions": 43,
+      "reference_safe": 0,
+      "reference_collisions": 31,
+      "constraint_violations": 0,
+      "checkpoint_sha256": "59a67a05aa9d440ee2ccc005e2e82238d9eb64d5ce5c5442df9667e10f5f70f3",
+      "new_training_updates": 0,
+      "not_convergence_evidence": true
+    },
+    {
+      "run": "sac_seed_109",
+      "mode": "sac",
+      "seed": 109,
+      "episodes": 100,
+      "safe": 0,
+      "collisions": 28,
+      "reference_safe": 1,
+      "reference_collisions": 37,
+      "constraint_violations": 0,
+      "checkpoint_sha256": "ca70dd37ebf36ed1ce5dd110b4d50faa1c43950c9291d4b0a6260b7a6c9dd389",
+      "new_training_updates": 0,
+      "not_convergence_evidence": true
+    }
+  ],
+  "screens": {
+    "fusion": {
+      "additional_safe": 24,
+      "additional_collisions": -2,
+      "pass": true
+    },
+    "sac": {
+      "additional_safe": -1,
+      "additional_collisions": -18,
+      "pass": false
+    }
+  },
+  "episodes": 600,
+  "optimizer_updates": 0,
+  "formal_evaluation": false,
+  "automatic_adoption": false,
+  "plateau_claim": false,
+  "protocol_sha256": "04cc9feb13cb46cbc6f797fe39a5f25c95d57a67f8f0ae11ab973aa1cb0ab744"
+}

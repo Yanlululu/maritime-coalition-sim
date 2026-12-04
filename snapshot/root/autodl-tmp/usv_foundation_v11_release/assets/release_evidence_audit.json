@@ -1,0 +1,61 @@
+{
+  "schema": "usv-release-evidence-audit-v1",
+  "audited_at_utc": "2026-12-01T19:53:38.660922+00:00",
+  "passed": true,
+  "sections": {
+    "fusion": {
+      "passed": true,
+      "errors": [],
+      "error_count": 0,
+      "counts": {
+        "audited_episodes": 7200,
+        "actual_active_weight_samples": 11285771,
+        "actual_filtered_vessel_actions": 775588
+      }
+    },
+    "provenance": {
+      "passed": true,
+      "errors": [],
+      "error_count": 0,
+      "counts": {
+        "main_checkpoints": 6,
+        "episode_records": 7200
+      }
+    },
+    "trajectories": {
+      "passed": true,
+      "errors": [],
+      "error_count": 0,
+      "counts": {
+        "episode_npz_files": 7200,
+        "physical_control_intervals": 2206599
+      }
+    },
+    "reinforcement": {
+      "passed": true,
+      "errors": [],
+      "error_count": 0,
+      "counts": {
+        "episode_event_logs": 7200,
+        "actual_reinforcement_events": 2054
+      }
+    },
+    "ch5": {
+      "passed": true,
+      "errors": [],
+      "error_count": 0,
+      "counts": {
+        "rows": 2592,
+        "audited_rows": 2592,
+        "actual_midtask_reinforcement_rows": 972,
+        "safe_confirmation": 2093,
+        "deadline_failure": 499
+      }
+    }
+  },
+  "inspected_files": 29392,
+  "inspected_files_sha256": "295633f6130f4e1d2a6d799403247556d7d75fc8d27c14613eee01fb4d6874fb",
+  "scope": "read-only recorded-evidence reconciliation; not a fresh simulation or a statistical performance gate",
+  "completion_time_sentinels": "NaN only for unconfirmed NPZ completion_times; null for unconfirmed JSON times",
+  "auditor_sha256": "46d034a3e7be0d3227808c33a6bda122a87a36caac9fccd6d089e6a71151e2af"
+}

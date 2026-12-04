@@ -1,0 +1,17 @@
+{
+  "at_utc": "2026-12-03T09:20:52.159701+00:00",
+  "schema": "usv-observed-reference-motion-readonly-v1",
+  "source": "original fusion73@400k initial paired-study dev trajectories",
+  "source_manifest_sha256": "c6c28003f787c1d1a284f3d2477cf9f9f1cd8dce04fe3389e351dfac3ad2cfa6",
+  "cases": 100,
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "source_mutations": false,
+  "formal_evaluation": false,
+  "causal_claim": false,
+  "calculation": "heading finite differences from observed target velocity; reference velocity = observed velocity + radius * observed heading rate * role tangent",
+  "reference_limit": "exact steady straight maximum surge from existing drag and thrust bounds, plus current-speed triangle bound; not a general hull reachability proof",
+  "interpretation": "rigid reference tracking demand; geometric ring completion does not require exact instantaneous slot tracking",
+  "collision_window": "last <=5s before actual collision; endpoints and finite differences are diagnostic samples, not the continuous collision\u5224\u636e",
+  "harness_sha256": "34e61be67a018f8e4c5ff45d0d92a39da1f30bb4720e8663cc9b6c02320316dc"
+}

@@ -1,0 +1,267 @@
+{
+  "schema": "usv-mixed-Replay-exposure-v1",
+  "at_utc": "2026-12-03T15:02:59.694650+00:00",
+  "records": [
+    {
+      "seed": 41,
+      "step": 320000,
+      "SAC_updates": 158001,
+      "checkpoint_sha256_at_read": "295f3d1cf41cfb811ab81e6ac58c5f2b80bdd8142a6ed5c932ff2ebf7881fb4a",
+      "sample_sha256": "3273373fb6706a492f366224c853d146986dc86614e1499648f3c796b534a0a8",
+      "sampled_vessel_rows": 16384,
+      "Replay_rows": 200000,
+      "strata": [
+        {
+          "encoded_external_object": false,
+          "coalition_size": 3,
+          "rows": 1467,
+          "fraction_of_sample": 0.08953857421875,
+          "positive_hold_rows": 198,
+          "terminal_positive_reward_rows": 4,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 4,
+          "rows": 1232,
+          "fraction_of_sample": 0.0751953125,
+          "positive_hold_rows": 189,
+          "terminal_positive_reward_rows": 5,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 5,
+          "rows": 2090,
+          "fraction_of_sample": 0.1275634765625,
+          "positive_hold_rows": 212,
+          "terminal_positive_reward_rows": 6,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 6,
+          "rows": 1750,
+          "fraction_of_sample": 0.1068115234375,
+          "positive_hold_rows": 240,
+          "terminal_positive_reward_rows": 9,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 3,
+          "rows": 4634,
+          "fraction_of_sample": 0.2828369140625,
+          "positive_hold_rows": 38,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 12
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 4,
+          "rows": 36,
+          "fraction_of_sample": 0.002197265625,
+          "positive_hold_rows": 0,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 5,
+          "rows": 379,
+          "fraction_of_sample": 0.02313232421875,
+          "positive_hold_rows": 0,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 6,
+          "rows": 4796,
+          "fraction_of_sample": 0.292724609375,
+          "positive_hold_rows": 291,
+          "terminal_positive_reward_rows": 4,
+          "terminal_collision_reward_rows": 4
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "step": 280000,
+      "SAC_updates": 138001,
+      "checkpoint_sha256_at_read": "70af32111e0acb0bf3f6a51d1ccf66bb277704083572d3adf74348b196080140",
+      "sample_sha256": "fcb1032fc693eaf4ebf02261e79c4ba2c55ca8ad49626f96604b551019e4036d",
+      "sampled_vessel_rows": 16384,
+      "Replay_rows": 200000,
+      "strata": [
+        {
+          "encoded_external_object": false,
+          "coalition_size": 3,
+          "rows": 1519,
+          "fraction_of_sample": 0.09271240234375,
+          "positive_hold_rows": 126,
+          "terminal_positive_reward_rows": 2,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 4,
+          "rows": 1335,
+          "fraction_of_sample": 0.08148193359375,
+          "positive_hold_rows": 183,
+          "terminal_positive_reward_rows": 6,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 5,
+          "rows": 1398,
+          "fraction_of_sample": 0.0853271484375,
+          "positive_hold_rows": 232,
+          "terminal_positive_reward_rows": 5,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 6,
+          "rows": 2067,
+          "fraction_of_sample": 0.12615966796875,
+          "positive_hold_rows": 275,
+          "terminal_positive_reward_rows": 2,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 3,
+          "rows": 5152,
+          "fraction_of_sample": 0.314453125,
+          "positive_hold_rows": 90,
+          "terminal_positive_reward_rows": 1,
+          "terminal_collision_reward_rows": 4
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 4,
+          "rows": 0,
+          "fraction_of_sample": 0.0,
+          "positive_hold_rows": 0,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 5,
+          "rows": 126,
+          "fraction_of_sample": 0.0076904296875,
+          "positive_hold_rows": 0,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 6,
+          "rows": 4787,
+          "fraction_of_sample": 0.29217529296875,
+          "positive_hold_rows": 126,
+          "terminal_positive_reward_rows": 6,
+          "terminal_collision_reward_rows": 4
+        }
+      ]
+    },
+    {
+      "seed": 109,
+      "step": 260000,
+      "SAC_updates": 128001,
+      "checkpoint_sha256_at_read": "39ec2a70739721b377750696281ba79fefb43bd474abf3c23202c350a1b51377",
+      "sample_sha256": "f5ca3b97433dd711b8a742979e5aacb53b3db36bcca76f3d293cfd80228e50a6",
+      "sampled_vessel_rows": 16384,
+      "Replay_rows": 200000,
+      "strata": [
+        {
+          "encoded_external_object": false,
+          "coalition_size": 3,
+          "rows": 1177,
+          "fraction_of_sample": 0.07183837890625,
+          "positive_hold_rows": 160,
+          "terminal_positive_reward_rows": 3,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 4,
+          "rows": 1672,
+          "fraction_of_sample": 0.10205078125,
+          "positive_hold_rows": 144,
+          "terminal_positive_reward_rows": 3,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 5,
+          "rows": 1613,
+          "fraction_of_sample": 0.09844970703125,
+          "positive_hold_rows": 296,
+          "terminal_positive_reward_rows": 4,
+          "terminal_collision_reward_rows": 1
+        },
+        {
+          "encoded_external_object": false,
+          "coalition_size": 6,
+          "rows": 2045,
+          "fraction_of_sample": 0.12481689453125,
+          "positive_hold_rows": 363,
+          "terminal_positive_reward_rows": 7,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 3,
+          "rows": 6509,
+          "fraction_of_sample": 0.39727783203125,
+          "positive_hold_rows": 31,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 14
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 4,
+          "rows": 0,
+          "fraction_of_sample": 0.0,
+          "positive_hold_rows": 0,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 5,
+          "rows": 274,
+          "fraction_of_sample": 0.0167236328125,
+          "positive_hold_rows": 0,
+          "terminal_positive_reward_rows": 0,
+          "terminal_collision_reward_rows": 0
+        },
+        {
+          "encoded_external_object": true,
+          "coalition_size": 6,
+          "rows": 3094,
+          "fraction_of_sample": 0.1888427734375,
+          "positive_hold_rows": 158,
+          "terminal_positive_reward_rows": 2,
+          "terminal_collision_reward_rows": 4
+        }
+      ]
+    }
+  ],
+  "admission": {
+    "memory_available": 30017208320,
+    "disk_free": 5526470656,
+    "other_idle_stage_cores": 15.643415488860514,
+    "stage": "read_only",
+    "at_utc": "2026-12-03T15:02:55.653986+00:00"
+  },
+  "harness_sha256": "12ebb50ed00aec1be86a7753f1cd061cac95ddf90e0130156422864934494433",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "definitions": "Crew size is physical ego feature17*6. External context is any nonzero value in declared v5 physical-context columns29..36. This detects encoded external hull/target presence, not necessarily active external coalitions or a complete multi-mission label.",
+  "limitations": "Correlated recent Replay vessel rows, asynchronous checkpoint steps, changing behavior policies. Terminal reward thresholds describe Replay strata, not new independent mission labels or causal performance effects. Sampled real rows are retained because rolling full checkpoints can later be overwritten."
+}

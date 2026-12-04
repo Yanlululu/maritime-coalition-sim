@@ -1,0 +1,238 @@
+{
+  "at_utc": "2026-12-03T19:44:32.319106+00:00",
+  "points": [
+    {
+      "local_step": 20000,
+      "control": {
+        "local_step": 20000,
+        "new_RL_updates": 8001,
+        "single": {
+          "episodes": 100,
+          "successes": 42,
+          "collisions": 12,
+          "timeouts": 46
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 18,
+          "confirmed_targets": 9,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 14,
+            "intra_collision": 1,
+            "inter_collision": 1,
+            "target_collision": 16
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 20000,
+        "new_RL_updates": 8001,
+        "single": {
+          "episodes": 100,
+          "successes": 46,
+          "collisions": 3,
+          "timeouts": 51
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 11,
+          "confirmed_targets": 12,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "target_collision": 11,
+            "timeout": 21
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": true,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": true,
+        "multi_confirmations_retained": true,
+        "zero_constraints": true
+      },
+      "passed": false
+    },
+    {
+      "local_step": 40000,
+      "control": {
+        "local_step": 40000,
+        "new_RL_updates": 18001,
+        "single": {
+          "episodes": 100,
+          "successes": 44,
+          "collisions": 2,
+          "timeouts": 54
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 11,
+          "confirmed_targets": 23,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 21,
+            "target_collision": 10,
+            "inter_collision": 1
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 40000,
+        "new_RL_updates": 18001,
+        "single": {
+          "episodes": 100,
+          "successes": 49,
+          "collisions": 0,
+          "timeouts": 51
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 12,
+          "confirmed_targets": 5,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 20,
+            "target_collision": 10,
+            "inter_collision": 2
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": true,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": false,
+        "zero_constraints": true
+      },
+      "passed": false
+    },
+    {
+      "local_step": 60000,
+      "control": {
+        "local_step": 60000,
+        "new_RL_updates": 28001,
+        "single": {
+          "episodes": 100,
+          "successes": 56,
+          "collisions": 2,
+          "timeouts": 42
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 18,
+          "confirmed_targets": 2,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "target_collision": 17,
+            "timeout": 14,
+            "inter_collision": 1
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 60000,
+        "new_RL_updates": 28001,
+        "single": {
+          "episodes": 100,
+          "successes": 44,
+          "collisions": 2,
+          "timeouts": 54
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 16,
+          "confirmed_targets": 1,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 16,
+            "target_collision": 16
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": false,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": false,
+        "zero_constraints": true
+      },
+      "passed": false
+    },
+    {
+      "local_step": 80000,
+      "control": {
+        "local_step": 80000,
+        "new_RL_updates": 38001,
+        "single": {
+          "episodes": 100,
+          "successes": 57,
+          "collisions": 3,
+          "timeouts": 40
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 15,
+          "confirmed_targets": 6,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "intra_collision": 5,
+            "target_collision": 8,
+            "timeout": 17,
+            "inter_collision": 2
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 80000,
+        "new_RL_updates": 38001,
+        "single": {
+          "episodes": 100,
+          "successes": 55,
+          "collisions": 2,
+          "timeouts": 43
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 13,
+          "confirmed_targets": 5,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 19,
+            "target_collision": 11,
+            "inter_collision": 2
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": true,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": false,
+        "zero_constraints": true
+      },
+      "passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "protocol_sha256": "77346f0c250beabe39199339ae0d0b6407d4699ac5ec6a7c4490c7a3216971ed",
+  "formal_release_eligible": false,
+  "automatic_adoption": false,
+  "convergence_claim": false
+}

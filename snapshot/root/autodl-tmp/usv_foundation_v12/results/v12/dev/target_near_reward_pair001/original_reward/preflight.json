@@ -1,0 +1,131 @@
+{
+  "arm": "original_reward",
+  "scenes": [
+    {
+      "synthetic_near_fixture": false,
+      "initial_sha256": "728d463fe7f8c6f1aa0422baaf2c2b560d5cd6d74ab3622ed680965218caa173",
+      "steps": [
+        {
+          "physical_snapshot_sha256": "a0835276d216ba7975722011c1f70f5088fd266fcc671a09abc3b471f5067ab6",
+          "reward": [
+            0.006416416261345148,
+            -0.014238198287785053,
+            -0.005671513732522726
+          ],
+          "expected_penalty": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.2
+        },
+        {
+          "physical_snapshot_sha256": "4913018531a875cf7f69ada727558184d0ccb6269671832f10012a7b50b87320",
+          "reward": [
+            0.012922406196594238,
+            -0.01143163163214922,
+            -0.007885067723691463
+          ],
+          "expected_penalty": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.2
+        },
+        {
+          "physical_snapshot_sha256": "5d7f33a3bd4b5880f30f5b7af7e5045188b2b485da9af4edf8501e089e4a2337",
+          "reward": [
+            0.018606062978506088,
+            -0.009160546585917473,
+            -0.009763467125594616
+          ],
+          "expected_penalty": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.20000000000000007
+        },
+        {
+          "physical_snapshot_sha256": "9416553cddb1b05ae1414fca0b93a19b9272340c2d0e9a7e45b3c388849df130",
+          "reward": [
+            0.023389475420117378,
+            -0.007392773404717445,
+            -0.01132048387080431
+          ],
+          "expected_penalty": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.19999999999999996
+        }
+      ]
+    },
+    {
+      "synthetic_near_fixture": true,
+      "initial_sha256": "873a203365ab60e9686ec0033125d606ec4a4ad66853192765f778dedd8cefe9",
+      "steps": [
+        {
+          "physical_snapshot_sha256": "02bbad79a783c3c89a2a7680ebc361e8c5e5dd2d22285ebc1cae20e4bea0e62f",
+          "reward": [
+            -0.0019087516702711582,
+            -0.014238198287785053,
+            -0.005671513732522726
+          ],
+          "expected_penalty": [
+            0.05572840271633289,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.2
+        },
+        {
+          "physical_snapshot_sha256": "128ec469bcbd17f649bfa1dd8d8871973517bce6d8dea90960ce8b93b188e77c",
+          "reward": [
+            0.0041708312928676605,
+            -0.01143163163214922,
+            -0.007885067723691463
+          ],
+          "expected_penalty": [
+            0.053713732978111745,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.2
+        },
+        {
+          "physical_snapshot_sha256": "2f2c62f1da4e779128405b0f0075e5b580f9caed0e0f2cfd0390c29c1bed3101",
+          "reward": [
+            0.009818583726882935,
+            -0.009160546585917473,
+            -0.009763467125594616
+          ],
+          "expected_penalty": [
+            0.050390911565589155,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.20000000000000007
+        },
+        {
+          "physical_snapshot_sha256": "ff0057b04593eccc035750948f83e231645060c67a57b6d169d96d3da0806d21",
+          "reward": [
+            0.014930697157979012,
+            -0.007392773404717445,
+            -0.01132048387080431
+          ],
+          "expected_penalty": [
+            0.04601104251075456,
+            0.0,
+            0.0
+          ],
+          "elapsed": 0.19999999999999996
+        }
+      ]
+    }
+  ],
+  "optimizer_updates": 0,
+  "Replay_rows": 0
+}

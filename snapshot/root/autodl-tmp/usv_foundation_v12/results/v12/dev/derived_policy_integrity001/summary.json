@@ -1,0 +1,52 @@
+{
+  "schema": "usv-actual-derived-policy-integrity-dev-v1",
+  "at_utc": "2026-12-03T12:16:15.804221+00:00",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "sources_unchanged": true,
+  "harness_sha256": "a3674fa31e2d64d0848bd1f8359d2e7ba7e1e4ce7105571587c48309cf2347c1",
+  "verifier_sha256": "f068d2dfda350bed7f24bdb0288c142807404d27c13688233c3799061c0e928f",
+  "records": [
+    {
+      "seed": 41,
+      "step": 100000,
+      "status": "EXACT_TENSOR_AND_METADATA_MATCH",
+      "source_files": {
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/averaged_checkpoints/average_000100000.pt": "93e0c0b61fb522cf4655257b83378d4cf42aa86dc40e20eaebb364270b29fd57",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/checkpoints/validation_000100000.pt": "cd8f951874422429a76387c0bbe841c536abc26f0f73e7046375006a6299d68d",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/monitor_actor_snapshots/actor_000060000.pt": "4f8a796bec4e01d7d576bafedfa81e6eda1e475e2b6c4215c892c0214fb3e8cc",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/monitor_actor_snapshots/actor_000070000.pt": "70719adc47c0e3f564bce5850bbf6578e2efdb61da5ab3f521b47ae9323d6f2e",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/monitor_actor_snapshots/actor_000080000.pt": "6a0c94c30b9a0e4b060bdddcf0ed528974053c84cc73d822aee5ae5456e7b72f",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/monitor_actor_snapshots/actor_000090000.pt": "0f8cc0667817e2582dc87c624b69751e37210b873ac48d15d0b75bd63902fd87",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/monitor_actor_snapshots/actor_000100000.pt": "a620bfa53ab7489175ace1fde487a42b11a9decc4e41186ca1fae9fef0ffcc36"
+      },
+      "final_selection_rejected": true,
+      "rejection_reason": "actual main run has not finished; no completed raw summary exists",
+      "parameter_tensors": 19,
+      "parameters": 605190
+    },
+    {
+      "seed": 73,
+      "step": 80000,
+      "status": "EXACT_TENSOR_AND_METADATA_MATCH",
+      "source_files": {
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/averaged_checkpoints/average_000080000.pt": "381b9c8468a6c6ff4bb3111cd2d8c5bb36bccd3613dc5f559d9020f7bdc6d19f",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/checkpoints/validation_000080000.pt": "1dfe927573873a39df528d2f6759d1435da272a7e9a9f48c65dc048a5a202c9f",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/monitor_actor_snapshots/actor_000040000.pt": "66a9bfa2445411bd96e42ca8d3a357c03690a71908eababd75ab490f1cdcd92e",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/monitor_actor_snapshots/actor_000050000.pt": "557b01b3cadd4a316f5f44f650a052c81989a1c7ca4cd13b1ce5db0182a1c70d",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/monitor_actor_snapshots/actor_000060000.pt": "1420062ccfcab76e491d995d637b590ecafaf3ba63620304c38adeb542124b6c",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/monitor_actor_snapshots/actor_000070000.pt": "3666689df69265126670d53070aa7766eb92e8b7c62327c8da949c51f2defb6c",
+        "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/monitor_actor_snapshots/actor_000080000.pt": "abbc38b63aa71898e8a3e74a9aaed2f2e1b068b6661b53f02797ce131670f81f"
+      },
+      "final_selection_rejected": true,
+      "rejection_reason": "actual main run has not finished; no completed raw summary exists",
+      "parameter_tensors": 19,
+      "parameters": 605190
+    },
+    {
+      "seed": 109,
+      "status": "NO_COMPLETED_AVERAGE_MEASUREMENT"
+    }
+  ],
+  "release_allowed": false
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "usv-controller-speed-development-replication-v1",
+  "at_utc": "2026-12-03T21:09:08.669076+00:00",
+  "harness_sha256": "ae6fe717f89a2e8117bc89af791f40e9ce9093f8b4bbead56cf7a6e250f25eea",
+  "source_sha256": {
+    "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+    "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+    "control/collectors.py": "f5437f8c347ba0cb67f6d96a3d1bc8c5c158dfe96a7582c2331963b19642b957",
+    "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+    "control/controller.py": "82d55fd54196ea5e702b99a5274b2773e5d0982d949dc4c4ecc4e3525e674330",
+    "control/features.py": "2f7cc040dca2397c1fd0e00c23b1d01a0eaa44ae7e96b8152159ff91afb2b7ba",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+    "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+    "control/mission_collectors.py": "1d05a527a729dfd40fdb61ea6936a952438edcbf702d5c28e01719b0bdac9ef6",
+    "control/observations.py": "16aefa26befebfecfe332665db7ae493e33b261d8b4eda612091c010145a964a",
+    "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+    "control/sac.py": "73858ea31fb6f1927d72b04cca37d600978d75150fa7c09cdbca2d96158d6e07",
+    "control/train.py": "36ec4bb23b926be41830b0df20f2a658e502dfd0d29c7941722db85794806bef",
+    "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c",
+    "scheduling/__init__.py": "7a0a9999ce047eb6353b9f4a9299c002fa013599afe02c9e1755e0d71a5651e9",
+    "scheduling/alns.py": "e7e91446b5a0f3fcdcf3526985e6cff7b2d87088400c85e4481c7e6c9aceb836",
+    "scheduling/attention_baselines.py": "d0c9f6e0850a9c75a530a13e56e1bd3762d87ba0722a2ba413f6324d50f02651",
+    "scheduling/attention_smoke.py": "739452bbfc907cbb59de06a9d4fa7467da8dd2332d25a1e032525c9243e9c64e",
+    "scheduling/base.py": "ee057880d3360e1618fe644f80a5bca0a2f1b806e82a23174f7e6ebbbe1c9f95",
+    "scheduling/baselines.py": "d582ef44b28c1dd72f21ab369d519b5ff67f72be81b28524570ae0fbd9c7d6d3",
+    "scheduling/calibration.py": "7b719f68b53ae2d632cee7ca18ffcb9ab95382869ba70911e184fc420031edab",
+    "scheduling/engine.py": "e37e52959e63cbcea43d7df2874a85b1064980488ea2baac1133f8b4e7198cf6",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+    "scheduling/model_core.py": "3f85261b310b95d9c27fecf8363002d957db396bbcb7d92268c000237bb64236",
+    "data/__init__.py": "4883391043719b3ba4ac3a0b919d113d80775ddce9c2804a3e28ccff4fa61519",
+    "data/acquisition.py": "d05833a4ac19821b2edfac51e66e6ab554c69cf04500d1cd5a3c4dd30bc55b6d",
+    "data/collecting.py": "f5ac9d022c333b65c58226e90ed99b854243453016395c1600233ffe88ac7747",
+    "data/foundation_gates.py": "4d497cc49ab28e2cc9bfb43e70b280a00776e67430f41875bf42b43f4029455d",
+    "data/quality.py": "473f1e4d2ed467d18c8580b4ae00042a318657a30a6dbcff34aa79cdb63e4b06",
+    "data/records.py": "65fa21346c16d502d93125b173533cb91269e0d961e40f84f0ff80578e2db05f",
+    "data/scenarios.py": "23eb111d101e698c768326f02aa53ee68bb788908178a7afa6dadf478c3e0e9b",
+    "evaluate_foundation.py": "6bb9ddb0dccab81bd041ef12cc0ca51e5510321d64c98eb6c8ede23338ab5805"
+  },
+  "models": {
+    "41": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/averaged_checkpoints/average_000500000.pt",
+      "sha256": "24df681221877a932dc460a8dbfe3971742914ac0b176bcb93a9025d619ddc92"
+    },
+    "73": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/averaged_checkpoints/average_000500000.pt",
+      "sha256": "9c5e6a652a1200114b80934b228e1b769092da4d3fee119c3a33692cf7e4e9f6"
+    },
+    "109": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/averaged_checkpoints/average_000500000.pt",
+      "sha256": "dcfb7d2cacabdbc9b54cc89f254eebbd10519b2f1d5c8f76509a2d976a282c3d"
+    }
+  },
+  "jobs_sha256": "9cd468b3843f6085f48bc6e0af9918d07f1ca6c5efed29dd718fe476439d45a0",
+  "references_sha256": "d1ecbf0db931ae7e1b3f5e2c7f884937500cdfe8d4367332808ec7240c915639",
+  "dev_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+  "pilot_summary_sha256": "2c580f844902b698dfb0c030e51022cfe8537a04c15a08410516f1a5f2373998",
+  "hypothesis": "Replicate the observed speed-cap transfer gain before changing any production controller or training recipe.",
+  "intervention": "Boids desired-ground-speed clipping2.2 versus3.0m/s only. Temporary control-field setting restored immediately. Physical parameters, target models, deadlines, safety, roles, rewards and Actor weights unchanged.",
+  "populations": "Boids: all400 frozen single dev scenes, both caps rerun. Fusion: same100 single+32 multi dev jobs per each of3 fixed500k averaged Actors; previous exact same-source2.2 records are explicitly reused.",
+  "disclosure": "Development reuse and earlier pilot overlap are explicit, not held-out replication. This is controller transfer, not retraining or convergence evidence. No formal eval/holdout outcomes read.",
+  "candidate_World_episodes": 1196,
+  "optimizer_updates": 0,
+  "CPUs": [
+    196,
+    197,
+    199,
+    203
+  ],
+  "total_CPU_limit": 18,
+  "minimum_RAM_GiB": 4,
+  "minimum_disk_GiB": 2,
+  "screen": {
+    "single_per_seed_safe_loss_max": 3,
+    "single_per_seed_extra_collisions_max": 1,
+    "multi_improved_seed_min": 2,
+    "multi_confirmed_gain_per_improved_seed_min": 4,
+    "multi_collision_reduction_per_improved_seed_min": 2,
+    "zero_constraint_violations": true
+  },
+  "formal_release_eligible": false,
+  "automatic_adoption": false
+}

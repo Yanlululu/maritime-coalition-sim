@@ -1,0 +1,7 @@
+{"at_utc": "2026-12-03T21:22:24.597870+00:00", "step": 0, "total_idle_stage_cores": 7.139146783180581, "RAM_GiB": 28.24251937866211, "disk_bytes": 7218221056, "GPU_free_MiB": 8590, "GPU_utilization": 9}
+{"at_utc": "2026-12-03T21:24:44.871649+00:00", "step": 0, "total_idle_stage_cores": 11.048669517776625, "RAM_GiB": 25.008766174316406, "disk_bytes": 7205048320, "GPU_free_MiB": 7355, "GPU_utilization": 10}
+{"at_utc": "2026-12-03T21:24:50.977054+00:00", "step": 1000, "total_idle_stage_cores": 9.118106489908026, "RAM_GiB": 24.296585083007812, "disk_bytes": 7204814848, "GPU_free_MiB": 7355, "GPU_utilization": 0}
+{"at_utc": "2026-12-03T21:24:55.843498+00:00", "step": 2000, "total_idle_stage_cores": 9.13204240589358, "RAM_GiB": 24.29810333251953, "disk_bytes": 7204810752, "GPU_free_MiB": 7355, "GPU_utilization": 0}
+{"at_utc": "2026-12-03T21:25:00.975042+00:00", "step": 3000, "total_idle_stage_cores": 9.08043017334178, "RAM_GiB": 24.301952362060547, "disk_bytes": 7201894400, "GPU_free_MiB": 7355, "GPU_utilization": 0}
+{"at_utc": "2026-12-03T21:25:06.309607+00:00", "step": 4000, "total_idle_stage_cores": 8.0047776735441, "RAM_GiB": 24.172767639160156, "disk_bytes": 7201886208, "GPU_free_MiB": 7323, "GPU_utilization": 0}
+{"at_utc": "2026-12-03T21:25:23.007821+00:00", "step": 5000, "total_idle_stage_cores": 6.696927307411721, "RAM_GiB": 24.664215087890625, "disk_bytes": 7201714176, "GPU_free_MiB": 7289, "GPU_utilization": 0}

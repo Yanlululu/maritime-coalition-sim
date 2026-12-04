@@ -1,0 +1,188 @@
+[
+  {
+    "time": 5.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "pi": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5
+    ],
+    "reference_heading": 1.2870935799358811,
+    "before_mean_abs_phase": 1.75483212352251,
+    "after_mean_abs_phase": 1.358147751937593
+  },
+  {
+    "time": 8.999999999999996,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5
+    ],
+    "pi": [
+      3,
+      1,
+      2,
+      0,
+      5,
+      4
+    ],
+    "reference_heading": 0.8038544888999519,
+    "before_mean_abs_phase": 1.3882476343119183,
+    "after_mean_abs_phase": 1.0870724051639333
+  },
+  {
+    "time": 12.999999999999982,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      3,
+      1,
+      2,
+      0,
+      5,
+      4
+    ],
+    "pi": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "reference_heading": 0.3198677300957016,
+    "before_mean_abs_phase": 1.0347113102075782,
+    "after_mean_abs_phase": 1.0347113102075782
+  },
+  {
+    "time": 13.999999999999979,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "pi": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "reference_heading": 0.19886787942575523,
+    "before_mean_abs_phase": 1.03164876457338,
+    "after_mean_abs_phase": 0.9568949356714643
+  },
+  {
+    "time": 15.999999999999972,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "pi": [
+      1,
+      0,
+      5,
+      4,
+      3,
+      2
+    ],
+    "reference_heading": -0.04313204663820747,
+    "before_mean_abs_phase": 0.7892915831130655,
+    "after_mean_abs_phase": 1.1337392783942433
+  },
+  {
+    "time": 19.999999999999957,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      1,
+      0,
+      5,
+      4,
+      3,
+      2
+    ],
+    "pi": [
+      0,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "reference_heading": -0.5271320355982434,
+    "before_mean_abs_phase": 0.5952867709570974,
+    "after_mean_abs_phase": 1.2617592368162376
+  }
+]

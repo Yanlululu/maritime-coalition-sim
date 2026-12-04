@@ -1,0 +1,41 @@
+{
+  "at_utc": "2026-12-03T17:31:38.386313+00:00",
+  "points": [
+    {
+      "local_step": 10000,
+      "original_safe": 0,
+      "original_collisions": 28,
+      "large_batch_safe": 1,
+      "large_batch_collisions": 27,
+      "distinct_safe_scenes": 1,
+      "screen_passed": false
+    },
+    {
+      "local_step": 20000,
+      "original_safe": 0,
+      "original_collisions": 32,
+      "large_batch_safe": 1,
+      "large_batch_collisions": 31,
+      "distinct_safe_scenes": 1,
+      "screen_passed": false
+    },
+    {
+      "local_step": 30000,
+      "original_safe": 2,
+      "original_collisions": 20,
+      "large_batch_safe": 0,
+      "large_batch_collisions": 28,
+      "distinct_safe_scenes": 0,
+      "screen_passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "protocol_sha256": "ba527917eb4b3cbe5ea9151361358ff21cb7652849f441b8166903595016f63d",
+  "World_steps": 30000,
+  "RL_updates": 15000,
+  "BC_updates": 0,
+  "final_full_sha256": "b4ec723c0cbfc2daca9c123f33dee8c1e4470d5acdb40b18381a93a2f303a9d5",
+  "formal_release_eligible": false,
+  "automatic_adoption": false,
+  "convergence_claim": false
+}

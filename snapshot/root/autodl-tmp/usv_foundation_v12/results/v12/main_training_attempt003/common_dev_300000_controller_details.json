@@ -1,0 +1,142 @@
+{
+  "step": 300000,
+  "formal_evaluation": false,
+  "weights": [
+    {
+      "seed": 41,
+      "episode_mean_lambda": 0.4629488696032839,
+      "mean_episode_temporal_lambda_SD": 0.16380148372033027
+    },
+    {
+      "seed": 73,
+      "episode_mean_lambda": 0.3647838248383627,
+      "mean_episode_temporal_lambda_SD": 0.17419479474512434
+    },
+    {
+      "seed": 109,
+      "episode_mean_lambda": 0.4378257863818269,
+      "mean_episode_temporal_lambda_SD": 0.1465999547044142
+    }
+  ],
+  "strata": [
+    {
+      "m": 3,
+      "difficulty": "high",
+      "episodes": 24,
+      "safe": 7,
+      "collisions": 3,
+      "successful_mean_time_s": 55.121428571428574
+    },
+    {
+      "m": 3,
+      "difficulty": "low",
+      "episodes": 27,
+      "safe": 27,
+      "collisions": 0,
+      "successful_mean_time_s": 32.91296296296296
+    },
+    {
+      "m": 3,
+      "difficulty": "medium",
+      "episodes": 24,
+      "safe": 17,
+      "collisions": 0,
+      "successful_mean_time_s": 43.58823529411764
+    },
+    {
+      "m": 4,
+      "difficulty": "high",
+      "episodes": 24,
+      "safe": 7,
+      "collisions": 3,
+      "successful_mean_time_s": 43.92857142857143
+    },
+    {
+      "m": 4,
+      "difficulty": "low",
+      "episodes": 27,
+      "safe": 27,
+      "collisions": 0,
+      "successful_mean_time_s": 30.14629629629629
+    },
+    {
+      "m": 4,
+      "difficulty": "medium",
+      "episodes": 24,
+      "safe": 17,
+      "collisions": 1,
+      "successful_mean_time_s": 43.185294117647054
+    },
+    {
+      "m": 5,
+      "difficulty": "high",
+      "episodes": 24,
+      "safe": 10,
+      "collisions": 2,
+      "successful_mean_time_s": 44.51999999999999
+    },
+    {
+      "m": 5,
+      "difficulty": "low",
+      "episodes": 27,
+      "safe": 27,
+      "collisions": 0,
+      "successful_mean_time_s": 33.007407407407406
+    },
+    {
+      "m": 5,
+      "difficulty": "medium",
+      "episodes": 24,
+      "safe": 21,
+      "collisions": 1,
+      "successful_mean_time_s": 39.69047619047618
+    },
+    {
+      "m": 6,
+      "difficulty": "high",
+      "episodes": 24,
+      "safe": 9,
+      "collisions": 4,
+      "successful_mean_time_s": 50.46666666666666
+    },
+    {
+      "m": 6,
+      "difficulty": "low",
+      "episodes": 27,
+      "safe": 27,
+      "collisions": 0,
+      "successful_mean_time_s": 30.64629629629629
+    },
+    {
+      "m": 6,
+      "difficulty": "medium",
+      "episodes": 24,
+      "safe": 22,
+      "collisions": 0,
+      "successful_mean_time_s": 45.043181818181814
+    }
+  ],
+  "sources": [
+    {
+      "seed": 41,
+      "source": "fusion_seed_41/averaged_validation.jsonl",
+      "step": 300000,
+      "source_row_sha256": "2e7f8d6771806253fb97671291bb0d1ab3a6b8a6047e47fca3eae6365cb18acc"
+    },
+    {
+      "seed": 73,
+      "source": "fusion_seed_73/averaged_validation.jsonl",
+      "step": 300000,
+      "source_row_sha256": "8e2726946ba31578348b34b8ec6888916b65f07985087be859ceea9613d33e94"
+    },
+    {
+      "seed": 109,
+      "source": "fusion_seed_109/averaged_validation.jsonl",
+      "step": 300000,
+      "source_row_sha256": "85807700224cfcc11a6a01dd6891d7f038a6699fe4a7c5156aa36cf839440319"
+    }
+  ],
+  "at_utc": "2026-12-03T16:30:26.166606+00:00",
+  "harness_sha256": "ea8edb390e872d6eb9d471a3068b73b609b33dc241dec0e290b08c7fbc78f571",
+  "interpretation": "Development only:24 high-tier episodes per size are8shared cases across3trained seeds, not24independent scenarios. No final gate or convergence claim. Time means are success-conditioned and may compare different successful subsets."
+}

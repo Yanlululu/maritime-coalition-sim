@@ -1,0 +1,385 @@
+{
+  "resources": [
+    {
+      "event": "resource",
+      "used_cores": 16.409150887309007,
+      "memory_gib": 61.76166915893555,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243419.5087664
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.153778000349842,
+      "memory_gib": 62.36898422241211,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243451.5116699
+    },
+    {
+      "event": "resource",
+      "used_cores": 16.300165048764665,
+      "memory_gib": 61.98576354980469,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243483.5145848
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.194760544843337,
+      "memory_gib": 62.1198844909668,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243515.5175073
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.367240330123366,
+      "memory_gib": 62.23118591308594,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243547.5204659
+    },
+    {
+      "event": "resource",
+      "used_cores": 16.73259049993295,
+      "memory_gib": 63.61112594604492,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243579.5232768
+    },
+    {
+      "event": "resource",
+      "used_cores": 15.903432692359308,
+      "memory_gib": 62.36331558227539,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243611.5262098
+    },
+    {
+      "event": "resource",
+      "used_cores": 16.24803587896841,
+      "memory_gib": 61.336509704589844,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243643.5291996
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.63286042025659,
+      "memory_gib": 62.49174880981445,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243675.5322177
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.111902861557443,
+      "memory_gib": 62.50390625,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243707.5351048
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.162042817364824,
+      "memory_gib": 62.49018096923828,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243739.5378375
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.16363592953627,
+      "memory_gib": 63.15827178955078,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243771.5408537
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.41533746732366,
+      "memory_gib": 63.166786193847656,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243803.5438943
+    },
+    {
+      "event": "resource",
+      "used_cores": 15.333224268136249,
+      "memory_gib": 62.5947265625,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243835.546888
+    },
+    {
+      "event": "resource",
+      "used_cores": 17.88618946402691,
+      "memory_gib": 62.60403823852539,
+      "active_jobs": [
+        [
+          "fusion",
+          41
+        ],
+        [
+          "sac",
+          41
+        ],
+        [
+          "sac",
+          73
+        ]
+      ],
+      "unix_time": 1796243867.549872
+    }
+  ],
+  "original_protocol": {
+    "cpu_quota_cores": 20.0,
+    "baseline_cores": 8.714755182198019,
+    "target_cores": 17.0,
+    "concurrency_limit": 4,
+    "physics_workers_per_learner": 2,
+    "learner_threads": 2,
+    "source_sha256": {
+      "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+      "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+      "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+      "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+      "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+      "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+      "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+      "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+      "control/collectors.py": "023e1d4e5809e07c1bc2de504ea8ff0fc007afe7289a3ca9e9ef811f31579e43",
+      "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+      "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+      "control/features.py": "4d9bee9d0d39995e5aec5b9b9eff5a0d1c6bfc749d26ab0737e0887e5bcba5c2",
+      "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+      "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+      "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+      "control/observations.py": "506da46005ee703861f9bfaf6f7035608eacef6e561c1d85c9a69e56848b6f84",
+      "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+      "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+      "control/train.py": "96e4c26a8ceb40f3542cc8f3177a3abab9e96a64b3ae85b796ea8c1f378e1dd4",
+      "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c"
+    },
+    "main_jobs": [
+      [
+        "fusion",
+        41
+      ],
+      [
+        "sac",
+        41
+      ],
+      [
+        "fusion",
+        73
+      ],
+      [
+        "sac",
+        73
+      ],
+      [
+        "fusion",
+        109
+      ],
+      [
+        "sac",
+        109
+      ]
+    ],
+    "eval_used_for_selection": false
+  },
+  "guard_pid": 679329,
+  "selected_guard_only": true,
+  "training_core_sha256": {
+    "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+    "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+    "control/collectors.py": "023e1d4e5809e07c1bc2de504ea8ff0fc007afe7289a3ca9e9ef811f31579e43",
+    "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+    "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+    "control/features.py": "4d9bee9d0d39995e5aec5b9b9eff5a0d1c6bfc749d26ab0737e0887e5bcba5c2",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+    "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+    "control/observations.py": "506da46005ee703861f9bfaf6f7035608eacef6e561c1d85c9a69e56848b6f84",
+    "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+    "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+    "control/train.py": "96e4c26a8ceb40f3542cc8f3177a3abab9e96a64b3ae85b796ea8c1f378e1dd4",
+    "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c"
+  }
+}

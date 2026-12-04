@@ -1,0 +1,9 @@
+{
+  "actor": "d088523a0207e4c93d1eb0c9820e17d8c6cc922b07dceee7dfe62552b13927b7",
+  "critic": "6acc5035fdeed082e1fa9159308c88ab012b0f3d5426aa36532b713c2bd0386a",
+  "target": "6acc5035fdeed082e1fa9159308c88ab012b0f3d5426aa36532b713c2bd0386a",
+  "CPU_RNG": "4e2dfc0a77dcbd8548b8c972cb9b7540f80024bc8d9fee3f0d1c8267765993c1",
+  "CUDA_RNG": "b9b0030223d3ad1ed3b4c79d6b18a2b7fc9524632fdf00e6b3f5ed082bd2fe54",
+  "RL_updates": 0,
+  "BC_updates": 0
+}

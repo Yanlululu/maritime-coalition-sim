@@ -1,0 +1,14 @@
+{
+  "pid": 118084,
+  "pgid": 118084,
+  "cpus": [
+    193,
+    201
+  ],
+  "reference_core_matches_main": true,
+  "host_busy_percent": [
+    5.7,
+    3.4
+  ],
+  "harness_sha256": "7d744a9190d9431ce7e6e53533ca707b8a0993cf68c5ed5d4becb00a414cf5ec"
+}

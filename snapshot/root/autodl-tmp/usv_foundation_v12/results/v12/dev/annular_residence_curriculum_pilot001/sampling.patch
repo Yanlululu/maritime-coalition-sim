@@ -1,0 +1,32 @@
+--- reference/control/train.py
++++ pilot/control/train.py
+@@ -257,13 +257,18 @@
+     provenance = {}
+     if library:
+         rows, meta = _frozen_library(str(library), "dev" if validation else "train")
+-        index = int(episode_id) if validation else int(rng.integers(len(rows)))
++        selection = {}
++        if validation:
++            index = int(episode_id)
++        else:
++            from .scene_curriculum import choose_index
++            index, selection = choose_index(rows, rng, step)
+         if index >= len(rows):
+             raise ValueError("Validation index exceeds declared independent development scenes")
+         entry, source = rows[index]
+         scene = copy.deepcopy(source)
+         provenance = {"scenario_id": entry["id"], "scenario_sha256": entry["sha256"],
+-                      "scenario_path": entry["path"], "library_manifest_sha256": meta["manifest_sha256"]}
++                      "scenario_path": entry["path"], "library_manifest_sha256": meta["manifest_sha256"], **selection}
+     else:
+         if settings.get("experiment_role", "main") != "pilot":
+             raise ValueError("Generated scenes are permitted only for explicitly labelled development pilots")
+@@ -339,7 +344,7 @@
+             "fusion_weight_temporal_std_mean": float(member_std[members].mean()) if np.any(members) else None,
+             "fusion_weight_member_std": [float(member_std[i]) if members[i] else None for i in range(world.n_usv)],
+             "fusion_weight_sample_count": int(count),
+-            **{key: slot[key] for key in ("scenario_id", "scenario_sha256", "scenario_path", "library_manifest_sha256") if key in slot},
++            **{key: slot[key] for key in ("scenario_id", "scenario_sha256", "scenario_path", "library_manifest_sha256", "scene_curriculum_stage", "scene_curriculum_pool_size", "scene_sampling_probability", "scene_curriculum") if key in slot},
+             "hold_resets": world.hold_resets.tolist()}
+ 
+ 

@@ -1,0 +1,23 @@
+{
+  "schema": "usv-foundation-checks-v1",
+  "checks": [
+    {
+      "name": "pytest",
+      "command": "C:\\Users\\yanluyao\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -X utf8 -m pytest -q",
+      "exit_code": 2,
+      "executed": true,
+      "log": "pytest.log",
+      "log_sha256": "17d046eec1b16924d471123d0feb0a3a70535ffabb92b7ca28919d703bf0a75c",
+      "finished_at_utc": "2026-12-01T19:09:01.349237+00:00"
+    },
+    {
+      "name": "smoke",
+      "command": "C:\\Users\\yanluyao\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -X utf8 scripts/smoke_foundation.py --out results\\v11\\local_checks\\smoke --checkpoint C:\\Users\\yanluyao\\Documents\\Codex\\2026-12-01\\multi-usv-360-1-x20-clone-2\\work\\main_fusion41_stable.pt",
+      "exit_code": 0,
+      "executed": true,
+      "log": "smoke.log",
+      "log_sha256": "48e68d8813e2c206e56045c8894879e0fb384869184174122c1f4f022e8fa5d1",
+      "finished_at_utc": "2026-12-01T19:09:19.656332+00:00"
+    }
+  ]
+}

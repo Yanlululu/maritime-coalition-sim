@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usv-foundation-evaluation-v1",
+  "type": "object",
+  "required": ["schema", "complete", "scene_id", "scene_sha256", "group", "mode", "method", "trained_seed", "reason", "safe_success", "elapsed_s", "makespan_s", "completion_times", "confirmation_checks", "physics_steps", "constraint_violations", "trajectory", "events"],
+  "properties": {
+    "schema": {"const": "usv-foundation-evaluation-v1"},
+    "complete": {"const": true},
+    "mode": {"enum": ["single", "multi"]},
+    "reason": {"enum": ["safe_success", "intra_collision", "inter_collision", "target_collision", "timeout"]},
+    "safe_success": {"type": "boolean"},
+    "elapsed_s": {"type": "number", "minimum": 0},
+    "makespan_s": {"type": ["number", "null"], "minimum": 0},
+    "physics_steps": {"type": "integer", "minimum": 1},
+    "constraint_violations": {"type": "integer", "minimum": 0},
+    "hold_reset_counts": {
+      "description": "Final per-target World.hold_resets, copied directly; geometric interruptions, excluding the separate collision clearing branch. Optional for legacy schema reading, mandatory for formal release audit.",
+      "type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}
+    },
+    "terminal_collision": {
+      "description": "Unmodified World.last_collision or null. NPZ stores the same object as a scalar UTF-8 JSON string, without pickle. Time is the detecting physical substep endpoint; distance is that substep's swept minimum.",
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "required": ["time", "reason", "first", "second", "distance", "simultaneous_count"],
+         "properties": {
+           "time": {"type": "number", "minimum": 0},
+           "reason": {"enum": ["intra_collision", "inter_collision", "target_collision"]},
+           "first": {"type": "integer", "minimum": 0},
+           "second": {"type": "integer", "minimum": 0},
+           "distance": {"type": "number", "minimum": 0},
+           "simultaneous_count": {"type": "integer", "minimum": 1}
+         }}
+      ]
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"safe_success": {"const": true}}}, "then": {"properties": {"reason": {"const": "safe_success"}, "makespan_s": {"type": "number"}}}, "else": {"properties": {"makespan_s": {"type": "null"}}}},
+    {"if": {"properties": {"reason": {"enum": ["intra_collision", "inter_collision", "target_collision"]}}},
+     "then": {"properties": {"terminal_collision": {"type": "object"}}},
+     "else": {"properties": {"terminal_collision": {"type": "null"}}}}
+  ]
+}

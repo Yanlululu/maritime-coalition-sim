@@ -1,0 +1,73 @@
+{
+  "at_utc": "2026-12-03T11:08:04.683945+00:00",
+  "seed": 73,
+  "used_quota_cores": 13.20115916909326,
+  "observed_own_cores": 4.142815599425584,
+  "observed_other_research_cores": 9.058343569667677,
+  "existing_own_hard_affinity_cores": 6,
+  "projected_with_new_job": 16.20115916909326,
+  "admission_model": "maximum of five disjoint 3second aggregate quota-use windows plus three new hard-affinity cores; existing jobs keep runtime yield guards",
+  "resource_samples": [
+    {
+      "total": 12.764989975233524,
+      "own": 4.13248237532863,
+      "other": 8.632507599904894
+    },
+    {
+      "total": 12.893723698601383,
+      "own": 4.129365195001957,
+      "other": 8.764358503599425
+    },
+    {
+      "total": 12.737845665538009,
+      "own": 4.136102292417883,
+      "other": 8.601743373120126
+    },
+    {
+      "total": 12.898462758141884,
+      "own": 4.13584434642575,
+      "other": 8.762618411716133
+    },
+    {
+      "total": 13.20115916909326,
+      "own": 4.142815599425584,
+      "other": 9.058343569667677
+    }
+  ],
+  "conservative_affinity_sum_projection": 18.058343569667677,
+  "available_RAM_bytes": 32728162304,
+  "free_disk_bytes": 5635600384,
+  "active_own_jobs": [
+    {
+      "pid": 167877,
+      "cpus": [
+        192,
+        193,
+        203
+      ],
+      "receipt": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/own_success_replay_paired001/launch_receipt.json"
+    },
+    {
+      "pid": 180726,
+      "cpus": [
+        198,
+        201,
+        205
+      ],
+      "receipt": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/launches/fusion_seed_41/receipt.json"
+    }
+  ],
+  "proposed_cpus": [
+    195,
+    200,
+    204
+  ],
+  "pid": 190574,
+  "pgid": 190574,
+  "cpus": [
+    195,
+    200,
+    204
+  ],
+  "launched": true
+}

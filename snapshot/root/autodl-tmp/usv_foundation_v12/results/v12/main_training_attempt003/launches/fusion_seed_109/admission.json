@@ -1,0 +1,12 @@
+{
+  "memory_available": 31467642880,
+  "disk_free": 5243359232,
+  "already_used_cores": 12.702157693206539,
+  "cpus": [
+    194,
+    202,
+    207
+  ],
+  "at_utc": "2026-12-03T11:45:32.829778+00:00",
+  "admitted": true
+}

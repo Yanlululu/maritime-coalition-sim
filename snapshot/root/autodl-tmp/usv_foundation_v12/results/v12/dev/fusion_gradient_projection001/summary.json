@@ -1,0 +1,35 @@
+{
+  "schema": "usv-saved-critic-gradient-projection-v1",
+  "at_utc": "2026-12-03T19:52:10.815001+00:00",
+  "source_summary_sha256": "e22031f4cc76becb29c89ea309751c138163dc487177a54d4efa5b029badda0e",
+  "source_values_sha256": "d2d74c9d7d15b735d6c236b671764ab2bd4f0c493c0de8d48abc162500ab8d34",
+  "harness_sha256": "e44c1191a6da522823167ec86f6a06ddf37be3a04fae945c3a530ec2f19437a3",
+  "summaries": {
+    "native_joint_coordinates": {
+      "rows": 903,
+      "mean_absolute_gradient": 0.29733905018228546,
+      "mean_absolute_null_component": 0.11290567607138656,
+      "mean_null_norm_fraction": 0.415534993061103,
+      "median_null_norm_fraction": 0.3640259507314759,
+      "p95_null_norm_fraction": 0.9214029506838226,
+      "fraction_null_norm_above_half": 0.36212624584717606,
+      "mean_null_squared_norm_fraction": 0.2503541269656429,
+      "maximum_physical_Jacobian_times_unit_null": 1.1102230246251565e-16
+    },
+    "range_standardized_coordinates": {
+      "rows": 903,
+      "mean_absolute_gradient": 0.23270154302017837,
+      "mean_absolute_null_component": 0.09215481179709517,
+      "mean_null_norm_fraction": 0.41283319028503723,
+      "median_null_norm_fraction": 0.35930874289318837,
+      "p95_null_norm_fraction": 0.9172016356965971,
+      "fraction_null_norm_above_half": 0.36766334440753046,
+      "mean_null_squared_norm_fraction": 0.2505264197824976,
+      "maximum_physical_Jacobian_times_unit_null": 1.1102230246251565e-16
+    }
+  },
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "interpretation": "The exact affine executed-action map has a1D local null direction. An exact action-value function of that physical Markov action should be constant along it when the state is fixed. These are saved approximate Critic gradients at recorded Replay joints.",
+  "limitations": "Raw-input gradient projections depend on coordinate scaling and are not the fraction of the Actor parameter update. Shared-policy nonstationarity, distribution shift and partial observations remain. One400k seed and correlated Replay states; no causal explanation or controller improvement is established. No source, learner or reward was changed."
+}

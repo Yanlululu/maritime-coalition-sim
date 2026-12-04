@@ -1,0 +1,49 @@
+{
+  "version": "predictive",
+  "method": "ARBoids",
+  "checkpoint_step": 5000,
+  "validation_index": 21,
+  "scene_seed": 19101021,
+  "n_usv": 4,
+  "difficulty": "high",
+  "target_mode": "circle",
+  "terminal_reason": "safe_success",
+  "elapsed_s": 65.65,
+  "wall_s": 1.6381333954632282,
+  "hold_resets": [
+    1
+  ],
+  "safety_interventions": 62,
+  "rejections": 50,
+  "calls": 329,
+  "prediction_calls": 33,
+  "predicted_candidates": 771,
+  "infeasible_predictions": 0,
+  "mean_filter_ms": 1.5366591320664689,
+  "max_filter_ms": 25.961149483919144,
+  "minimum_separation_m": 6.830059915034065,
+  "reference": {
+    "event": "validation_episode",
+    "step": 5000,
+    "episode_id": 21,
+    "scenario_seed": 19101021,
+    "mode": "circle",
+    "L_agi": 1.0,
+    "difficulty": "high",
+    "n_usv": 4,
+    "n_targets": 1,
+    "return": -46.25760497152805,
+    "policy_steps": 88,
+    "elapsed_s": 17.599999999999966,
+    "reason": "target_collision",
+    "terminal": true,
+    "confirmed": 0,
+    "safety_interventions": 14,
+    "fusion_weight_mean": 0.49477406523444434,
+    "hold_resets": [
+      0
+    ]
+  },
+  "safety_source_sha256": "c8536194965d4758dd026cab07f97a4ae38f36811cf3ceb6fdfa43df202732a7",
+  "scenario_source_sha256": "ea5e737bd60e81c33bff45d2d325d0384cd919301159b04fa8e244e70e808bc4"
+}

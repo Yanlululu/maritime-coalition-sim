@@ -1,0 +1,8 @@
+{
+  "used_cores": 13.0084608031938,
+  "probe_cores": 1,
+  "cpu": 197,
+  "host_busy_percent": 0.3,
+  "RAM_headroom": 34560417792,
+  "admitted": true
+}

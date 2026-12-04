@@ -1,0 +1,12 @@
+{
+  "purpose": "Hardware throughput only; no performance or acceptance claim",
+  "reason": "Earlier GPU total time included initial CUDA startup; steady 400-step chunks were faster than CPU",
+  "steps": 5000,
+  "physical_workers": 2,
+  "learner_threads": 1,
+  "cuda_allocator_fraction": 0.08,
+  "cpu_affinity": [
+    206,
+    207
+  ]
+}

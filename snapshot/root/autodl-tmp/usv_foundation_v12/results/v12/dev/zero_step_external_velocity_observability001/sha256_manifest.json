@@ -1,0 +1,45 @@
+{
+  "input_scene": {
+    "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev/9_4/000.json",
+    "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6"
+  },
+  "source_sha256": {
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "control/features.py": "4d9bee9d0d39995e5aec5b9b9eff5a0d1c6bfc749d26ab0737e0887e5bcba5c2",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+    "control/observations.py": "506da46005ee703861f9bfaf6f7035608eacef6e561c1d85c9a69e56848b6f84",
+    "control/train.py": "96e4c26a8ceb40f3542cc8f3177a3abab9e96a64b3ae85b796ea8c1f378e1dd4"
+  },
+  "files": [
+    {
+      "path": "analysis.py",
+      "bytes": 9277,
+      "sha256": "dc77493539427b657d14a7455a8d95595830a4499d24701de44d890638eef218"
+    },
+    {
+      "path": "preparation_failure.json",
+      "bytes": 330,
+      "sha256": "fb63beaabce741fac57b6382d18b512a1390437fb5e19979b694f315e0598ce1"
+    },
+    {
+      "path": "preparation_incomplete_plan_attempt.py",
+      "bytes": 8640,
+      "sha256": "710e08677847bc918478b6b67f89b960200f05213cb3bbb13a858225e1b05d31"
+    },
+    {
+      "path": "result.json",
+      "bytes": 42944,
+      "sha256": "1f55140b7a61d79bcad52b58315d2a807e35dd98d7e7d7109c1b58c1c31f70da"
+    },
+    {
+      "path": "synthetic_state_pairs.npz",
+      "bytes": 21589,
+      "sha256": "0433fa6cb9e3ea4f235ee6abf77b135cb8c3f67d2d58a2565d442480ca93b2e5"
+    }
+  ],
+  "World_step_calls": 0,
+  "actor_calls": 0,
+  "checkpoint_loads": 0,
+  "new_rollouts": 0
+}

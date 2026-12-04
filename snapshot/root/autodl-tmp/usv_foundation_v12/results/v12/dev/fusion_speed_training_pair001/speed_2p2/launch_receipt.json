@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-03T21:22:25.004360+00:00",
+  "pid": 333560,
+  "pgid": 333559,
+  "admission": {
+    "RAM_GiB": 28.227191925048828,
+    "disk_bytes": 7218286592,
+    "GPU_free_MiB": 8590,
+    "GPU_utilization": 10
+  },
+  "protocol_sha256": "ea8975dee241cee382c71bf30ebce82602ef7f06206004940267fb3a7ff7513c"
+}

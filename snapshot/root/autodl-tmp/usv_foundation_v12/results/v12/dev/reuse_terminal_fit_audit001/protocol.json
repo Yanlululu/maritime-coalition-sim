@@ -1,0 +1,22 @@
+{
+  "created_at_utc": "2026-12-03T15:31:06.253905+00:00",
+  "harness_sha256": "7f20f94079da1576f2d8bb6755720c20726216d654ce7531f712d80554bbf7c4",
+  "paired_protocol_sha256": "112869901ca9632f02efae21bb080b9c1d21b3ab4f1e1286d23660fec473a3db",
+  "parent_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+  "population": "All actual terminal vessel rows in the original600k Replay, identical for parent and both final arms; no outcome-dependent sampling.",
+  "metrics": [
+    "terminal Q minus actual reward: mean and RMSE",
+    "twin critic absolute disagreement"
+  ],
+  "strata": [
+    "collision reward",
+    "collision with own CV risk",
+    "collision without own CV risk",
+    "other terminal reward"
+  ],
+  "own_risk": "Nearest observed hull/target CV clearance over0.2s <=5.5m; diagnostic proxy only.",
+  "limitations": "Training-Replay fit, not held-out calibration, independent episode risk or proof of causality. Shared event penalties and partial observability remain. No selection gate is changed.",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "inference_CPU_cores": 1
+}

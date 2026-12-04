@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usv-ch5-efficacy-v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_fingerprint",
+    "state_id",
+    "snapshot",
+    "state_hash_before",
+    "state_hash_after",
+    "members_before",
+    "members_after",
+    "hold_fraction",
+    "target_mode",
+    "midtask_reinforcement",
+    "future_elapsed_s",
+    "target_confirmed",
+    "remaining_confirmation_time_s",
+    "censored",
+    "physics_steps",
+    "foundation_version",
+    "role_mapping",
+    "sampling_protocol",
+    "sampling_design",
+    "sampling_weight",
+    "source_deadline_s",
+    "source_scene_sha256",
+    "configured_scene_sha256",
+    "right_censored",
+    "label_status",
+    "observed_task_failure",
+    "events",
+    "events_sha256",
+    "terminal_before_requested_phase",
+    "confirmation_time_observed",
+    "reference_joint_probability",
+    "proposal_joint_probability",
+    "execution_policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "usv-ch5-efficacy-v1"
+    },
+    "state_hash_before": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "state_hash_after": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "members_before": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 6
+    },
+    "members_after": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 6
+    },
+    "hold_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "target_mode": {
+      "enum": [
+        "linear",
+        "circle",
+        "sine",
+        "apf",
+        "bearing"
+      ]
+    },
+    "midtask_reinforcement": {
+      "type": "boolean"
+    },
+    "target_confirmed": {
+      "type": "boolean"
+    },
+    "censored": {
+      "const": false
+    },
+    "label_status": {
+      "enum": [
+        "safe_confirmation",
+        "observed_collision",
+        "deadline_failure"
+      ]
+    },
+    "right_censored": {
+      "const": false
+    },
+    "observed_task_failure": {
+      "type": "boolean"
+    },
+    "sampling_protocol": {
+      "const": "natural-landmarks-v12"
+    },
+    "natural_distribution_calibration_eligible": {
+      "type": "boolean"
+    },
+    "actual_sampling_stage": {
+      "enum": [
+        "approaching",
+        "holding"
+      ]
+    },
+    "future_elapsed_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "remaining_confirmation_time_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "physics_steps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "foundation_version": {
+      "const": "v1.2-foundation"
+    },
+    "role_mapping": {
+      "type": "object",
+      "required": [
+        "member_ids",
+        "pi",
+        "role_to_member_index",
+        "role_to_member_id",
+        "lambdas_member",
+        "lambdas_role"
+      ]
+    },
+    "terminal_before_requested_phase": {
+      "type": "null"
+    },
+    "sampling_weight": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "source_deadline_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "sampling_design": {
+      "type": "object",
+      "required": [
+        "stratum",
+        "reference_stratum_probability",
+        "proposal_stratum_probability",
+        "case_probability_given_stratum",
+        "reference_joint_probability",
+        "proposal_joint_probability",
+        "sampling_weight"
+      ]
+    },
+    "confirmation_time_observed": {
+      "type": "boolean"
+    },
+    "reference_joint_probability": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "proposal_joint_probability": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "execution_policy": {
+      "type": "string",
+      "const": "fleet-idle-relative-velocity-v1"
+    }
+  }
+}

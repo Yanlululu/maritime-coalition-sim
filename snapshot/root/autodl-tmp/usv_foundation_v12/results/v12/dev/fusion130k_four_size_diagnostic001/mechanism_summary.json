@@ -1,0 +1,754 @@
+{
+  "schema": "v12-fusion130k-four-size-mechanisms-v1",
+  "split": "dev",
+  "partial": true,
+  "formal_evaluation": false,
+  "overall_performance_claim": false,
+  "selected_seed": 29100002,
+  "checkpoint_sha256": "c56314cb4a07595003086ad4b6d7ef6076a2d9049e3eba2c4e8be53c2ba9643d",
+  "source_unchanged": true,
+  "findings": [
+    "Three- and six-member cases fail coverage for different radial-occupancy reasons; neither establishes a simple maximum-speed deficit.",
+    "The four-member case achieves valid coverage too late: hold is 6.5494/8 s at the unchanged deadline, with original exact hold resets zero.",
+    "The five-member case is an early physical target collision and remains in the paired evidence.",
+    "Observed reference rotation implies a time-varying tangential role demand (radius times absolute heading rate); it is a geometric diagnostic, not evidence that the rotationally invariant coverage task is impossible."
+  ],
+  "cases": [
+    {
+      "m": 3,
+      "scene_id": "dev-3_1-29100002",
+      "reason": "timeout",
+      "termination_time_s": 62.73273560071664,
+      "target_deadline_s": 62.73273560071664,
+      "completion_times": [
+        null
+      ],
+      "validation_match": {
+        "reason": true,
+        "elapsed_s": true,
+        "control_calls": true,
+        "confirmed": true,
+        "safety_interventions": true,
+        "scene_sha256": true,
+        "checkpoint_sha256": true
+      },
+      "constraint_violations": 0,
+      "safety_interventions": 0,
+      "first_ge3_effective_sample_s": 45.2,
+      "first_all_effective_sample_s": 45.2,
+      "first_count_and_gap_eligible_sample_s": null,
+      "replay_max_observed_hold_s": 0.0,
+      "replay_terminal_hold_s": 0.0,
+      "exact_original_validation_hold_resets": [
+        0
+      ],
+      "replay_endpoint_observed_hold_reset_count": 0,
+      "terminal_closest_vessel_id": 2,
+      "terminal_min_target_distance_m": 14.232664213743718,
+      "target_reference_heading_total_variation_deg": 275.56313873937,
+      "trajectory": "episodes/3_1/ARBoids/seed-73/dev-3_1-29100002.npz",
+      "whole_episode": {
+        "target_speed_mps": {
+          "p05": 1.9880826338940687,
+          "p50": 1.988082633894069,
+          "p95": 1.988082633894069,
+          "max": 1.9880826338940691,
+          "mean": 1.9880826338940687,
+          "min": 1.9880826338940687
+        },
+        "vessel_speed_mps": {
+          "p05": 0.8062368370841279,
+          "p50": 2.2398284783451987,
+          "p95": 2.8720752871461723,
+          "max": 3.0229100395376354,
+          "mean": 2.130077067611571,
+          "min": 0.02514087447502102
+        },
+        "at_least_3_effective_fraction": 0.2794830391633096,
+        "all_effective_fraction": 0.2794830391633096,
+        "count_and_gap_eligible_fraction": 0.0,
+        "abs_ring_radius_error_m": {
+          "p05": 0.13969412726712882,
+          "p50": 7.663246172820461,
+          "p95": 23.841408593507076,
+          "max": 27.20955411554978,
+          "mean": 8.58197410714514,
+          "min": 0.00047611353731369377
+        },
+        "abs_role_angle_error_deg": {
+          "p05": 2.9219533785381517,
+          "p50": 51.06004991452539,
+          "p95": 153.64899192417852,
+          "max": 159.93093192187027,
+          "mean": 56.99510141615939,
+          "min": 0.04114392966459489
+        },
+        "effective_gap_deg_when_ge3": {
+          "p05": 219.61315614938027,
+          "p50": 229.744964902097,
+          "p95": 249.0869460796742,
+          "max": 250.11015533314878,
+          "mean": 231.93843276715515,
+          "min": 219.395497283804
+        },
+        "effective_gap_deg_when_all": {
+          "p05": 219.61315614938027,
+          "p50": 229.744964902097,
+          "p95": 249.0869460796742,
+          "max": 250.11015533314878,
+          "mean": 231.93843276715515,
+          "min": 219.395497283804
+        },
+        "abs_reference_omega_radps": {
+          "p05": 0.008632576434226578,
+          "p50": 0.0777001849933126,
+          "p95": 0.10774072903897242,
+          "max": 0.3699999999999993,
+          "mean": 0.07666625760979888,
+          "min": 0.00045207751892872204
+        },
+        "reference_rotation_tangent_demand_mps": {
+          "p05": 0.13812122294762524,
+          "p50": 1.2432029598930017,
+          "p95": 1.7238516646235587,
+          "max": 5.919999999999988,
+          "mean": 1.226660121756782,
+          "min": 0.007233240302859553
+        }
+      },
+      "last10s": {
+        "vessel_speed_mps": {
+          "p05": 1.5440574751161829,
+          "p50": 2.2166620766322933,
+          "p95": 2.4543365690484227,
+          "max": 2.5997215797896143,
+          "mean": 2.154228287186074,
+          "min": 1.5037669750029792
+        },
+        "abs_ring_radius_error_m": {
+          "p05": 0.0646650323497866,
+          "p50": 0.6996591554093676,
+          "p95": 2.4276414511098103,
+          "max": 2.8177942290788422,
+          "mean": 0.9060181193425014,
+          "min": 0.00047611353731369377
+        },
+        "at_least_3_effective_fraction": 1.0,
+        "all_effective_fraction": 1.0,
+        "count_and_gap_eligible_fraction": 0.0,
+        "effective_gap_deg_when_ge3": {
+          "p05": 219.50027015181462,
+          "p50": 222.1767308447859,
+          "p95": 231.37770986886,
+          "max": 233.0846291373942,
+          "mean": 223.63412533953093,
+          "min": 219.395497283804
+        },
+        "effective_gap_deg_when_all": {
+          "p05": 219.50027015181462,
+          "p50": 222.1767308447859,
+          "p95": 231.37770986886,
+          "max": 233.0846291373942,
+          "mean": 223.63412533953093,
+          "min": 219.395497283804
+        },
+        "abs_role_angle_error_deg": {
+          "p05": 1.831379121728805,
+          "p50": 41.83041204042001,
+          "p95": 68.63272791122115,
+          "max": 70.43496076372351,
+          "mean": 36.60474202216494,
+          "min": 0.15067053305052602
+        },
+        "role_position_error_m": {
+          "p05": 1.8130708267910045,
+          "p50": 11.151118655189464,
+          "p95": 18.253317725632904,
+          "max": 18.698765427788516,
+          "mean": 10.08938740504744,
+          "min": 1.6467987348603508
+        }
+      },
+      "terminal_ranges_m": [
+        16.334940413592633,
+        18.818987945630752,
+        14.232664213743718
+      ],
+      "per_member_effective_fraction": [
+        0.2794830391633096,
+        0.49308762489808206,
+        0.44207757457335994
+      ],
+      "per_member_outer_fraction": [
+        0.7205169608366904,
+        0.506912375101918,
+        0.5579224254266401
+      ],
+      "per_member_inner_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_abs_above_0p2_radps": {
+        "duration_s": 1.7999999999999998,
+        "first_time_s": 0.0,
+        "last_interval_end_s": 1.7999999999999998
+      },
+      "interpretation": "All three vessels reach the ring by 45.2 s and are all effective at every sampled state in the final 10 s, but effective maximum gap remains above 219 degrees. This run has angular coverage failure after delayed approach, not repeated hold interruption."
+    },
+    {
+      "m": 4,
+      "scene_id": "dev-4_1-29100002",
+      "reason": "timeout",
+      "termination_time_s": 62.73273560071664,
+      "target_deadline_s": 62.73273560071664,
+      "completion_times": [
+        null
+      ],
+      "validation_match": {
+        "reason": true,
+        "elapsed_s": true,
+        "control_calls": true,
+        "confirmed": true,
+        "safety_interventions": true,
+        "scene_sha256": true,
+        "checkpoint_sha256": true
+      },
+      "constraint_violations": 0,
+      "safety_interventions": 0,
+      "first_ge3_effective_sample_s": 40.6,
+      "first_all_effective_sample_s": 51.0,
+      "first_count_and_gap_eligible_sample_s": 56.2,
+      "replay_max_observed_hold_s": 6.549393941445772,
+      "replay_terminal_hold_s": 6.549393941445772,
+      "exact_original_validation_hold_resets": [
+        0
+      ],
+      "replay_endpoint_observed_hold_reset_count": 0,
+      "terminal_closest_vessel_id": 3,
+      "terminal_min_target_distance_m": 15.507687080070912,
+      "target_reference_heading_total_variation_deg": 275.56313873937,
+      "trajectory": "episodes/4_1/ARBoids/seed-73/dev-4_1-29100002.npz",
+      "whole_episode": {
+        "target_speed_mps": {
+          "p05": 1.9880826338940687,
+          "p50": 1.988082633894069,
+          "p95": 1.988082633894069,
+          "max": 1.9880826338940691,
+          "mean": 1.9880826338940687,
+          "min": 1.9880826338940687
+        },
+        "vessel_speed_mps": {
+          "p05": 0.9778540770845088,
+          "p50": 2.4244556411417193,
+          "p95": 2.9095421354732403,
+          "max": 3.0417806675529984,
+          "mean": 2.2217662063740384,
+          "min": 0.0703184928281189
+        },
+        "at_least_3_effective_fraction": 0.3528099865050967,
+        "all_effective_fraction": 0.18702732294975202,
+        "count_and_gap_eligible_fraction": 0.10413599117207965,
+        "abs_ring_radius_error_m": {
+          "p05": 0.22320793257203597,
+          "p50": 8.806262759405257,
+          "p95": 24.477845277885784,
+          "max": 27.267577490831663,
+          "mean": 9.440069043412322,
+          "min": 0.00014466648594257947
+        },
+        "abs_role_angle_error_deg": {
+          "p05": 3.6715018745447363,
+          "p50": 43.96025502356026,
+          "p95": 145.11779036012067,
+          "max": 156.06205448372236,
+          "mean": 53.92787938128778,
+          "min": 0.056285885648797634
+        },
+        "effective_gap_deg_when_ge3": {
+          "p05": 142.51180990521738,
+          "p50": 183.23012321820798,
+          "p95": 291.29149066505613,
+          "max": 293.0374296040241,
+          "mean": 215.74888901683974,
+          "min": 137.99044767630062
+        },
+        "effective_gap_deg_when_all": {
+          "p05": 140.66249170275665,
+          "p50": 157.21420499599745,
+          "p95": 184.35897823364488,
+          "max": 186.56152800038132,
+          "mean": 160.02081513505564,
+          "min": 137.99044767630062
+        },
+        "abs_reference_omega_radps": {
+          "p05": 0.008632576434226578,
+          "p50": 0.0777001849933126,
+          "p95": 0.10774072903897242,
+          "max": 0.3699999999999993,
+          "mean": 0.07666625760979888,
+          "min": 0.00045207751892872204
+        },
+        "reference_rotation_tangent_demand_mps": {
+          "p05": 0.13812122294762524,
+          "p50": 1.2432029598930017,
+          "p95": 1.7238516646235587,
+          "max": 5.919999999999988,
+          "mean": 1.226660121756782,
+          "min": 0.007233240302859553
+        }
+      },
+      "last10s": {
+        "vessel_speed_mps": {
+          "p05": 1.699534669310854,
+          "p50": 2.28213371207362,
+          "p95": 2.8246627932464934,
+          "max": 2.8970606837029336,
+          "mean": 2.2565666265724373,
+          "min": 1.419577328710293
+        },
+        "abs_ring_radius_error_m": {
+          "p05": 0.06344210386321336,
+          "p50": 0.6455228434091538,
+          "p95": 1.9446248700733868,
+          "max": 2.578350233346182,
+          "mean": 0.735074641103125,
+          "min": 0.00014466648594257947
+        },
+        "at_least_3_effective_fraction": 1.0,
+        "all_effective_fraction": 1.0,
+        "count_and_gap_eligible_fraction": 0.6532735600716635,
+        "effective_gap_deg_when_ge3": {
+          "p05": 139.75597049462812,
+          "p50": 154.11960623140274,
+          "p95": 174.48520469170924,
+          "max": 177.66367250976992,
+          "mean": 156.16371890353884,
+          "min": 137.99044767630062
+        },
+        "effective_gap_deg_when_all": {
+          "p05": 139.75597049462812,
+          "p50": 154.11960623140274,
+          "p95": 174.48520469170924,
+          "max": 177.66367250976992,
+          "mean": 156.16371890353884,
+          "min": 137.99044767630062
+        },
+        "abs_role_angle_error_deg": {
+          "p05": 3.8074078267015468,
+          "p50": 20.82187471026489,
+          "p95": 58.3213838811948,
+          "max": 64.35554933326722,
+          "mean": 23.99059696013088,
+          "min": 0.5716317165366571
+        },
+        "role_position_error_m": {
+          "p05": 1.2590226212632833,
+          "p50": 5.834165125557947,
+          "p95": 16.626827401714408,
+          "max": 18.54349306877157,
+          "mean": 6.768180068170331,
+          "min": 0.41229201202121707
+        }
+      },
+      "terminal_ranges_m": [
+        15.955242730595106,
+        16.014459433954553,
+        16.323591924097663,
+        15.507687080070912
+      ],
+      "per_member_effective_fraction": [
+        0.362374370940982,
+        0.47077072788101615,
+        0.3528099865050967,
+        0.18702732294975202
+      ],
+      "per_member_outer_fraction": [
+        0.637625629059018,
+        0.5292292721189839,
+        0.6471900134949033,
+        0.812972677050248
+      ],
+      "per_member_inner_fraction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_abs_above_0p2_radps": {
+        "duration_s": 1.7999999999999998,
+        "first_time_s": 0.0,
+        "last_interval_end_s": 1.7999999999999998
+      },
+      "uninterrupted_hold_start_from_terminal_timer_s": 56.183341659270866,
+      "hold_shortfall_at_deadline_s": 1.4506060585542278,
+      "interpretation": "Coverage finally becomes valid late and continuous hold reaches 6.5494 s without a recorded reset before the natural deadline; 8 s is required. This is late achievement of coverage with insufficient remaining time, not hold instability after successful sustained coverage."
+    },
+    {
+      "m": 5,
+      "scene_id": "dev-5_1-29100002",
+      "reason": "target_collision",
+      "termination_time_s": 11.75,
+      "target_deadline_s": 62.73273560071664,
+      "completion_times": [
+        null
+      ],
+      "validation_match": {
+        "reason": true,
+        "elapsed_s": true,
+        "control_calls": true,
+        "confirmed": true,
+        "safety_interventions": true,
+        "scene_sha256": true,
+        "checkpoint_sha256": true
+      },
+      "constraint_violations": 0,
+      "safety_interventions": 4,
+      "first_ge3_effective_sample_s": 7.4,
+      "first_all_effective_sample_s": null,
+      "first_count_and_gap_eligible_sample_s": null,
+      "replay_max_observed_hold_s": 0.0,
+      "replay_terminal_hold_s": 0.0,
+      "exact_original_validation_hold_resets": [
+        0
+      ],
+      "replay_endpoint_observed_hold_reset_count": 0,
+      "terminal_closest_vessel_id": 3,
+      "terminal_min_target_distance_m": 4.99363941034549,
+      "target_reference_heading_total_variation_deg": 89.65197957979943,
+      "trajectory": "episodes/5_1/ARBoids/seed-73/dev-5_1-29100002.npz",
+      "whole_episode": {
+        "target_speed_mps": {
+          "p05": 1.9880826338940687,
+          "p50": 1.988082633894069,
+          "p95": 1.9880826338940691,
+          "max": 1.9880826338940691,
+          "mean": 1.988082633894069,
+          "min": 1.9880826338940687
+        },
+        "vessel_speed_mps": {
+          "p05": 0.2516646847672065,
+          "p50": 0.9826437229061286,
+          "p95": 2.0783811287573233,
+          "max": 2.2660605252935833,
+          "mean": 1.046628979745046,
+          "min": 0.040483182763427404
+        },
+        "at_least_3_effective_fraction": 0.25531914893616947,
+        "all_effective_fraction": 0.0,
+        "count_and_gap_eligible_fraction": 0.0,
+        "abs_ring_radius_error_m": {
+          "p05": 0.4245204156603144,
+          "p50": 8.376341961425233,
+          "p95": 16.967432696190556,
+          "max": 21.12610501918931,
+          "mean": 7.978454438530573,
+          "min": 0.04860143595760036
+        },
+        "abs_role_angle_error_deg": {
+          "p05": 8.77116355753501,
+          "p50": 62.99878671348318,
+          "p95": 170.59539232955115,
+          "max": 179.4451896048748,
+          "mean": 71.6854212780471,
+          "min": 0.04971112304973126
+        },
+        "effective_gap_deg_when_ge3": {
+          "p05": 223.72336514825088,
+          "p50": 257.3977594536986,
+          "p95": 266.689720945684,
+          "max": 266.689720945684,
+          "mean": 245.4242596959194,
+          "min": 223.72336514825088
+        },
+        "effective_gap_deg_when_all": null,
+        "abs_reference_omega_radps": {
+          "p05": 0.0423279040102131,
+          "p50": 0.10552204648305076,
+          "p95": 0.3699999999999993,
+          "max": 0.3699999999999993,
+          "mean": 0.13316784890197642,
+          "min": 0.008288738817554535
+        },
+        "reference_rotation_tangent_demand_mps": {
+          "p05": 0.6772464641634096,
+          "p50": 1.6883527437288122,
+          "p95": 5.919999999999988,
+          "max": 5.919999999999988,
+          "mean": 2.1306855824316226,
+          "min": 0.13261982108087256
+        }
+      },
+      "last10s": {
+        "vessel_speed_mps": {
+          "p05": 0.2802826824177876,
+          "p50": 1.0729059711273952,
+          "p95": 2.163781972253241,
+          "max": 2.2660605252935833,
+          "mean": 1.1048092818069843,
+          "min": 0.1062791923312394
+        },
+        "abs_ring_radius_error_m": {
+          "p05": 0.3675619767274192,
+          "p50": 6.887984523505317,
+          "p95": 15.750928613603875,
+          "max": 17.267636886979545,
+          "mean": 6.82738869034334,
+          "min": 0.04860143595760036
+        },
+        "at_least_3_effective_fraction": 0.2999999999999991,
+        "all_effective_fraction": 0.0,
+        "count_and_gap_eligible_fraction": 0.0,
+        "effective_gap_deg_when_ge3": {
+          "p05": 223.72336514825088,
+          "p50": 257.3977594536986,
+          "p95": 266.689720945684,
+          "max": 266.689720945684,
+          "mean": 245.4242596959194,
+          "min": 223.72336514825088
+        },
+        "effective_gap_deg_when_all": null,
+        "abs_role_angle_error_deg": {
+          "p05": 8.96057509753999,
+          "p50": 62.99878671348318,
+          "p95": 165.25813482273287,
+          "max": 179.4451896048748,
+          "mean": 70.09158920775175,
+          "min": 0.04971112304973126
+        },
+        "role_position_error_m": {
+          "p05": 4.0631758965287625,
+          "p50": 18.284971821153412,
+          "p95": 40.6609005323591,
+          "max": 46.17316717716793,
+          "mean": 21.11593552305296,
+          "min": 1.2399084190881207
+        }
+      },
+      "terminal_ranges_m": [
+        24.219239538198856,
+        13.766829373730138,
+        11.161070979307382,
+        4.99363941034549,
+        17.008288543934626
+      ],
+      "per_member_effective_fraction": [
+        0.0,
+        0.20000000000000043,
+        0.2893617021276587,
+        0.15319148936170182,
+        0.625531914893617
+      ],
+      "per_member_outer_fraction": [
+        1.0,
+        0.7999999999999996,
+        0.6297872340425532,
+        0.6127659574468085,
+        0.374468085106383
+      ],
+      "per_member_inner_fraction": [
+        0.0,
+        0.0,
+        0.08085106382978809,
+        0.23404255319148967,
+        0.0
+      ],
+      "rotation_abs_above_0p2_radps": {
+        "duration_s": 1.7999999999999998,
+        "first_time_s": 0.0,
+        "last_interval_end_s": 1.7999999999999998
+      },
+      "interpretation": "The run ends in a target collision at 11.75 s, so it cannot diagnose eventual steady ring coverage. Preserve this failure and do not compare its short exposure as if it ran to the common deadline."
+    },
+    {
+      "m": 6,
+      "scene_id": "dev-6_1-29100002",
+      "reason": "timeout",
+      "termination_time_s": 62.73273560071664,
+      "target_deadline_s": 62.73273560071664,
+      "completion_times": [
+        null
+      ],
+      "validation_match": {
+        "reason": true,
+        "elapsed_s": true,
+        "control_calls": true,
+        "confirmed": true,
+        "safety_interventions": true,
+        "scene_sha256": true,
+        "checkpoint_sha256": true
+      },
+      "constraint_violations": 0,
+      "safety_interventions": 0,
+      "first_ge3_effective_sample_s": 51.400000000000006,
+      "first_all_effective_sample_s": null,
+      "first_count_and_gap_eligible_sample_s": null,
+      "replay_max_observed_hold_s": 0.0,
+      "replay_terminal_hold_s": 0.0,
+      "exact_original_validation_hold_resets": [
+        0
+      ],
+      "replay_endpoint_observed_hold_reset_count": 0,
+      "terminal_closest_vessel_id": 4,
+      "terminal_min_target_distance_m": 12.44929092290027,
+      "target_reference_heading_total_variation_deg": 275.56313873937,
+      "trajectory": "episodes/6_1/ARBoids/seed-73/dev-6_1-29100002.npz",
+      "whole_episode": {
+        "target_speed_mps": {
+          "p05": 1.9880826338940687,
+          "p50": 1.988082633894069,
+          "p95": 1.988082633894069,
+          "max": 1.9880826338940691,
+          "mean": 1.9880826338940687,
+          "min": 1.9880826338940687
+        },
+        "vessel_speed_mps": {
+          "p05": 0.8476259872969601,
+          "p50": 2.299780866654662,
+          "p95": 3.0187090893185107,
+          "max": 3.1719785718045905,
+          "mean": 2.152792566129542,
+          "min": 0.042024814265602235
+        },
+        "at_least_3_effective_fraction": 0.05101005032472149,
+        "all_effective_fraction": 0.0,
+        "count_and_gap_eligible_fraction": 0.0,
+        "abs_ring_radius_error_m": {
+          "p05": 0.8256257251938202,
+          "p50": 13.042903578360999,
+          "p95": 26.5419878091188,
+          "max": 33.44112959727819,
+          "mean": 12.36384083725503,
+          "min": 0.003217700526839451
+        },
+        "abs_role_angle_error_deg": {
+          "p05": 4.592312553978533,
+          "p50": 53.691795028683586,
+          "p95": 170.0244721391519,
+          "max": 179.9397383567498,
+          "mean": 68.04560695201235,
+          "min": 0.046132987814963104
+        },
+        "effective_gap_deg_when_ge3": {
+          "p05": 219.82847538236865,
+          "p50": 247.83262923851706,
+          "p95": 250.70897543230564,
+          "max": 250.70897543230564,
+          "mean": 246.64257515369192,
+          "min": 219.82847538236865
+        },
+        "effective_gap_deg_when_all": null,
+        "abs_reference_omega_radps": {
+          "p05": 0.008632576434226578,
+          "p50": 0.0777001849933126,
+          "p95": 0.10774072903897242,
+          "max": 0.3699999999999993,
+          "mean": 0.07666625760979888,
+          "min": 0.00045207751892872204
+        },
+        "reference_rotation_tangent_demand_mps": {
+          "p05": 0.13812122294762524,
+          "p50": 1.2432029598930017,
+          "p95": 1.7238516646235587,
+          "max": 5.919999999999988,
+          "mean": 1.226660121756782,
+          "min": 0.007233240302859553
+        }
+      },
+      "last10s": {
+        "vessel_speed_mps": {
+          "p05": 1.0596289601794504,
+          "p50": 2.352311015592504,
+          "p95": 3.0984637372422363,
+          "max": 3.1719785718045905,
+          "mean": 2.313619797773904,
+          "min": 0.5766480129839507
+        },
+        "abs_ring_radius_error_m": {
+          "p05": 0.10570033732554052,
+          "p50": 5.56823841922791,
+          "p95": 19.3818645203407,
+          "max": 20.54127323319664,
+          "mean": 6.979420099269417,
+          "min": 0.003217700526839451
+        },
+        "at_least_3_effective_fraction": 0.18672643992833712,
+        "all_effective_fraction": 0.0,
+        "count_and_gap_eligible_fraction": 0.0,
+        "effective_gap_deg_when_ge3": {
+          "p05": 219.82847538236865,
+          "p50": 247.2252213636436,
+          "p95": 248.1341735395915,
+          "max": 248.47905910484226,
+          "mean": 244.4853855268285,
+          "min": 219.82847538236865
+        },
+        "effective_gap_deg_when_all": null,
+        "abs_role_angle_error_deg": {
+          "p05": 2.7244814575864194,
+          "p50": 45.51575849903156,
+          "p95": 157.1080509668197,
+          "max": 174.17818272909477,
+          "mean": 56.28106940330937,
+          "min": 0.046132987814963104
+        },
+        "role_position_error_m": {
+          "p05": 3.715530168831551,
+          "p50": 12.214391479294632,
+          "p95": 49.131793552920456,
+          "max": 49.21513080647999,
+          "mean": 18.975906028071908,
+          "min": 1.2713838504727453
+        }
+      },
+      "terminal_ranges_m": [
+        32.753083726171,
+        28.497261103456363,
+        21.966543711847486,
+        18.28955482099804,
+        12.44929092290027,
+        14.775720982304053
+      ],
+      "per_member_effective_fraction": [
+        0.0,
+        0.0,
+        0.21998084202536247,
+        0.09138347859089933,
+        0.210416457589476,
+        0.5982958536928197
+      ],
+      "per_member_outer_fraction": [
+        1.0,
+        1.0,
+        0.7800191579746375,
+        0.9086165214091007,
+        0.7747151393067069,
+        0.4017041463071804
+      ],
+      "per_member_inner_fraction": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.014868403103817103,
+        0.0
+      ],
+      "rotation_abs_above_0p2_radps": {
+        "duration_s": 1.7999999999999998,
+        "first_time_s": 0.0,
+        "last_interval_end_s": 1.7999999999999998
+      },
+      "interpretation": "No more than three of six vessels are effective simultaneously. At least three are effective for only 5.10 percent of sampled episode duration; when they are, the angular gap remains above 219 degrees. Both radial occupancy and angular coverage fail; vessel speed magnitudes alone do not establish that the target is uncatchable."
+    }
+  ],
+  "limits": [
+    "Statistics are interval-duration weighted recorded control samples, not a claim of exact substep occupancy.",
+    "Exact hold-reset counters come from the original physical validation rows; replay NPZ does not store that counter, so its endpoint reset count is separate.",
+    "Reference tangential demand uses observed heading differences only. It is not supplied to control or safety.",
+    "Coverage is rotationally invariant; rotating assigned slots can be difficult to track without proving that physical ring coverage is impossible.",
+    "The m=5 early collision truncates exposure; whole-episode quantiles across sizes do not share the same observation duration.",
+    "Four fixed homologous trajectories cannot establish an aggregate performance ranking or isolate reward/training causes."
+  ],
+  "full_diagnostics": "four_size_diagnostics.json",
+  "protocol": "diagnostic_protocol.json"
+}

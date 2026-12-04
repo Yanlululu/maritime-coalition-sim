@@ -1,0 +1,29 @@
+{
+  "protocol": "pressure-v2",
+  "purpose": "deadline-boundary-enriched conditional-risk data pilot; not natural risk calibration",
+  "pid": 463649,
+  "started_at_utc": "2026-12-01T19:07:35.034076+00:00",
+  "states_requested": 576,
+  "seed_start": 2800000,
+  "workers": 8,
+  "horizon_s": 180.0,
+  "deadline_slots_s": [
+    30.0,
+    30.0,
+    30.0,
+    60.0,
+    120.0,
+    180.0
+  ],
+  "allocation_block_size": 288,
+  "distinct_factor_cells": 192,
+  "checkpoint_sha256": "f72ccd1c74439b2f4606c920c89e6e125a8516a4b440704c3bbcf84d0175b887",
+  "source_files_sha256": {
+    "scripts/collect_ch5_efficacy_data.py": "eb3f39bf2d3bc4ecdcc58c7808114c1c4521f0925640abe106908b021dbce495",
+    "data/records.py": "1622eb9a99d659248f29389f0485a71f98712121f57ddc916bbd26597a6aa7ef",
+    "data/ch5_efficacy.schema.json": "9a6249262923a0e1d8e1135b8fc7b084d6055348a1664990bb0446e708a4ef75"
+  },
+  "prior_independent_dev_receipt_sha256": "675c54f2055f38b2c2fa9adfccd423983221fbfbd31547b16809b202fc5955c4",
+  "protocol_tests_exit_code": 0,
+  "protocol_tests_sha256": "21590e864d2757aeaaf57186fa8000bfe4a898cff7b5b5798483324be518abfa"
+}

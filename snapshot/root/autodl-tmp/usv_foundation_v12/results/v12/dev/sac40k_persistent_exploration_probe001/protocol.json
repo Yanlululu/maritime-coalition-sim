@@ -1,0 +1,154 @@
+{
+  "schema": "pure-sac-temporal-exploration-mechanism-v1",
+  "created_at_utc": "2026-12-03T08:46:16.200608+00:00",
+  "checkpoint_sha256": "0305bc3bc8b883377bddb59fb5a5472abd5b101bf4895f2c7aaa1ef25663bdf4",
+  "actual_checkpoint_step": 40000,
+  "controller_training_seeds": 1,
+  "cases": [
+    {
+      "path": "5_1/000.json",
+      "sha256": "6207927dff2eff44a5cc9f2881d39c961da7ff63667273ccf073074c1d25a399",
+      "id": "train-5_1-28100000"
+    },
+    {
+      "path": "6_1/000.json",
+      "sha256": "8228398043b570bf21fe7dcffc5a7cfd136d7df8b678e00b608225a8c11ab9cd",
+      "id": "train-6_1-28100000"
+    },
+    {
+      "path": "5_1/009.json",
+      "sha256": "3163de236df9d0d8032eb9103e4b0beff19afa26603e6fc7425f14aa6535f46b",
+      "id": "train-5_1-28100009"
+    },
+    {
+      "path": "6_1/009.json",
+      "sha256": "eeff3908eeb0acb9faea2765d2ad2c4ae2933b9b743732ab9af6e3d262fef125",
+      "id": "train-6_1-28100009"
+    },
+    {
+      "path": "5_1/018.json",
+      "sha256": "fed6a2facc2c9873c65b64a8552e7e19b6a1837aaec815c9f3236a2b51b23dea",
+      "id": "train-5_1-28100018"
+    },
+    {
+      "path": "6_1/018.json",
+      "sha256": "5e324c7ff4f3388ebdbe4eb6f40946976dd0fb51e765e24bdfb713e7c9137ed8",
+      "id": "train-6_1-28100018"
+    },
+    {
+      "path": "5_1/027.json",
+      "sha256": "729ba31668569b4185e7ec868c968ecc8eab59425d382c6d406c3273ede238ac",
+      "id": "train-5_1-28100027"
+    },
+    {
+      "path": "6_1/027.json",
+      "sha256": "86248f04cd6371b2a26d95723cc0d8468ec86d8ca27d89402fcd8e8d89416367",
+      "id": "train-6_1-28100027"
+    },
+    {
+      "path": "5_1/036.json",
+      "sha256": "7f88dd00ce4e924b3a19aa6a3c5867c5c18b5e6ec2bdb0c1afc25c8b46dec3db",
+      "id": "train-5_1-28100036"
+    },
+    {
+      "path": "6_1/036.json",
+      "sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+      "id": "train-6_1-28100036"
+    },
+    {
+      "path": "5_1/045.json",
+      "sha256": "93982483d10588a9af80fa51095ea408f9809ac06f4bfaa43e94a6209e90e905",
+      "id": "train-5_1-28100045"
+    },
+    {
+      "path": "6_1/045.json",
+      "sha256": "afbef770fccae731b4ba506d0fbaee775e234c99e8a0faf3b9715f9b8a2bd06d",
+      "id": "train-6_1-28100045"
+    },
+    {
+      "path": "5_1/054.json",
+      "sha256": "59326ebf275a50eae235209f374b26924904f1bea997ce9f7fb125bed0a2c1b8",
+      "id": "train-5_1-28100054"
+    },
+    {
+      "path": "6_1/054.json",
+      "sha256": "361033006efbde17a7b1ede91b06c3cc9035a9bb07c968c6377ea4fb3842e841",
+      "id": "train-6_1-28100054"
+    },
+    {
+      "path": "5_1/063.json",
+      "sha256": "a3a9f49aada06988e2b9401ab0b71bbf5e708cc2ae9b451a5f9f0a3884390982",
+      "id": "train-5_1-28100063"
+    },
+    {
+      "path": "6_1/063.json",
+      "sha256": "36995bd432010f4c5e05ff45d577a65d743974775251873e1b7f9f1940da2018",
+      "id": "train-6_1-28100063"
+    },
+    {
+      "path": "5_1/072.json",
+      "sha256": "fb7974d7264aa8ce63caa774e93b97e35d1e6e6bc8275329e2792d0331486b7b",
+      "id": "train-5_1-28100072"
+    },
+    {
+      "path": "6_1/072.json",
+      "sha256": "041673f8dbc3f2b15bb0e1fca4d625c0206a84ee4b712321f5db6851d2121913",
+      "id": "train-6_1-28100072"
+    },
+    {
+      "path": "5_1/081.json",
+      "sha256": "be3b45263896bed2e2fb8a6775aa4fd3245ccfab2f0a1f82be33c967e105bdee",
+      "id": "train-5_1-28100081"
+    },
+    {
+      "path": "6_1/081.json",
+      "sha256": "7e31f64cb4fe4e42447cf68b82fe10f8a51bdf8032fd5374989f7a585e7d9a47",
+      "id": "train-6_1-28100081"
+    },
+    {
+      "path": "5_1/090.json",
+      "sha256": "e22281bb615836b5f39c424802f26d718929561361886377e83f5cab56ce897b",
+      "id": "train-5_1-28100090"
+    },
+    {
+      "path": "6_1/090.json",
+      "sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+      "id": "train-6_1-28100090"
+    },
+    {
+      "path": "5_1/099.json",
+      "sha256": "d0595606ed09fdf5f41c92d2b0e32f77a70bdde506199f275dfa668fbd125c94",
+      "id": "train-5_1-28100099"
+    },
+    {
+      "path": "6_1/099.json",
+      "sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+      "id": "train-6_1-28100099"
+    }
+  ],
+  "exploration_seeds": [
+    197,
+    389,
+    587
+  ],
+  "arms": {
+    "iid": 1,
+    "persistent_4s": 20
+  },
+  "total_physical_episodes": 144,
+  "RL_updates": 0,
+  "BC_updates": 0,
+  "L_agi": 1.0,
+  "selection": "all24predeclared stage0frozen-train cases; no outcome filtering",
+  "execution": "full pure67MOE/Decision; action=tanh(mean+exp(log_std)*epsilon); epsilon reused per member for20control calls only in persistent arm",
+  "screen": {
+    "minimum_additional_safe_episodes": 2,
+    "minimum_additional_any_hold_episodes": 3,
+    "maximum_additional_collisions": 2
+  },
+  "natural_deadlines": true,
+  "physical_or_safety_changes": false,
+  "formal_evaluation": false,
+  "no_automatic_adoption": true,
+  "harness_sha256": "dcd25938f29d9630a8b612ddec8d94eae008ea5fe44541644c2f39265fa2face"
+}

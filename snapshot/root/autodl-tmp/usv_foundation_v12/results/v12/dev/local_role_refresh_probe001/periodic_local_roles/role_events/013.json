@@ -1,0 +1,27 @@
+[
+  {
+    "time": 1.9999999999999998,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "previous_pi": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "pi": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "reference_heading": 2.707604277738186,
+    "before_mean_abs_phase": 1.2099843957966447,
+    "after_mean_abs_phase": 1.237134292810265
+  }
+]

@@ -1,0 +1,261 @@
+{
+  "schema": "v12-sac120k-two-failure-mechanisms-v1",
+  "split": "dev",
+  "partial": true,
+  "formal_evaluation": false,
+  "overall_failure_rate_claim": false,
+  "checkpoint_sha256": "a9526129fb042fefdae6f24cb2bf24f489fe992fc6b4c7e621dfc51bd6650559",
+  "checkpoint": "attempt002 SAC seed 41, exact validation_000120000.pt",
+  "selection_rule": "First m=4 target_collision for low and medium in the original 100-record validation order; fallback was not needed.",
+  "source_unchanged": true,
+  "conventions": {
+    "radial": "n=(boat_position-target_position)/distance; distance_rate=n dot (boat_velocity-target_velocity). Negative is closing.",
+    "components": "Positive boat_radial is outward vessel motion. Positive target_radial is target motion toward the vessel.",
+    "body": "u/v in m/s; r in rad/s. Heading error is target bearing minus vessel yaw, degrees.",
+    "thrust": "Each physical thrust [N] = 750*normalized_action+250. Normalized -1/3 is zero thrust.",
+    "timing": "Command samples apply to the following physical interval. Last-10-s CSV retains preceding stored state for any boundary-overlapping interval; no interpolation or smoothing."
+  },
+  "cases": [
+    {
+      "scene_id": "dev-4_1-29100003",
+      "difficulty": "low",
+      "mode": "apf",
+      "m": 4,
+      "original_record_index": 13,
+      "validation_record_match": {
+        "reason": true,
+        "elapsed_s": true,
+        "control_calls": true,
+        "confirmed": true,
+        "safety_interventions": true,
+        "scene_sha256": true,
+        "checkpoint_sha256": true
+      },
+      "reason": "target_collision",
+      "termination_time_s": 71.65,
+      "completion_times": [
+        null
+      ],
+      "closest_terminal_vessel_id": 2,
+      "closest_terminal_distance_m": 4.994398669705703,
+      "last10s": {
+        "mean_sampled_boat_radial_mps": -1.2155036899060048,
+        "mean_sampled_target_radial_mps": -0.6353566237891898,
+        "mean_sampled_relative_radial_mps": -0.580147066116815,
+        "raw_thrust_opposes_body_surge_s": 0.0,
+        "raw_instantaneous_surge_deceleration_sample_duration_s": 4.150000000000013,
+        "raw_positive_surge_force_s": 10.0,
+        "target_heading_change_deg": -5.927429675407808,
+        "target_heading_span_deg": 5.927429675407808
+      },
+      "first_negative_u_sample_s": null,
+      "first_safety_change": {
+        "t_s": 71.0,
+        "d_m": 5.3040833343105875
+      },
+      "safety_changed_commands": 4,
+      "evidence_audits": "PASS",
+      "all_vessels_active": true,
+      "theta_exactly_one": true,
+      "trajectory": "episodes/4_1/SAC/seed-41/dev-4_1-29100003.npz",
+      "last10s_csv": "diagnostics/dev-4_1-29100003/last10s.csv",
+      "key_command_samples": [
+        {
+          "t_s": 70.60000000000001,
+          "d_m": 5.549009314442032,
+          "distance_rate_mps": -0.6137602114134318,
+          "boat_radial_mps": -1.2391499602795057,
+          "target_radial_mps": -0.6253897488660739,
+          "body_u_v_r": [
+            1.3618973799084797,
+            0.02782240206593336,
+            -0.026658508837695258
+          ],
+          "heading_error_deg": -22.692631417975605,
+          "raw_action": [
+            -0.08209666609764099,
+            -0.03105815500020981
+          ],
+          "applied_action": [
+            -0.08209666609764099,
+            -0.03105815500020981
+          ],
+          "raw_net_surge_N": 415.1338841766119,
+          "applied_net_surge_N": 415.1338841766119
+        },
+        {
+          "t_s": 71.0,
+          "d_m": 5.3040833343105875,
+          "distance_rate_mps": -0.6106213305610824,
+          "boat_radial_mps": -1.233169461156549,
+          "target_radial_mps": -0.6225481305954665,
+          "body_u_v_r": [
+            1.3607683127590022,
+            0.03946143428375049,
+            -0.03203092483112921
+          ],
+          "heading_error_deg": -22.73410627507125,
+          "raw_action": [
+            -0.08561033010482788,
+            -0.03540385514497757
+          ],
+          "applied_action": [
+            -0.08657022545385576,
+            -0.036363750494005455
+          ],
+          "raw_net_surge_N": 409.2393610626459,
+          "applied_net_surge_N": 407.7995180391041
+        },
+        {
+          "t_s": 71.60000000000001,
+          "d_m": 5.005531175553181,
+          "distance_rate_mps": -0.22290333933444795,
+          "boat_radial_mps": -0.842726111455057,
+          "target_radial_mps": -0.6198227721206091,
+          "body_u_v_r": [
+            0.9418320869309518,
+            0.05652499970154001,
+            -0.04234970269247317
+          ],
+          "heading_error_deg": -22.375406157710156,
+          "raw_action": [
+            -0.06825991719961166,
+            0.07149463891983032
+          ],
+          "applied_action": [
+            -0.4856355469865077,
+            -0.3458809908670657
+          ],
+          "raw_net_surge_N": 502.426041290164,
+          "applied_net_surge_N": -123.63740339018
+        }
+      ],
+      "supported_mechanism": "Powered pursuit closes on a departing target: the vessel has positive body surge and raw net surge force throughout the last 10 s. It still commands +415 N at 5.55 m; safety subsequently reduces and reverses thrust but collision occurs. Positive thrust does not imply positive acceleration at every sample because of drag.",
+      "target_reversal_evidence": false
+    },
+    {
+      "scene_id": "dev-4_1-29100010",
+      "difficulty": "medium",
+      "mode": "linear",
+      "m": 4,
+      "original_record_index": 41,
+      "validation_record_match": {
+        "reason": true,
+        "elapsed_s": true,
+        "control_calls": true,
+        "confirmed": true,
+        "safety_interventions": true,
+        "scene_sha256": true,
+        "checkpoint_sha256": true
+      },
+      "reason": "target_collision",
+      "termination_time_s": 27.3,
+      "completion_times": [
+        null
+      ],
+      "closest_terminal_vessel_id": 3,
+      "closest_terminal_distance_m": 4.992918098830428,
+      "last10s": {
+        "mean_sampled_boat_radial_mps": 0.26236569515899244,
+        "mean_sampled_target_radial_mps": 0.983240691389479,
+        "mean_sampled_relative_radial_mps": -0.7208749962304862,
+        "raw_thrust_opposes_body_surge_s": 1.500000000000064,
+        "raw_instantaneous_surge_deceleration_sample_duration_s": 7.000000000000011,
+        "raw_positive_surge_force_s": 4.49999999999995,
+        "target_heading_change_deg": 0.0,
+        "target_heading_span_deg": 0.0
+      },
+      "first_negative_u_sample_s": 23.199999999999946,
+      "first_safety_change": {
+        "t_s": 26.599999999999934,
+        "d_m": 5.515753311136552
+      },
+      "safety_changed_commands": 4,
+      "evidence_audits": "PASS",
+      "all_vessels_active": true,
+      "theta_exactly_one": true,
+      "trajectory": "episodes/4_1/SAC/seed-41/dev-4_1-29100010.npz",
+      "last10s_csv": "diagnostics/dev-4_1-29100010/last10s.csv",
+      "key_command_samples": [
+        {
+          "t_s": 22.39999999999995,
+          "d_m": 9.795242699775683,
+          "distance_rate_mps": -0.5848017990093894,
+          "boat_radial_mps": 0.37534512653167784,
+          "target_radial_mps": 0.9601469255410673,
+          "body_u_v_r": [
+            0.31535500587404985,
+            0.22958225391891396,
+            -0.16760918500059904
+          ],
+          "heading_error_deg": -129.49829321762306,
+          "raw_action": [
+            -0.5449540615081787,
+            -0.29087820649147034
+          ],
+          "applied_action": [
+            -0.5449540615081787,
+            -0.29087820649147034
+          ],
+          "raw_net_surge_N": -126.87420099973679,
+          "applied_net_surge_N": -126.87420099973679
+        },
+        {
+          "t_s": 25.399999999999938,
+          "d_m": 6.943949717528628,
+          "distance_rate_mps": -1.1976080219714493,
+          "boat_radial_mps": -0.4618078804965826,
+          "target_radial_mps": 0.7358001414748667,
+          "body_u_v_r": [
+            -1.0377808144857494,
+            -0.04488600755704235,
+            -0.025324242743517227
+          ],
+          "heading_error_deg": -113.94105386740404,
+          "raw_action": [
+            -0.40872085094451904,
+            -0.653629720211029
+          ],
+          "applied_action": [
+            -0.40872085094451904,
+            -0.653629720211029
+          ],
+          "raw_net_surge_N": -296.7629283666611,
+          "applied_net_surge_N": -296.7629283666611
+        },
+        {
+          "t_s": 26.799999999999933,
+          "d_m": 5.29165690125377,
+          "distance_rate_mps": -1.0556551924705615,
+          "boat_radial_mps": -0.39411614381053794,
+          "target_radial_mps": 0.6615390486600237,
+          "body_u_v_r": [
+            -0.8038090321172469,
+            0.0572233686231713,
+            0.15604864226327617
+          ],
+          "heading_error_deg": -123.44703992854892,
+          "raw_action": [
+            -0.25988221168518066,
+            -0.6570882797241211
+          ],
+          "applied_action": [
+            0.623727431368647,
+            0.22652136332970652
+          ],
+          "raw_net_surge_N": -187.72786855697632,
+          "applied_net_surge_N": 1137.686596023765
+        }
+      ],
+      "supported_mechanism": "Oncoming target maintains constant linear velocity. The vessel initially moves outward, decelerates through zero body surge, and then backs toward the target under negative raw surge force. At 25.4 s both inward vessel motion and target motion contribute to closure. Safety later applies forward thrust to arrest reverse motion; the vessel is moving outward again at collision but too slowly to eliminate closing speed. This is not a target reversal.",
+      "target_reversal_evidence": false
+    }
+  ],
+  "limits": [
+    "Original validation stores terminal records, not full trajectories; only original terminal fields and identities are verified, not trajectory bit identity to the original validation.",
+    "These two preselected failures establish local kinematics and commanded forces, not overall failure rate or the reward/entropy cause of policy behavior.",
+    "No alternative controller, reward, safety rule, or physical dynamics was tested. Physical inevitability is not established."
+  ],
+  "detailed_evidence": "failure_diagnostics.json",
+  "protocol": "diagnostic_protocol.json"
+}

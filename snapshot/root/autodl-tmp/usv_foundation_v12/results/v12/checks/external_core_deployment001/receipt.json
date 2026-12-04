@@ -1,0 +1,42 @@
+{
+  "at_utc": "2026-12-03T11:20:35.397996+00:00",
+  "before": {
+    "control/collectors.py": "023e1d4e5809e07c1bc2de504ea8ff0fc007afe7289a3ca9e9ef811f31579e43",
+    "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+    "control/features.py": "4d9bee9d0d39995e5aec5b9b9eff5a0d1c6bfc749d26ab0737e0887e5bcba5c2",
+    "control/observations.py": "506da46005ee703861f9bfaf6f7035608eacef6e561c1d85c9a69e56848b6f84",
+    "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+    "control/train.py": "96e4c26a8ceb40f3542cc8f3177a3abab9e96a64b3ae85b796ea8c1f378e1dd4",
+    "scheduling/engine.py": "30b6217b02395370f33b99d7b65c7a55698914d104ff4e16757f8d4518b05df8",
+    "tests/test_v12_control.py": "8758e140b9062e98ab33cdf2d2c4f6cad59164dd851344c85abc73f2dd0986c1",
+    "RESEARCH_PLAN.md": "78e7b59fcce0a2cfad3a8f9a55575f3b1d8233154d1318d6340a457199732818",
+    "FOUNDATION_REPORT.md": "a9d8dd0907d0232720a1d2da2fbb98a689b4b7b19ca0edb8e74d86b64f804d20",
+    "acceptance_gates.json": "0c1c1c93b93d76f754dd17800b7fa7f351ec86f33fee8819565819525178aabf"
+  },
+  "after": {
+    "control/collectors.py": "f5437f8c347ba0cb67f6d96a3d1bc8c5c158dfe96a7582c2331963b19642b957",
+    "control/controller.py": "82d55fd54196ea5e702b99a5274b2773e5d0982d949dc4c4ecc4e3525e674330",
+    "control/features.py": "2f7cc040dca2397c1fd0e00c23b1d01a0eaa44ae7e96b8152159ff91afb2b7ba",
+    "control/mission_collectors.py": "1d05a527a729dfd40fdb61ea6936a952438edcbf702d5c28e01719b0bdac9ef6",
+    "control/observations.py": "16aefa26befebfecfe332665db7ae493e33b261d8b4eda612091c010145a964a",
+    "control/sac.py": "73858ea31fb6f1927d72b04cca37d600978d75150fa7c09cdbca2d96158d6e07",
+    "control/train.py": "36ec4bb23b926be41830b0df20f2a658e502dfd0d29c7941722db85794806bef",
+    "scheduling/engine.py": "e37e52959e63cbcea43d7df2874a85b1064980488ea2baac1133f8b4e7198cf6",
+    "tests/test_v12_control.py": "9d2f0af9455113a11d25131cb799b06d164c6e06fcff884c077fbfff6bf1b87b",
+    "RESEARCH_PLAN.md": "086bf398a4cbf28faac85ad114090965d6a337efe8a873a85304e935178fb3ce",
+    "FOUNDATION_REPORT.md": "920112d0905dccc9f5ca0b5097afe41fbfd7de46faef5e20584526cb651518bd",
+    "acceptance_gates.json": "421129daf8aba17cfcbf51c2613f0454d3e79f81815f1880d311da436f4f1dd2",
+    "results/v12/checks/external_context_integration001/local.junit.xml": "2e55696652987874e1818c7bb2447891bbb2c376a0e55aa4711972efcfda2cb0",
+    "results/v12/checks/external_context_integration001/local_pytest.log": "1522c58509ad92de9bdd91233d9dcea29e10ac43bc65f3777870473341e46eec",
+    "results/v12/checks/external_context_integration002/local_pytest.log": "1daed90b5518b44bf5d8add9b231fef90f7083e36bf6f679f988b5b00403e308",
+    "results/v12/checks/external_context_integration002/receipt.json": "6fdff4f0473b9c14092765fe34a6833299a67b0671ce7586f12f38f233c4ec95"
+  },
+  "core_matches_isolated_attempt003": true,
+  "env_files_changed": false,
+  "original_refs_changed": false,
+  "running_job_source_changed": false,
+  "test_count_expected": 52,
+  "local_full_suite_status": "incomplete: preserved missing-dependency attempt and corrected memory-stopped attempt",
+  "local_control_suite": "11passed; actual tool output retained in conversation",
+  "release_allowed": false
+}

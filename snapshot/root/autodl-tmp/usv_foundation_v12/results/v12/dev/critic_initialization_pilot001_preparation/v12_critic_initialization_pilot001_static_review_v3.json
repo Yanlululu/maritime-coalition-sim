@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "scope": "static source/AST/declared shape analysis only",
+  "critic_linear_layers": 14,
+  "critic_parameters": 1331458,
+  "per_branch_shapes": {
+    "observation.ego": [
+      19,
+      256
+    ],
+    "observation.context": [
+      8,
+      256
+    ],
+    "observation.neighbor": [
+      7,
+      128
+    ],
+    "joint_action": [
+      2,
+      128
+    ],
+    "hidden1": [
+      768,
+      512
+    ],
+    "hidden2": [
+      512,
+      512
+    ],
+    "value": [
+      512,
+      1
+    ]
+  },
+  "expected_training_world_steps": 200000,
+  "expected_rl_updates": 98001,
+  "actor_source_identical": true,
+  "all_bias_initializers_identical": true,
+  "same_layer_construction_and_order": true,
+  "rng_path": "Same 14 critic orthogonal_ calls in the same apply traversal; only scalar gain differs; no post-construction reinitialization. Dynamic RNG equality remains pending.",
+  "original_sac_sha256": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+  "private_sac_sha256": "ba1e62376b7fae82915624fc869a3ae8b2c67c3efd1c339ab27e5e90c241b1d1",
+  "harness_sha256": "ba84a72d49388208a5727ec02dde520ed4e3053929005146e55fcee527dc666b",
+  "protocol_draft_sha256": "8d07d7339835382008b5b396844c0d2b810926fd217e8e199453578772aba2d4",
+  "torch_imported": false,
+  "model_constructed": false,
+  "checkpoint_loaded": false,
+  "world_steps": 0,
+  "optimizer_updates": 0,
+  "source_diff_sha256": "9a60635bfd2eb2d57651810c038712579001005003633c0ab783caeb7be0a1d3"
+}

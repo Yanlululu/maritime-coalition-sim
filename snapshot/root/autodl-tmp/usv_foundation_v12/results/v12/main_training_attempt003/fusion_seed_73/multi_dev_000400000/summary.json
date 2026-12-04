@@ -1,0 +1,16 @@
+{
+  "step": 400000,
+  "seed": 73,
+  "episodes": 32,
+  "terminal_counts": {
+    "timeout": 18,
+    "target_collision": 14
+  },
+  "safe_successes": 0,
+  "collisions": 14,
+  "confirmed_targets": 18,
+  "constraint_violations": 0,
+  "reinforcements": 9,
+  "checkpoint_sha256": "8c86923653b4cfd5a845719ab44aec9ebe631106ad7c9cd07e52525e9feb0885",
+  "formal_evaluation": false
+}

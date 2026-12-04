@@ -1,0 +1,13 @@
+{
+  "at_utc": "2026-12-03T18:23:00.161357+00:00",
+  "pid": 323543,
+  "pgid": 323543,
+  "cpus": [
+    193
+  ],
+  "GPU": 0,
+  "protocol_sha256": "638cc12062b7d3ceec78ae5564812e8d3e46578b0f141c4d63fdea32e7aaba7b",
+  "from_scratch": true,
+  "checkpoint_loaded": false,
+  "BC_updates": 0
+}

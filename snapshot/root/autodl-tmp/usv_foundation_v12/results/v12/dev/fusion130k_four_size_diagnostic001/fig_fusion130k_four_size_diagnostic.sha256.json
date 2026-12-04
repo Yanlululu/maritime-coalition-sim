@@ -1,0 +1,73 @@
+{
+  "schema": "v12-diagnostic-figure-provenance-v1",
+  "split": "dev",
+  "formal_evaluation": false,
+  "source_scene_seed": 29100002,
+  "checkpoint_sha256": "c56314cb4a07595003086ad4b6d7ef6076a2d9049e3eba2c4e8be53c2ba9643d",
+  "source_npz_and_json_sha256": {
+    "diagnostic_protocol.json": "5e27eb5136c36ae3cafa55f297d49561362c23b77f8d2a7bfdda6ac16831a99c",
+    "four_size_diagnostics.json": "e3f9bb391be903cf1ed76e6e20b0f605ec8761d2265e6cec85c81d6b96022755",
+    "episodes/3_1/ARBoids/seed-73/dev-3_1-29100002.json": "e28d19784d74a3061bbf0417ebc2db7b6f1d277cabbc8f4d0f9227a25a11c886",
+    "episodes/3_1/ARBoids/seed-73/dev-3_1-29100002.npz": "3ed026bd36f0aa89cffa32f05339bbb8a9bbb923349c37d29b0c514836e5d0a4",
+    "episodes/4_1/ARBoids/seed-73/dev-4_1-29100002.json": "2b1dc68d1e170ef4b0b2801472a755969dd32bb3daf42364f36c9ec516cee7b8",
+    "episodes/4_1/ARBoids/seed-73/dev-4_1-29100002.npz": "9dd0993b5ab48a6120a475c8c29e008b17f87daf23ba036ad81f227a0a1ed3cb",
+    "episodes/5_1/ARBoids/seed-73/dev-5_1-29100002.json": "59414e1c31a4849f81e2003520a77c8a59bb3e9dfa2042fbae82df37b96ab9cb",
+    "episodes/5_1/ARBoids/seed-73/dev-5_1-29100002.npz": "449d2bc890c9d4301cc77033a90c9e30a8145ad2189c018be8f2762d6cf18061",
+    "episodes/6_1/ARBoids/seed-73/dev-6_1-29100002.json": "08251c7008f271f91fe5bd582c05eec6b1dcd8726b83eedc4fd684eda07fcb50",
+    "episodes/6_1/ARBoids/seed-73/dev-6_1-29100002.npz": "184344bf3b405179eb1e3341865a039a63d0ba3f0995d822f34eb7561f773499"
+  },
+  "script": {
+    "path": "gen_fig_fusion130k_four_size_diagnostic.py",
+    "sha256": "8ad822c01b027dc2889065e0a2f127b48f1f8e8e41fa2bce6fe2487e4b97afcf"
+  },
+  "outputs": {
+    "fig_fusion130k_four_size_diagnostic.pdf": {
+      "sha256": "2c93a926b96c9d94c22a23ae74a63593e72c5d5cbceb5c64c874be63ddc637a6",
+      "bytes": 195930
+    },
+    "fig_fusion130k_four_size_diagnostic.png": {
+      "sha256": "fb17b3c6ed1ef0b3bde8553b8b398f5c4bdb04323cc55acca18e374da12a786f",
+      "bytes": 614821
+    }
+  },
+  "sample_counts": {
+    "3": {
+      "frames": 315,
+      "last_time_s": 62.73273560071664,
+      "reason": "timeout"
+    },
+    "4": {
+      "frames": 315,
+      "last_time_s": 62.73273560071664,
+      "reason": "timeout"
+    },
+    "5": {
+      "frames": 60,
+      "last_time_s": 11.75,
+      "reason": "target_collision"
+    },
+    "6": {
+      "frames": 315,
+      "last_time_s": 62.73273560071664,
+      "reason": "timeout"
+    }
+  },
+  "pdf_font_receipt": {
+    "embedded_TrueType_FontFile2": true,
+    "contains_Type3_font": false
+  },
+  "renderer": {
+    "matplotlib": "3.11.0",
+    "numpy": "1.26.4",
+    "pdf_fonttype": 42,
+    "png_dpi": 300,
+    "figure_inches": [
+      11.8,
+      8.7
+    ],
+    "cpu_affinity": [
+      0
+    ]
+  },
+  "transforms": "Distances are exact Euclidean differences of stored positions; gaps convert radians to degrees. All samples retained, no smoothing or extrapolation."
+}

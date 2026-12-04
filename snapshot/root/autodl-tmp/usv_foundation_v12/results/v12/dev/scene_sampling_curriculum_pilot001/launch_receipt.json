@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T08:15:48.875431+00:00",
+  "pid": 118084,
+  "pgid": 118084,
+  "cpus": [
+    193,
+    201
+  ],
+  "protocol_sha256": "ae703f35bb74d22a9c63282c6de7d6e4452f083e861e92a5e46a6d69409df949",
+  "from_scratch": true,
+  "checkpoint_loaded": false,
+  "BC_updates": 0,
+  "formal_release_eligible": false
+}

@@ -1,0 +1,39 @@
+{
+  "event": "finish",
+  "step": 10000,
+  "SAC_updates": 8977,
+  "vessel_transitions": 60814,
+  "episodes_started": 52,
+  "imitation_env_steps": 1500,
+  "imitation_updates": 1000,
+  "wall_seconds": 221.4174469616264,
+  "checkpoint": "lower.pt",
+  "validation_history": [
+    {
+      "event": "validation",
+      "step": 5000,
+      "episodes": 12,
+      "successes": 12,
+      "collisions": 0,
+      "timeouts": 0,
+      "safe_completion_rate": 1.0,
+      "success_mean_completion_s": 22.33333333333333,
+      "split": "validation",
+      "independent_test_claim": false
+    },
+    {
+      "event": "validation",
+      "step": 10000,
+      "episodes": 12,
+      "successes": 12,
+      "collisions": 0,
+      "timeouts": 0,
+      "safe_completion_rate": 1.0,
+      "success_mean_completion_s": 22.32499999999999,
+      "split": "validation",
+      "independent_test_claim": false
+    }
+  ],
+  "validation_criterion_met": false,
+  "convergence_proven": false
+}

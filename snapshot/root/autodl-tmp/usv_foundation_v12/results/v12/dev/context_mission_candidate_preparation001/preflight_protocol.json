@@ -1,0 +1,176 @@
+{
+  "schema": "usv-context-mission-preflight-v1",
+  "prepared_at_utc": "2026-12-03T07:46:02.575960+00:00",
+  "script": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/v12_context_mission_preflight.py",
+  "script_sha256": "a3cdb650f4fdec54604cdb17b1108106793afe65300b518f0c9e1db5d1904c41",
+  "code": {
+    "reference": {
+      "root": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/v12_context_mission_reference",
+      "sha256": {
+        "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+        "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+        "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+        "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+        "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+        "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+        "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+        "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+        "control/collectors.py": "023e1d4e5809e07c1bc2de504ea8ff0fc007afe7289a3ca9e9ef811f31579e43",
+        "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+        "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+        "control/features.py": "4d9bee9d0d39995e5aec5b9b9eff5a0d1c6bfc749d26ab0737e0887e5bcba5c2",
+        "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+        "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+        "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+        "control/observations.py": "506da46005ee703861f9bfaf6f7035608eacef6e561c1d85c9a69e56848b6f84",
+        "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+        "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+        "control/train.py": "96e4c26a8ceb40f3542cc8f3177a3abab9e96a64b3ae85b796ea8c1f378e1dd4",
+        "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c",
+        "scheduling/__init__.py": "7a0a9999ce047eb6353b9f4a9299c002fa013599afe02c9e1755e0d71a5651e9",
+        "scheduling/alns.py": "e7e91446b5a0f3fcdcf3526985e6cff7b2d87088400c85e4481c7e6c9aceb836",
+        "scheduling/attention_baselines.py": "d0c9f6e0850a9c75a530a13e56e1bd3762d87ba0722a2ba413f6324d50f02651",
+        "scheduling/attention_smoke.py": "739452bbfc907cbb59de06a9d4fa7467da8dd2332d25a1e032525c9243e9c64e",
+        "scheduling/base.py": "ee057880d3360e1618fe644f80a5bca0a2f1b806e82a23174f7e6ebbbe1c9f95",
+        "scheduling/baselines.py": "d582ef44b28c1dd72f21ab369d519b5ff67f72be81b28524570ae0fbd9c7d6d3",
+        "scheduling/calibration.py": "7b719f68b53ae2d632cee7ca18ffcb9ab95382869ba70911e184fc420031edab",
+        "scheduling/engine.py": "30b6217b02395370f33b99d7b65c7a55698914d104ff4e16757f8d4518b05df8",
+        "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+        "scheduling/model_core.py": "3f85261b310b95d9c27fecf8363002d957db396bbcb7d92268c000237bb64236",
+        "data/__init__.py": "4883391043719b3ba4ac3a0b919d113d80775ddce9c2804a3e28ccff4fa61519",
+        "data/acquisition.py": "d05833a4ac19821b2edfac51e66e6ab554c69cf04500d1cd5a3c4dd30bc55b6d",
+        "data/collecting.py": "f5ac9d022c333b65c58226e90ed99b854243453016395c1600233ffe88ac7747",
+        "data/foundation_gates.py": "4d497cc49ab28e2cc9bfb43e70b280a00776e67430f41875bf42b43f4029455d",
+        "data/quality.py": "473f1e4d2ed467d18c8580b4ae00042a318657a30a6dbcff34aa79cdb63e4b06",
+        "data/records.py": "65fa21346c16d502d93125b173533cb91269e0d961e40f84f0ff80578e2db05f",
+        "data/scenarios.py": "23eb111d101e698c768326f02aa53ee68bb788908178a7afa6dadf478c3e0e9b"
+      }
+    },
+    "candidate": {
+      "root": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/v12_context_mission_candidate",
+      "sha256": {
+        "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+        "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+        "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+        "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+        "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+        "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+        "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+        "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+        "control/collectors.py": "f5437f8c347ba0cb67f6d96a3d1bc8c5c158dfe96a7582c2331963b19642b957",
+        "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+        "control/controller.py": "82d55fd54196ea5e702b99a5274b2773e5d0982d949dc4c4ecc4e3525e674330",
+        "control/features.py": "4d49d0ecd2113b46062171f07d38a601928c38d9997a75d9219961399ecba0cc",
+        "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+        "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+        "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+        "control/mission_collectors.py": "1d05a527a729dfd40fdb61ea6936a952438edcbf702d5c28e01719b0bdac9ef6",
+        "control/observations.py": "43bf70ae6324c83a933c6a1a52916876f4834333e21aa879f9ae79c446e8070d",
+        "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+        "control/sac.py": "e1f6f269007d0b75fff6afea20e25a909867e62107d2450b434510dba7d8f6fd",
+        "control/train.py": "26324d73bc7059fc855bf4d5446b3c37497ad646ae8a7623f7eda03315a90fff",
+        "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c",
+        "scheduling/__init__.py": "7a0a9999ce047eb6353b9f4a9299c002fa013599afe02c9e1755e0d71a5651e9",
+        "scheduling/alns.py": "e7e91446b5a0f3fcdcf3526985e6cff7b2d87088400c85e4481c7e6c9aceb836",
+        "scheduling/attention_baselines.py": "d0c9f6e0850a9c75a530a13e56e1bd3762d87ba0722a2ba413f6324d50f02651",
+        "scheduling/attention_smoke.py": "739452bbfc907cbb59de06a9d4fa7467da8dd2332d25a1e032525c9243e9c64e",
+        "scheduling/base.py": "ee057880d3360e1618fe644f80a5bca0a2f1b806e82a23174f7e6ebbbe1c9f95",
+        "scheduling/baselines.py": "d582ef44b28c1dd72f21ab369d519b5ff67f72be81b28524570ae0fbd9c7d6d3",
+        "scheduling/calibration.py": "7b719f68b53ae2d632cee7ca18ffcb9ab95382869ba70911e184fc420031edab",
+        "scheduling/engine.py": "e37e52959e63cbcea43d7df2874a85b1064980488ea2baac1133f8b4e7198cf6",
+        "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+        "scheduling/model_core.py": "3f85261b310b95d9c27fecf8363002d957db396bbcb7d92268c000237bb64236",
+        "data/__init__.py": "4883391043719b3ba4ac3a0b919d113d80775ddce9c2804a3e28ccff4fa61519",
+        "data/acquisition.py": "d05833a4ac19821b2edfac51e66e6ab554c69cf04500d1cd5a3c4dd30bc55b6d",
+        "data/collecting.py": "f5ac9d022c333b65c58226e90ed99b854243453016395c1600233ffe88ac7747",
+        "data/foundation_gates.py": "4d497cc49ab28e2cc9bfb43e70b280a00776e67430f41875bf42b43f4029455d",
+        "data/quality.py": "473f1e4d2ed467d18c8580b4ae00042a318657a30a6dbcff34aa79cdb63e4b06",
+        "data/records.py": "65fa21346c16d502d93125b173533cb91269e0d961e40f84f0ff80578e2db05f",
+        "data/scenarios.py": "23eb111d101e698c768326f02aa53ee68bb788908178a7afa6dadf478c3e0e9b"
+      }
+    }
+  },
+  "libraries": {
+    "train": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/foundation_v12/usv_marine_monitoring_base/data/benchmarks_v12/train",
+      "manifest_sha256": "cf9c1810a7dedf05323b9773b116eb0a5fb1c96b4091af9165f1813dfe5bbb98"
+    },
+    "dev": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/foundation_v12/usv_marine_monitoring_base/data/benchmarks_v12/dev",
+      "manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55"
+    }
+  },
+  "mission_cases": [
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/foundation_v12/usv_marine_monitoring_base/data/benchmarks_v12/dev/6_3/000.json",
+      "relative": "6_3/000.json",
+      "scheduler": "Fixed3Parallel",
+      "scene_sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+      "scene_id": "dev-6_3-29140000"
+    },
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/context_mission_candidate_preparation001/foundation_v12/usv_marine_monitoring_base/data/benchmarks_v12/dev/9_4/000.json",
+      "relative": "9_4/000.json",
+      "scheduler": "NearestDistance",
+      "scene_sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+      "scene_id": "dev-9_4-29150000"
+    }
+  ],
+  "paired_cases": 2,
+  "total_complete_world_missions": 4,
+  "collector_schemas": [
+    {
+      "label": "legacy69",
+      "mode": "fusion",
+      "schema": "marine-fusion-role-v3",
+      "packed_dim": 69
+    },
+    {
+      "label": "context77",
+      "mode": "fusion",
+      "schema": "marine-fusion-physical-context-v4",
+      "packed_dim": 77
+    },
+    {
+      "label": "pure67",
+      "mode": "sac",
+      "schema": "marine-physical-sac-v1",
+      "packed_dim": 67
+    }
+  ],
+  "collector_world_steps_per_schema": 8,
+  "collector_world_steps_total": 24,
+  "replay_contract": "Only action-time active rows are inserted; per-vessel policy_terminal is physical world_done OR a confirmed old-task assignment change. Full physical responses remain archived; option completion never stops the mission.",
+  "optimizer_updates": 0,
+  "BC_updates": 0,
+  "checkpoint_loading": false,
+  "actor_seed": 120203,
+  "collector_rng_seed": 120211,
+  "resources": {
+    "threads_per_process": 1,
+    "physics_workers": 2,
+    "worlds": 2,
+    "sequential_probes": true,
+    "whole_process_tree_logical_cpus": 1,
+    "cpu_selected_at_explicit_run": true,
+    "device": "cpu",
+    "minimum_available_ram_gib": 4
+  },
+  "comparison": {
+    "physical_arrays": "Exact dtype, shape and C-order bytes; every control frame and every actual integration substep",
+    "integration_observer": "Wrap original advance_hulls once, record returned hull/target arrays at world.time+dt; no dynamics replacement",
+    "events": "Canonical JSON bytes, including physical times; no event fields removed",
+    "result_exclusions": [
+      "elapsed",
+      "schedule_latencies"
+    ],
+    "idle": "Compare exact mask and active action bytes; report nonempty IDLE coverage separately; zero observed coverage is not claimed as a nonempty check"
+  },
+  "review_findings": [
+    "Legacy69 schema forwarding was missing in BC/serial/nonmission paths; root added explicit arguments and the CLI selector before preparation.",
+    "Root added active-only Replay filtering and separate option terminals; the shared mission loop still runs to physical terminal."
+  ],
+  "limits": "Two paired development cases and 24 interface steps, not performance, convergence, learning, or formal acceptance evidence. Natural deadlines unchanged; no retries/extra episodes.",
+  "eval_or_holdout_access": false,
+  "prepared_without_project_import_or_World": true
+}

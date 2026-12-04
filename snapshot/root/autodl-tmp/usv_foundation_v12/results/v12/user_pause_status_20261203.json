@@ -1,0 +1,165 @@
+{
+  "at_utc": "2026-12-03T21:26:37.278264+00:00",
+  "observer_stopped": [
+    332918
+  ],
+  "main": {
+    "41": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41",
+      "logged_progress": {
+        "step": 840000,
+        "SAC_updates": 418001
+      },
+      "last_validation": {
+        "step": 840000,
+        "episodes": 100,
+        "successes": 48,
+        "collisions": 2,
+        "timeouts": 50
+      },
+      "last_average": {
+        "step": 840000,
+        "episodes": 100,
+        "successes": 54,
+        "collisions": 5,
+        "timeouts": 41
+      },
+      "last_event": "episode",
+      "completed": false,
+      "last_durable_checkpoint": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/lower.pt",
+        "World_step": 840000,
+        "RL_updates": 418001,
+        "BC_updates": 4000,
+        "BC_World_steps": 3000
+      }
+    },
+    "73": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73",
+      "logged_progress": {
+        "step": 806000,
+        "SAC_updates": 401001
+      },
+      "last_validation": {
+        "step": 800000,
+        "episodes": 100,
+        "successes": 51,
+        "collisions": 8,
+        "timeouts": 41
+      },
+      "last_average": {
+        "step": 800000,
+        "episodes": 100,
+        "successes": 57,
+        "collisions": 6,
+        "timeouts": 37
+      },
+      "last_event": "progress",
+      "completed": false,
+      "last_durable_checkpoint": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/lower.pt",
+        "World_step": 800000,
+        "RL_updates": 398001,
+        "BC_updates": 4000,
+        "BC_World_steps": 3000
+      }
+    },
+    "109": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109",
+      "logged_progress": {
+        "step": 792000,
+        "SAC_updates": 394001
+      },
+      "last_validation": {
+        "step": 780000,
+        "episodes": 100,
+        "successes": 38,
+        "collisions": 2,
+        "timeouts": 60
+      },
+      "last_average": {
+        "step": 780000,
+        "episodes": 100,
+        "successes": 47,
+        "collisions": 4,
+        "timeouts": 49
+      },
+      "last_event": "episode",
+      "completed": false,
+      "last_durable_checkpoint": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/lower.pt",
+        "World_step": 780000,
+        "RL_updates": 388001,
+        "BC_updates": 4000,
+        "BC_World_steps": 3000
+      }
+    }
+  },
+  "diagnostics": {
+    "pure_observed_motion": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/pure_observed_acceleration001/observed_motion/run",
+      "logged_progress": {
+        "step": 80000,
+        "SAC_updates": 38001
+      },
+      "last_validation": {
+        "step": 60000,
+        "episodes": 100,
+        "successes": 0,
+        "collisions": 41,
+        "timeouts": 59
+      },
+      "last_average": null,
+      "last_event": "progress",
+      "completed": false,
+      "last_durable_checkpoint": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/pure_observed_acceleration001/observed_motion/run/lower.pt",
+        "World_step": 80000,
+        "RL_updates": 38001,
+        "BC_updates": 0,
+        "BC_World_steps": 0
+      }
+    },
+    "speed_2p2": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_speed_training_pair001/speed_2p2/run",
+      "logged_progress": {
+        "step": 5000,
+        "SAC_updates": 501
+      },
+      "last_validation": null,
+      "last_average": null,
+      "last_event": "progress",
+      "completed": false
+    },
+    "speed_3p0": {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_speed_training_pair001/speed_3p0/run",
+      "logged_progress": {
+        "step": 6000,
+        "SAC_updates": 1001
+      },
+      "last_validation": null,
+      "last_average": null,
+      "last_event": "progress",
+      "completed": false
+    }
+  },
+  "fresh_speed_initial_identities_match": true,
+  "fresh_speed_stderr": {
+    "speed_2p2": "",
+    "speed_3p0": ""
+  },
+  "acceptance": {
+    "formal_single": 0,
+    "formal_multi": 0,
+    "overall": "FAIL",
+    "gates": {
+      "lean_core_tests_and_smoke": "PASS",
+      "anti_cheating_safety_and_sac": "FAIL",
+      "single_target_goldilocks_zone": "FAIL",
+      "arboids_own_capability_gradient": "FAIL",
+      "multi_target_goldilocks_and_separation": "FAIL",
+      "final_spec_interfaces_and_natural_data": "FAIL",
+      "release_integrity": "FAIL"
+    }
+  }
+}

@@ -1,0 +1,5146 @@
+{
+  "schema": "usv-dev-ch5-prospective-stage-audit-v1",
+  "diagnostic_only": true,
+  "new_physical_futures_collected": 0,
+  "predeclared_elapsed_offsets_s": [
+    10.0,
+    30.0,
+    60.0,
+    90.0
+  ],
+  "predeclared_hold_fractions": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "unreached_stage_policy": "No substitution and no fallback to a preconfirmation state.",
+  "interpretation": "Observed continuation under the actual multi-task scheduler, including later reinforcement; not a fixed-coalition counterfactual. Paired methods share scenes and correlated states. Fresh exact snapshots and controller state are required for Ch5 collection.",
+  "stages": [
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 300
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 1.0,
+      "failure_or_censoring_fraction": 1.0,
+      "window_censored_with_later_observed_confirmation": 297
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 297,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.99,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 294
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 166,
+        "right_censored_at_window": 134
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.44666666666666666,
+      "failure_or_censoring_fraction": 0.44666666666666666,
+      "window_censored_with_later_observed_confirmation": 131
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 251,
+        "right_censored_at_window": 49
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16333333333333333,
+      "failure_or_censoring_fraction": 0.16333333333333333,
+      "window_censored_with_later_observed_confirmation": 46
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 297,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.99,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 294
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 106,
+        "right_censored_at_window": 194
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.6466666666666666,
+      "failure_or_censoring_fraction": 0.6466666666666666,
+      "window_censored_with_later_observed_confirmation": 191
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 228,
+        "right_censored_at_window": 72
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.24,
+      "failure_or_censoring_fraction": 0.24,
+      "window_censored_with_later_observed_confirmation": 69
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 277,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.07666666666666666,
+      "failure_or_censoring_fraction": 0.07666666666666666,
+      "window_censored_with_later_observed_confirmation": 20
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 207,
+        "right_censored_at_window": 90
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.30303030303030304,
+      "failure_or_censoring_fraction": 0.30303030303030304,
+      "window_censored_with_later_observed_confirmation": 87
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 249,
+        "right_censored_at_window": 48
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16161616161616163,
+      "failure_or_censoring_fraction": 0.16161616161616163,
+      "window_censored_with_later_observed_confirmation": 45
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 279,
+        "right_censored_at_window": 18
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.06060606060606061,
+      "failure_or_censoring_fraction": 0.06060606060606061,
+      "window_censored_with_later_observed_confirmation": 15
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 289,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026936026936026935,
+      "failure_or_censoring_fraction": 0.026936026936026935,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.006734006734006734,
+      "right_censored_fraction": 0.003367003367003367,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "right_censored_at_window": 16,
+        "safe_confirmation": 32
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3333333333333333,
+      "failure_or_censoring_fraction": 0.3333333333333333,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "right_censored_at_window": 8,
+        "safe_confirmation": 40
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16666666666666666,
+      "failure_or_censoring_fraction": 0.16666666666666666,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "right_censored_at_window": 7,
+        "safe_confirmation": 41
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.14583333333333334,
+      "failure_or_censoring_fraction": 0.14583333333333334,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "right_censored_at_window": 5,
+        "safe_confirmation": 43
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.10416666666666667,
+      "failure_or_censoring_fraction": 0.10416666666666667,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "safe_confirmation": 45,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.041666666666666664,
+      "right_censored_fraction": 0.020833333333333332,
+      "failure_or_censoring_fraction": 0.0625,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "right_censored_at_window": 6,
+        "safe_confirmation": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.75,
+      "failure_or_censoring_fraction": 0.75,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "right_censored_at_window": 5,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.625,
+      "failure_or_censoring_fraction": 0.625,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "right_censored_at_window": 4,
+        "safe_confirmation": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.5,
+      "failure_or_censoring_fraction": 0.5,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "safe_confirmation": 5,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.375,
+      "failure_or_censoring_fraction": 0.375,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "safe_confirmation": 5,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.25,
+      "right_censored_fraction": 0.125,
+      "failure_or_censoring_fraction": 0.375,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 282,
+        "right_censored_at_window": 17
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.056856187290969896,
+      "failure_or_censoring_fraction": 0.056856187290969896,
+      "window_censored_with_later_observed_confirmation": 15
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 291,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026755852842809364,
+      "failure_or_censoring_fraction": 0.026755852842809364,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 293,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.020066889632107024,
+      "failure_or_censoring_fraction": 0.020066889632107024,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013377926421404682,
+      "failure_or_censoring_fraction": 0.013377926421404682,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0033444816053511705,
+      "right_censored_fraction": 0.0033444816053511705,
+      "failure_or_censoring_fraction": 0.006688963210702341,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 284,
+        "right_censored_at_window": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.05016722408026756,
+      "failure_or_censoring_fraction": 0.05016722408026756,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 291,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026755852842809364,
+      "failure_or_censoring_fraction": 0.026755852842809364,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.016722408026755852,
+      "failure_or_censoring_fraction": 0.016722408026755852,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013377926421404682,
+      "failure_or_censoring_fraction": 0.013377926421404682,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0033444816053511705,
+      "right_censored_fraction": 0.0033444816053511705,
+      "failure_or_censoring_fraction": 0.006688963210702341,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 292,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.020134228187919462,
+      "failure_or_censoring_fraction": 0.020134228187919462,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013422818791946308,
+      "failure_or_censoring_fraction": 0.013422818791946308,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010067114093959731,
+      "failure_or_censoring_fraction": 0.010067114093959731,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006711409395973154,
+      "failure_or_censoring_fraction": 0.006711409395973154,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.003355704697986577,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.003355704697986577,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 300
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 1.0,
+      "failure_or_censoring_fraction": 1.0,
+      "window_censored_with_later_observed_confirmation": 297
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 293,
+        "safe_confirmation": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9766666666666667,
+      "failure_or_censoring_fraction": 0.9766666666666667,
+      "window_censored_with_later_observed_confirmation": 290
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 173,
+        "right_censored_at_window": 127
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.42333333333333334,
+      "failure_or_censoring_fraction": 0.42333333333333334,
+      "window_censored_with_later_observed_confirmation": 124
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 254,
+        "right_censored_at_window": 46
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.15333333333333332,
+      "failure_or_censoring_fraction": 0.15333333333333332,
+      "window_censored_with_later_observed_confirmation": 43
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013333333333333334,
+      "failure_or_censoring_fraction": 0.013333333333333334,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 293,
+        "safe_confirmation": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9766666666666667,
+      "failure_or_censoring_fraction": 0.9766666666666667,
+      "window_censored_with_later_observed_confirmation": 290
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 99,
+        "right_censored_at_window": 201
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.67,
+      "failure_or_censoring_fraction": 0.67,
+      "window_censored_with_later_observed_confirmation": 198
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 240,
+        "right_censored_at_window": 60
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.2,
+      "failure_or_censoring_fraction": 0.2,
+      "window_censored_with_later_observed_confirmation": 57
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 277,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.07666666666666666,
+      "failure_or_censoring_fraction": 0.07666666666666666,
+      "window_censored_with_later_observed_confirmation": 20
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013333333333333334,
+      "failure_or_censoring_fraction": 0.013333333333333334,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 293,
+      "unique_target_trajectories": 293,
+      "outcomes": {
+        "safe_confirmation": 210,
+        "right_censored_at_window": 83
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.2832764505119454,
+      "failure_or_censoring_fraction": 0.2832764505119454,
+      "window_censored_with_later_observed_confirmation": 80
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 293,
+      "unique_target_trajectories": 293,
+      "outcomes": {
+        "safe_confirmation": 247,
+        "right_censored_at_window": 46
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.15699658703071673,
+      "failure_or_censoring_fraction": 0.15699658703071673,
+      "window_censored_with_later_observed_confirmation": 43
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 293,
+      "unique_target_trajectories": 293,
+      "outcomes": {
+        "safe_confirmation": 273,
+        "right_censored_at_window": 20
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.06825938566552901,
+      "failure_or_censoring_fraction": 0.06825938566552901,
+      "window_censored_with_later_observed_confirmation": 17
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 293,
+      "unique_target_trajectories": 293,
+      "outcomes": {
+        "safe_confirmation": 280,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.04436860068259386,
+      "failure_or_censoring_fraction": 0.04436860068259386,
+      "window_censored_with_later_observed_confirmation": 10
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 293,
+      "unique_target_trajectories": 293,
+      "outcomes": {
+        "safe_confirmation": 289,
+        "right_censored_at_window": 3,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0034129692832764505,
+      "right_censored_fraction": 0.010238907849829351,
+      "failure_or_censoring_fraction": 0.013651877133105802,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 46,
+      "unique_target_trajectories": 46,
+      "outcomes": {
+        "safe_confirmation": 31,
+        "right_censored_at_window": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.32608695652173914,
+      "failure_or_censoring_fraction": 0.32608695652173914,
+      "window_censored_with_later_observed_confirmation": 12
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 46,
+      "unique_target_trajectories": 46,
+      "outcomes": {
+        "safe_confirmation": 33,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.2826086956521739,
+      "failure_or_censoring_fraction": 0.2826086956521739,
+      "window_censored_with_later_observed_confirmation": 10
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 46,
+      "unique_target_trajectories": 46,
+      "outcomes": {
+        "safe_confirmation": 40,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.13043478260869565,
+      "failure_or_censoring_fraction": 0.13043478260869565,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 46,
+      "unique_target_trajectories": 46,
+      "outcomes": {
+        "safe_confirmation": 40,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.13043478260869565,
+      "failure_or_censoring_fraction": 0.13043478260869565,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 46,
+      "unique_target_trajectories": 46,
+      "outcomes": {
+        "safe_confirmation": 43,
+        "right_censored_at_window": 2,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.021739130434782608,
+      "right_censored_fraction": 0.043478260869565216,
+      "failure_or_censoring_fraction": 0.06521739130434782,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 13,
+      "unique_target_trajectories": 13,
+      "outcomes": {
+        "safe_confirmation": 7,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.46153846153846156,
+      "failure_or_censoring_fraction": 0.46153846153846156,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 13,
+      "unique_target_trajectories": 13,
+      "outcomes": {
+        "safe_confirmation": 7,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.46153846153846156,
+      "failure_or_censoring_fraction": 0.46153846153846156,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 13,
+      "unique_target_trajectories": 13,
+      "outcomes": {
+        "safe_confirmation": 8,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.38461538461538464,
+      "failure_or_censoring_fraction": 0.38461538461538464,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 13,
+      "unique_target_trajectories": 13,
+      "outcomes": {
+        "safe_confirmation": 9,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3076923076923077,
+      "failure_or_censoring_fraction": 0.3076923076923077,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 13,
+      "unique_target_trajectories": 13,
+      "outcomes": {
+        "safe_confirmation": 10,
+        "right_censored_at_window": 1,
+        "own_deadline_failure": 2
+      },
+      "observed_failure_fraction": 0.15384615384615385,
+      "right_censored_fraction": 0.07692307692307693,
+      "failure_or_censoring_fraction": 0.23076923076923078,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 285,
+        "right_censored_at_window": 12
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.04040404040404041,
+      "failure_or_censoring_fraction": 0.04040404040404041,
+      "window_censored_with_later_observed_confirmation": 12
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010101010101010102,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010101010101010102,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 289,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026936026936026935,
+      "failure_or_censoring_fraction": 0.026936026936026935,
+      "window_censored_with_later_observed_confirmation": 8
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010101010101010102,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006734006734006734,
+      "failure_or_censoring_fraction": 0.006734006734006734,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006734006734006734,
+      "failure_or_censoring_fraction": 0.006734006734006734,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 297
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 298,
+        "safe_confirmation": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9933333333333333,
+      "failure_or_censoring_fraction": 0.9933333333333333,
+      "window_censored_with_later_observed_confirmation": 296
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 296,
+        "safe_confirmation": 3,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.9866666666666667,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 295
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 148,
+        "right_censored_at_window": 151,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.5033333333333333,
+      "failure_or_censoring_fraction": 0.5066666666666667,
+      "window_censored_with_later_observed_confirmation": 150
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 189,
+        "right_censored_at_window": 110,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.36666666666666664,
+      "failure_or_censoring_fraction": 0.37,
+      "window_censored_with_later_observed_confirmation": 109
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.006666666666666667,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 296,
+        "safe_confirmation": 3,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.9866666666666667,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 295
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 207,
+        "safe_confirmation": 92,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.69,
+      "failure_or_censoring_fraction": 0.6933333333333334,
+      "window_censored_with_later_observed_confirmation": 206
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 178,
+        "right_censored_at_window": 121,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.4033333333333333,
+      "failure_or_censoring_fraction": 0.4066666666666667,
+      "window_censored_with_later_observed_confirmation": 120
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 220,
+        "right_censored_at_window": 79,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.2633333333333333,
+      "failure_or_censoring_fraction": 0.26666666666666666,
+      "window_censored_with_later_observed_confirmation": 78
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0033333333333333335,
+      "right_censored_fraction": 0.006666666666666667,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 296,
+      "unique_target_trajectories": 296,
+      "outcomes": {
+        "safe_confirmation": 166,
+        "right_censored_at_window": 130
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.4391891891891892,
+      "failure_or_censoring_fraction": 0.4391891891891892,
+      "window_censored_with_later_observed_confirmation": 129
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 296,
+      "unique_target_trajectories": 296,
+      "outcomes": {
+        "safe_confirmation": 186,
+        "right_censored_at_window": 110
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3716216216216216,
+      "failure_or_censoring_fraction": 0.3716216216216216,
+      "window_censored_with_later_observed_confirmation": 109
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 296,
+      "unique_target_trajectories": 296,
+      "outcomes": {
+        "safe_confirmation": 227,
+        "right_censored_at_window": 69
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.23310810810810811,
+      "failure_or_censoring_fraction": 0.23310810810810811,
+      "window_censored_with_later_observed_confirmation": 68
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 296,
+      "unique_target_trajectories": 296,
+      "outcomes": {
+        "safe_confirmation": 259,
+        "right_censored_at_window": 37
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.125,
+      "failure_or_censoring_fraction": 0.125,
+      "window_censored_with_later_observed_confirmation": 36
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 296,
+      "unique_target_trajectories": 296,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006756756756756757,
+      "failure_or_censoring_fraction": 0.006756756756756757,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 110,
+      "unique_target_trajectories": 110,
+      "outcomes": {
+        "safe_confirmation": 52,
+        "right_censored_at_window": 58
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.5272727272727272,
+      "failure_or_censoring_fraction": 0.5272727272727272,
+      "window_censored_with_later_observed_confirmation": 57
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 110,
+      "unique_target_trajectories": 110,
+      "outcomes": {
+        "safe_confirmation": 73,
+        "right_censored_at_window": 37
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.33636363636363636,
+      "failure_or_censoring_fraction": 0.33636363636363636,
+      "window_censored_with_later_observed_confirmation": 36
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 110,
+      "unique_target_trajectories": 110,
+      "outcomes": {
+        "safe_confirmation": 87,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.20909090909090908,
+      "failure_or_censoring_fraction": 0.20909090909090908,
+      "window_censored_with_later_observed_confirmation": 22
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 110,
+      "unique_target_trajectories": 110,
+      "outcomes": {
+        "safe_confirmation": 97,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.11818181818181818,
+      "failure_or_censoring_fraction": 0.11818181818181818,
+      "window_censored_with_later_observed_confirmation": 12
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 110,
+      "unique_target_trajectories": 110,
+      "outcomes": {
+        "safe_confirmation": 108,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01818181818181818,
+      "failure_or_censoring_fraction": 0.01818181818181818,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 37,
+      "unique_target_trajectories": 37,
+      "outcomes": {
+        "right_censored_at_window": 22,
+        "safe_confirmation": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.5945945945945946,
+      "failure_or_censoring_fraction": 0.5945945945945946,
+      "window_censored_with_later_observed_confirmation": 21
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 37,
+      "unique_target_trajectories": 37,
+      "outcomes": {
+        "safe_confirmation": 24,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.35135135135135137,
+      "failure_or_censoring_fraction": 0.35135135135135137,
+      "window_censored_with_later_observed_confirmation": 12
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 37,
+      "unique_target_trajectories": 37,
+      "outcomes": {
+        "safe_confirmation": 28,
+        "right_censored_at_window": 9
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.24324324324324326,
+      "failure_or_censoring_fraction": 0.24324324324324326,
+      "window_censored_with_later_observed_confirmation": 8
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 37,
+      "unique_target_trajectories": 37,
+      "outcomes": {
+        "safe_confirmation": 32,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.13513513513513514,
+      "failure_or_censoring_fraction": 0.13513513513513514,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 37,
+      "unique_target_trajectories": 37,
+      "outcomes": {
+        "safe_confirmation": 36,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.02702702702702703,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.02702702702702703,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 267,
+        "right_censored_at_window": 31
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.1040268456375839,
+      "failure_or_censoring_fraction": 0.1040268456375839,
+      "window_censored_with_later_observed_confirmation": 31
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 282,
+        "right_censored_at_window": 16
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.053691275167785234,
+      "failure_or_censoring_fraction": 0.053691275167785234,
+      "window_censored_with_later_observed_confirmation": 16
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013422818791946308,
+      "failure_or_censoring_fraction": 0.013422818791946308,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006711409395973154,
+      "failure_or_censoring_fraction": 0.006711409395973154,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 298
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 275,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.07718120805369127,
+      "failure_or_censoring_fraction": 0.07718120805369127,
+      "window_censored_with_later_observed_confirmation": 23
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 285,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0436241610738255,
+      "failure_or_censoring_fraction": 0.0436241610738255,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010067114093959731,
+      "failure_or_censoring_fraction": 0.010067114093959731,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006711409395973154,
+      "failure_or_censoring_fraction": 0.006711409395973154,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 298
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 288,
+        "right_censored_at_window": 10
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.03355704697986577,
+      "failure_or_censoring_fraction": 0.03355704697986577,
+      "window_censored_with_later_observed_confirmation": 10
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 292,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.020134228187919462,
+      "failure_or_censoring_fraction": 0.020134228187919462,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006711409395973154,
+      "failure_or_censoring_fraction": 0.006711409395973154,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006711409395973154,
+      "failure_or_censoring_fraction": 0.006711409395973154,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 298
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 300
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 1.0,
+      "failure_or_censoring_fraction": 1.0,
+      "window_censored_with_later_observed_confirmation": 297
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 297,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.99,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 294
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 134,
+        "safe_confirmation": 166
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.44666666666666666,
+      "failure_or_censoring_fraction": 0.44666666666666666,
+      "window_censored_with_later_observed_confirmation": 131
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 251,
+        "right_censored_at_window": 49
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16333333333333333,
+      "failure_or_censoring_fraction": 0.16333333333333333,
+      "window_censored_with_later_observed_confirmation": 46
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 297,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.99,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 294
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 194,
+        "safe_confirmation": 106
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.6466666666666666,
+      "failure_or_censoring_fraction": 0.6466666666666666,
+      "window_censored_with_later_observed_confirmation": 191
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "right_censored_at_window": 72,
+        "safe_confirmation": 228
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.24,
+      "failure_or_censoring_fraction": 0.24,
+      "window_censored_with_later_observed_confirmation": 69
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 277,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.07666666666666666,
+      "failure_or_censoring_fraction": 0.07666666666666666,
+      "window_censored_with_later_observed_confirmation": 20
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 300,
+      "unique_target_trajectories": 300,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "right_censored_at_window": 90,
+        "safe_confirmation": 207
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.30303030303030304,
+      "failure_or_censoring_fraction": 0.30303030303030304,
+      "window_censored_with_later_observed_confirmation": 87
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 249,
+        "right_censored_at_window": 48
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16161616161616163,
+      "failure_or_censoring_fraction": 0.16161616161616163,
+      "window_censored_with_later_observed_confirmation": 45
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 279,
+        "right_censored_at_window": 18
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.06060606060606061,
+      "failure_or_censoring_fraction": 0.06060606060606061,
+      "window_censored_with_later_observed_confirmation": 15
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 289,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026936026936026935,
+      "failure_or_censoring_fraction": 0.026936026936026935,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 297,
+      "unique_target_trajectories": 297,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.006734006734006734,
+      "right_censored_fraction": 0.003367003367003367,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "safe_confirmation": 32,
+        "right_censored_at_window": 16
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3333333333333333,
+      "failure_or_censoring_fraction": 0.3333333333333333,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "safe_confirmation": 40,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16666666666666666,
+      "failure_or_censoring_fraction": 0.16666666666666666,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "safe_confirmation": 41,
+        "right_censored_at_window": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.14583333333333334,
+      "failure_or_censoring_fraction": 0.14583333333333334,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "safe_confirmation": 43,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.10416666666666667,
+      "failure_or_censoring_fraction": 0.10416666666666667,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 48,
+      "unique_target_trajectories": 48,
+      "outcomes": {
+        "safe_confirmation": 45,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.041666666666666664,
+      "right_censored_fraction": 0.020833333333333332,
+      "failure_or_censoring_fraction": 0.0625,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "right_censored_at_window": 6,
+        "safe_confirmation": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.75,
+      "failure_or_censoring_fraction": 0.75,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "right_censored_at_window": 5,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.625,
+      "failure_or_censoring_fraction": 0.625,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "right_censored_at_window": 4,
+        "safe_confirmation": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.5,
+      "failure_or_censoring_fraction": 0.5,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "safe_confirmation": 5,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.375,
+      "failure_or_censoring_fraction": 0.375,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 8,
+      "unique_target_trajectories": 8,
+      "outcomes": {
+        "safe_confirmation": 5,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.25,
+      "right_censored_fraction": 0.125,
+      "failure_or_censoring_fraction": 0.375,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 282,
+        "right_censored_at_window": 17
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.056856187290969896,
+      "failure_or_censoring_fraction": 0.056856187290969896,
+      "window_censored_with_later_observed_confirmation": 15
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 291,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026755852842809364,
+      "failure_or_censoring_fraction": 0.026755852842809364,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 293,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.020066889632107024,
+      "failure_or_censoring_fraction": 0.020066889632107024,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013377926421404682,
+      "failure_or_censoring_fraction": 0.013377926421404682,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0033444816053511705,
+      "right_censored_fraction": 0.0033444816053511705,
+      "failure_or_censoring_fraction": 0.006688963210702341,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 284,
+        "right_censored_at_window": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.05016722408026756,
+      "failure_or_censoring_fraction": 0.05016722408026756,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 291,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.026755852842809364,
+      "failure_or_censoring_fraction": 0.026755852842809364,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.016722408026755852,
+      "failure_or_censoring_fraction": 0.016722408026755852,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013377926421404682,
+      "failure_or_censoring_fraction": 0.013377926421404682,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 299,
+      "unique_target_trajectories": 299,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0033444816053511705,
+      "right_censored_fraction": 0.0033444816053511705,
+      "failure_or_censoring_fraction": 0.006688963210702341,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 292,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.020134228187919462,
+      "failure_or_censoring_fraction": 0.020134228187919462,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 294,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.013422818791946308,
+      "failure_or_censoring_fraction": 0.013422818791946308,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 295,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010067114093959731,
+      "failure_or_censoring_fraction": 0.010067114093959731,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 296,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.006711409395973154,
+      "failure_or_censoring_fraction": 0.006711409395973154,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 298,
+      "unique_target_trajectories": 298,
+      "outcomes": {
+        "safe_confirmation": 297,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.003355704697986577,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.003355704697986577,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 399,
+        "safe_confirmation": 1
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9975,
+      "failure_or_censoring_fraction": 0.9975,
+      "window_censored_with_later_observed_confirmation": 395
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 390,
+        "safe_confirmation": 10
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.975,
+      "failure_or_censoring_fraction": 0.975,
+      "window_censored_with_later_observed_confirmation": 386
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 210,
+        "right_censored_at_window": 190
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.475,
+      "failure_or_censoring_fraction": 0.475,
+      "window_censored_with_later_observed_confirmation": 186
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 325,
+        "right_censored_at_window": 75
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.1875,
+      "failure_or_censoring_fraction": 0.1875,
+      "window_censored_with_later_observed_confirmation": 71
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0125,
+      "failure_or_censoring_fraction": 0.0125,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 390,
+        "safe_confirmation": 10
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.975,
+      "failure_or_censoring_fraction": 0.975,
+      "window_censored_with_later_observed_confirmation": 386
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 131,
+        "right_censored_at_window": 269
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.6725,
+      "failure_or_censoring_fraction": 0.6725,
+      "window_censored_with_later_observed_confirmation": 265
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 292,
+        "right_censored_at_window": 108
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.27,
+      "failure_or_censoring_fraction": 0.27,
+      "window_censored_with_later_observed_confirmation": 104
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 352,
+        "right_censored_at_window": 48
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.12,
+      "failure_or_censoring_fraction": 0.12,
+      "window_censored_with_later_observed_confirmation": 44
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0125,
+      "failure_or_censoring_fraction": 0.0125,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 249,
+        "right_censored_at_window": 141
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.36153846153846153,
+      "failure_or_censoring_fraction": 0.36153846153846153,
+      "window_censored_with_later_observed_confirmation": 137
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 315,
+        "right_censored_at_window": 75
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.19230769230769232,
+      "failure_or_censoring_fraction": 0.19230769230769232,
+      "window_censored_with_later_observed_confirmation": 71
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 355,
+        "right_censored_at_window": 35
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.08974358974358974,
+      "failure_or_censoring_fraction": 0.08974358974358974,
+      "window_censored_with_later_observed_confirmation": 31
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 367,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.05897435897435897,
+      "failure_or_censoring_fraction": 0.05897435897435897,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 386,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010256410256410256,
+      "failure_or_censoring_fraction": 0.010256410256410256,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "right_censored_at_window": 33,
+        "safe_confirmation": 42
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.44,
+      "failure_or_censoring_fraction": 0.44,
+      "window_censored_with_later_observed_confirmation": 29
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "safe_confirmation": 52,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.30666666666666664,
+      "failure_or_censoring_fraction": 0.30666666666666664,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "safe_confirmation": 62,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.17333333333333334,
+      "failure_or_censoring_fraction": 0.17333333333333334,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "safe_confirmation": 67,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.10666666666666667,
+      "failure_or_censoring_fraction": 0.10666666666666667,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "safe_confirmation": 71,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.02666666666666667,
+      "right_censored_fraction": 0.02666666666666667,
+      "failure_or_censoring_fraction": 0.05333333333333334,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "right_censored_at_window": 11,
+        "safe_confirmation": 12
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.4782608695652174,
+      "failure_or_censoring_fraction": 0.4782608695652174,
+      "window_censored_with_later_observed_confirmation": 7
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "right_censored_at_window": 8,
+        "safe_confirmation": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.34782608695652173,
+      "failure_or_censoring_fraction": 0.34782608695652173,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "right_censored_at_window": 8,
+        "safe_confirmation": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.34782608695652173,
+      "failure_or_censoring_fraction": 0.34782608695652173,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "safe_confirmation": 16,
+        "right_censored_at_window": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.30434782608695654,
+      "failure_or_censoring_fraction": 0.30434782608695654,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "safe_confirmation": 19,
+        "own_deadline_failure": 4
+      },
+      "observed_failure_fraction": 0.17391304347826086,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.17391304347826086,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 377,
+        "right_censored_at_window": 19
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.047979797979797977,
+      "failure_or_censoring_fraction": 0.047979797979797977,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 387,
+        "right_censored_at_window": 9
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.022727272727272728,
+      "failure_or_censoring_fraction": 0.022727272727272728,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 390,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.015151515151515152,
+      "failure_or_censoring_fraction": 0.015151515151515152,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 392,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010101010101010102,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 396
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 383,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.03282828282828283,
+      "failure_or_censoring_fraction": 0.03282828282828283,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 391,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.012626262626262626,
+      "failure_or_censoring_fraction": 0.012626262626262626,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 393,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.007575757575757576,
+      "failure_or_censoring_fraction": 0.007575757575757576,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 393,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.007575757575757576,
+      "failure_or_censoring_fraction": 0.007575757575757576,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 396
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 390,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.015151515151515152,
+      "failure_or_censoring_fraction": 0.015151515151515152,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 394,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.005050505050505051,
+      "failure_or_censoring_fraction": 0.005050505050505051,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0025252525252525255,
+      "failure_or_censoring_fraction": 0.0025252525252525255,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0025252525252525255,
+      "failure_or_censoring_fraction": 0.0025252525252525255,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 396
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 396,
+        "safe_confirmation": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.99,
+      "failure_or_censoring_fraction": 0.99,
+      "window_censored_with_later_observed_confirmation": 394
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 381,
+        "safe_confirmation": 19
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9525,
+      "failure_or_censoring_fraction": 0.9525,
+      "window_censored_with_later_observed_confirmation": 379
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 215,
+        "right_censored_at_window": 185
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.4625,
+      "failure_or_censoring_fraction": 0.4625,
+      "window_censored_with_later_observed_confirmation": 183
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 332,
+        "right_censored_at_window": 68
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.17,
+      "failure_or_censoring_fraction": 0.17,
+      "window_censored_with_later_observed_confirmation": 66
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 381,
+        "safe_confirmation": 19
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9525,
+      "failure_or_censoring_fraction": 0.9525,
+      "window_censored_with_later_observed_confirmation": 379
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 266,
+        "safe_confirmation": 134
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.665,
+      "failure_or_censoring_fraction": 0.665,
+      "window_censored_with_later_observed_confirmation": 264
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 309,
+        "right_censored_at_window": 91
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.2275,
+      "failure_or_censoring_fraction": 0.2275,
+      "window_censored_with_later_observed_confirmation": 89
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 360,
+        "right_censored_at_window": 40
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.1,
+      "failure_or_censoring_fraction": 0.1,
+      "window_censored_with_later_observed_confirmation": 38
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01,
+      "failure_or_censoring_fraction": 0.01,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 381,
+      "unique_target_trajectories": 381,
+      "outcomes": {
+        "safe_confirmation": 245,
+        "right_censored_at_window": 136
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3569553805774278,
+      "failure_or_censoring_fraction": 0.3569553805774278,
+      "window_censored_with_later_observed_confirmation": 134
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 381,
+      "unique_target_trajectories": 381,
+      "outcomes": {
+        "safe_confirmation": 313,
+        "right_censored_at_window": 68
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.1784776902887139,
+      "failure_or_censoring_fraction": 0.1784776902887139,
+      "window_censored_with_later_observed_confirmation": 66
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 381,
+      "unique_target_trajectories": 381,
+      "outcomes": {
+        "safe_confirmation": 351,
+        "right_censored_at_window": 30
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.07874015748031496,
+      "failure_or_censoring_fraction": 0.07874015748031496,
+      "window_censored_with_later_observed_confirmation": 28
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 381,
+      "unique_target_trajectories": 381,
+      "outcomes": {
+        "safe_confirmation": 360,
+        "right_censored_at_window": 21
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.05511811023622047,
+      "failure_or_censoring_fraction": 0.05511811023622047,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 381,
+      "unique_target_trajectories": 381,
+      "outcomes": {
+        "safe_confirmation": 378,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.007874015748031496,
+      "failure_or_censoring_fraction": 0.007874015748031496,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 68,
+      "unique_target_trajectories": 68,
+      "outcomes": {
+        "safe_confirmation": 42,
+        "right_censored_at_window": 26
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.38235294117647056,
+      "failure_or_censoring_fraction": 0.38235294117647056,
+      "window_censored_with_later_observed_confirmation": 24
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 68,
+      "unique_target_trajectories": 68,
+      "outcomes": {
+        "safe_confirmation": 47,
+        "right_censored_at_window": 21
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3088235294117647,
+      "failure_or_censoring_fraction": 0.3088235294117647,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 68,
+      "unique_target_trajectories": 68,
+      "outcomes": {
+        "safe_confirmation": 52,
+        "right_censored_at_window": 16
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.23529411764705882,
+      "failure_or_censoring_fraction": 0.23529411764705882,
+      "window_censored_with_later_observed_confirmation": 14
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 68,
+      "unique_target_trajectories": 68,
+      "outcomes": {
+        "safe_confirmation": 57,
+        "right_censored_at_window": 11
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16176470588235295,
+      "failure_or_censoring_fraction": 0.16176470588235295,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 68,
+      "unique_target_trajectories": 68,
+      "outcomes": {
+        "safe_confirmation": 66,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.029411764705882353,
+      "failure_or_censoring_fraction": 0.029411764705882353,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 21,
+      "unique_target_trajectories": 21,
+      "outcomes": {
+        "safe_confirmation": 8,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.6190476190476191,
+      "failure_or_censoring_fraction": 0.6190476190476191,
+      "window_censored_with_later_observed_confirmation": 11
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 21,
+      "unique_target_trajectories": 21,
+      "outcomes": {
+        "safe_confirmation": 10,
+        "right_censored_at_window": 11
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.5238095238095238,
+      "failure_or_censoring_fraction": 0.5238095238095238,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 21,
+      "unique_target_trajectories": 21,
+      "outcomes": {
+        "safe_confirmation": 14,
+        "right_censored_at_window": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3333333333333333,
+      "failure_or_censoring_fraction": 0.3333333333333333,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 21,
+      "unique_target_trajectories": 21,
+      "outcomes": {
+        "safe_confirmation": 15,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.2857142857142857,
+      "failure_or_censoring_fraction": 0.2857142857142857,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 21,
+      "unique_target_trajectories": 21,
+      "outcomes": {
+        "safe_confirmation": 19,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.09523809523809523,
+      "failure_or_censoring_fraction": 0.09523809523809523,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 383,
+        "right_censored_at_window": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.03768844221105527,
+      "failure_or_censoring_fraction": 0.03768844221105527,
+      "window_censored_with_later_observed_confirmation": 15
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 390,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.020100502512562814,
+      "failure_or_censoring_fraction": 0.020100502512562814,
+      "window_censored_with_later_observed_confirmation": 8
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 392,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01507537688442211,
+      "failure_or_censoring_fraction": 0.01507537688442211,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 392,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01507537688442211,
+      "failure_or_censoring_fraction": 0.01507537688442211,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 398
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 389,
+        "right_censored_at_window": 9
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.022613065326633167,
+      "failure_or_censoring_fraction": 0.022613065326633167,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 394,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010050251256281407,
+      "failure_or_censoring_fraction": 0.010050251256281407,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 394,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010050251256281407,
+      "failure_or_censoring_fraction": 0.010050251256281407,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 394,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010050251256281407,
+      "failure_or_censoring_fraction": 0.010050251256281407,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 398
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 393,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.01256281407035176,
+      "failure_or_censoring_fraction": 0.01256281407035176,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.005025125628140704,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.005025125628140704,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.005025125628140704,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 398
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 400
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 1.0,
+      "failure_or_censoring_fraction": 1.0,
+      "window_censored_with_later_observed_confirmation": 396
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 397,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9925,
+      "failure_or_censoring_fraction": 0.9925,
+      "window_censored_with_later_observed_confirmation": 393
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 186,
+        "right_censored_at_window": 214
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.535,
+      "failure_or_censoring_fraction": 0.535,
+      "window_censored_with_later_observed_confirmation": 210
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 245,
+        "right_censored_at_window": 155
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3875,
+      "failure_or_censoring_fraction": 0.3875,
+      "window_censored_with_later_observed_confirmation": 151
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0125,
+      "failure_or_censoring_fraction": 0.0125,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 397,
+        "safe_confirmation": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9925,
+      "failure_or_censoring_fraction": 0.9925,
+      "window_censored_with_later_observed_confirmation": 393
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 278,
+        "safe_confirmation": 122
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.695,
+      "failure_or_censoring_fraction": 0.695,
+      "window_censored_with_later_observed_confirmation": 274
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 236,
+        "right_censored_at_window": 164
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.41,
+      "failure_or_censoring_fraction": 0.41,
+      "window_censored_with_later_observed_confirmation": 160
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 273,
+        "right_censored_at_window": 127
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3175,
+      "failure_or_censoring_fraction": 0.3175,
+      "window_censored_with_later_observed_confirmation": 123
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0125,
+      "failure_or_censoring_fraction": 0.0125,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 397,
+      "unique_target_trajectories": 397,
+      "outcomes": {
+        "safe_confirmation": 211,
+        "right_censored_at_window": 186
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.46851385390428213,
+      "failure_or_censoring_fraction": 0.46851385390428213,
+      "window_censored_with_later_observed_confirmation": 182
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 397,
+      "unique_target_trajectories": 397,
+      "outcomes": {
+        "safe_confirmation": 242,
+        "right_censored_at_window": 155
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.3904282115869018,
+      "failure_or_censoring_fraction": 0.3904282115869018,
+      "window_censored_with_later_observed_confirmation": 151
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 397,
+      "unique_target_trajectories": 397,
+      "outcomes": {
+        "safe_confirmation": 285,
+        "right_censored_at_window": 112
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.28211586901763225,
+      "failure_or_censoring_fraction": 0.28211586901763225,
+      "window_censored_with_later_observed_confirmation": 108
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 397,
+      "unique_target_trajectories": 397,
+      "outcomes": {
+        "safe_confirmation": 333,
+        "right_censored_at_window": 64
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.16120906801007556,
+      "failure_or_censoring_fraction": 0.16120906801007556,
+      "window_censored_with_later_observed_confirmation": 60
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 397,
+      "unique_target_trajectories": 397,
+      "outcomes": {
+        "safe_confirmation": 393,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010075566750629723,
+      "failure_or_censoring_fraction": 0.010075566750629723,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 155,
+      "unique_target_trajectories": 155,
+      "outcomes": {
+        "safe_confirmation": 64,
+        "right_censored_at_window": 91
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.5870967741935483,
+      "failure_or_censoring_fraction": 0.5870967741935483,
+      "window_censored_with_later_observed_confirmation": 87
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 155,
+      "unique_target_trajectories": 155,
+      "outcomes": {
+        "safe_confirmation": 91,
+        "right_censored_at_window": 64
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.4129032258064516,
+      "failure_or_censoring_fraction": 0.4129032258064516,
+      "window_censored_with_later_observed_confirmation": 60
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 155,
+      "unique_target_trajectories": 155,
+      "outcomes": {
+        "safe_confirmation": 117,
+        "right_censored_at_window": 38
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.24516129032258063,
+      "failure_or_censoring_fraction": 0.24516129032258063,
+      "window_censored_with_later_observed_confirmation": 34
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 155,
+      "unique_target_trajectories": 155,
+      "outcomes": {
+        "safe_confirmation": 133,
+        "right_censored_at_window": 22
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.14193548387096774,
+      "failure_or_censoring_fraction": 0.14193548387096774,
+      "window_censored_with_later_observed_confirmation": 18
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 155,
+      "unique_target_trajectories": 155,
+      "outcomes": {
+        "safe_confirmation": 151,
+        "right_censored_at_window": 3,
+        "own_deadline_failure": 1
+      },
+      "observed_failure_fraction": 0.0064516129032258064,
+      "right_censored_fraction": 0.01935483870967742,
+      "failure_or_censoring_fraction": 0.025806451612903226,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 64,
+      "unique_target_trajectories": 64,
+      "outcomes": {
+        "safe_confirmation": 35,
+        "right_censored_at_window": 29
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.453125,
+      "failure_or_censoring_fraction": 0.453125,
+      "window_censored_with_later_observed_confirmation": 25
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 64,
+      "unique_target_trajectories": 64,
+      "outcomes": {
+        "safe_confirmation": 42,
+        "right_censored_at_window": 22
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.34375,
+      "failure_or_censoring_fraction": 0.34375,
+      "window_censored_with_later_observed_confirmation": 18
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 64,
+      "unique_target_trajectories": 64,
+      "outcomes": {
+        "safe_confirmation": 47,
+        "right_censored_at_window": 17
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.265625,
+      "failure_or_censoring_fraction": 0.265625,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 64,
+      "unique_target_trajectories": 64,
+      "outcomes": {
+        "safe_confirmation": 56,
+        "right_censored_at_window": 8
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.125,
+      "failure_or_censoring_fraction": 0.125,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 64,
+      "unique_target_trajectories": 64,
+      "outcomes": {
+        "safe_confirmation": 60,
+        "own_deadline_failure": 3,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.046875,
+      "right_censored_fraction": 0.015625,
+      "failure_or_censoring_fraction": 0.0625,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 345,
+        "right_censored_at_window": 53
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.13316582914572864,
+      "failure_or_censoring_fraction": 0.13316582914572864,
+      "window_censored_with_later_observed_confirmation": 51
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 362,
+        "right_censored_at_window": 36
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.09045226130653267,
+      "failure_or_censoring_fraction": 0.09045226130653267,
+      "window_censored_with_later_observed_confirmation": 34
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 378,
+        "right_censored_at_window": 20
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.05025125628140704,
+      "failure_or_censoring_fraction": 0.05025125628140704,
+      "window_censored_with_later_observed_confirmation": 18
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 385,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.032663316582914576,
+      "failure_or_censoring_fraction": 0.032663316582914576,
+      "window_censored_with_later_observed_confirmation": 11
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.002512562814070352,
+      "right_censored_fraction": 0.002512562814070352,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 357,
+        "right_censored_at_window": 41
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.10301507537688442,
+      "failure_or_censoring_fraction": 0.10301507537688442,
+      "window_censored_with_later_observed_confirmation": 39
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 371,
+        "right_censored_at_window": 27
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0678391959798995,
+      "failure_or_censoring_fraction": 0.0678391959798995,
+      "window_censored_with_later_observed_confirmation": 25
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 385,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.032663316582914576,
+      "failure_or_censoring_fraction": 0.032663316582914576,
+      "window_censored_with_later_observed_confirmation": 11
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 391,
+        "right_censored_at_window": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.017587939698492462,
+      "failure_or_censoring_fraction": 0.017587939698492462,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.002512562814070352,
+      "right_censored_fraction": 0.002512562814070352,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 382,
+        "right_censored_at_window": 16
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.04020100502512563,
+      "failure_or_censoring_fraction": 0.04020100502512563,
+      "window_censored_with_later_observed_confirmation": 14
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 387,
+        "right_censored_at_window": 11
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.02763819095477387,
+      "failure_or_censoring_fraction": 0.02763819095477387,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 391,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.002512562814070352,
+      "right_censored_fraction": 0.01507537688442211,
+      "failure_or_censoring_fraction": 0.017587939698492462,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "own_deadline_failure": 1,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.002512562814070352,
+      "right_censored_fraction": 0.002512562814070352,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 398,
+      "unique_target_trajectories": 398,
+      "outcomes": {
+        "safe_confirmation": 396,
+        "own_deadline_failure": 2
+      },
+      "observed_failure_fraction": 0.005025125628140704,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.005025125628140704,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 399,
+        "safe_confirmation": 1
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.9975,
+      "failure_or_censoring_fraction": 0.9975,
+      "window_censored_with_later_observed_confirmation": 395
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 390,
+        "safe_confirmation": 10
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.975,
+      "failure_or_censoring_fraction": 0.975,
+      "window_censored_with_later_observed_confirmation": 386
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 210,
+        "right_censored_at_window": 190
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.475,
+      "failure_or_censoring_fraction": 0.475,
+      "window_censored_with_later_observed_confirmation": 186
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 325,
+        "right_censored_at_window": 75
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.1875,
+      "failure_or_censoring_fraction": 0.1875,
+      "window_censored_with_later_observed_confirmation": 71
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "dispatch",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0125,
+      "failure_or_censoring_fraction": 0.0125,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 20.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 390,
+        "safe_confirmation": 10
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.975,
+      "failure_or_censoring_fraction": 0.975,
+      "window_censored_with_later_observed_confirmation": 386
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 30.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "right_censored_at_window": 269,
+        "safe_confirmation": 131
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.6725,
+      "failure_or_censoring_fraction": 0.6725,
+      "window_censored_with_later_observed_confirmation": 265
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 45.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 292,
+        "right_censored_at_window": 108
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.27,
+      "failure_or_censoring_fraction": 0.27,
+      "window_censored_with_later_observed_confirmation": 104
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 60.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 352,
+        "right_censored_at_window": 48
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.12,
+      "failure_or_censoring_fraction": 0.12,
+      "window_censored_with_later_observed_confirmation": 44
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_10",
+      "horizon_s": 180.0,
+      "n_observational_states": 400,
+      "unique_target_trajectories": 400,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0125,
+      "failure_or_censoring_fraction": 0.0125,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 20.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 249,
+        "right_censored_at_window": 141
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.36153846153846153,
+      "failure_or_censoring_fraction": 0.36153846153846153,
+      "window_censored_with_later_observed_confirmation": 137
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 30.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 315,
+        "right_censored_at_window": 75
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.19230769230769232,
+      "failure_or_censoring_fraction": 0.19230769230769232,
+      "window_censored_with_later_observed_confirmation": 71
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 45.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 355,
+        "right_censored_at_window": 35
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.08974358974358974,
+      "failure_or_censoring_fraction": 0.08974358974358974,
+      "window_censored_with_later_observed_confirmation": 31
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 60.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 367,
+        "right_censored_at_window": 23
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.05897435897435897,
+      "failure_or_censoring_fraction": 0.05897435897435897,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_30",
+      "horizon_s": 180.0,
+      "n_observational_states": 390,
+      "unique_target_trajectories": 390,
+      "outcomes": {
+        "safe_confirmation": 386,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010256410256410256,
+      "failure_or_censoring_fraction": 0.010256410256410256,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 20.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "right_censored_at_window": 33,
+        "safe_confirmation": 42
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.44,
+      "failure_or_censoring_fraction": 0.44,
+      "window_censored_with_later_observed_confirmation": 29
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 30.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "right_censored_at_window": 23,
+        "safe_confirmation": 52
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.30666666666666664,
+      "failure_or_censoring_fraction": 0.30666666666666664,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 45.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "right_censored_at_window": 13,
+        "safe_confirmation": 62
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.17333333333333334,
+      "failure_or_censoring_fraction": 0.17333333333333334,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 60.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "right_censored_at_window": 8,
+        "safe_confirmation": 67
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.10666666666666667,
+      "failure_or_censoring_fraction": 0.10666666666666667,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_60",
+      "horizon_s": 180.0,
+      "n_observational_states": 75,
+      "unique_target_trajectories": 75,
+      "outcomes": {
+        "safe_confirmation": 71,
+        "own_deadline_failure": 2,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.02666666666666667,
+      "right_censored_fraction": 0.02666666666666667,
+      "failure_or_censoring_fraction": 0.05333333333333334,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 20.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "right_censored_at_window": 11,
+        "safe_confirmation": 12
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.4782608695652174,
+      "failure_or_censoring_fraction": 0.4782608695652174,
+      "window_censored_with_later_observed_confirmation": 7
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 30.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "right_censored_at_window": 8,
+        "safe_confirmation": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.34782608695652173,
+      "failure_or_censoring_fraction": 0.34782608695652173,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 45.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "right_censored_at_window": 8,
+        "safe_confirmation": 15
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.34782608695652173,
+      "failure_or_censoring_fraction": 0.34782608695652173,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 60.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "safe_confirmation": 16,
+        "right_censored_at_window": 7
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.30434782608695654,
+      "failure_or_censoring_fraction": 0.30434782608695654,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "elapsed_90",
+      "horizon_s": 180.0,
+      "n_observational_states": 23,
+      "unique_target_trajectories": 23,
+      "outcomes": {
+        "safe_confirmation": 19,
+        "own_deadline_failure": 4
+      },
+      "observed_failure_fraction": 0.17391304347826086,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.17391304347826086,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 20.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 377,
+        "right_censored_at_window": 19
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.047979797979797977,
+      "failure_or_censoring_fraction": 0.047979797979797977,
+      "window_censored_with_later_observed_confirmation": 19
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 30.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 387,
+        "right_censored_at_window": 9
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.022727272727272728,
+      "failure_or_censoring_fraction": 0.022727272727272728,
+      "window_censored_with_later_observed_confirmation": 9
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 45.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 390,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.015151515151515152,
+      "failure_or_censoring_fraction": 0.015151515151515152,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 60.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 392,
+        "right_censored_at_window": 4
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.010101010101010102,
+      "failure_or_censoring_fraction": 0.010101010101010102,
+      "window_censored_with_later_observed_confirmation": 4
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.25",
+      "horizon_s": 180.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 396
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 20.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 383,
+        "right_censored_at_window": 13
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.03282828282828283,
+      "failure_or_censoring_fraction": 0.03282828282828283,
+      "window_censored_with_later_observed_confirmation": 13
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 30.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 391,
+        "right_censored_at_window": 5
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.012626262626262626,
+      "failure_or_censoring_fraction": 0.012626262626262626,
+      "window_censored_with_later_observed_confirmation": 5
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 45.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 393,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.007575757575757576,
+      "failure_or_censoring_fraction": 0.007575757575757576,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 60.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 393,
+        "right_censored_at_window": 3
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.007575757575757576,
+      "failure_or_censoring_fraction": 0.007575757575757576,
+      "window_censored_with_later_observed_confirmation": 3
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.5",
+      "horizon_s": 180.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 396
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 20.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 390,
+        "right_censored_at_window": 6
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.015151515151515152,
+      "failure_or_censoring_fraction": 0.015151515151515152,
+      "window_censored_with_later_observed_confirmation": 6
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 30.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 394,
+        "right_censored_at_window": 2
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.005050505050505051,
+      "failure_or_censoring_fraction": 0.005050505050505051,
+      "window_censored_with_later_observed_confirmation": 2
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 45.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0025252525252525255,
+      "failure_or_censoring_fraction": 0.0025252525252525255,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 60.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 395,
+        "right_censored_at_window": 1
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0025252525252525255,
+      "failure_or_censoring_fraction": 0.0025252525252525255,
+      "window_censored_with_later_observed_confirmation": 1
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "stage": "hold_0.75",
+      "horizon_s": 180.0,
+      "n_observational_states": 396,
+      "unique_target_trajectories": 396,
+      "outcomes": {
+        "safe_confirmation": 396
+      },
+      "observed_failure_fraction": 0.0,
+      "right_censored_fraction": 0.0,
+      "failure_or_censoring_fraction": 0.0,
+      "window_censored_with_later_observed_confirmation": 0
+    }
+  ]
+}

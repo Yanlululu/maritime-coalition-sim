@@ -1,0 +1,168 @@
+{
+  "complete": true,
+  "diagnostic_screen_met": false,
+  "checks": [
+    {
+      "local_step": 60000,
+      "conditions": {
+        "multi_collisions_reduced_by_two": false,
+        "confirmations_no_fewer": false,
+        "single_collisions_retained": true,
+        "single_successes_retained": false,
+        "single_safe_absolute": false,
+        "single_collision_absolute": true
+      },
+      "legacy69": {
+        "local_step": 60000,
+        "absolute_step": 460000,
+        "checkpoint_sha256": "81ae2b97ce6127a253f968efdbfa025bebda72b805f2e02b7d00e4abfc26e64f",
+        "formal_evaluation": false,
+        "single": {
+          "episodes": 100,
+          "terminal_counts": {
+            "timeout": 32,
+            "safe_success": 61,
+            "target_collision": 6,
+            "intra_collision": 1
+          },
+          "safe_successes": 61,
+          "collisions": 7,
+          "confirmed_targets": 61,
+          "constraint_violations": 0,
+          "reinforcements": 0
+        },
+        "multi": {
+          "episodes": 32,
+          "terminal_counts": {
+            "timeout": 16,
+            "target_collision": 14,
+            "intra_collision": 2
+          },
+          "safe_successes": 0,
+          "collisions": 16,
+          "confirmed_targets": 38,
+          "constraint_violations": 0,
+          "reinforcements": 9
+        }
+      },
+      "context77": {
+        "local_step": 60000,
+        "absolute_step": 460000,
+        "checkpoint_sha256": "eb5ef224865d5257eb2bfb9c6d9f92b21ea42c3cf34bd52d73c8fe8e67765388",
+        "formal_evaluation": false,
+        "single": {
+          "episodes": 100,
+          "terminal_counts": {
+            "timeout": 47,
+            "safe_success": 48,
+            "target_collision": 2,
+            "intra_collision": 3
+          },
+          "safe_successes": 48,
+          "collisions": 5,
+          "confirmed_targets": 48,
+          "constraint_violations": 0,
+          "reinforcements": 0
+        },
+        "multi": {
+          "episodes": 32,
+          "terminal_counts": {
+            "timeout": 12,
+            "intra_collision": 9,
+            "target_collision": 9,
+            "inter_collision": 2
+          },
+          "safe_successes": 0,
+          "collisions": 20,
+          "confirmed_targets": 20,
+          "constraint_violations": 0,
+          "reinforcements": 9
+        }
+      },
+      "passed": false
+    },
+    {
+      "local_step": 80000,
+      "conditions": {
+        "multi_collisions_reduced_by_two": false,
+        "confirmations_no_fewer": true,
+        "single_collisions_retained": true,
+        "single_successes_retained": true,
+        "single_safe_absolute": false,
+        "single_collision_absolute": true,
+        "multi_safe_absolute": false
+      },
+      "legacy69": {
+        "local_step": 80000,
+        "absolute_step": 480000,
+        "checkpoint_sha256": "e1cc8335d6e48dbd2bf71cf235854866060aca38b6192e0979adac10dee3562b",
+        "formal_evaluation": false,
+        "single": {
+          "episodes": 100,
+          "terminal_counts": {
+            "safe_success": 52,
+            "intra_collision": 3,
+            "timeout": 42,
+            "target_collision": 3
+          },
+          "safe_successes": 52,
+          "collisions": 6,
+          "confirmed_targets": 52,
+          "constraint_violations": 0,
+          "reinforcements": 0
+        },
+        "multi": {
+          "episodes": 32,
+          "terminal_counts": {
+            "intra_collision": 1,
+            "timeout": 22,
+            "target_collision": 9
+          },
+          "safe_successes": 0,
+          "collisions": 10,
+          "confirmed_targets": 26,
+          "constraint_violations": 0,
+          "reinforcements": 5
+        }
+      },
+      "context77": {
+        "local_step": 80000,
+        "absolute_step": 480000,
+        "checkpoint_sha256": "ffd8e95f522c9ae65a5dc42e851651b8d30a9fabaeef25614ce67e25aa495354",
+        "formal_evaluation": false,
+        "single": {
+          "episodes": 100,
+          "terminal_counts": {
+            "safe_success": 65,
+            "target_collision": 3,
+            "timeout": 30,
+            "intra_collision": 2
+          },
+          "safe_successes": 65,
+          "collisions": 5,
+          "confirmed_targets": 65,
+          "constraint_violations": 0,
+          "reinforcements": 0
+        },
+        "multi": {
+          "episodes": 32,
+          "terminal_counts": {
+            "timeout": 21,
+            "target_collision": 6,
+            "inter_collision": 5
+          },
+          "safe_successes": 0,
+          "collisions": 11,
+          "confirmed_targets": 38,
+          "constraint_violations": 0,
+          "reinforcements": 7
+        }
+      },
+      "passed": false
+    }
+  ],
+  "formal_evaluation": false,
+  "automatic_adoption": false,
+  "automatic_extension": false,
+  "protocol_sha256": "ef94e670cc96ea1aaf82423838965964caddff526beae6fe21c744d9393e8ae4"
+}

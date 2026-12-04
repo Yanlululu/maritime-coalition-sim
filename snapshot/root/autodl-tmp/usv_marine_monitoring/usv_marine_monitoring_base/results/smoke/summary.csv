@@ -1,0 +1,9 @@
+level,n_usv,n_targets,method,episodes,successes,collision,timeout,safe_completion_rate,success_wilson95_low,success_wilson95_high,collision_rate,success_mean_makespan_s,all_mean_stop_time_s,fraction_targets_confirmed
+single,3,1,shared_SAC,1,1,0,0,1.0,0.20654931437723745,1.0,0.0,14.15,14.15,1.0
+single,4,1,shared_SAC,1,1,0,0,1.0,0.20654931437723745,1.0,0.0,6.9,6.9,1.0
+single,5,1,shared_SAC,1,1,0,0,1.0,0.20654931437723745,1.0,0.0,7.25,7.25,1.0
+single,6,1,shared_SAC,1,1,0,0,1.0,0.20654931437723745,1.0,0.0,9.950000000000001,9.950000000000001,1.0
+batch,6,3,attention,1,0,1,0,0.0,0.0,0.7934506856227626,1.0,,8.85,0.0
+batch,6,3,nearest,1,0,0,1,0.0,0.0,0.7934506856227626,0.0,,36.0,0.6666666666666666
+batch,9,4,attention,1,0,1,0,0.0,0.0,0.7934506856227626,1.0,,7.300000000000001,0.0
+batch,9,4,nearest,1,0,1,0,0.0,0.0,0.7934506856227626,1.0,,31.55,0.75

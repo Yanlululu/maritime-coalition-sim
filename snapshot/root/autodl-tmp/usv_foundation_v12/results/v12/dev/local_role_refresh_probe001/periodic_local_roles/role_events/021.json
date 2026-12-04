@@ -1,0 +1,77 @@
+[
+  {
+    "time": 3.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "previous_pi": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "pi": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "reference_heading": -0.2768223405968331,
+    "before_mean_abs_phase": 0.6147168659285817,
+    "after_mean_abs_phase": 0.6140278810781593
+  },
+  {
+    "time": 4.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "previous_pi": [
+      1,
+      3,
+      0,
+      2
+    ],
+    "pi": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "reference_heading": -0.2768223405968331,
+    "before_mean_abs_phase": 0.6122556495933174,
+    "after_mean_abs_phase": 0.6107098798143502
+  },
+  {
+    "time": 22.999999999999947,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "previous_pi": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "pi": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "reference_heading": 0.23120090953834763,
+    "before_mean_abs_phase": 0.6165373950058465,
+    "after_mean_abs_phase": 0.9542589317890502
+  }
+]

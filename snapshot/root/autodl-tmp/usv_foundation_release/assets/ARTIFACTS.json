@@ -1,0 +1,81 @@
+{
+  "release": "v1.0-foundation",
+  "repository": "Yanlululu/maritime-coalition-sim",
+  "commit": "0a4b400020375dcbbcd77692229b7c00c512ece6",
+  "created_at_utc": "2026-12-01T16:48:44.025113+00:00",
+  "extract_from": "Git repository root; tar members start with usv_marine_monitoring_base/",
+  "assets": [
+    {
+      "name": "foundation-development-attempts.tar.gz",
+      "bytes": 200348938,
+      "sha256": "49b29be65731e6580fac693175321b5212f5f308bc19c5dac9b0694376fe4b12",
+      "file_count": 19,
+      "original_bytes": 245059336,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796142334.354429
+    },
+    {
+      "name": "foundation-evaluations-data.tar.gz",
+      "bytes": 707262120,
+      "sha256": "a1a06a5d3a059d8332c7c2f0b8728d7c1baa61dad6d10ec2ff14f20e41f8b332",
+      "file_count": 17102,
+      "original_bytes": 762991409,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796142951.656404
+    },
+    {
+      "name": "foundation-fusion-training.tar.gz",
+      "bytes": 967925569,
+      "sha256": "930a0a80c85622a30a6e1af0a66707d7e880efa8fce11671e6be6a92e0209e31",
+      "file_count": 57,
+      "original_bytes": 1151665936,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796142263.6899233
+    },
+    {
+      "name": "foundation-report-archive.tar.gz",
+      "bytes": 65708266,
+      "sha256": "1978577c1393a17d8d0c1b4a405e2cea0af000fc47e61f1c21122e6f29bdfd4e",
+      "file_count": 137,
+      "original_bytes": 78267575,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796143402.8201408
+    },
+    {
+      "name": "foundation-sac-seed109-training.tar.gz",
+      "bytes": 415996770,
+      "sha256": "cef23a3d46db2e71913a82169340bab6ed230d6064f5122ed10ad5e27ce4f8c6",
+      "file_count": 24,
+      "original_bytes": 483011245,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796142914.8192255
+    },
+    {
+      "name": "foundation-sac-seed41-training.tar.gz",
+      "bytes": 580516648,
+      "sha256": "ef57cdb2339576617b962dfd93829d0c607ff31bcba02ddcec924a7f6bcb3a29",
+      "file_count": 32,
+      "original_bytes": 655085873,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796142298.6031723
+    },
+    {
+      "name": "foundation-sac-seed73-training.tar.gz",
+      "bytes": 391783646,
+      "sha256": "69f8f41e64ccf3197efd82a750ccd60330180854a913fdf77e81c92f9181d159",
+      "file_count": 20,
+      "original_bytes": 454356321,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796142322.3078585
+    },
+    {
+      "name": "foundation-source.tar.gz",
+      "bytes": 26659398,
+      "sha256": "74ce8fea60f4795e739030f1ec6b86f9899808c8eec2dd846284cc90d8dab9fc",
+      "file_count": 715,
+      "original_bytes": 30213938,
+      "archive_prefix": "usv_marine_monitoring_base",
+      "packaged_at_unix": 1796143519.4188218
+    }
+  ]
+}

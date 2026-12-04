@@ -1,0 +1,413 @@
+{
+  "schema": "usv-v12-readonly-handoff-v1",
+  "at_utc": "2026-12-03T21:30:04.641010+00:00",
+  "remote_project_root": "/root/autodl-tmp/usv_foundation_v12",
+  "read_access": "Existing authenticated SSH connection; no credential in this index.",
+  "instructions": "Read-only handoff. No new or queued exploration is authorized by this handoff. All owned training groups are SIGSTOP-paused; do not SIGCONT without explicit receiving-user authorization. Their suspended coordinator processes still contain downstream validation stages, which cannot dispatch while paused. Other projects were not stopped. No release.",
+  "original_reference_policy": "Original refs remain unchanged; frozen train/dev/eval remain unchanged. final_holdout was not generated or read.",
+  "formal_evaluation": {
+    "single_episodes": 0,
+    "multi_episodes": 0,
+    "complete": false
+  },
+  "source_index": {
+    "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/readonly_handoff_20261203/raw_source_files.jsonl",
+    "entries": 140,
+    "sha256": "cbc973c6d15d1b72ca175eb1b7516ebf7ab66f0cde2d46fc18cf3ac3c139ac8f"
+  },
+  "episode_index": {
+    "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/readonly_handoff_20261203/individual_episode_files.jsonl",
+    "entries": 4762,
+    "sha256": "ceeb25218fe32c8f86a6ce5ca75924833244b6a181ddd78000172c16ca67f05a"
+  },
+  "provenance_note": "Training terminals, repeated validation checkpoints, reused controls, functional smoke and formal evaluation must stay separate. Index entries describe existing files, not additional distinct experiments. Duplicate-control symlinks are not new runs.",
+  "observed_jobs": [
+    {
+      "name": "main_fusion_41",
+      "pid": 180726,
+      "pgid": 180726,
+      "state": "T",
+      "resident_kib": 917192
+    },
+    {
+      "name": "main_fusion_41",
+      "pid": 180880,
+      "pgid": 180726,
+      "state": "T",
+      "resident_kib": 12404
+    },
+    {
+      "name": "main_fusion_41",
+      "pid": 182065,
+      "pgid": 180726,
+      "state": "T",
+      "resident_kib": 547388
+    },
+    {
+      "name": "main_fusion_41",
+      "pid": 182066,
+      "pgid": 180726,
+      "state": "T",
+      "resident_kib": 546924
+    },
+    {
+      "name": "main_fusion_73",
+      "pid": 190574,
+      "pgid": 190574,
+      "state": "T",
+      "resident_kib": 939144
+    },
+    {
+      "name": "main_fusion_73",
+      "pid": 190753,
+      "pgid": 190574,
+      "state": "T",
+      "resident_kib": 12408
+    },
+    {
+      "name": "main_fusion_73",
+      "pid": 192135,
+      "pgid": 190574,
+      "state": "T",
+      "resident_kib": 542216
+    },
+    {
+      "name": "main_fusion_73",
+      "pid": 192136,
+      "pgid": 190574,
+      "state": "T",
+      "resident_kib": 542000
+    },
+    {
+      "name": "main_fusion_109",
+      "pid": 204363,
+      "pgid": 204363,
+      "state": "T",
+      "resident_kib": 920552
+    },
+    {
+      "name": "main_fusion_109",
+      "pid": 204403,
+      "pgid": 204363,
+      "state": "T",
+      "resident_kib": 12368
+    },
+    {
+      "name": "main_fusion_109",
+      "pid": 205388,
+      "pgid": 204363,
+      "state": "T",
+      "resident_kib": 542660
+    },
+    {
+      "name": "main_fusion_109",
+      "pid": 205389,
+      "pgid": 204363,
+      "state": "T",
+      "resident_kib": 542364
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 332194,
+      "pgid": 332194,
+      "state": "T",
+      "resident_kib": 1945688
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 332206,
+      "pgid": 332194,
+      "state": "T",
+      "resident_kib": 12472
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 332298,
+      "pgid": 332194,
+      "state": "T",
+      "resident_kib": 543760
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 332299,
+      "pgid": 332194,
+      "state": "T",
+      "resident_kib": 543596
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333559,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 17952
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333560,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 1691244
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333561,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 1694664
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333583,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 12408
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333584,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 12408
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333786,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 545152
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333787,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 544868
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 333796,
+      "pgid": 332194,
+      "state": "T",
+      "resident_kib": 565704
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 333799,
+      "pgid": 332194,
+      "state": "T",
+      "resident_kib": 565780
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333818,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 541468
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333819,
+      "pgid": 333559,
+      "state": "T",
+      "resident_kib": 543544
+    }
+  ],
+  "reported_own_GPU_allocations": [
+    {
+      "pid": 332194,
+      "reported_GPU_MiB": 644
+    },
+    {
+      "pid": 333560,
+      "reported_GPU_MiB": 646
+    },
+    {
+      "pid": 333561,
+      "reported_GPU_MiB": 646
+    }
+  ],
+  "resource_note": "SIGSTOP removes ongoing host computation but retains process RAM/GPU allocations; RSS sums would double-count shared pages. No termination or forced latest checkpoint serialization was performed.",
+  "paused_run_status": {
+    "at_utc": "2026-12-03T21:26:37.278264+00:00",
+    "observer_stopped": [
+      332918
+    ],
+    "main": {
+      "41": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41",
+        "logged_progress": {
+          "step": 840000,
+          "SAC_updates": 418001
+        },
+        "last_validation": {
+          "step": 840000,
+          "episodes": 100,
+          "successes": 48,
+          "collisions": 2,
+          "timeouts": 50
+        },
+        "last_average": {
+          "step": 840000,
+          "episodes": 100,
+          "successes": 54,
+          "collisions": 5,
+          "timeouts": 41
+        },
+        "last_event": "episode",
+        "completed": false,
+        "last_durable_checkpoint": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/lower.pt",
+          "World_step": 840000,
+          "RL_updates": 418001,
+          "BC_updates": 4000,
+          "BC_World_steps": 3000
+        }
+      },
+      "73": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73",
+        "logged_progress": {
+          "step": 806000,
+          "SAC_updates": 401001
+        },
+        "last_validation": {
+          "step": 800000,
+          "episodes": 100,
+          "successes": 51,
+          "collisions": 8,
+          "timeouts": 41
+        },
+        "last_average": {
+          "step": 800000,
+          "episodes": 100,
+          "successes": 57,
+          "collisions": 6,
+          "timeouts": 37
+        },
+        "last_event": "progress",
+        "completed": false,
+        "last_durable_checkpoint": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/lower.pt",
+          "World_step": 800000,
+          "RL_updates": 398001,
+          "BC_updates": 4000,
+          "BC_World_steps": 3000
+        }
+      },
+      "109": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109",
+        "logged_progress": {
+          "step": 792000,
+          "SAC_updates": 394001
+        },
+        "last_validation": {
+          "step": 780000,
+          "episodes": 100,
+          "successes": 38,
+          "collisions": 2,
+          "timeouts": 60
+        },
+        "last_average": {
+          "step": 780000,
+          "episodes": 100,
+          "successes": 47,
+          "collisions": 4,
+          "timeouts": 49
+        },
+        "last_event": "episode",
+        "completed": false,
+        "last_durable_checkpoint": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/lower.pt",
+          "World_step": 780000,
+          "RL_updates": 388001,
+          "BC_updates": 4000,
+          "BC_World_steps": 3000
+        }
+      }
+    },
+    "diagnostics": {
+      "pure_observed_motion": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/pure_observed_acceleration001/observed_motion/run",
+        "logged_progress": {
+          "step": 80000,
+          "SAC_updates": 38001
+        },
+        "last_validation": {
+          "step": 60000,
+          "episodes": 100,
+          "successes": 0,
+          "collisions": 41,
+          "timeouts": 59
+        },
+        "last_average": null,
+        "last_event": "progress",
+        "completed": false,
+        "last_durable_checkpoint": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/pure_observed_acceleration001/observed_motion/run/lower.pt",
+          "World_step": 80000,
+          "RL_updates": 38001,
+          "BC_updates": 0,
+          "BC_World_steps": 0
+        }
+      },
+      "speed_2p2": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_speed_training_pair001/speed_2p2/run",
+        "logged_progress": {
+          "step": 5000,
+          "SAC_updates": 501
+        },
+        "last_validation": null,
+        "last_average": null,
+        "last_event": "progress",
+        "completed": false
+      },
+      "speed_3p0": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_speed_training_pair001/speed_3p0/run",
+        "logged_progress": {
+          "step": 6000,
+          "SAC_updates": 1001
+        },
+        "last_validation": null,
+        "last_average": null,
+        "last_event": "progress",
+        "completed": false
+      }
+    },
+    "fresh_speed_initial_identities_match": true,
+    "fresh_speed_stderr": {
+      "speed_2p2": "",
+      "speed_3p0": ""
+    },
+    "acceptance": {
+      "formal_single": 0,
+      "formal_multi": 0,
+      "overall": "FAIL",
+      "gates": {
+        "lean_core_tests_and_smoke": "PASS",
+        "anti_cheating_safety_and_sac": "FAIL",
+        "single_target_goldilocks_zone": "FAIL",
+        "arboids_own_capability_gradient": "FAIL",
+        "multi_target_goldilocks_and_separation": "FAIL",
+        "final_spec_interfaces_and_natural_data": "FAIL",
+        "release_integrity": "FAIL"
+      }
+    }
+  },
+  "overall_acceptance": "FAIL",
+  "unfinished": [
+    "Main3seed fusion1.2M budgets and actual convergence",
+    "Useful pure SAC3seed convergence",
+    "Formal4800single+2400multi evaluations",
+    "Fixed-controller natural-dev efficacy calibration",
+    "FinalCh4>=15000 andCh5>=3000 natural data with required distributions",
+    "Final training recipe integration into one-click reproduction",
+    "Final report/figures/checksums and release integrity",
+    "v1.2 commit/tag/release"
+  ],
+  "latest_comparable_main_summary": {
+    "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_700000.json",
+    "sha256": "a8db7bea4b80f19797c19b918dfde65c673cf1c47948cab6cbbe288435f0a5e7"
+  },
+  "current_report": "/root/autodl-tmp/usv_foundation_v12/FOUNDATION_REPORT.md",
+  "research_plan": "/root/autodl-tmp/usv_foundation_v12/RESEARCH_PLAN.md",
+  "acceptance_gates": "/root/autodl-tmp/usv_foundation_v12/acceptance_gates.json"
+}

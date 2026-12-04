@@ -1,0 +1,130 @@
+{
+  "repo_group": "usv",
+  "source_entries": 40202,
+  "source_logical_bytes": 283549839,
+  "link_records": 490,
+  "capture_summary": {
+    "captures": [
+      "D:\\Codex\\archives\\autodl-20261204\\source\\source_capture.jsonl.gz",
+      "D:\\Codex\\archives\\autodl-20261204\\source\\source_capture_supplement01.jsonl.gz",
+      "D:\\Codex\\archives\\autodl-20261204\\source\\source_capture_supplement02.jsonl.gz",
+      "D:\\Codex\\archives\\autodl-20261204\\source\\source_capture_supplement03.jsonl.gz"
+    ],
+    "counts": {
+      "header": 4,
+      "blob": 77810,
+      "source": 111618,
+      "archive": 54,
+      "excluded_root": 819,
+      "link": 179492,
+      "archive_link": 32,
+      "environment": 6,
+      "end": 4
+    },
+    "unique_blob_bytes": 2835499565,
+    "unique_blobs": 77674,
+    "by_repo": {
+      "arboids": {
+        "entries": 71416,
+        "logical_bytes": 3224647716,
+        "unique_bytes": 2598562695
+      },
+      "usv": {
+        "entries": 40202,
+        "logical_bytes": 283549839,
+        "unique_bytes": 238484415
+      }
+    },
+    "errors": [],
+    "changed_during_read": [],
+    "credential_review_count": 0,
+    "capture_end": [
+      {
+        "kind": "end",
+        "time": 1796387416.729811,
+        "counts": {
+          "archives": 53,
+          "source_entries": 111120,
+          "source_logical_bytes": 3417668905,
+          "links": 163498
+        },
+        "unique_blobs": 77483,
+        "excluded_file_counts": {
+          ".jsonl": 7062,
+          ".npz": 9692,
+          ".pt": 2282,
+          ".log": 13127,
+          ".stderr": 14,
+          ".stdout": 16,
+          ".png": 690,
+          ".pdf": 174,
+          ".pkl": 52,
+          "<no_extension>": 2453,
+          ".zst": 432,
+          ".cancel": 10,
+          ".so": 62,
+          ".dsv": 67,
+          ".glsl": 4,
+          ".make": 183,
+          ".prior_replay_stop": 2,
+          ".before_attempt002": 3,
+          ".gif": 1,
+          ".solution": 100,
+          ".gz": 3475,
+          ".txt\r": 1,
+          ".sqlite": 2,
+          ".legacy-contract-attempt": 1,
+          ".r66d-attempt": 1,
+          ".pth": 3808,
+          ".rc": 5,
+          ".stamp": 43,
+          ".marks": 5,
+          ".internal": 23,
+          ".o": 29,
+          ".d": 29,
+          ".check_cache": 5,
+          ".bin": 10,
+          ".out": 10,
+          ".last": 5,
+          ".env": 5,
+          ".exit": 11,
+          ".pid": 1
+        },
+        "errors": 0
+      },
+      {
+        "kind": "end",
+        "time": 1796387425.8164973,
+        "counts": {
+          "source_entries": 9,
+          "source_logical_bytes": 2708
+        },
+        "unique_blobs": 8,
+        "errors": 0
+      },
+      {
+        "kind": "end",
+        "time": 1796387482.5180092,
+        "counts": {
+          "source_entries": 255,
+          "source_logical_bytes": 19347275,
+          "links": 15024,
+          "archives": 1
+        },
+        "unique_blobs": 149,
+        "errors": 0
+      },
+      {
+        "kind": "end",
+        "time": 1796387899.208547,
+        "counts": {
+          "source_entries": 234,
+          "source_logical_bytes": 71178667,
+          "links": 970
+        },
+        "unique_blobs": 170,
+        "errors": 0
+      }
+    ]
+  }
+}

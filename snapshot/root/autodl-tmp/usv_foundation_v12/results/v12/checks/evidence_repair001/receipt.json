@@ -1,0 +1,27 @@
+{
+  "at_utc": "2026-12-03T11:56:08.893291+00:00",
+  "before": {
+    "scripts/full_foundation.py": "2acd0a39124b6da443ba3b7b4cd5e1002bcb9e2e41a6bb01095f2164722cdf0d",
+    "scripts/train_foundation.py": "5fe63cfab729542faccff5591029baa5e45373383263efa92c3877dcc8dbded5",
+    "scripts/register_observer_run.py": "20f325497e54adb3c3a7600e60592aed7dcbcecf3353cd340cf467e16b2d6937",
+    "tests/test_v12_data_gates.py": "129b2af0f5f012662e49a5f362263e6114a03268d7db64a062e9b8b98ae59199",
+    "control/README.md": "a7ad822a9d894ed80bc8883dd36a63d1a2ef8cd77f69f712e1f8e5be478c4b04",
+    "RESEARCH_PLAN.md": "086bf398a4cbf28faac85ad114090965d6a337efe8a873a85304e935178fb3ce",
+    "FOUNDATION_REPORT.md": "920112d0905dccc9f5ca0b5097afe41fbfd7de46faef5e20584526cb651518bd",
+    "acceptance_gates.json": "421129daf8aba17cfcbf51c2613f0454d3e79f81815f1880d311da436f4f1dd2"
+  },
+  "after": {
+    "scripts/full_foundation.py": "d84c2b821228338f728baa9906165cf5ba7108aecf444b53865164c4cf815026",
+    "scripts/train_foundation.py": "4b1710a898ee51733e6d039cc65ccfea641c4374d08d17114933ed9671a3db5a",
+    "scripts/register_observer_run.py": "20f325497e54adb3c3a7600e60592aed7dcbcecf3353cd340cf467e16b2d6937",
+    "tests/test_v12_data_gates.py": "da6e48b139c0c5b7c1451c0f00aaa13f84d7a67358619461ac1d60d891b67482",
+    "control/README.md": "cdfd493cbf788811a4ec6efbe7ba884a92fd270957d2181c3f1f0ac7202fc1d1",
+    "RESEARCH_PLAN.md": "c705c22edd5dba634d72710e0b4a968fff5db0bae2bbba231f225df56695849d",
+    "FOUNDATION_REPORT.md": "9b16d26de067f1130ddbebb6bcfd0b50249c4eb2c8c1ec880bc686b205314cad",
+    "acceptance_gates.json": "2e99e1a61409e0824d63612e1be20b88c8159f57e578b1c2984e3f7e523537c9"
+  },
+  "core_source_unchanged": true,
+  "running_learner_source_unchanged": true,
+  "expected_tests": 53,
+  "release_allowed": false
+}

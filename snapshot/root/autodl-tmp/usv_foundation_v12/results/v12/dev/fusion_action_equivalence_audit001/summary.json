@@ -1,0 +1,44 @@
+{
+  "at_utc": "2026-12-03T18:47:14.554203+00:00",
+  "protocol_sha256": "8b1473d8ef127b26e308538391ff5d748e6d266f31462914d59c47a456d1473b",
+  "sampled_vessel_rows": 1024,
+  "rows_with_multiple_feasible_aliases": 983,
+  "feasible_joint_predictions": 4240,
+  "maximum_physical_action_difference": 9.076133977714562e-08,
+  "min_twin_Q_alias_range": {
+    "mean": 0.06615493446588516,
+    "median": 0.03853797912597656,
+    "p95": 0.21547567844390866,
+    "maximum": 0.9642753601074219
+  },
+  "fraction_alias_range_above": {
+    "0.1": 0.18921668362156663,
+    "1.0": 0.0,
+    "5.0": 0.0
+  },
+  "absolute_base_min_Q": {
+    "mean": 16.564865112304688,
+    "median": 14.231013298034668,
+    "p95": 33.67549781799315,
+    "maximum": 50.48573303222656
+  },
+  "null_direction_rows": 944,
+  "absolute_null_direction_derivative": {
+    "mean": 0.4219855348057982,
+    "median": 0.15545071669964997,
+    "p95": 1.5549853084518117,
+    "maximum": 10.357138641964431
+  },
+  "absolute_total_theta_derivative": {
+    "mean": 0.20042641460895538,
+    "median": 0.12825345993041992,
+    "p95": 0.6425016909837722,
+    "maximum": 2.2022533416748047
+  },
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "formal_evaluation": false,
+  "causal_claim": false,
+  "limitations": "Training Replay states and a single frozen400k critic. Counterfactual latent aliases can be off the observed latent-action distribution; a discrepancy alone does not establish actor exploitation or a causal reason for rollout failure.",
+  "values_sha256": "d2d74c9d7d15b735d6c236b671764ab2bd4f0c493c0de8d48abc162500ab8d34"
+}

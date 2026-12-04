@@ -1,0 +1,120 @@
+{
+  "schema": "usv-replay-update-unit-audit-v1",
+  "at_utc": "2026-12-03T11:06:16.569014+00:00",
+  "harness_sha256": "29d53cb8363cf7aa0fa04da9ca64c921f9a7638cb4713f8ec25afe89a6076cad",
+  "World_steps_executed": 0,
+  "optimizer_updates_executed": 0,
+  "rows": [
+    {
+      "run": "fusion_seed_109",
+      "summary_sha256": "98eda8c8f63005a54c39fe613054f90fb2e39cbc8bcce648877728a3f56a288e",
+      "config_sha256": "2561f59237d4fcc9c2ed934d4a65e6b321ad4458e43626fe9b83f3a978ae071e",
+      "World_steps": 400000,
+      "RL_updates": 198001,
+      "batch_size": 256,
+      "replay_insertions": 1762416,
+      "updates_per_replay_row": 0.11234634728690615,
+      "sampled_rows_per_inserted_row": 28.760664905447975,
+      "BC_collection_rows_in_denominator": true,
+      "replay_capacity": 200000,
+      "update_every_World_steps": 2,
+      "updates_per_event": 1
+    },
+    {
+      "run": "fusion_seed_41",
+      "summary_sha256": "82a92d2a8993293e6cbe8a3d87ed4e24e2ddd783306b6c6f353bd001b403a1e7",
+      "config_sha256": "e806bd9be2c849102ccc373a079f196e3813677759a6378070088879922272de",
+      "World_steps": 400000,
+      "RL_updates": 198001,
+      "batch_size": 256,
+      "replay_insertions": 1792734,
+      "updates_per_replay_row": 0.11044639081983161,
+      "sampled_rows_per_inserted_row": 28.274276049876892,
+      "BC_collection_rows_in_denominator": true,
+      "replay_capacity": 200000,
+      "update_every_World_steps": 2,
+      "updates_per_event": 1
+    },
+    {
+      "run": "fusion_seed_73",
+      "summary_sha256": "0d41b8fefb674254aef2bb46d783e27792e4032eb639a04588647edb9e5936d7",
+      "config_sha256": "344f3d5f25b14daff941eff63c14a2af8dcac5eee91e2f3167c710d991c83e46",
+      "World_steps": 400000,
+      "RL_updates": 198001,
+      "batch_size": 256,
+      "replay_insertions": 1779053,
+      "updates_per_replay_row": 0.11129572868261935,
+      "sampled_rows_per_inserted_row": 28.491706542750553,
+      "BC_collection_rows_in_denominator": true,
+      "replay_capacity": 200000,
+      "update_every_World_steps": 2,
+      "updates_per_event": 1
+    },
+    {
+      "run": "sac_seed_109",
+      "summary_sha256": "7308eef9f5372643e873c3d67c4103b0a2509fe710482244f8ef3b93f49089a6",
+      "config_sha256": "c2304bb9efaf74fc63e57a4128dd155bea9ece180d203f67cc82b948695cc411",
+      "World_steps": 600000,
+      "RL_updates": 298001,
+      "batch_size": 256,
+      "replay_insertions": 2670662,
+      "updates_per_replay_row": 0.11158319547737602,
+      "sampled_rows_per_inserted_row": 28.565298042208262,
+      "BC_collection_rows_in_denominator": false,
+      "replay_capacity": 200000,
+      "update_every_World_steps": 2,
+      "updates_per_event": 1
+    },
+    {
+      "run": "sac_seed_41",
+      "summary_sha256": "3f7bd6a13387e2b39263a83d9d6ce6052aa7a96dd098b7b5c82af879c782b3d1",
+      "config_sha256": "594039131b07f9d9d4ebd91c485085dbf0d5e30fb5827f02fb80c8716145d638",
+      "World_steps": 600000,
+      "RL_updates": 298001,
+      "batch_size": 256,
+      "replay_insertions": 2688251,
+      "updates_per_replay_row": 0.1108531160222762,
+      "sampled_rows_per_inserted_row": 28.378397701702706,
+      "BC_collection_rows_in_denominator": false,
+      "replay_capacity": 200000,
+      "update_every_World_steps": 2,
+      "updates_per_event": 1
+    },
+    {
+      "run": "sac_seed_73",
+      "summary_sha256": "ef0dcf0315cf2d3e89b1a749afc5e3679de7ee5e2d340a97d12bcc6c4bfdfa29",
+      "config_sha256": "35b105dbd4069f19bed75187b0db769e3f8df8a8a4ef0f2afa66c269cef4b2cb",
+      "World_steps": 600000,
+      "RL_updates": 298001,
+      "batch_size": 256,
+      "replay_insertions": 2635798,
+      "updates_per_replay_row": 0.11305911909789748,
+      "sampled_rows_per_inserted_row": 28.943134489061755,
+      "BC_collection_rows_in_denominator": false,
+      "replay_capacity": 200000,
+      "update_every_World_steps": 2,
+      "updates_per_event": 1
+    }
+  ],
+  "interpretation": "The implemented ratio is explicit per physical World step, while Replay inserts one row per vessel. This is not itself a code bug. Greater update reuse is a hypothesis, not an established cause or automatic change.",
+  "uniform_replay_limit": "sampled_rows/insertions is an aggregate mean budget, not a measured per-transition visit count or an independent-sample count",
+  "primary_reference_context": [
+    {
+      "url": "https://raw.githubusercontent.com/google-deepmind/acme/master/acme/agents/jax/sac/config.py",
+      "observed_config_values": {
+        "n_step": 1,
+        "batch_size": 256,
+        "samples_per_insert": 256,
+        "max_replay_size": 1000000
+      },
+      "limitation": "Official defaults do not prescribe optimal shared multi-vessel settings; no performance transfer claim."
+    },
+    {
+      "url": "https://spinningup.openai.com/en/latest/algorithms/sac.html",
+      "observation": "The standard algorithm inserts one environment transition per replay record; the project inserts multiple vessel records per global step."
+    }
+  ],
+  "main_training_changed": false,
+  "new_experiment_launched": false,
+  "execution_retry": "The first audit attempt failed before writing results because sha() expected Path but received __file__ as str; corrected here."
+}

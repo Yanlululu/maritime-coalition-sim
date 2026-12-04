@@ -1,0 +1,87 @@
+{
+  "release": "v1.0-foundation",
+  "models": [
+    {
+      "role": "fusion",
+      "seed": 41,
+      "path": "results/foundation/training/fusion_seed_41/stable_best.pt",
+      "sha256": "d4123ce451a9852fcdbf92619fb4c8550385edcfc16de89be7f551aca394ce09",
+      "bytes": 28638923,
+      "selected_step": 15000,
+      "selected_SAC_updates": 6989,
+      "total_training_steps": 35000,
+      "total_SAC_updates": 16989,
+      "imitation_steps": 3000,
+      "imitation_updates": 2500
+    },
+    {
+      "role": "fusion",
+      "seed": 73,
+      "path": "results/foundation/training/fusion_seed_73/stable_best.pt",
+      "sha256": "f128b4830086deb56d4d39e86f29389dde3ff1cd77819d3fce47292532b21999",
+      "bytes": 28639179,
+      "selected_step": 25000,
+      "selected_SAC_updates": 11989,
+      "total_training_steps": 35000,
+      "total_SAC_updates": 16989,
+      "imitation_steps": 3000,
+      "imitation_updates": 2500
+    },
+    {
+      "role": "fusion",
+      "seed": 109,
+      "path": "results/foundation/training/fusion_seed_109/stable_best.pt",
+      "sha256": "898289c5e66eece71631995e6d425cb10f888dcfbb6011ce2d93494208d8a891",
+      "bytes": 28638923,
+      "selected_step": 15000,
+      "selected_SAC_updates": 6989,
+      "total_training_steps": 35000,
+      "total_SAC_updates": 16989,
+      "imitation_steps": 3000,
+      "imitation_updates": 2500
+    },
+    {
+      "role": "sac",
+      "seed": 41,
+      "path": "results/foundation/training_sac/sac_seed_41/stable_best.pt",
+      "sha256": "937ad7d56fe1df955bb73effdd76bf8f0cbbc1b477d722f64d111c0770a68f90",
+      "bytes": 28641035,
+      "selected_step": 70000,
+      "selected_SAC_updates": 34489,
+      "total_training_steps": 80000,
+      "total_SAC_updates": 39489,
+      "imitation_steps": 5000,
+      "imitation_updates": 8000
+    },
+    {
+      "role": "sac",
+      "seed": 73,
+      "path": "results/foundation/training_sac/sac_seed_73/stable_best.pt",
+      "sha256": "f39206500a2d1a3d3a17d2320eed4c6b8774a11cc087eb69877190be7d6d2435",
+      "bytes": 28640011,
+      "selected_step": 45000,
+      "selected_SAC_updates": 21989,
+      "total_training_steps": 45000,
+      "total_SAC_updates": 21989,
+      "imitation_steps": 5000,
+      "imitation_updates": 8000
+    },
+    {
+      "role": "sac",
+      "seed": 109,
+      "path": "results/foundation/training_sac/sac_seed_109/stable_best.pt",
+      "sha256": "4f72a359f99989f9bf52fd15e07c3016f4af84b803a095650e3d4d9ed545b524",
+      "bytes": 28639691,
+      "selected_step": 35000,
+      "selected_SAC_updates": 16989,
+      "total_training_steps": 50000,
+      "total_SAC_updates": 24489,
+      "imitation_steps": 5000,
+      "imitation_updates": 8000
+    }
+  ],
+  "archived_upper": {
+    "path": "baselines/archived_rl_scheduler/upper.pt",
+    "sha256": "366a7b817fb712843867bb95b5366a98f5088d743d135889b3da950ed0e2e14e"
+  }
+}

@@ -1,0 +1,1296 @@
+{
+  "schema": "usv-mechanism-analysis-input-sha256-v1",
+  "source_files": [
+    {
+      "path": "analysis.py",
+      "bytes": 18224,
+      "sha256": "046cd8c66c33b73635253ed4b15f39dd8bd66a62ccc29567e258d9a9a17c81de"
+    },
+    {
+      "path": "episodes_400k.json",
+      "bytes": 71488,
+      "sha256": "790bb8ef60676492ab2a8852837dfd8a460dacd8186236d81af477f8b45aa337"
+    },
+    {
+      "path": "historical_30k.json",
+      "bytes": 300499,
+      "sha256": "d2ca218a7e216a369995399d6059a7afeed0ca59d6717ddfb5ccffa68669b220"
+    },
+    {
+      "path": "historical_terminal_table.csv",
+      "bytes": 996,
+      "sha256": "4823b42ad0ef41310ca6c83f1f85cedeaeca12b9c43463c91836c8c13cbcb02c"
+    },
+    {
+      "path": "paired_descriptive_comparison.json",
+      "bytes": 15840,
+      "sha256": "e71e41a2ad77c084473a4c50a6f118b5731e0cdd7bd30c30b0138df474ac48df"
+    },
+    {
+      "path": "reinforcements_400k.json",
+      "bytes": 3630,
+      "sha256": "9b41c9700ee51fdc118b620a931beeb65bb864ebfacde5817b9fae5acc378d56"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 23264,
+      "sha256": "566211cfed3e53f8c63859655b959f2c50b625f6816d1e8f861bd6d0e6d39ba4"
+    },
+    {
+      "path": "tasks_400k.json",
+      "bytes": 102907,
+      "sha256": "59d1714ef59156cca8ad15683fb86ac312f7e256ee0fa70015f07fc276c7c8e2"
+    },
+    {
+      "path": "terminal_table.csv",
+      "bytes": 999,
+      "sha256": "c362ca42942d55a20485846d08c135f0dee9dc75e1eba1dcfc1233c0c0014748"
+    },
+    {
+      "path": "waits_400k.json",
+      "bytes": 116174,
+      "sha256": "b3d1fcc8316b1c562019de3fb8ba4e65df1c996a9d6ffd87d0fb085322baca80"
+    }
+  ],
+  "input_files": [
+    {
+      "input": "400k",
+      "path": "cli_exit.json",
+      "bytes": 114,
+      "sha256": "5c3ffec764a4af43a51d83be157c9b94a1c44e5e5e149db3901c109a973c6cb0"
+    },
+    {
+      "input": "400k",
+      "path": "execution_chain_audit.json",
+      "bytes": 29268,
+      "sha256": "43a5fd93254b1ba616a76d521648180076e86f6d967b8cd34cfd1f9265d7b34a"
+    },
+    {
+      "input": "400k",
+      "path": "diagnostic_protocol.json",
+      "bytes": 3935,
+      "sha256": "314911180b2e0898cbd082c960203b85d73a201692b0251bda5ca6053490bcc2"
+    },
+    {
+      "input": "400k",
+      "path": "evaluation_manifest.json",
+      "bytes": 5841,
+      "sha256": "ea4dad670d95d9626d82f9653ff0267a78e5c06eb25381250e8c1db24e585a9b"
+    },
+    {
+      "input": "30k",
+      "path": "evaluation_manifest.json",
+      "bytes": 5651,
+      "sha256": "2a249c7555d2f87ddc783ac4bbc9e8e59f3f90716a1dff7e52674cf2188a1237"
+    },
+    {
+      "input": "dev",
+      "path": "manifest.json",
+      "bytes": 96895,
+      "sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140000.json",
+      "bytes": 2959,
+      "sha256": "04c160dca62fa80be9559405c4a777a374a89d850d56cbc42cc1854b36c9330a"
+    },
+    {
+      "input": "dev",
+      "path": "6_3/000.json",
+      "bytes": 2829,
+      "sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140000.npz",
+      "bytes": 636228,
+      "sha256": "9e5ea50688dff08458031d0c36cff921224f8526e4adca2efd41f4f7728fe12b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140000.events.jsonl",
+      "bytes": 18433,
+      "sha256": "970455c476af977e6e60f98cfe6d7a811b8d7b41b9f9ab41f1a829cbd85b4383"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140001.json",
+      "bytes": 2739,
+      "sha256": "813a3c97bf671f91b3b90b96c740207eb45722f7cac4d263aaabc92033792861"
+    },
+    {
+      "input": "dev",
+      "path": "6_3/001.json",
+      "bytes": 2868,
+      "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140001.npz",
+      "bytes": 573595,
+      "sha256": "00736f0cf8713c2998ab77af0a8815345de522d664ec32a384ab7bfdabec5556"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140001.events.jsonl",
+      "bytes": 10218,
+      "sha256": "fcc7edb2461fb0d4ba4ead4e894e70f85064cb6b118c33d72d23985e41825ad2"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140002.json",
+      "bytes": 2916,
+      "sha256": "cf9d333f9848f45e7e23dab38fd88eb2f8d0a591c9a8b20cbc70c12f71658183"
+    },
+    {
+      "input": "dev",
+      "path": "6_3/002.json",
+      "bytes": 2911,
+      "sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140002.npz",
+      "bytes": 557357,
+      "sha256": "1ffa6f830ebc65f040fa8d820faaae01518db5376338ad9111777195f8e5e090"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140002.events.jsonl",
+      "bytes": 22990,
+      "sha256": "4679a72e607b1a2f1e7480afbf82788c8911e7bf0108ddd712488c46cd165883"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140003.json",
+      "bytes": 2941,
+      "sha256": "28e9d8fe881475719ce8cd729f2a061bd63099ff30e6c953ddc12752a3bf7ae6"
+    },
+    {
+      "input": "dev",
+      "path": "6_3/003.json",
+      "bytes": 2848,
+      "sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140003.npz",
+      "bytes": 481766,
+      "sha256": "047403b875f3fa169c3e6a627f92313f9d442df8e348852827f9842d97c81db3"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140003.events.jsonl",
+      "bytes": 21756,
+      "sha256": "3ba2db86a9bb6265f252e9de18ba89fe486c2fe3700996d3bf60be23fd992a0d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140000.json",
+      "bytes": 2849,
+      "sha256": "e5a730ab2d5a4c7e9a49c72d5b34feeb1b720fa5e74016da61385e34b3a0a975"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140000.npz",
+      "bytes": 146630,
+      "sha256": "6db7494cfed6300a4a72b9fcf3d37b3a524c762dd5a4755ed64ae55eff4a8f9d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140000.events.jsonl",
+      "bytes": 117556,
+      "sha256": "af72c044d16db39f6579e342d040ed1376ae9b1e551f6eea4353ec78c45dc169"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140001.json",
+      "bytes": 2996,
+      "sha256": "e2fc3777426b9541d994c8fd014d08c35d070495247f15c02afe84080ade38db"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140001.npz",
+      "bytes": 541196,
+      "sha256": "0121afc2723820bf8c42c78a9bcd216a35a1f362882ea9bd2f762eab003990d1"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140001.events.jsonl",
+      "bytes": 647196,
+      "sha256": "0df2fb901f860d67343e0666a8112e9cfac92b76f5dbbb105a0ad261678f4f87"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140002.json",
+      "bytes": 2935,
+      "sha256": "fe91e758adcf2002f14292f273944fb5e10c476880b3e2eb2fc4b20f8212160b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140002.npz",
+      "bytes": 540760,
+      "sha256": "f1a1084484a350eb93c66b4f63b852891c02920d91a1ec8c7c77546231b6c650"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140002.events.jsonl",
+      "bytes": 360042,
+      "sha256": "6b513b9c57654caa4169445dcec2a553e6e047a858efe858ea950fa2b7939764"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140003.json",
+      "bytes": 3033,
+      "sha256": "e2fb9578105864b2f4dbf0f41294b9998d8b347e6a1caac4c2c671c7c3a996e4"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140003.npz",
+      "bytes": 452838,
+      "sha256": "7a51446159f4d7bd80e4ba171db6ef8d00495954f870882cc4bed715c1a2468d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140003.events.jsonl",
+      "bytes": 414097,
+      "sha256": "b3ed0fdf925853815c63332be3683e5051b78193e65a2a7474effa6c90056d95"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140000.json",
+      "bytes": 2941,
+      "sha256": "430c937348ce13a422600a51f42d092b1fb0f716db6102e3be9b781feb7c3c7a"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140000.npz",
+      "bytes": 264546,
+      "sha256": "fa622da1cce92f9a78773d3f4f46513efe1868f2b415675b21e9432b8397e4cf"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140000.events.jsonl",
+      "bytes": 19973,
+      "sha256": "e9157922c472401dd873f585a7b48b84b3ab98f17a94a852e37cdf334f89de9c"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140001.json",
+      "bytes": 2882,
+      "sha256": "6b254c596dd2437c4ec559486c75bcc819b80893f2bce1611e013c52ac361f7b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140001.npz",
+      "bytes": 515055,
+      "sha256": "476264f4628c5dea98ffa6fa7a03c1d7d56f9c5b75b779755eb50f2ae563e352"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140001.events.jsonl",
+      "bytes": 22934,
+      "sha256": "b20da8f8af9de6a0b8acbc6eda7f5c412385eea7412be4c18f9e608e1164d535"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140002.json",
+      "bytes": 2996,
+      "sha256": "16c9abb24ec309d834c87722666f6cec131f42ed42db0073f79f39b20af9b4d2"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140002.npz",
+      "bytes": 574967,
+      "sha256": "645938849db286bce5676ccad5ee4d79ae9d07cde43a4e81801e9f47444e5e6b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140002.events.jsonl",
+      "bytes": 30826,
+      "sha256": "23209b49207512393b26a559cfbd21488158fddc07b46a85f1294dab22901404"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140003.json",
+      "bytes": 2870,
+      "sha256": "7fab8d6664a0403b0b8bed4cede69039aca24960cec7a55f1308b1c64779ce1b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140003.npz",
+      "bytes": 471336,
+      "sha256": "4f121a07a66489498e57d10cd51e7e2d3bbb71c93f8a17f89740ddb0871f8da3"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140003.events.jsonl",
+      "bytes": 36751,
+      "sha256": "679d669072cc193e930126d639243f943d4002130f86cd9f1d487dcfae854d5f"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140000.json",
+      "bytes": 3030,
+      "sha256": "ab740dc4d8fe9527153712ee2e196ee3b79aa89727107480bd93bd55be7e7fa2"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140000.npz",
+      "bytes": 644110,
+      "sha256": "36c33b3ed93a53c7fc2560e2c1a13c41dee7339f162bde75fbb832af1c7b5b3d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140000.events.jsonl",
+      "bytes": 32940,
+      "sha256": "1691c82e873634180d8af04a3c75211f6b1f1b55cf1b6ffe054c21dec5ab008c"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140001.json",
+      "bytes": 2881,
+      "sha256": "87d02716dc659e9d90319917c9cc1df94c7f530a55f13bd35c770975b20c5d79"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140001.npz",
+      "bytes": 515055,
+      "sha256": "476264f4628c5dea98ffa6fa7a03c1d7d56f9c5b75b779755eb50f2ae563e352"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140001.events.jsonl",
+      "bytes": 22376,
+      "sha256": "6396ceb1250ed7235cb8d0e7a4aedd66836b36442cb10003fcedd0a7db9c4010"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140002.json",
+      "bytes": 2938,
+      "sha256": "0c0fb45ed339088f30e499d1f9447b884e653c435729e3bf9f259f3755f7616c"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140002.npz",
+      "bytes": 574198,
+      "sha256": "f244bb8ffff452f394c82522f2d2b88d9fdb8fa6741d9acd8e1d782a8894c17b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140002.events.jsonl",
+      "bytes": 23774,
+      "sha256": "0298aa060aa27ee54f38e68b45d30e2aaef2fae2712057a99d5ed4c2070b3f10"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140003.json",
+      "bytes": 2870,
+      "sha256": "749023bfa2e39f1c349477f6e96fb645a63c25c4fcd52be9459aa041c487ec80"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140003.npz",
+      "bytes": 471336,
+      "sha256": "4f121a07a66489498e57d10cd51e7e2d3bbb71c93f8a17f89740ddb0871f8da3"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140003.events.jsonl",
+      "bytes": 35852,
+      "sha256": "3f014ba4eaddc5ba706956f461a78124a590667af6ae4aa65d9b88fe8cad1842"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150000.json",
+      "bytes": 2808,
+      "sha256": "43e27f78ccf89a3235b7970a329442001df985530ca768d3476d489e55ed9958"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/000.json",
+      "bytes": 3629,
+      "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150000.npz",
+      "bytes": 116526,
+      "sha256": "7e8adc96f247b1d23bbf888c8916435d0812321271c5b0073353e35ddafe8e5a"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150000.events.jsonl",
+      "bytes": 3646,
+      "sha256": "f326f1c40dd96e1e83376db7c3758c9edc0850c7018d18b5c93468e1ba9f110f"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150001.json",
+      "bytes": 2839,
+      "sha256": "eff3f1910a81e135d980e9bc62d698b7d1f9004c5027cda54faf654918b04f8d"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/001.json",
+      "bytes": 3686,
+      "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150001.npz",
+      "bytes": 178015,
+      "sha256": "72d2b6f80e021313bc6403be3c49e7416fe11b7a2c78f318b52c48df5b1cb372"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150001.events.jsonl",
+      "bytes": 4243,
+      "sha256": "94730377709ef8b589b661592ae37ab70944dd0ff964616259a3622e9b463fc3"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150002.json",
+      "bytes": 2804,
+      "sha256": "a3aacdede09ce234cf8abf59a1098b767435a6b742318f0313452410d069db52"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/002.json",
+      "bytes": 3659,
+      "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150002.npz",
+      "bytes": 130521,
+      "sha256": "2a72fef1edb8d5da3543ecd35a47458237ceac92ec394e5a5419f5cbf3ba3df2"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150002.events.jsonl",
+      "bytes": 3651,
+      "sha256": "2b123ed93f164cab4452f59ff6a876f341e0e96caf2085575cf859b3170969a4"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150003.json",
+      "bytes": 2981,
+      "sha256": "a4bbd4862378a4543d7108d768e476beb5b022807a325b40354482625476f317"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/003.json",
+      "bytes": 3590,
+      "sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150003.npz",
+      "bytes": 726586,
+      "sha256": "5981f069fc086bbe01e8f83a960f0784588c8f5106c8199053df4fd502860101"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150003.events.jsonl",
+      "bytes": 27252,
+      "sha256": "ff2ab18902de0297a625ca272d64ad6173cf5b6dc99ef106d0f101eb00341e68"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150000.json",
+      "bytes": 3167,
+      "sha256": "a091f90bba6a72b451fb2054a5233f642d0bcc7684eeddd22ecd996f1a8c7e71"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150000.npz",
+      "bytes": 876216,
+      "sha256": "395b11c176ac011e50893e84659a10dcbe72495a450d05552bd65c964647c236"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150000.events.jsonl",
+      "bytes": 454517,
+      "sha256": "08f4a641c495d76d1e42d7d26253a3b2d6223037f2d22bff405ab4cee48a43ab"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150001.json",
+      "bytes": 3025,
+      "sha256": "40f48da15e7a5362c277b681acf88943765bab8d066faf5f5c26fcf9beb5c18c"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150001.npz",
+      "bytes": 542587,
+      "sha256": "c1f4b51f9c8fef4cf8c375af31e373d639f386d1d8e2da81bde146f0bef1c863"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150001.events.jsonl",
+      "bytes": 354657,
+      "sha256": "453ba825af975f31e6667ae147c4136e4b2fca521c172c6c46234f8628b56083"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150002.json",
+      "bytes": 3017,
+      "sha256": "61f637387d53336464217d7a2a176b410814f7a9738b3ac41123054060d03bda"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150002.npz",
+      "bytes": 368259,
+      "sha256": "3c47d154253a05ae7e64cfe0bd250c5db0df3567c4fae19f3d02f2642a9a5f7c"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150002.events.jsonl",
+      "bytes": 273977,
+      "sha256": "638197e1083683b450d5a783a5c08daf354f7c0f2decbf0bb360ccd5c1922685"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150003.json",
+      "bytes": 2832,
+      "sha256": "873acc1163de72e4c319adc35982c46e043723750c52c4987f8bf50a5378706d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150003.npz",
+      "bytes": 157332,
+      "sha256": "6d5564b5287502543732c5800a83562e8d88da245cbfacf81f66a71037d9b282"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150003.events.jsonl",
+      "bytes": 93506,
+      "sha256": "29a2d398af477bc6fb3316e3f58f226e15c5f0777e2f14dd93ec0a7836e605f7"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150000.json",
+      "bytes": 2950,
+      "sha256": "754d8291be1c88a056405667c7701f34684fa60503dee0a199df832716a569cd"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150000.npz",
+      "bytes": 203641,
+      "sha256": "8504da8a0d64136b1c1d8e220cc074e1148ba9f715e4fcfccb7c8596c82a5ce7"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150000.events.jsonl",
+      "bytes": 21422,
+      "sha256": "7ead09c83770bc86b581970a0683c6e5b5c9f3c6b88eb28e1270565516375cc1"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150001.json",
+      "bytes": 2946,
+      "sha256": "cf03d2b5d5b85ed671f66030accb430e6f596d777cafcbad333cf1e7bf9508bd"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150001.npz",
+      "bytes": 392617,
+      "sha256": "aae6994c6e30a99e59c954288d68ac6f40a1cf38eaa451be0aaecbed2f554af7"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150001.events.jsonl",
+      "bytes": 30725,
+      "sha256": "c26c64c47b21100f89808004e951bf763a7c6e9f0aa2c7027b57c3c79e17022a"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150002.json",
+      "bytes": 3150,
+      "sha256": "a38a9052262e9d1bf82e843b89c1a09bc9f92410b2b25d573ec13a4880bd981b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150002.npz",
+      "bytes": 817228,
+      "sha256": "895487c326575db5cfa83c1ffef00378b0fffda273a49145f88b25ec80482bfb"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150002.events.jsonl",
+      "bytes": 62838,
+      "sha256": "c5df349c2a200e5e57b6e721fe4a32ddba3a09c94cc2d755444c17367f2f0716"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150003.json",
+      "bytes": 2943,
+      "sha256": "df94d489419e9c29b49014eb3b6c7b3f2f6a298c500e9308bf0657f991db9d94"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150003.npz",
+      "bytes": 678105,
+      "sha256": "1932120148a77a193b6a0bf0aac950e30f2ac41d9b782c87b02ba43cab674406"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150003.events.jsonl",
+      "bytes": 60147,
+      "sha256": "6c5f899e8f6c8894cf0e059df0f2e9421f6ccb32137786036c3fd2aaaa78284f"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150000.json",
+      "bytes": 2779,
+      "sha256": "36d99425831cfa3eac6a38b6cf6a343e2225e428156d92c9d7eabbc8e8c3d144"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150000.npz",
+      "bytes": 126657,
+      "sha256": "40f456a44cbb6ab9523421da586c57e7859ac6dd0bf155f92e31eaea3b056a70"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150000.events.jsonl",
+      "bytes": 9226,
+      "sha256": "d70df5cb65107e68a443cbcc576e7ae9a06d9f339dc318bb5bf1591f3b3dda81"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150001.json",
+      "bytes": 2722,
+      "sha256": "2ce098e821bd859c7e962a165928d1db214eca44cf833f2ab1f234766c94a28a"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150001.npz",
+      "bytes": 148238,
+      "sha256": "84724d1e03e6fb4d1f9e403a476780bb0a7e3d60f1a85b383c169aa754af53c3"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150001.events.jsonl",
+      "bytes": 8850,
+      "sha256": "d731f55699d259e28d7be20739e34799f1938e04db23c36b3fb89528d98702d6"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150002.json",
+      "bytes": 3194,
+      "sha256": "1b689dbfe50b97ea951c1496bd09a42155927419c498d6d0e94ceeaaafd37345"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150002.npz",
+      "bytes": 790156,
+      "sha256": "850f18c692f9ef742aaf8ec63c92aef570ec1fb60247089e20a366ce3c80c29d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150002.events.jsonl",
+      "bytes": 43546,
+      "sha256": "14810ecbdcb6752e0c164ac51449d4ce40e4876218cab991beecd1a2086fc92e"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150003.json",
+      "bytes": 2941,
+      "sha256": "156f1d7c1d500e127ce189d7a4fbbf01ee13b362cfcf73b6e0d89cc5261a637a"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150003.npz",
+      "bytes": 678105,
+      "sha256": "1932120148a77a193b6a0bf0aac950e30f2ac41d9b782c87b02ba43cab674406"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150003.events.jsonl",
+      "bytes": 43954,
+      "sha256": "00c909b2dc3e67ad31aba4348b0aa6b2f196df49f2a66717034cf787f9dc20fc"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140000.json",
+      "bytes": 2748,
+      "sha256": "c98b9cfd366622f6953dd70c1e949e01ff9c35e41e77259407a56d749229525c"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140000.npz",
+      "bytes": 226190,
+      "sha256": "aac5d15834a7a1a2726d51e79ba95909cc4344842acf5244e0e9413e2978e877"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140000.events.jsonl",
+      "bytes": 6679,
+      "sha256": "89d6bef1ae787cb8f496107b2aa50df0c54b42774747f3d0072199e2e0f436c0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140001.json",
+      "bytes": 2658,
+      "sha256": "092c2bbeee4d766f5e2745feccd6049c1184af0280eafe2774f10d44ac3c36d4"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140001.npz",
+      "bytes": 533023,
+      "sha256": "9920c6cf6943917454a330f03b6890f3e004af68b23864da364261588420b88d"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140001.events.jsonl",
+      "bytes": 10214,
+      "sha256": "cd403a73c78ac0447133e4c8693e00dd8f408a79310fb1d2eb0cfec0f980bb2a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140002.json",
+      "bytes": 2769,
+      "sha256": "84c3aa58df7556e68d96c215f70381b39ca4b17a30c150f2449ab5d54aac499d"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140002.npz",
+      "bytes": 551631,
+      "sha256": "2c679f29b6b237c7e95d923b2c629b245022e22cf2221196411596bd25fa684c"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140002.events.jsonl",
+      "bytes": 19732,
+      "sha256": "ec4d20078774ce6221027bc5ac473d54366e7559e2e49a345432ea8b96582c1c"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140003.json",
+      "bytes": 2932,
+      "sha256": "9e70611d081c7b795741120f2034a4f7ced6f49dffc769699c6ecb72641b8cdd"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140003.npz",
+      "bytes": 426558,
+      "sha256": "1cb6445f5ab3981b8fc92cc32f52678d9cd4eb371a212aba847085c9f3b6bc49"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/Fixed3Parallel/seed-41/dev-6_3-29140003.events.jsonl",
+      "bytes": 12116,
+      "sha256": "173ddf1e49ff94306cf421682e38b7e24b179142801621c383c55760595aa74d"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140000.json",
+      "bytes": 2970,
+      "sha256": "fe99e5b9483ece285fb94535dd40640dd51a2ca4352b9196d99ae657c0f9cd62"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140000.npz",
+      "bytes": 588116,
+      "sha256": "7657443d2a3566d6d85f72e6f389ffbe0018e6702c791a6fa3b385b07f3b2165"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140000.events.jsonl",
+      "bytes": 367578,
+      "sha256": "1e18028cae12a8aeba8e1424240428ea7891d9c9db1c2b3e3da62ac671d0692a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140001.json",
+      "bytes": 2851,
+      "sha256": "5c9de43a55bf2f5c6f49203b8360fac9126e81bd9f65ce73780a82bc25f1738c"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140001.npz",
+      "bytes": 502568,
+      "sha256": "ea69f26e4fb535431e0866dde8e739fcf1c78c8022e156699c4dc1fbb7fe5ae2"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140001.events.jsonl",
+      "bytes": 718326,
+      "sha256": "6d2feea37cf9d3f1e559e1f0d4abc920b3d7e084e67a51d6739b20f3240994bc"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140002.json",
+      "bytes": 2739,
+      "sha256": "13f79a8df24c3aa24e5e5ba8fa9085f17ff8ffd869f227221e97d7d0aa4b6596"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140002.npz",
+      "bytes": 40039,
+      "sha256": "62e64e1ebb1ce5cbc6c0177044dcd868692cbe7c25b4692ad77751871d6e9774"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140002.events.jsonl",
+      "bytes": 57467,
+      "sha256": "3e4c94ca639a102f9a2f5fc46c9e5e74b234a41f0ed24ee6b20e76287f032143"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140003.json",
+      "bytes": 2945,
+      "sha256": "513582c62ec9aff164e4abd8fa81ae3d7b549bb04880747de0715a0c86a82be5"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140003.npz",
+      "bytes": 424448,
+      "sha256": "15c3654ee57f45fe204d83a99e81c9d4d64ae543e819ab2bfd25067e1f14cc5a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/GenericALNS/seed-41/dev-6_3-29140003.events.jsonl",
+      "bytes": 361289,
+      "sha256": "676168cf9dc41d33f6cd2536fb923a7755f61d71181b417919b514aeefd2eaae"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140000.json",
+      "bytes": 2867,
+      "sha256": "adb55fcb5afbdac5336857288d8745cf13f780a53668e4b46b4f8360d376145a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140000.npz",
+      "bytes": 587034,
+      "sha256": "1966d0d873ce1ae2e6881b6ac5080536e3c9df7b0205759b4a05b408793b201d"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140000.events.jsonl",
+      "bytes": 42436,
+      "sha256": "dc2dde44e49f055732c0fdb13717163d2d40bdc51cb3e22bea42e623e19393a5"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140001.json",
+      "bytes": 2754,
+      "sha256": "79287b8fe14dae572497a9c4092d699ae049147f611a724c431f2266a097bbf5"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140001.npz",
+      "bytes": 291331,
+      "sha256": "f69a6779e61e74a611580e102b68a339d42b68d51a73d5dcae0fce5769c3b664"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140001.events.jsonl",
+      "bytes": 17217,
+      "sha256": "515ce1cd0932f7a47bd47d6ea302033713ad201b84acc18a26eca55f8d7febc0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140002.json",
+      "bytes": 2656,
+      "sha256": "b7860fa259711947cb260f6bcb59481f89a80db3b257d272d33d1c57d44b11f5"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140002.npz",
+      "bytes": 40039,
+      "sha256": "62e64e1ebb1ce5cbc6c0177044dcd868692cbe7c25b4692ad77751871d6e9774"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140002.events.jsonl",
+      "bytes": 3916,
+      "sha256": "b9332679735deb185ae4706b3efd528f7513b2d38fe1d386f18a9b084cfc2a3f"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140003.json",
+      "bytes": 2685,
+      "sha256": "f72cfc3aa366263d3b7f215fc04ee726326a220bb98723ebf461ba6d6d133a35"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140003.npz",
+      "bytes": 117852,
+      "sha256": "55d50a53b32b1439de5dd50939a1b6d6715ac6f3755ed779ac2fc1156027920f"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NearestDistance/seed-41/dev-6_3-29140003.events.jsonl",
+      "bytes": 8661,
+      "sha256": "9871c5cf45b6a694a8d00ccd9b24f923689acd2e010571a84f35ceb1c97bcd35"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140000.json",
+      "bytes": 2877,
+      "sha256": "8e6c7e7f349dbb084bff87a5b4bc54d51b1ba2147220ea5a41c805d44cf0ca90"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140000.npz",
+      "bytes": 582598,
+      "sha256": "4f8d453590f9aeec917690a492edd1da0fb5fd2645892037fa418100114ffdd0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140000.events.jsonl",
+      "bytes": 35363,
+      "sha256": "9b73cd5b44109bc4cc08de6a724a0703e70bcd6bc58e45996b67e01022fbcd94"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140001.json",
+      "bytes": 2754,
+      "sha256": "505da4df32ceccc538046b2510530dc3dce06daf2beb13ed3ff300d8dd5dec03"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140001.npz",
+      "bytes": 291331,
+      "sha256": "f69a6779e61e74a611580e102b68a339d42b68d51a73d5dcae0fce5769c3b664"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140001.events.jsonl",
+      "bytes": 16845,
+      "sha256": "5f060e2700bf69dc065b75d7a879fe09d2a78f32a154b81916697608000ad87c"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140002.json",
+      "bytes": 2658,
+      "sha256": "cb13fc00703f5569c0901b668fdad9cd04fe3b9eb1f2022ad4ddf9b606660233"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140002.npz",
+      "bytes": 40039,
+      "sha256": "62e64e1ebb1ce5cbc6c0177044dcd868692cbe7c25b4692ad77751871d6e9774"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140002.events.jsonl",
+      "bytes": 3854,
+      "sha256": "c40e28255e98e8d89aaceda43fadec7c20fefc580c33b9d40e04f23750a056a1"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140003.json",
+      "bytes": 2686,
+      "sha256": "78efd448f0f9e20207d3dd2a3f359106fcf49f3ba61ec6e72fb96d9a799fc92e"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140003.npz",
+      "bytes": 117852,
+      "sha256": "55d50a53b32b1439de5dd50939a1b6d6715ac6f3755ed779ac2fc1156027920f"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/6_3/NoReinforcement/seed-41/dev-6_3-29140003.events.jsonl",
+      "bytes": 8506,
+      "sha256": "8ef3d5168f40b4d23abca17028e96bfc60f58ffcd381997eb3618367636079a5"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150000.json",
+      "bytes": 2719,
+      "sha256": "b67117c0d44e28dbecec49f61766d323864192ce09a8c1687a96a05806222fc0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150000.npz",
+      "bytes": 30722,
+      "sha256": "417b2cd7a844763e76cff5f65c8d3cb61c674395d416f06322340382f010f70a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150000.events.jsonl",
+      "bytes": 2470,
+      "sha256": "8a3c997e62cf40a86d052b5e5be9ea962978908dec85efaab0db78ce0e9ff7b1"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150001.json",
+      "bytes": 3030,
+      "sha256": "f32ebb67d62c961378daec63a21caa782dab9a80b6e03b46bf1a9ea214676064"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150001.npz",
+      "bytes": 871016,
+      "sha256": "626854baa40347377f82ec63e4028bbb0a84b8a7f6d65eb5be9f005e1140914b"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150001.events.jsonl",
+      "bytes": 16745,
+      "sha256": "d401a58ae98b732391acfca7cd37664899df341c1bfea3ec129acc0665465611"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150002.json",
+      "bytes": 2924,
+      "sha256": "03986b54651a07393c9923b043bfdb331e0a56853a6cca5dc28995ee973e9f65"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150002.npz",
+      "bytes": 808393,
+      "sha256": "beb067a3b0775295dcf0c07560a9b849f53fbe7d0ef9d64e97348132e8bdba96"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150002.events.jsonl",
+      "bytes": 31940,
+      "sha256": "5b5579fc0c468e75efbdff8f9a9c0e56219196d8d22249f1aeece3b999db50da"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150003.json",
+      "bytes": 2834,
+      "sha256": "333cf6c2f2c16663d346a0f018c015e878497ff4fd5f3d55ae81148fd96a4899"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150003.npz",
+      "bytes": 278184,
+      "sha256": "9a6591327865bf5ce11656b419eafc572416a53d23202e8ddaf9dc4dd33f0fc8"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150003.events.jsonl",
+      "bytes": 7460,
+      "sha256": "eed70353fce87ed9fd829227b0334d0afd7f914acecd8dfd2d5ef45c989265c1"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.json",
+      "bytes": 2743,
+      "sha256": "d4f013a16d52be21dcf4e514d74b3a0bde5a36c2d930b83308a77ab5bea405ae"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.npz",
+      "bytes": 105757,
+      "sha256": "211041801b310318a9721a37cd135b426ed1a2f2b08fd01b93ff094a77c53b8b"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.events.jsonl",
+      "bytes": 61474,
+      "sha256": "50d3ffe9177df211bb856b950c4ba0b74cda0c118576d2a961e5c2df2a93ef7e"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150001.json",
+      "bytes": 2846,
+      "sha256": "cae03051ff58947d391ae1df52da73fd34dd226098005a9d4dce76d7f7d9afe3"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150001.npz",
+      "bytes": 237413,
+      "sha256": "a04d94f82e461b3e1220b436f0c78439843acb871788290ee3d09cfa8c2b8e16"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150001.events.jsonl",
+      "bytes": 181408,
+      "sha256": "4c006f690fb1befb0633c553d5d60993ff50fa4c2f2feebc3edff2f79200c53b"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150002.json",
+      "bytes": 3346,
+      "sha256": "9f27ffa5965604ab36e0ea609843e20cfa7e531bd9496cde589d535e8d629c1d"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150002.npz",
+      "bytes": 737109,
+      "sha256": "61b421297f15c121aeffbc25309cf83f8b9a382c00e61d5925d12e1eadeeb5d2"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150002.events.jsonl",
+      "bytes": 472411,
+      "sha256": "b99d0805aeab3048672cf2d91db80bd0c25c19c1ef00ba15040d36d2874c87b0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150003.json",
+      "bytes": 2837,
+      "sha256": "d675da6c59b260ab62715229ad41ee9db4852664975115b7f693dc84f1d3ac28"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150003.npz",
+      "bytes": 179701,
+      "sha256": "abea7c2e229aa790c53d827622b6ec685c86859e7b699bb9c45314c1b1f5b7b2"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150003.events.jsonl",
+      "bytes": 148433,
+      "sha256": "d1efde4f2f1274e45ac9ba4a0ee0d2003cd54373ea5ae15a86b5c3b148b212a1"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150000.json",
+      "bytes": 2630,
+      "sha256": "919a0d0b7d1cf6731a6a89e1f107bdb878e7cd55f258ae09e795ad1c23a5bc5a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150000.npz",
+      "bytes": 34838,
+      "sha256": "803f6bdb098208a60e094a3b28ba6607cc728f155ea886ceda4edcc4135294ab"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150000.events.jsonl",
+      "bytes": 3531,
+      "sha256": "b40682dbcaab725a37e3ca9fec87a4133bb0399f2c9e8ae35f6d9ff17baedc4e"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150001.json",
+      "bytes": 2722,
+      "sha256": "15d85a2f8fb70e256abed5093f5fdb08e122dc466f5bc4c0ce03bdd564a767ef"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150001.npz",
+      "bytes": 172950,
+      "sha256": "6a660d549d164942570006b4eb1a579f78ec6bf096fb96c33f926d72cce02c16"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150001.events.jsonl",
+      "bytes": 20543,
+      "sha256": "64b11d6fe6ca2e8cef7679a2ee147cd03ba0be3242df3fc35eb827061f6e497e"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150002.json",
+      "bytes": 2981,
+      "sha256": "e787a30ea81fb8c0b1893da531b29cfc852073e05943c68d7f4c051f8dbdaae9"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150002.npz",
+      "bytes": 664680,
+      "sha256": "6a34b28636c34640246eced14725cb022ac6b7e9f603dbfbd34f105df3abf5e0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150002.events.jsonl",
+      "bytes": 40521,
+      "sha256": "120ebd6fa7a1a0d5264fcabf0444b2c8e536d05f2a58da368cc7f14f7488cbc2"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150003.json",
+      "bytes": 2983,
+      "sha256": "693efef34f1202d8bc58c80b71c3f155e92d2de0e16ae94b499a19318f68a466"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150003.npz",
+      "bytes": 658132,
+      "sha256": "a58154f0220e2191c42d8675ac3152f2e083bcbc41b3cba6452826b5a24dd7fe"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NearestDistance/seed-41/dev-9_4-29150003.events.jsonl",
+      "bytes": 58539,
+      "sha256": "dca64e906b6ce4228532388e3c6bf8717d3ced9c43ed6129d78acd7a54a141b6"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150000.json",
+      "bytes": 2630,
+      "sha256": "2d67e53ce8b4b12ae179d3b8d0f014cdb9a2602f30c2545906ac0f91fd0c3884"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150000.npz",
+      "bytes": 34838,
+      "sha256": "803f6bdb098208a60e094a3b28ba6607cc728f155ea886ceda4edcc4135294ab"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150000.events.jsonl",
+      "bytes": 3500,
+      "sha256": "6d556721ba57f31897fd3050da34d4ade6682195a3cb4ced16172be544ba9599"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150001.json",
+      "bytes": 3065,
+      "sha256": "d53fb9fd77ca631b014d0a88734ddaac93caa0cb001d13760aa34439a6ad298a"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150001.npz",
+      "bytes": 846830,
+      "sha256": "2ff1f9725362738f18e1f77deec2060065c16f15dd1758f6739087e3a9a7af8b"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150001.events.jsonl",
+      "bytes": 41427,
+      "sha256": "a80dd6a34dbbe4ad416e9293020c5119b58377c419f8a2bcc486645c302cb153"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150002.json",
+      "bytes": 2979,
+      "sha256": "699e1e66336d64a8ad7f99675919c40549a84f405dc130130e355f4b6e60e03f"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150002.npz",
+      "bytes": 664680,
+      "sha256": "6a34b28636c34640246eced14725cb022ac6b7e9f603dbfbd34f105df3abf5e0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150002.events.jsonl",
+      "bytes": 32162,
+      "sha256": "8ea0c808c96af1cbda83642ca4e90944f5807e6159d66bac1de81b9efe3136d0"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150003.json",
+      "bytes": 2981,
+      "sha256": "d7afe7479dda9b9805257b604a6b981d17d66547cdbbec9b7377f68d57e99790"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150003.npz",
+      "bytes": 658132,
+      "sha256": "a58154f0220e2191c42d8675ac3152f2e083bcbc41b3cba6452826b5a24dd7fe"
+    },
+    {
+      "input": "30k",
+      "path": "episodes/9_4/NoReinforcement/seed-41/dev-9_4-29150003.events.jsonl",
+      "bytes": 48143,
+      "sha256": "0685d9688870721192eeb9c047b835c7ef93f31e55eb88cf74db15f231594f9a"
+    }
+  ],
+  "raw_evidence_unchanged": true,
+  "no_new_simulation": true,
+  "no_eval_access": true
+}

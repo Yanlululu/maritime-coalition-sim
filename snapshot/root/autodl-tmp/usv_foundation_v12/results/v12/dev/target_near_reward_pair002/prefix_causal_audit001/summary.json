@@ -1,0 +1,84 @@
+{
+  "at_utc": "2026-12-03T18:48:05.193935+00:00",
+  "protocol_sha256": "77346f0c250beabe39199339ae0d0b6407d4699ac5ec6a7c4490c7a3216971ed",
+  "harness_sha256": "79852b24690149d419c12d0a7510e997638d4909b5da974c5f9e18c992752d5b",
+  "chunks": [
+    {
+      "chunk": 0,
+      "World_transitions": 2000,
+      "vessel_rows": 12786,
+      "changed_reward_vessel_rows": 347,
+      "mean_reward_penalty": 0.0017007577763857521,
+      "max_reward_penalty": 0.3941217865794897,
+      "identical_fields": [
+        "absolute_step",
+        "action_time_assignments",
+        "episode_id",
+        "executed_action",
+        "idle_override",
+        "joint",
+        "offsets",
+        "physical_successor_assignments",
+        "policy_action",
+        "policy_terminal",
+        "replay_mask",
+        "scenario_id",
+        "state",
+        "successor",
+        "successor_assignments",
+        "world_terminal"
+      ],
+      "files": {
+        "original_reward": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair002/original_reward/raw/0000.npz",
+          "sha256": "a2f1661163cbc0282c16f073d3fe64345e2cf104a3f9a3392fcd506b1de5f43b"
+        },
+        "target_near_cost": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair002/target_near_cost/raw/0000.npz",
+          "sha256": "6ced9f89d67feff60c2bd68e61f8b8b3e8d35e03531bf27e0b1f5f6ce36356a5"
+        }
+      }
+    },
+    {
+      "chunk": 1,
+      "World_transitions": 2000,
+      "vessel_rows": 9894,
+      "changed_reward_vessel_rows": 377,
+      "mean_reward_penalty": 0.002072210048397499,
+      "max_reward_penalty": 0.398546501994133,
+      "identical_fields": [
+        "absolute_step",
+        "action_time_assignments",
+        "episode_id",
+        "executed_action",
+        "idle_override",
+        "joint",
+        "offsets",
+        "physical_successor_assignments",
+        "policy_action",
+        "policy_terminal",
+        "replay_mask",
+        "scenario_id",
+        "state",
+        "successor",
+        "successor_assignments",
+        "world_terminal"
+      ],
+      "files": {
+        "original_reward": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair002/original_reward/raw/0001.npz",
+          "sha256": "13bbb7647323da0cfc7342b1983a3d39899f40eb26cd6a534f3a9036b5cf9002"
+        },
+        "target_near_cost": {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair002/target_near_cost/raw/0001.npz",
+          "sha256": "cccfd04e93c6743e29ade3b2aa3537e4d4e8d6259530fe6cc1dbc952738735ea"
+        }
+      }
+    }
+  ],
+  "physical_prefix_World_transitions": 4000,
+  "new_World_steps": 0,
+  "new_optimizer_updates": 0,
+  "passed": true,
+  "interpretation": "The first4000 collected transitions precede the first fresh-Replay RL update. All saved states, successors, actions, assignments, scene/episode identities and terminal flags are bit-identical; only the bounded specified reward differs. Later trained behavior is allowed to diverge. This is not performance evidence."
+}

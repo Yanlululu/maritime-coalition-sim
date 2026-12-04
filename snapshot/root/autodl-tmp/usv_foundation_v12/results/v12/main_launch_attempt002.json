@@ -1,0 +1,14 @@
+{
+  "attempt": "002",
+  "manager_pid": 646145,
+  "affinity_guard_pid": 646196,
+  "output": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002",
+  "run_role": "main",
+  "independent_initializations": 6,
+  "starting_from_previous_checkpoints": false,
+  "predecessor_status": "attempt001 aborted for core boundary/provenance fix; all prior records retained",
+  "scenario_parameters_changed": false,
+  "eval_used_for_selection": false,
+  "checks_sha256": "739fc6d210613acacb8d3744ec1148933fba300f9474352357b736d0ff4831b3",
+  "unix_time": 1796220471.633811
+}

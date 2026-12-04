@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "functional smoke, not convergence or benchmark evidence",
+  "single_reason": "safe_success",
+  "single_time": 28.399999999999928,
+  "multi_reason": "safe_success",
+  "multi_time": 128.35,
+  "schedule_calls": 16,
+  "labels": {
+    "ch4": 10,
+    "ch5": 1
+  },
+  "exact_snapshot_repeated_rollout": true,
+  "checkpoint_sha256": "f72ccd1c74439b2f4606c920c89e6e125a8516a4b440704c3bbcf84d0175b887"
+}

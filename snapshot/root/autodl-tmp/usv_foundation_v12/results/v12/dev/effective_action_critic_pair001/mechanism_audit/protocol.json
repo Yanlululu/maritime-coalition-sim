@@ -1,0 +1,8 @@
+{
+  "harness_sha256": "74b20c03e0c07f549832d2814065012fc3a60f2c39dc034a1e855d20795c0731",
+  "fixed_input_sha256": "d2d74c9d7d15b735d6c236b671764ab2bd4f0c493c0de8d48abc162500ab8d34",
+  "source": "Same1024 fixed parent400k Replay rows/latent aliases from the preceding physical-equivalence audit; not new outcome-selected inputs.",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "limitations": "Descriptive fixed-input approximation diagnostic, not causal proof, true-Q error, new policy performance or release acceptance. Native gradient fraction depends on coordinate scaling and is not an Actor-parameter update fraction. No final policy selection from this readout."
+}

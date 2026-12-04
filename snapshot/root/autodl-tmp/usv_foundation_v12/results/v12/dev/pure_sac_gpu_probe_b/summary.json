@@ -1,0 +1,43 @@
+{
+  "event": "finish",
+  "step": 1200,
+  "SAC_updates": 537,
+  "policy_mode": "sac",
+  "target_entropy": -2.0,
+  "vessel_transitions": 5540,
+  "episodes_started": 12,
+  "imitation_env_steps": 0,
+  "imitation_updates": 0,
+  "bc_updates": 0,
+  "observation_contract": {
+    "schema": "marine-physical-sac-v1",
+    "policy_mode": "sac",
+    "ego_dim": 19,
+    "own_dim": 19,
+    "context_dim": 8,
+    "context_kind": "observable_obstacle_kinematics",
+    "neighbor_dim": 7,
+    "max_neighbors": 5,
+    "packed_dim": 67,
+    "role_frame": "target-motion-front-clockwise-v1"
+  },
+  "bc_env_steps": 0,
+  "foundation_version": "v1.2-foundation",
+  "experiment_role": "pilot",
+  "library_evidence": null,
+  "wall_seconds": 47.51135054603219,
+  "checkpoint": "lower.pt",
+  "validation_history": [],
+  "empirical_plateau": {
+    "met": false,
+    "status": "insufficient_final_curriculum_points",
+    "window": 5,
+    "eligible_points": 0,
+    "mathematical_convergence_claim": false
+  },
+  "stable_selection": null,
+  "selected_checkpoint": "lower.pt",
+  "stopping_reason": "budget_exhausted",
+  "physical_workers": 4,
+  "convergence_proven": false
+}

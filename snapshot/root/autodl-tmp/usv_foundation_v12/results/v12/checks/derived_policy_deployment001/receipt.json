@@ -1,0 +1,35 @@
+{
+  "at_utc": "2026-12-03T12:15:35.565640+00:00",
+  "before": {
+    "scripts/averaged_policy_evidence.py": null,
+    "scripts/audit_release_evidence.py": "14a4a79b75c4a55258e81db494632435050a8a0e3e258a8fdda23ce4642a6df6",
+    "scripts/build_foundation_report.py": "2456f568ef5636d9563927b8ac03d80e20e99b39aabc820e325f1f30b717ae78",
+    "scripts/package_foundation.py": "ffb6f5d351804c2627bc3e6592a21f0d05db689e397e1656143d742d4728e6e5",
+    "scripts/full_foundation.py": "d84c2b821228338f728baa9906165cf5ba7108aecf444b53865164c4cf815026",
+    "scripts/train_foundation.py": "4b1710a898ee51733e6d039cc65ccfea641c4374d08d17114933ed9671a3db5a",
+    "scripts/register_observer_run.py": "20f325497e54adb3c3a7600e60592aed7dcbcecf3353cd340cf467e16b2d6937",
+    "tests/test_v12_data_gates.py": "da6e48b139c0c5b7c1451c0f00aaa13f84d7a67358619461ac1d60d891b67482",
+    "control/README.md": "cdfd493cbf788811a4ec6efbe7ba884a92fd270957d2181c3f1f0ac7202fc1d1",
+    "RESEARCH_PLAN.md": "c705c22edd5dba634d72710e0b4a968fff5db0bae2bbba231f225df56695849d",
+    "FOUNDATION_REPORT.md": "9b16d26de067f1130ddbebb6bcfd0b50249c4eb2c8c1ec880bc686b205314cad",
+    "acceptance_gates.json": "2e99e1a61409e0824d63612e1be20b88c8159f57e578b1c2984e3f7e523537c9"
+  },
+  "after": {
+    "scripts/averaged_policy_evidence.py": "f068d2dfda350bed7f24bdb0288c142807404d27c13688233c3799061c0e928f",
+    "scripts/audit_release_evidence.py": "f5274129f7a4f1109882b8f5efa76f968d27421b8164d8e47638c58a777b8444",
+    "scripts/build_foundation_report.py": "35619253c0a079ae15068e99fff7a19d6a7058d70bfc9e954013e4fb62f8baec",
+    "scripts/package_foundation.py": "6cf120c80fd17b024374f2e406f78e69d250b51f4bf4f29504d5e0c768080857",
+    "scripts/full_foundation.py": "f1748e3925f926e931638d6b91bb04d0be53d3b147097124b925106fe622a215",
+    "scripts/train_foundation.py": "4b1710a898ee51733e6d039cc65ccfea641c4374d08d17114933ed9671a3db5a",
+    "scripts/register_observer_run.py": "20f325497e54adb3c3a7600e60592aed7dcbcecf3353cd340cf467e16b2d6937",
+    "tests/test_v12_data_gates.py": "3a81d87ce554ec7a972efe202d548bb10c138d2dfc28ca75d2ab5f44463e1474",
+    "control/README.md": "22b249f6d6a800bcbe01b737642e69f6d1616442bcb4c7facd9bc72193d2b355",
+    "RESEARCH_PLAN.md": "c705c22edd5dba634d72710e0b4a968fff5db0bae2bbba231f225df56695849d",
+    "FOUNDATION_REPORT.md": "9b16d26de067f1130ddbebb6bcfd0b50249c4eb2c8c1ec880bc686b205314cad",
+    "acceptance_gates.json": "2e99e1a61409e0824d63612e1be20b88c8159f57e578b1c2984e3f7e523537c9"
+  },
+  "core_source_unchanged": true,
+  "running_learner_source_unchanged": true,
+  "expected_tests": 54,
+  "release_allowed": false
+}

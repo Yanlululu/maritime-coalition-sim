@@ -1,0 +1,27 @@
+{
+  "schema": "usv-own-success-replay-history-readonly-v1",
+  "at_utc": "2026-12-03T09:49:57.115689+00:00",
+  "harness_sha256": "7e3e4a6d0221b6d14963805283dd357609cef273cc5cfa36c8b47716d11400f2",
+  "parents": [
+    {
+      "actual_step": 40000,
+      "sha256": "0305bc3bc8b883377bddb59fb5a5472abd5b101bf4895f2c7aaa1ef25663bdf4"
+    },
+    {
+      "actual_step": 120000,
+      "sha256": "725001f97832634edf3c1da503d2fb447a790707c1eefa1e2e3fdbf196fe165f"
+    }
+  ],
+  "selection": "actual terminal rows with action-time active member and released successor; never infer from a high reward alone",
+  "linking": "exact observation bytes: previous recorded successor equals next recorded state, preceding FIFO order only; stop on any ambiguity",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "teacher_data": false,
+  "reward_relabeling": false,
+  "purpose": "measure support for possible preservation of the policy own sparse successful experience; no learning-method adoption",
+  "limitations": [
+    "Observation equality is not complete hidden-World equality; chains are recorded per-vessel observation transitions.",
+    "A missing predecessor can be a natural reset or history eviction; compare lengths with independently logged physical terminal episodes.",
+    "Different checkpoint buffers and curriculum stages are not an experimental causal contrast."
+  ]
+}

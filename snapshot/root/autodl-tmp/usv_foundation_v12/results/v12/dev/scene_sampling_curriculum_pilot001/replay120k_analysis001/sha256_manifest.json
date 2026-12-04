@@ -1,0 +1,14 @@
+{
+  "checkpoint_sha256": "725001f97832634edf3c1da503d2fb447a790707c1eefa1e2e3fdbf196fe165f",
+  "training_log_prefix_sha256": "ae7482e02292dd8233f80f976d4d8261db887557b283cef2b0febbb5cd7aee6d",
+  "files": {
+    "analysis.py": {
+      "bytes": 15769,
+      "sha256": "b3d2f93e605086e5d2b8e8b650b39e315f804a85e6b1d7646f6ea498518e7a5c"
+    },
+    "support.json": {
+      "bytes": 139976,
+      "sha256": "2bca181e62712449bdae2f5746209be96afd83c00fddd16cbfb88a7aee2a6f98"
+    }
+  }
+}

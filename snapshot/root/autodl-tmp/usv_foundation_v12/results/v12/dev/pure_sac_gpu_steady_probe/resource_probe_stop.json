@@ -1,0 +1,13 @@
+{
+  "status": "STOPPED_RESOURCE_PROBE",
+  "stopped_at_utc": "2026-12-02T15:22:35.654621+00:00",
+  "reason": "Measured GPU steady throughput is about half the concurrently observed CPU learners; do not migrate main jobs",
+  "last_recorded_step": 2000,
+  "last_recorded_SAC_updates": 937,
+  "steady_env_steps_per_second": 7.038626307638073,
+  "declared_maximum_steps": 5000,
+  "completed_declared_budget": false,
+  "affected_process_group": 672623,
+  "main_training_interrupted": false,
+  "scientific_performance_claim": false
+}

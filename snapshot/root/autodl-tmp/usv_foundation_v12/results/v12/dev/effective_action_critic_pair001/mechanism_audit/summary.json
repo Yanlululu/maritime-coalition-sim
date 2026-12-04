@@ -1,0 +1,59 @@
+{
+  "at_utc": "2026-12-03T20:55:53.173859+00:00",
+  "results": {
+    "masked_effective_action": {
+      "arm": "masked_effective_action",
+      "checkpoint_sha256": "82306981e8b9b0ba43a789c7d8c22af6e68f80239a8725a7dee8cf11fb80ef5a",
+      "rows": 1024,
+      "multiple_alias_rows": 983,
+      "min_Q_alias_range": {
+        "mean": 0.07572106357629763,
+        "median": 0.04218721389770508,
+        "p95": 0.24476671218872043,
+        "maximum": 1.1563778519630432
+      },
+      "native_null_norm_fraction": {
+        "mean": 0.4267959654332737,
+        "median": 0.3894737850529785,
+        "p95": 0.933664052543422,
+        "maximum": 0.9968315405622612
+      },
+      "native_null_squared_fraction_mean": 0.25997923503146664,
+      "null_rows": 903,
+      "fixed_inputs_sha256": "d2d74c9d7d15b735d6c236b671764ab2bd4f0c493c0de8d48abc162500ab8d34",
+      "private_code_sha256": "adffcfa4ed41a277e1fd0f846a56a6ecc94bd14396219a28da423efbd8599edf",
+      "World_steps": 0,
+      "optimizer_updates": 0
+    },
+    "observed_effective_action": {
+      "arm": "observed_effective_action",
+      "checkpoint_sha256": "556caa72b0d8b12fced19ea69280d44f0c361ec9e9cac12b0ef9dd96e182f56e",
+      "rows": 1024,
+      "multiple_alias_rows": 983,
+      "min_Q_alias_range": {
+        "mean": 0.07375427744032044,
+        "median": 0.043892860412597656,
+        "p95": 0.2507160305976867,
+        "maximum": 1.042776107788086
+      },
+      "native_null_norm_fraction": {
+        "mean": 0.3786796184765383,
+        "median": 0.3340638219208502,
+        "p95": 0.883873910163364,
+        "maximum": 0.9974440917265722
+      },
+      "native_null_squared_fraction_mean": 0.21448958441109106,
+      "null_rows": 903,
+      "fixed_inputs_sha256": "d2d74c9d7d15b735d6c236b671764ab2bd4f0c493c0de8d48abc162500ab8d34",
+      "private_code_sha256": "8f616c62816b2c59c13d8916b767ca5042be7cbb650ac733fcd0ad7652446518",
+      "World_steps": 0,
+      "optimizer_updates": 0
+    }
+  },
+  "protocol_sha256": "aff2b55d4a9575980714a6340866f170f4738c6e7293e431ba872328b8673bd4",
+  "comparison_sha256": "8b58ce0c9a81bed9434bddc4bb5b44beac01b9f9f29beebfbf4dc9d4c853a9fe",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "formal_release_eligible": false,
+  "causal_claim": false
+}

@@ -1,0 +1,21 @@
+{
+  "at_utc": "2026-12-03T10:21:48.263775+00:00",
+  "schema": "usv-external-context-zero-step-preflight-v1",
+  "harness_sha256": "ac3156b7dca421191cd8dacf913b7e0ed29ab173529ae96feb8abba478f9f7fb",
+  "change_sha256": "461c5b6665758c7bd8ca04a1d4fe1fcef29f3253c5bfb5962f9a86e8d2080ac4",
+  "parent_sha256": "539907c9186ae826260dd41e8df00ef9a0c285f0800ab7100fd543e96f77eebe",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "frozen_scenes_modified": false,
+  "training_started": false,
+  "checks": [
+    "six train initial states: finite and explicit v3/v4/v5/pure contracts",
+    "zero-augmented full Actor, both online critics and both target critics: initial action/Q equality",
+    "counterfactual external velocities hidden by closer teammates/assigned target: v3/v4 alias, v5 differs",
+    "no-external and all-idle candidate selection; confirmed foreign target omitted",
+    "external helper reads no target-internal model and makes no forecast"
+  ],
+  "rtol": 1e-05,
+  "atol": 2e-06,
+  "not_performance_evidence": true
+}

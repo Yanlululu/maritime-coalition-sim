@@ -1,0 +1,14 @@
+{
+  "initial_padded_learner_sha256": "a24d5e9e6a8e28547a27fb4f56ca311bee3498df7b271292f18b4b2818acf04e",
+  "initial_Q_max_abs_error": 0.0,
+  "physical_snapshots": [
+    "38d01b2871bf92a363011eaa4657bf40384c9589fb7423ca8dd58584c9c1935e",
+    "720fa752afa584f325d793c1eb70e3ba1d7d396d16fc6121d386657435ddf9f0"
+  ],
+  "actions_sha256": "801295c5ef9879c2d6d06ce1b1ab1103ec5d0822224f4f5c85dbedd94ea59c91",
+  "World_steps": 2,
+  "private_functional_RL_updates": 1,
+  "extra_channel_weight_L1_after_update": 0.21027574688196182,
+  "finite_losses": true,
+  "no_preflight_weights_saved": true
+}

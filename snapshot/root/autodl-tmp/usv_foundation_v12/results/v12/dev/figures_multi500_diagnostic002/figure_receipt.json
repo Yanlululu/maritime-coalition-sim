@@ -1,0 +1,60 @@
+{
+  "at_utc": "2026-12-03T19:48:09.930465+00:00",
+  "plot_script_sha256": "d366e1c0781df0d00c006940260cfa69dad1127b7483e8b47c92329cc7648dfe",
+  "source_sha256": {
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/evaluation_manifest.json": "509a3973ab55c9964eda5d61c62976dd89deaa79b75eece3ad51c28e2a5b5d55",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/001_Fixed3Parallel.json": "5cdcf097b93970efe7d23791c8baf0af73d3fa1af3ea0f384d5e5f20503374f8",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/001_Fixed3Parallel.npz": "f7a78a5152b6ba5174165df8467e06da3ff187ac726de2470d83201a8f509893",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/000_NearestDistance.json": "7f6fbdcc218e600b4464312fe3b881d1d5f2db67da6ff6a47374fc62a2bf3cf5",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/000_NearestDistance.npz": "04b591739687e8e2a071459bfb33ec86b03262ab61031e2f29bdb5853b47d64a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/017_Fixed3Parallel.json": "f8837225d3cefbc1285698589ae0f2f41cc929cb0fa7e6aeceaf99a1e65c106c",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/017_Fixed3Parallel.npz": "a895c20c7051c7c4f7633c27486a4db41e18e197e910fc7f85e412ef5150cd6c",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/016_NearestDistance.json": "0a8f497beaad906699f3a702e7173c0fb6c3abcd945dab05414eea9dcce159ff",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_dev_000500000/records/016_NearestDistance.npz": "80b3dc5f0c621d81fbe97b506abfa727a4169ae7f622f8000e058cf1109aa4b6"
+  },
+  "pdf_sha256": "98cdbc0b717c4e2caa441c55497bb38636b36975ed3d2b1395490fa076373a03",
+  "pages": [
+    {
+      "page": 1,
+      "scene": "dev-6_3-29140000",
+      "method": "Fixed3Parallel",
+      "high_target_id": 1,
+      "terminal": "target_collision",
+      "elapsed_s": 130.85,
+      "png_sha256": "282a475d3c9482cf24e2fd32ceb1e93d829e70b9461efde660440ce9f10189c5"
+    },
+    {
+      "page": 2,
+      "scene": "dev-6_3-29140000",
+      "method": "NearestDistance",
+      "high_target_id": 1,
+      "terminal": "timeout",
+      "elapsed_s": 217.27272918211946,
+      "png_sha256": "837ebfa69f7ae3f385c055eb13519566a610b6773aeeee0cc31381c4c6fbe3ce"
+    },
+    {
+      "page": 3,
+      "scene": "dev-9_4-29150000",
+      "method": "Fixed3Parallel",
+      "high_target_id": 0,
+      "terminal": "target_collision",
+      "elapsed_s": 24.900000000000002,
+      "png_sha256": "19ba762f78ae549b545dc7454000533ba1d0a0fe2b9aca5efc9e4437f78da53f"
+    },
+    {
+      "page": 4,
+      "scene": "dev-9_4-29150000",
+      "method": "NearestDistance",
+      "high_target_id": 0,
+      "terminal": "timeout",
+      "elapsed_s": 153.5391488262451,
+      "png_sha256": "e7c8334bc738ba69e068de591ab689dca7ec8ce47842cc52dc370ccd6457c169"
+    }
+  ],
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "formal_evaluation": false,
+  "selection": "Lexically first scene ID per group, Fixed3Parallel and NearestDistance, lowest-ID high target. Not selected by success/failure.",
+  "font_type": "Embedded TrueType (PDF fonttype42)",
+  "scope": "Diagnostic figure, not final representative_trajectories.pdf"
+}

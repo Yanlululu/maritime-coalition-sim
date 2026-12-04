@@ -1,0 +1,302 @@
+{
+  "schema": "usv-pure-replay-behavior-audit-v1",
+  "at_utc": "2026-12-03T12:41:58.308003+00:00",
+  "records": [
+    {
+      "seed": 41,
+      "step": 600000,
+      "SAC_updates": 298001,
+      "sampled_real_vessel_rows": 8192,
+      "Replay_rows": 200000,
+      "sample_seed": 12603,
+      "strata": [
+        {
+          "size": 3,
+          "rows": 1310,
+          "far_rows": 635,
+          "member_in_annulus_fraction": 0.1969465648854962,
+          "positive_team_hold_fraction": 0.0022900763358778627,
+          "mean_valid_team_members": 0.6045801639556885,
+          "mean_abs_radial_error_m": 11.10144329071045,
+          "mean_body_surge_mps": 1.180741548538208,
+          "mean_abs_yaw_rate_rad_s": 0.08743517845869064,
+          "actual_next_radial_error_improvement_m": 0.0332055389881134,
+          "deterministic_far_positive_total_thrust_fraction": 0.8472440944881889,
+          "deterministic_far_mean_total_thrust_N": 520.7813110351562,
+          "far_left_target_samples": 162,
+          "far_right_target_samples": 250,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6790123456790124,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.704
+        },
+        {
+          "size": 4,
+          "rows": 1777,
+          "far_rows": 948,
+          "member_in_annulus_fraction": 0.172763083849184,
+          "positive_team_hold_fraction": 0.0,
+          "mean_valid_team_members": 0.6927405595779419,
+          "mean_abs_radial_error_m": 14.303351402282715,
+          "mean_body_surge_mps": 1.3600635528564453,
+          "mean_abs_yaw_rate_rad_s": 0.09082436561584473,
+          "actual_next_radial_error_improvement_m": 0.015518193133175373,
+          "deterministic_far_positive_total_thrust_fraction": 0.8533755274261603,
+          "deterministic_far_mean_total_thrust_N": 600.707275390625,
+          "far_left_target_samples": 193,
+          "far_right_target_samples": 425,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.7305699481865285,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.7576470588235295
+        },
+        {
+          "size": 5,
+          "rows": 2684,
+          "far_rows": 1278,
+          "member_in_annulus_fraction": 0.1613263785394933,
+          "positive_team_hold_fraction": 0.00037257824143070045,
+          "mean_valid_team_members": 0.871087908744812,
+          "mean_abs_radial_error_m": 13.371957778930664,
+          "mean_body_surge_mps": 1.028393030166626,
+          "mean_abs_yaw_rate_rad_s": 0.09331689774990082,
+          "actual_next_radial_error_improvement_m": 0.02347949706017971,
+          "deterministic_far_positive_total_thrust_fraction": 0.838810641627543,
+          "deterministic_far_mean_total_thrust_N": 534.7685546875,
+          "far_left_target_samples": 255,
+          "far_right_target_samples": 572,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6901960784313725,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.6468531468531469
+        },
+        {
+          "size": 6,
+          "rows": 2421,
+          "far_rows": 1200,
+          "member_in_annulus_fraction": 0.17059066501445683,
+          "positive_team_hold_fraction": 0.0020652622883106154,
+          "mean_valid_team_members": 0.9904997944831848,
+          "mean_abs_radial_error_m": 12.535520553588867,
+          "mean_body_surge_mps": 1.0129966735839844,
+          "mean_abs_yaw_rate_rad_s": 0.09448572248220444,
+          "actual_next_radial_error_improvement_m": 0.02598602883517742,
+          "deterministic_far_positive_total_thrust_fraction": 0.7933333333333333,
+          "deterministic_far_mean_total_thrust_N": 527.3370971679688,
+          "far_left_target_samples": 164,
+          "far_right_target_samples": 602,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6646341463414634,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.6677740863787376
+        }
+      ],
+      "deterministic_action_mean": [
+        -0.034680306911468506,
+        -0.009860102087259293
+      ],
+      "deterministic_action_std": [
+        0.5834734439849854,
+        0.5262759327888489
+      ],
+      "recorded_behavior_action_mean": [
+        -0.04715370759367943,
+        -0.023418955504894257
+      ],
+      "deterministic_actuator_saturation_fraction": 0.0611572265625
+    },
+    {
+      "seed": 73,
+      "step": 600000,
+      "SAC_updates": 298001,
+      "sampled_real_vessel_rows": 8192,
+      "Replay_rows": 200000,
+      "sample_seed": 12603,
+      "strata": [
+        {
+          "size": 3,
+          "rows": 2196,
+          "far_rows": 1256,
+          "member_in_annulus_fraction": 0.13160291438979962,
+          "positive_team_hold_fraction": 0.0,
+          "mean_valid_team_members": 0.4025501012802124,
+          "mean_abs_radial_error_m": 14.38783073425293,
+          "mean_body_surge_mps": 1.0657058954238892,
+          "mean_abs_yaw_rate_rad_s": 0.100287526845932,
+          "actual_next_radial_error_improvement_m": 0.026818016543984413,
+          "deterministic_far_positive_total_thrust_fraction": 0.7882165605095541,
+          "deterministic_far_mean_total_thrust_N": 487.2085876464844,
+          "far_left_target_samples": 635,
+          "far_right_target_samples": 332,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.525984251968504,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.7650602409638554
+        },
+        {
+          "size": 4,
+          "rows": 1713,
+          "far_rows": 874,
+          "member_in_annulus_fraction": 0.15119673088149446,
+          "positive_team_hold_fraction": 0.0005837711617046118,
+          "mean_valid_team_members": 0.5668417811393738,
+          "mean_abs_radial_error_m": 12.533856391906738,
+          "mean_body_surge_mps": 1.0839197635650635,
+          "mean_abs_yaw_rate_rad_s": 0.11344846338033676,
+          "actual_next_radial_error_improvement_m": 0.036659710109233856,
+          "deterministic_far_positive_total_thrust_fraction": 0.8295194508009154,
+          "deterministic_far_mean_total_thrust_N": 647.10107421875,
+          "far_left_target_samples": 480,
+          "far_right_target_samples": 239,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6520833333333333,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.7573221757322176
+        },
+        {
+          "size": 5,
+          "rows": 2041,
+          "far_rows": 1047,
+          "member_in_annulus_fraction": 0.13130818226359628,
+          "positive_team_hold_fraction": 0.0,
+          "mean_valid_team_members": 0.6599705815315247,
+          "mean_abs_radial_error_m": 12.5890474319458,
+          "mean_body_surge_mps": 0.9977766871452332,
+          "mean_abs_yaw_rate_rad_s": 0.11513739079236984,
+          "actual_next_radial_error_improvement_m": 0.04020513594150543,
+          "deterministic_far_positive_total_thrust_fraction": 0.8242597898758357,
+          "deterministic_far_mean_total_thrust_N": 669.338134765625,
+          "far_left_target_samples": 595,
+          "far_right_target_samples": 277,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.5142857142857142,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.7472924187725631
+        },
+        {
+          "size": 6,
+          "rows": 2242,
+          "far_rows": 1225,
+          "member_in_annulus_fraction": 0.13380909901873328,
+          "positive_team_hold_fraction": 0.0053523639607493305,
+          "mean_valid_team_members": 0.7809991240501404,
+          "mean_abs_radial_error_m": 13.021663665771484,
+          "mean_body_surge_mps": 0.7606430649757385,
+          "mean_abs_yaw_rate_rad_s": 0.11952333152294159,
+          "actual_next_radial_error_improvement_m": 0.035047080367803574,
+          "deterministic_far_positive_total_thrust_fraction": 0.7028571428571428,
+          "deterministic_far_mean_total_thrust_N": 440.8150939941406,
+          "far_left_target_samples": 494,
+          "far_right_target_samples": 473,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.5121457489878543,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.6638477801268499
+        }
+      ],
+      "deterministic_action_mean": [
+        -0.1130426749587059,
+        0.056548506021499634
+      ],
+      "deterministic_action_std": [
+        0.6271802186965942,
+        0.559224009513855
+      ],
+      "recorded_behavior_action_mean": [
+        -0.07325876504182816,
+        -0.06470776349306107
+      ],
+      "deterministic_actuator_saturation_fraction": 0.10870361328125
+    },
+    {
+      "seed": 109,
+      "step": 600000,
+      "SAC_updates": 298001,
+      "sampled_real_vessel_rows": 8192,
+      "Replay_rows": 200000,
+      "sample_seed": 12603,
+      "strata": [
+        {
+          "size": 3,
+          "rows": 1342,
+          "far_rows": 725,
+          "member_in_annulus_fraction": 0.20715350223546944,
+          "positive_team_hold_fraction": 0.0014903129657228018,
+          "mean_valid_team_members": 0.6013413071632385,
+          "mean_abs_radial_error_m": 13.866398811340332,
+          "mean_body_surge_mps": 1.2039599418640137,
+          "mean_abs_yaw_rate_rad_s": 0.09452257305383682,
+          "actual_next_radial_error_improvement_m": 0.024331748485565186,
+          "deterministic_far_positive_total_thrust_fraction": 0.8220689655172414,
+          "deterministic_far_mean_total_thrust_N": 698.452392578125,
+          "far_left_target_samples": 461,
+          "far_right_target_samples": 156,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6637744034707158,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.5961538461538461
+        },
+        {
+          "size": 4,
+          "rows": 1763,
+          "far_rows": 877,
+          "member_in_annulus_fraction": 0.1497447532614861,
+          "positive_team_hold_fraction": 0.005672149744753261,
+          "mean_valid_team_members": 0.6341463327407837,
+          "mean_abs_radial_error_m": 13.10448169708252,
+          "mean_body_surge_mps": 1.0400668382644653,
+          "mean_abs_yaw_rate_rad_s": 0.10271355509757996,
+          "actual_next_radial_error_improvement_m": 0.030681179836392403,
+          "deterministic_far_positive_total_thrust_fraction": 0.7970353477765109,
+          "deterministic_far_mean_total_thrust_N": 650.4765014648438,
+          "far_left_target_samples": 410,
+          "far_right_target_samples": 301,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6097560975609756,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.6378737541528239
+        },
+        {
+          "size": 5,
+          "rows": 2386,
+          "far_rows": 1034,
+          "member_in_annulus_fraction": 0.20452640402347025,
+          "positive_team_hold_fraction": 0.003352891869237217,
+          "mean_valid_team_members": 0.9995808601379395,
+          "mean_abs_radial_error_m": 11.308333396911621,
+          "mean_body_surge_mps": 0.9782966375350952,
+          "mean_abs_yaw_rate_rad_s": 0.09075584262609482,
+          "actual_next_radial_error_improvement_m": 0.03293980658054352,
+          "deterministic_far_positive_total_thrust_fraction": 0.7988394584139265,
+          "deterministic_far_mean_total_thrust_N": 533.8701782226562,
+          "far_left_target_samples": 412,
+          "far_right_target_samples": 418,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.6286407766990292,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.65311004784689
+        },
+        {
+          "size": 6,
+          "rows": 2701,
+          "far_rows": 1078,
+          "member_in_annulus_fraction": 0.16475379489078118,
+          "positive_team_hold_fraction": 0.021473528322843393,
+          "mean_valid_team_members": 0.9933357834815979,
+          "mean_abs_radial_error_m": 12.922202110290527,
+          "mean_body_surge_mps": 0.9208543300628662,
+          "mean_abs_yaw_rate_rad_s": 0.09787562489509583,
+          "actual_next_radial_error_improvement_m": 0.012714853510260582,
+          "deterministic_far_positive_total_thrust_fraction": 0.7671614100185529,
+          "deterministic_far_mean_total_thrust_N": 493.6363525390625,
+          "far_left_target_samples": 457,
+          "far_right_target_samples": 414,
+          "positive_yaw_moment_when_far_target_left_fraction": 0.5798687089715536,
+          "negative_yaw_moment_when_far_target_right_fraction": 0.6859903381642513
+        }
+      ],
+      "deterministic_action_mean": [
+        -0.034342195838689804,
+        -0.04420856386423111
+      ],
+      "deterministic_action_std": [
+        0.559874951839447,
+        0.5906142592430115
+      ],
+      "recorded_behavior_action_mean": [
+        -0.06523818522691727,
+        -0.07308682054281235
+      ],
+      "deterministic_actuator_saturation_fraction": 0.08074951171875
+    }
+  ],
+  "source_files": {
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/lower.pt": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/lower.pt": "d18f18e5e507dbfa07dd8dce7061d53db7d2bd07b7ea09563eb5b4275a261321",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_109/lower.pt": "ceecbb5a9853df0636b06a2f6cf67ce97c3ffd06d64c9119c27439e00d87ef47"
+  },
+  "harness_sha256": "6ab25bb3b0fcec3b3b2463d6d2e0c092c2794f7c7e30308677f451d68abe1b51",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "Boids_or_teacher_calls": 0,
+  "formal_evaluation": false,
+  "limitations": "Cross-sectional actor/Replay diagnosis. Rows reflect each previous stochastic behavior distribution, not independent episodes or the state occupancy of deterministic evaluation. Turning toward a distant current target bearing is a descriptive sign statistic, not an optimal-action oracle or a causal diagnosis."
+}

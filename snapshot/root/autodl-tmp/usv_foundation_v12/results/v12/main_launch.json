@@ -1,0 +1,7 @@
+{
+  "manager_pid": 635659,
+  "out": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt001",
+  "log": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt001.console.log",
+  "experiment_role": "main",
+  "one_seed_per_independent_process": true
+}

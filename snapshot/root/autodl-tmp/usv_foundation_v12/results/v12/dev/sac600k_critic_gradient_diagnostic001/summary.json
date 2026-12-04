@@ -1,0 +1,82 @@
+{
+  "complete": true,
+  "actual_checkpoint_step": 600000,
+  "actual_updates": 298001,
+  "BC_updates": 0,
+  "analysis_only": true,
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "weights_unchanged": true,
+  "gradient_clipping_fraction": 0.3125,
+  "gradient_norm_quantiles": {
+    "min": 3.5824364205977375,
+    "p25": 5.639739408972651,
+    "median": 7.274520328813113,
+    "p75": 10.910840681502968,
+    "max": 63.60260869872233
+  },
+  "categories": {
+    "all": {
+      "rows": 16384,
+      "squared_error_sum": 29210.914609529395,
+      "abs_error_sum": 8614.733106732368,
+      "row_fraction": 1.0,
+      "squared_error_share": 1.0
+    },
+    "terminal": {
+      "rows": 53,
+      "squared_error_sum": 24491.382726818323,
+      "abs_error_sum": 856.3816418647766,
+      "row_fraction": 0.00323486328125,
+      "squared_error_share": 0.8384325877570629
+    },
+    "nonterminal": {
+      "rows": 16331,
+      "squared_error_sum": 4719.531882711072,
+      "abs_error_sum": 7758.351464867592,
+      "row_fraction": 0.99676513671875,
+      "squared_error_share": 0.1615674122429372
+    },
+    "large_negative_terminal": {
+      "rows": 15,
+      "squared_error_sum": 24304.60996246338,
+      "abs_error_sum": 763.7277336120605,
+      "row_fraction": 0.00091552734375,
+      "squared_error_share": 0.8320386501877813
+    },
+    "positive_terminal": {
+      "rows": 0,
+      "squared_error_sum": 0.0,
+      "abs_error_sum": 0.0,
+      "row_fraction": 0.0,
+      "squared_error_share": 0.0
+    },
+    "current_valid3": {
+      "rows": 1139,
+      "squared_error_sum": 665.969646471869,
+      "abs_error_sum": 781.6038992404938,
+      "row_fraction": 0.06951904296875,
+      "squared_error_share": 0.022798657809044144
+    },
+    "current_hold": {
+      "rows": 38,
+      "squared_error_sum": 120.44302127556875,
+      "abs_error_sum": 57.573816537857056,
+      "row_fraction": 0.0023193359375,
+      "squared_error_share": 0.004123219792518135
+    }
+  },
+  "hypothesis_conditions": {
+    "at_least80pct_clipped": false,
+    "at_least80pct_terminal_MSE": true,
+    "at_most2pct_terminal_rows": true
+  },
+  "hypothesis_screen_met": false,
+  "limitations": [
+    "Replay vessel rows are correlated and sampled with replacement, not independent task samples.",
+    "The target uses one current stochastic next action per row, matching SAC; it is not a true long-horizon return.",
+    "Negative/positive terminal categories use stored rewards, not absent physical terminal-reason labels.",
+    "Gradient buffers were computed, but no optimizer step or deployed policy mutation occurred."
+  ],
+  "protocol_sha256": "ab94c5c3c9e687a9e1dbc63641a8e00e3b62b766ad0b9160cb0aa9b0fd6aa0a5"
+}

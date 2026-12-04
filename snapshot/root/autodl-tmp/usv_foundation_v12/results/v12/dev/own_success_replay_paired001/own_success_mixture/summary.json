@@ -1,0 +1,12 @@
+{
+  "arm": "own_success_mixture",
+  "local_step": 80000,
+  "new_RL_updates": 40000,
+  "BC_updates": 0,
+  "bank_draws": 1280000,
+  "full_checkpoint_sha256": "0da1ddee3012deab03cc867e613df9c4c31c03d482898ae1c16ae13f5381007e",
+  "wall_seconds": 2784.7290328983217,
+  "stored_success_chunks": 4,
+  "stored_success_rows": 2378,
+  "new_successful_episodes": 3
+}

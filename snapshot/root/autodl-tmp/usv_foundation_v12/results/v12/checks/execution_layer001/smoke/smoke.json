@@ -1,0 +1,645 @@
+{
+  "status": "PASS",
+  "scope": "functional smoke only; no completion-rate or convergence claim",
+  "execution_policy": "fleet-idle-relative-velocity-v1",
+  "single_reason": "timeout",
+  "single_time": 74.30019660045197,
+  "multi_reason": "timeout",
+  "multi_time": 179.2525064425897,
+  "schedule_calls": 16,
+  "labels": {
+    "ch4": 4,
+    "ch5": 1
+  },
+  "exact_snapshot_repeated_rollout": true,
+  "valid_exclusive_physical_terminals": true,
+  "checkpoint_sha256": "f452d8af52a4b2b28266ff67a2351900b881f0bcebdb4146091a7a0c04c82ddf",
+  "attention_wrappers": {
+    "schema": "usv-attention-wrapper-smoke-v12",
+    "passed": true,
+    "purpose": "interfaces_and_constraints_only",
+    "trained_policy_claim": false,
+    "receipts": [
+      {
+        "family": "HeteroMRTA",
+        "backend": {
+          "source_url": "https://github.com/marmotlab/HeteroMRTA",
+          "source_revision": "db51e29535e34bcaa8cb75f70be3fd28b0027988",
+          "license": "Apache-2.0",
+          "license_note": "Exact upstream LICENSE retained.",
+          "files": {
+            "attention.py": {
+              "sha256": "0fb7712827d713fbe05629f6359c3bcda656dd59ebc5f32ea99b36ba4a29d265",
+              "source_url": "https://raw.githubusercontent.com/marmotlab/HeteroMRTA/db51e29535e34bcaa8cb75f70be3fd28b0027988/attention.py"
+            },
+            "parameters.py": {
+              "sha256": "56d85d21366ff04977e8f75482df356b9a70aefff85986f94c8cf45c0bfb48fe",
+              "source_url": "https://raw.githubusercontent.com/marmotlab/HeteroMRTA/db51e29535e34bcaa8cb75f70be3fd28b0027988/parameters.py"
+            },
+            "LICENSE": {
+              "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+              "source_url": "https://raw.githubusercontent.com/marmotlab/HeteroMRTA/db51e29535e34bcaa8cb75f70be3fd28b0027988/LICENSE"
+            }
+          },
+          "published_configuration": {
+            "embedding_dim": 128,
+            "n_heads": 8,
+            "encoder_layers": 1,
+            "decoder_layers": 2,
+            "native_agent_input_dim": 11,
+            "native_task_input_dim": 15,
+            "configuration_source": "parameters.py TrainParams and attention.py AttentionNet"
+          },
+          "training_steps": 0,
+          "initialization_seed": 12012,
+          "execution": "original_upstream_full_network_forward",
+          "width_configuration": {
+            "embedding_dim": 128,
+            "n_heads": 8,
+            "encoder_layers": 1,
+            "decoder_layers": 2,
+            "native_agent_input_dim": 11,
+            "native_task_input_dim": 15,
+            "configuration_source": "parameters.py TrainParams and attention.py AttentionNet"
+          },
+          "input_adaptation": "USV9robot/8task; author skill feature semantics and native input dimensions are not reused",
+          "parameter_count": 2580480,
+          "architecture_family": "HeteroMRTA",
+          "feature_encoder": "nominal_attention_features",
+          "training_status": "untrained_smoke",
+          "checkpoint_sha256": null,
+          "strict_weight_loading": true,
+          "backend_source_sha256": "0fb7712827d713fbe05629f6359c3bcda656dd59ebc5f32ea99b36ba4a29d265"
+        },
+        "full_network_forward_executed": true,
+        "training_status": "untrained_smoke",
+        "shared_validator": "PASS",
+        "constraint_projection": "exact_shared_constraint_reward_assignment",
+        "hard_constraint_violations": 0,
+        "planning_state_unchanged": true,
+        "action_mask": {
+          "robot_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "target_ids_and_idle": [
+            0,
+            1,
+            2,
+            "idle"
+          ],
+          "eligible": [
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "enforced_by": "shared_coalition_projection_and_Hetero_pointer_mask"
+        },
+        "physical_steps": 8,
+        "control_steps": 2,
+        "physical_elapsed_s": 0.4,
+        "terminal_reason": "max_steps",
+        "weights_initialization": "seeded_random_explicit_smoke",
+        "performance_evaluated": false,
+        "decision": {
+          "new_coalitions": [],
+          "reinforcements": [],
+          "pending_order": [
+            0,
+            1,
+            2
+          ],
+          "pending_coalitions": {
+            "0": [
+              1,
+              2,
+              3
+            ],
+            "1": [
+              1,
+              2,
+              3
+            ],
+            "2": [
+              1,
+              2,
+              3
+            ]
+          },
+          "metadata": {
+            "wait_for_crew": [
+              {
+                "target_id": 0,
+                "members": [
+                  1,
+                  2,
+                  3
+                ],
+                "unavailable_members": [],
+                "idle_count": 6,
+                "planned_start": 0.0,
+                "wait_despite_idle_triple": true,
+                "reason": "attention_idle_preference"
+              },
+              {
+                "target_id": 1,
+                "members": [
+                  1,
+                  2,
+                  3
+                ],
+                "unavailable_members": [],
+                "idle_count": 6,
+                "planned_start": 32.79363463824783,
+                "wait_despite_idle_triple": true,
+                "reason": "attention_idle_preference"
+              },
+              {
+                "target_id": 2,
+                "members": [
+                  1,
+                  2,
+                  3
+                ],
+                "unavailable_members": [],
+                "idle_count": 6,
+                "planned_start": 88.7810585153108,
+                "wait_despite_idle_triple": true,
+                "reason": "attention_idle_preference"
+              }
+            ],
+            "wait_for_crew_count": 3,
+            "initial_coalition_policy": "wait_for_full_selected_crew",
+            "scheduler": "HeteroMRTAWrapper",
+            "backend": {
+              "source_url": "https://github.com/marmotlab/HeteroMRTA",
+              "source_revision": "db51e29535e34bcaa8cb75f70be3fd28b0027988",
+              "license": "Apache-2.0",
+              "license_note": "Exact upstream LICENSE retained.",
+              "files": {
+                "attention.py": {
+                  "sha256": "0fb7712827d713fbe05629f6359c3bcda656dd59ebc5f32ea99b36ba4a29d265",
+                  "source_url": "https://raw.githubusercontent.com/marmotlab/HeteroMRTA/db51e29535e34bcaa8cb75f70be3fd28b0027988/attention.py"
+                },
+                "parameters.py": {
+                  "sha256": "56d85d21366ff04977e8f75482df356b9a70aefff85986f94c8cf45c0bfb48fe",
+                  "source_url": "https://raw.githubusercontent.com/marmotlab/HeteroMRTA/db51e29535e34bcaa8cb75f70be3fd28b0027988/parameters.py"
+                },
+                "LICENSE": {
+                  "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+                  "source_url": "https://raw.githubusercontent.com/marmotlab/HeteroMRTA/db51e29535e34bcaa8cb75f70be3fd28b0027988/LICENSE"
+                }
+              },
+              "published_configuration": {
+                "embedding_dim": 128,
+                "n_heads": 8,
+                "encoder_layers": 1,
+                "decoder_layers": 2,
+                "native_agent_input_dim": 11,
+                "native_task_input_dim": 15,
+                "configuration_source": "parameters.py TrainParams and attention.py AttentionNet"
+              },
+              "training_steps": 0,
+              "initialization_seed": 12012,
+              "execution": "original_upstream_full_network_forward",
+              "width_configuration": {
+                "embedding_dim": 128,
+                "n_heads": 8,
+                "encoder_layers": 1,
+                "decoder_layers": 2,
+                "native_agent_input_dim": 11,
+                "native_task_input_dim": 15,
+                "configuration_source": "parameters.py TrainParams and attention.py AttentionNet"
+              },
+              "input_adaptation": "USV9robot/8task; author skill feature semantics and native input dimensions are not reused",
+              "parameter_count": 2580480,
+              "architecture_family": "HeteroMRTA",
+              "feature_encoder": "nominal_attention_features",
+              "training_status": "untrained_smoke",
+              "checkpoint_sha256": null,
+              "strict_weight_loading": true,
+              "backend_source_sha256": "0fb7712827d713fbe05629f6359c3bcda656dd59ebc5f32ea99b36ba4a29d265"
+            },
+            "feature_contract": "usv_nominal_9x8_v12",
+            "projection": "exact_shared_constraint_reward_assignment",
+            "network_reward": 0.0,
+            "physical_time_advanced": false,
+            "objective": [
+              0.6333657736387777,
+              344.2325734476257
+            ],
+            "action_mask": {
+              "robot_ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "target_ids_and_idle": [
+                0,
+                1,
+                2,
+                "idle"
+              ],
+              "eligible": [
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "enforced_by": "shared_coalition_projection_and_Hetero_pointer_mask"
+            }
+          }
+        }
+      },
+      {
+        "family": "SADCHER",
+        "backend": {
+          "source_url": "https://github.com/jakbichler/Sadcher",
+          "source_revision": "a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae",
+          "license": null,
+          "license_note": "No license declaration found at upstream repository; no license grant inferred.",
+          "files": {
+            "models/scheduler_network.py": {
+              "sha256": "8b66da5eb1b3f10f0e058df3f1fd3de9994992ee1af76d35f66a0c459a6e63ff",
+              "source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/models/scheduler_network.py"
+            },
+            "models/graph_attention.py": {
+              "sha256": "4fe23c58447411a526183a00624edb6b0468105ba5ef8c348353e8f768a94dea",
+              "source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/models/graph_attention.py"
+            },
+            "models/transformers.py": {
+              "sha256": "80c09e6d5ce4c4f881e0189aec736ade3c1399e91bee7a7a81b2ed6c710b08b2",
+              "source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/models/transformers.py"
+            }
+          },
+          "published_configuration": {
+            "embed_dim": 256,
+            "ff_dim": 512,
+            "n_transformer_heads": 4,
+            "n_transformer_layers": 2,
+            "n_gatn_heads": 8,
+            "n_gatn_layers": 1,
+            "native_robot_input_dim": 7,
+            "native_task_input_dim": 9,
+            "configuration_source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/schedulers/sadcher.py",
+            "configuration_source_sha256": "fd1b737a91617d15f3979f983bd0bf74bcbb73da9e1101656d09661915b0f0d3"
+          },
+          "distribution": "external_cache_only_not_release_assets",
+          "training_steps": 0,
+          "initialization_seed": 12012,
+          "execution": "original_upstream_full_network_forward",
+          "width_configuration": {
+            "embed_dim": 256,
+            "ff_dim": 512,
+            "n_transformer_heads": 4,
+            "n_transformer_layers": 2,
+            "n_gatn_heads": 8,
+            "n_gatn_layers": 1,
+            "native_robot_input_dim": 7,
+            "native_task_input_dim": 9,
+            "configuration_source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/schedulers/sadcher.py",
+            "configuration_source_sha256": "fd1b737a91617d15f3979f983bd0bf74bcbb73da9e1101656d09661915b0f0d3"
+          },
+          "input_adaptation": "USV9robot/8task; author skill feature semantics and native input dimensions are not reused",
+          "parameter_count": 3298099,
+          "architecture_family": "SADCHER",
+          "feature_encoder": "nominal_attention_features",
+          "training_status": "untrained_smoke",
+          "checkpoint_sha256": null,
+          "strict_weight_loading": true,
+          "backend_source_sha256": "8b66da5eb1b3f10f0e058df3f1fd3de9994992ee1af76d35f66a0c459a6e63ff"
+        },
+        "full_network_forward_executed": true,
+        "training_status": "untrained_smoke",
+        "shared_validator": "PASS",
+        "constraint_projection": "exact_shared_constraint_reward_assignment",
+        "hard_constraint_violations": 0,
+        "planning_state_unchanged": true,
+        "action_mask": {
+          "robot_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "target_ids_and_idle": [
+            0,
+            1,
+            2,
+            "idle"
+          ],
+          "eligible": [
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "enforced_by": "shared_coalition_projection"
+        },
+        "physical_steps": 8,
+        "control_steps": 2,
+        "physical_elapsed_s": 0.4,
+        "terminal_reason": "max_steps",
+        "weights_initialization": "seeded_random_explicit_smoke",
+        "performance_evaluated": false,
+        "decision": {
+          "new_coalitions": [],
+          "reinforcements": [],
+          "pending_order": [
+            0,
+            1,
+            2
+          ],
+          "pending_coalitions": {
+            "0": [
+              1,
+              2,
+              3
+            ],
+            "1": [
+              1,
+              3,
+              5
+            ],
+            "2": [
+              0,
+              1,
+              5
+            ]
+          },
+          "metadata": {
+            "wait_for_crew": [
+              {
+                "target_id": 0,
+                "members": [
+                  1,
+                  2,
+                  3
+                ],
+                "unavailable_members": [],
+                "idle_count": 6,
+                "planned_start": 0.0,
+                "wait_despite_idle_triple": true,
+                "reason": "attention_idle_preference"
+              },
+              {
+                "target_id": 1,
+                "members": [
+                  1,
+                  3,
+                  5
+                ],
+                "unavailable_members": [],
+                "idle_count": 6,
+                "planned_start": 32.79363463824783,
+                "wait_despite_idle_triple": true,
+                "reason": "attention_idle_preference"
+              },
+              {
+                "target_id": 2,
+                "members": [
+                  0,
+                  1,
+                  5
+                ],
+                "unavailable_members": [],
+                "idle_count": 6,
+                "planned_start": 88.7810585153108,
+                "wait_despite_idle_triple": true,
+                "reason": "attention_idle_preference"
+              }
+            ],
+            "wait_for_crew_count": 3,
+            "initial_coalition_policy": "wait_for_full_selected_crew",
+            "scheduler": "SADCHERWrapper",
+            "backend": {
+              "source_url": "https://github.com/jakbichler/Sadcher",
+              "source_revision": "a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae",
+              "license": null,
+              "license_note": "No license declaration found at upstream repository; no license grant inferred.",
+              "files": {
+                "models/scheduler_network.py": {
+                  "sha256": "8b66da5eb1b3f10f0e058df3f1fd3de9994992ee1af76d35f66a0c459a6e63ff",
+                  "source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/models/scheduler_network.py"
+                },
+                "models/graph_attention.py": {
+                  "sha256": "4fe23c58447411a526183a00624edb6b0468105ba5ef8c348353e8f768a94dea",
+                  "source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/models/graph_attention.py"
+                },
+                "models/transformers.py": {
+                  "sha256": "80c09e6d5ce4c4f881e0189aec736ade3c1399e91bee7a7a81b2ed6c710b08b2",
+                  "source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/models/transformers.py"
+                }
+              },
+              "published_configuration": {
+                "embed_dim": 256,
+                "ff_dim": 512,
+                "n_transformer_heads": 4,
+                "n_transformer_layers": 2,
+                "n_gatn_heads": 8,
+                "n_gatn_layers": 1,
+                "native_robot_input_dim": 7,
+                "native_task_input_dim": 9,
+                "configuration_source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/schedulers/sadcher.py",
+                "configuration_source_sha256": "fd1b737a91617d15f3979f983bd0bf74bcbb73da9e1101656d09661915b0f0d3"
+              },
+              "distribution": "external_cache_only_not_release_assets",
+              "training_steps": 0,
+              "initialization_seed": 12012,
+              "execution": "original_upstream_full_network_forward",
+              "width_configuration": {
+                "embed_dim": 256,
+                "ff_dim": 512,
+                "n_transformer_heads": 4,
+                "n_transformer_layers": 2,
+                "n_gatn_heads": 8,
+                "n_gatn_layers": 1,
+                "native_robot_input_dim": 7,
+                "native_task_input_dim": 9,
+                "configuration_source_url": "https://raw.githubusercontent.com/jakbichler/Sadcher/a6b5363a4ab9bccb540f0ecf7f10709b8c7911ae/schedulers/sadcher.py",
+                "configuration_source_sha256": "fd1b737a91617d15f3979f983bd0bf74bcbb73da9e1101656d09661915b0f0d3"
+              },
+              "input_adaptation": "USV9robot/8task; author skill feature semantics and native input dimensions are not reused",
+              "parameter_count": 3298099,
+              "architecture_family": "SADCHER",
+              "feature_encoder": "nominal_attention_features",
+              "training_status": "untrained_smoke",
+              "checkpoint_sha256": null,
+              "strict_weight_loading": true,
+              "backend_source_sha256": "8b66da5eb1b3f10f0e058df3f1fd3de9994992ee1af76d35f66a0c459a6e63ff"
+            },
+            "feature_contract": "usv_nominal_9x8_v12",
+            "projection": "exact_shared_constraint_reward_assignment",
+            "network_reward": 0.0,
+            "physical_time_advanced": false,
+            "objective": [
+              0.6333657736387777,
+              344.2325734476257
+            ],
+            "action_mask": {
+              "robot_ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "target_ids_and_idle": [
+                0,
+                1,
+                2,
+                "idle"
+              ],
+              "eligible": [
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ],
+                [
+                  true,
+                  true,
+                  true,
+                  true
+                ]
+              ],
+              "enforced_by": "shared_coalition_projection"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

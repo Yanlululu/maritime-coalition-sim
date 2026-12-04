@@ -1,0 +1,119 @@
+{
+  "at_utc": "2026-12-03T16:58:16.582964+00:00",
+  "protocol_sha256": "ddf40e2fbb2ed3a644240e2a26dff3b2240f0e2bf10ebe3a329f40dd4ff37932",
+  "records": [
+    {
+      "population": "all",
+      "cue": "own_nearest_cv",
+      "vessel_rows": 200000,
+      "collision_penalty_rows": 202,
+      "flagged_rows": 1218,
+      "collision_penalty_flagged": 68,
+      "descriptive_recall": 0.33663366336633666,
+      "descriptive_precision": 0.05582922824302135
+    },
+    {
+      "population": "all",
+      "cue": "own_all_cv",
+      "vessel_rows": 200000,
+      "collision_penalty_rows": 202,
+      "flagged_rows": 1218,
+      "collision_penalty_flagged": 68,
+      "descriptive_recall": 0.33663366336633666,
+      "descriptive_precision": 0.05582922824302135
+    },
+    {
+      "population": "all",
+      "cue": "global_cv",
+      "vessel_rows": 200000,
+      "collision_penalty_rows": 202,
+      "flagged_rows": 2993,
+      "collision_penalty_flagged": 202,
+      "descriptive_recall": 1.0,
+      "descriptive_precision": 0.06749081189442031
+    },
+    {
+      "population": "no_observation_clip",
+      "cue": "own_nearest_cv",
+      "vessel_rows": 200000,
+      "collision_penalty_rows": 202,
+      "flagged_rows": 1218,
+      "collision_penalty_flagged": 68,
+      "descriptive_recall": 0.33663366336633666,
+      "descriptive_precision": 0.05582922824302135
+    },
+    {
+      "population": "no_observation_clip",
+      "cue": "own_all_cv",
+      "vessel_rows": 200000,
+      "collision_penalty_rows": 202,
+      "flagged_rows": 1218,
+      "collision_penalty_flagged": 68,
+      "descriptive_recall": 0.33663366336633666,
+      "descriptive_precision": 0.05582922824302135
+    },
+    {
+      "population": "no_observation_clip",
+      "cue": "global_cv",
+      "vessel_rows": 200000,
+      "collision_penalty_rows": 202,
+      "flagged_rows": 2993,
+      "collision_penalty_flagged": 202,
+      "descriptive_recall": 1.0,
+      "descriptive_precision": 0.06749081189442031
+    }
+  ],
+  "terminal_error_strata": [
+    {
+      "stratum": "own_risk_collision",
+      "vessel_rows": 68,
+      "errors": {
+        "parent": {
+          "mean": 11.915314674377441,
+          "RMSE": 17.65814781188965
+        },
+        "original_half_update": {
+          "mean": 9.004656791687012,
+          "RMSE": 19.004535675048828
+        },
+        "two_updates_per_world": {
+          "mean": 11.802290916442871,
+          "RMSE": 17.13357925415039
+        }
+      }
+    },
+    {
+      "stratum": "global_only_risk_collision",
+      "vessel_rows": 134,
+      "errors": {
+        "parent": {
+          "mean": 28.51544761657715,
+          "RMSE": 30.354217529296875
+        },
+        "original_half_update": {
+          "mean": 28.1390438079834,
+          "RMSE": 30.164152145385742
+        },
+        "two_updates_per_world": {
+          "mean": 23.915855407714844,
+          "RMSE": 27.693906784057617
+        }
+      }
+    },
+    {
+      "stratum": "no_global_CV_cue_collision",
+      "vessel_rows": 0,
+      "errors": {
+        "parent": null,
+        "original_half_update": null,
+        "two_updates_per_world": null
+      }
+    }
+  ],
+  "clipped_vessel_rows": 0,
+  "derived_sha256": "cdf23d2c273d2f35ca0b4639a787f7b1c5dfd5c660c72e2720b3a7c2d87dc32d",
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "formal_evaluation": false,
+  "interpretation": "These cues use current observed position/velocity and only0.2s CV extrapolation. A better descriptive cue does not prove a policy will learn or justify oracle/safety-planning changes. No observation or main-training source was changed."
+}

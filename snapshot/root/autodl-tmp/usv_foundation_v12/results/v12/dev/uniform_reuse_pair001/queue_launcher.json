@@ -1,0 +1,8 @@
+{
+  "at_utc": "2026-12-03T13:06:48.062972+00:00",
+  "pid": 237113,
+  "pgid": 237113,
+  "waiting_for_registered_dependency": true,
+  "training_started": false,
+  "protocol_sha256": "112869901ca9632f02efae21bb080b9c1d21b3ab4f1e1286d23660fec473a3db"
+}

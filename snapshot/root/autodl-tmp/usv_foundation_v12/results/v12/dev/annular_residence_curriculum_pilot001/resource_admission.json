@@ -1,0 +1,14 @@
+{
+  "RAM_available": 33374924800,
+  "disk_free": 6658146304,
+  "measured_used_cores": 12.821123437505468,
+  "cpus": [
+    194,
+    204
+  ],
+  "host_busy_percent": [
+    22.1,
+    17.2
+  ],
+  "admitted": true
+}

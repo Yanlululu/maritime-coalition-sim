@@ -1,0 +1,132 @@
+{
+  "at_utc": "2026-12-03T19:26:14.358312+00:00",
+  "protocol_sha256": "9b481076e965863a87f455544b9a42c80019f51fcd463998c7d729fff60bed83",
+  "summaries": {
+    "Boids": {
+      "initial_local_roles": {
+        "single": {
+          "episodes": 24,
+          "terminal_counts": {
+            "safe_success": 13,
+            "intra_collision": 2,
+            "timeout": 6,
+            "target_collision": 3
+          },
+          "safe": 13,
+          "collisions": 5,
+          "confirmed_targets": 13,
+          "constraint_violations": 0,
+          "role_changes": 0
+        },
+        "multi": {
+          "episodes": 8,
+          "terminal_counts": {
+            "target_collision": 3,
+            "intra_collision": 1,
+            "timeout": 3,
+            "inter_collision": 1
+          },
+          "safe": 0,
+          "collisions": 5,
+          "confirmed_targets": 7,
+          "constraint_violations": 0,
+          "role_changes": 0
+        }
+      },
+      "periodic_local_roles": {
+        "single": {
+          "episodes": 24,
+          "terminal_counts": {
+            "safe_success": 17,
+            "timeout": 4,
+            "target_collision": 3
+          },
+          "safe": 17,
+          "collisions": 3,
+          "confirmed_targets": 17,
+          "constraint_violations": 0,
+          "role_changes": 42
+        },
+        "multi": {
+          "episodes": 8,
+          "terminal_counts": {
+            "timeout": 6,
+            "target_collision": 1,
+            "intra_collision": 1
+          },
+          "safe": 0,
+          "collisions": 2,
+          "confirmed_targets": 12,
+          "constraint_violations": 0,
+          "role_changes": 118
+        }
+      }
+    },
+    "ARBoids": {
+      "initial_local_roles": {
+        "single": {
+          "episodes": 24,
+          "terminal_counts": {
+            "safe_success": 15,
+            "timeout": 8,
+            "target_collision": 1
+          },
+          "safe": 15,
+          "collisions": 1,
+          "confirmed_targets": 15,
+          "constraint_violations": 0,
+          "role_changes": 0
+        },
+        "multi": {
+          "episodes": 8,
+          "terminal_counts": {
+            "target_collision": 4,
+            "timeout": 4
+          },
+          "safe": 0,
+          "collisions": 4,
+          "confirmed_targets": 4,
+          "constraint_violations": 0,
+          "role_changes": 0
+        }
+      },
+      "periodic_local_roles": {
+        "single": {
+          "episodes": 24,
+          "terminal_counts": {
+            "safe_success": 19,
+            "timeout": 5
+          },
+          "safe": 19,
+          "collisions": 0,
+          "confirmed_targets": 19,
+          "constraint_violations": 0,
+          "role_changes": 54
+        },
+        "multi": {
+          "episodes": 8,
+          "terminal_counts": {
+            "target_collision": 6,
+            "timeout": 2
+          },
+          "safe": 0,
+          "collisions": 6,
+          "confirmed_targets": 3,
+          "constraint_violations": 0,
+          "role_changes": 105
+        }
+      }
+    }
+  },
+  "episodes": 128,
+  "diagnostic_screen_met": false,
+  "World_steps": 42095,
+  "physics_steps": 168144,
+  "optimizer_updates": 0,
+  "formal_release_eligible": false,
+  "automatic_adoption": false,
+  "records_sha256": {
+    "initial_local_roles": "09f1a23ff8f50bba4f22448aedefe5efb4386eac7bbcd282edbaefca31595ba8",
+    "periodic_local_roles": "7235b4bb6b718c97c704aafdab4c9a87ee2d739977b842accf02173162ec1d95"
+  }
+}

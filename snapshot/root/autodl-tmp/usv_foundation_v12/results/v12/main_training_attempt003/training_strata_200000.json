@@ -1,0 +1,109 @@
+{
+  "schema": "usv-train-strata-descriptive-v1",
+  "maximum_World_step": 200000,
+  "L_agi_filter": 1.0,
+  "records": [
+    {
+      "seed": 41,
+      "groups": [
+        {
+          "stratum": "single",
+          "episodes": 287,
+          "reasons": {
+            "timeout": 108,
+            "safe_success": 169,
+            "target_collision": 9,
+            "intra_collision": 1
+          },
+          "confirmed_targets": 169,
+          "total_targets": 287,
+          "hold_resets": 210,
+          "constraint_violations": 0
+        },
+        {
+          "stratum": "multi",
+          "episodes": 125,
+          "reasons": {
+            "timeout": 55,
+            "target_collision": 59,
+            "intra_collision": 7,
+            "inter_collision": 3,
+            "safe_success": 1
+          },
+          "confirmed_targets": 72,
+          "total_targets": 439,
+          "hold_resets": 54,
+          "constraint_violations": 0
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "groups": [
+        {
+          "stratum": "single",
+          "episodes": 291,
+          "reasons": {
+            "safe_success": 158,
+            "timeout": 112,
+            "target_collision": 18,
+            "intra_collision": 3
+          },
+          "confirmed_targets": 158,
+          "total_targets": 291,
+          "hold_resets": 90,
+          "constraint_violations": 0
+        },
+        {
+          "stratum": "multi",
+          "episodes": 136,
+          "reasons": {
+            "target_collision": 83,
+            "inter_collision": 4,
+            "timeout": 46,
+            "intra_collision": 3
+          },
+          "confirmed_targets": 33,
+          "total_targets": 479,
+          "hold_resets": 29,
+          "constraint_violations": 0
+        }
+      ]
+    },
+    {
+      "seed": 109,
+      "groups": [
+        {
+          "stratum": "single",
+          "episodes": 260,
+          "reasons": {
+            "timeout": 116,
+            "safe_success": 131,
+            "target_collision": 13
+          },
+          "confirmed_targets": 131,
+          "total_targets": 260,
+          "hold_resets": 129,
+          "constraint_violations": 0
+        },
+        {
+          "stratum": "multi",
+          "episodes": 119,
+          "reasons": {
+            "target_collision": 66,
+            "timeout": 50,
+            "intra_collision": 2,
+            "inter_collision": 1
+          },
+          "confirmed_targets": 45,
+          "total_targets": 416,
+          "hold_resets": 54,
+          "constraint_violations": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Actual natural-terminal training episodes under changing stochastic policies; not fixed-policy benchmark rates. Lower-agility curriculum episodes and administrative boundary records excluded.",
+  "World_steps": 0,
+  "optimizer_updates": 0
+}

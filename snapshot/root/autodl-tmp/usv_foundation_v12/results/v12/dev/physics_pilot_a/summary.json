@@ -1,0 +1,34 @@
+[
+  {
+    "n_usv": 3,
+    "count": 24,
+    "safe_rate": 0.5416666666666666,
+    "collision_rate": 0.0,
+    "high_safe_rate": 0.0,
+    "successful_mean_time": 36.90384615384615
+  },
+  {
+    "n_usv": 4,
+    "count": 24,
+    "safe_rate": 0.5416666666666666,
+    "collision_rate": 0.125,
+    "high_safe_rate": 0.0,
+    "successful_mean_time": 36.773076923076914
+  },
+  {
+    "n_usv": 5,
+    "count": 24,
+    "safe_rate": 0.5833333333333334,
+    "collision_rate": 0.125,
+    "high_safe_rate": 0.0,
+    "successful_mean_time": 33.74999999999999
+  },
+  {
+    "n_usv": 6,
+    "count": 24,
+    "safe_rate": 0.7083333333333334,
+    "collision_rate": 0.041666666666666664,
+    "high_safe_rate": 0.125,
+    "successful_mean_time": 35.179411764705875
+  }
+]

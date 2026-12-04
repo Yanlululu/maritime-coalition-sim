@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T08:04:43.889483+00:00",
+  "pid": 110145,
+  "pgid": 110145,
+  "cpus": [
+    195,
+    199,
+    202,
+    206
+  ],
+  "protocol_sha256": "ef94e670cc96ea1aaf82423838965964caddff526beae6fe21c744d9393e8ae4",
+  "parent_sha256": "539907c9186ae826260dd41e8df00ef9a0c285f0800ab7100fd543e96f77eebe",
+  "new_BC_updates": 0
+}

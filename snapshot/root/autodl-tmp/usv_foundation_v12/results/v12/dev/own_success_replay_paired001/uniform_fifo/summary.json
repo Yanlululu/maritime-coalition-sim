@@ -1,0 +1,12 @@
+{
+  "arm": "uniform_fifo",
+  "local_step": 80000,
+  "new_RL_updates": 40000,
+  "BC_updates": 0,
+  "bank_draws": 0,
+  "full_checkpoint_sha256": "247b1988d86b294fa64549a622553c3aab30ca071da75baf282881e20ae0bb6b",
+  "wall_seconds": 2717.899809902534,
+  "stored_success_chunks": 2,
+  "stored_success_rows": 1347,
+  "new_successful_episodes": 1
+}

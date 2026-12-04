@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usv-scene-v1",
+  "title": "Frozen physical initial conditions; contains no outcome labels",
+  "type": "object",
+  "required": ["schema", "id", "seed", "split", "n_usv", "n_targets", "config", "usv_state", "target_pos", "target_velocity", "target_heading", "targets", "current", "initial_assignments", "design"],
+  "properties": {
+    "schema": {"const": "usv-scene-v1"},
+    "id": {"type": "string"},
+    "seed": {"type": "integer", "minimum": 0},
+    "split": {"enum": ["train", "validation", "eval"]},
+    "n_usv": {"type": "integer", "minimum": 3, "maximum": 12},
+    "n_targets": {"type": "integer", "minimum": 1},
+    "usv_state": {"type": "array", "items": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "number"}}},
+    "target_pos": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}},
+    "target_velocity": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}},
+    "target_heading": {"type": "array", "items": {"type": "number"}},
+    "current": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "initial_assignments": {"type": "array", "items": {"type": "integer", "minimum": -1}},
+    "targets": {"type": "array", "items": {"type": "object", "required": ["mode", "max_speed", "max_turn_rate", "deadline", "rho_target"], "properties": {"mode": {"enum": ["linear", "circle", "sine", "apf", "bearing"]}, "max_speed": {"type": "number", "exclusiveMinimum": 0}, "max_turn_rate": {"type": "number", "exclusiveMinimum": 0}, "deadline": {"type": "number", "exclusiveMinimum": 0}, "rho_target": {"type": "number", "exclusiveMinimum": 0}}}}
+  }
+}

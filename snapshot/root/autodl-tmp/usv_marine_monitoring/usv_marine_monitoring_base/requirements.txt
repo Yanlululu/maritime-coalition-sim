@@ -1,0 +1,6 @@
+# Tested reference execution: Python 3.12.3.
+# NumPy 1.x preserves the scalar-array conversions in the read-only upstream code.
+numpy==1.26.4
+torch==2.12.1
+scipy==1.17.1
+matplotlib==3.11.0

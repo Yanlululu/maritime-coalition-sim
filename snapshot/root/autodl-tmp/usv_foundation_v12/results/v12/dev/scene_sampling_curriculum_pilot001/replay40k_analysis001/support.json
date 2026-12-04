@@ -1,0 +1,3989 @@
+{
+  "schema": "pure67-readonly-replay-support-v1",
+  "observed_at_utc": "2026-12-03T08:37:24.482849+00:00",
+  "checkpoint_path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/scene_sampling_curriculum_pilot001/retained_full/at_040000_full.pt",
+  "checkpoint_sha256": "0305bc3bc8b883377bddb59fb5a5472abd5b101bf4895f2c7aaa1ef25663bdf4",
+  "pinned_file_identity_before": {
+    "device": 2304,
+    "inode": 4832208228,
+    "bytes": 139800946,
+    "mtime_ns": 1796287011031632577
+  },
+  "pinned_file_identity_after": {
+    "device": 2304,
+    "inode": 4832208228,
+    "bytes": 139800946,
+    "mtime_ns": 1796287011031632577
+  },
+  "actual_full_checkpoint_step": 40000,
+  "actual_updates": 18001,
+  "BC_updates": 0,
+  "BC_env_steps": 0,
+  "seed": 41,
+  "observation_contract": {
+    "schema": "marine-physical-sac-v1",
+    "policy_mode": "sac",
+    "ego_dim": 19,
+    "own_dim": 19,
+    "context_dim": 8,
+    "context_kind": "observable_obstacle_kinematics",
+    "neighbor_dim": 7,
+    "max_neighbors": 5,
+    "packed_dim": 67,
+    "role_frame": "target-motion-front-clockwise-v1"
+  },
+  "replay": {
+    "size": 200000,
+    "capacity": 200000,
+    "cursor": 23553,
+    "observation_dim": 67
+  },
+  "latest": {
+    "scope": "Latest 10000 vessel transitions in FIFO order",
+    "vessel_rows": 10000,
+    "terminal_vessel_rows": 33,
+    "either_end_valid3_or_hold_fraction": 0.0,
+    "state": {
+      "vessel_rows": 10000,
+      "active_fraction": 1.0,
+      "valid_ge3_count": 0,
+      "valid_ge3_fraction": 0.0,
+      "valid_ge3_among_active_fraction": 0.0,
+      "effective_members": {
+        "n": 10000,
+        "mean": 0.5472,
+        "std": 0.7368664465152662,
+        "min": 0.0,
+        "max": 2.0,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0
+        }
+      },
+      "hold_positive_count": 0,
+      "hold_positive_fraction": 0.0,
+      "hold_positive_among_active_fraction": 0.0,
+      "hold_over_T_hold": {
+        "n": 10000,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        }
+      },
+      "max_hold_fraction_of_T_hold": 0.0,
+      "range_over_R": {
+        "n": 10000,
+        "mean": 1.823001112666726,
+        "std": 0.6250151964074384,
+        "min": 0.3125888407230377,
+        "max": 3.8542213439941406,
+        "quantiles": {
+          "p10": 1.038264513015747,
+          "p25": 1.3751324117183685,
+          "p50": 1.819797158241272,
+          "p75": 2.237838625907898,
+          "p90": 2.646755623817444,
+          "p95": 2.8700608849525446
+        }
+      },
+      "range_at_upper_clip_fraction": 0.0,
+      "effective_member_gap_degrees": {
+        "n": 10000,
+        "mean": 343.0060101257324,
+        "std": 41.35999905827436,
+        "min": 180.20799255371094,
+        "max": 360.0,
+        "quantiles": {
+          "p10": 253.31370544433594,
+          "p25": 360.0,
+          "p50": 360.0,
+          "p75": 360.0,
+          "p90": 360.0,
+          "p95": 360.0
+        }
+      },
+      "all_member_geometry": {
+        "usable_rows": 10000,
+        "usable_fraction": 1.0,
+        "gap_degrees": {
+          "n": 10000,
+          "mean": 116.73801029586792,
+          "std": 33.98153638766542,
+          "min": 72.64566802978516,
+          "max": 217.2349853515625,
+          "quantiles": {
+            "p10": 80.77469635009766,
+            "p25": 89.58913993835449,
+            "p50": 109.52454376220703,
+            "p75": 131.37718200683594,
+            "p90": 177.93946838378906,
+            "p95": 189.48909072875978
+          }
+        },
+        "gap_le160_fraction": 0.8561999797821045,
+        "gap_gt180_fraction": 0.0868000015616417,
+        "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+      },
+      "body_u_mps": {
+        "n": 10000,
+        "mean": 0.22218264291220693,
+        "std": 0.7920544206177371,
+        "min": -1.867145299911499,
+        "max": 2.6693081855773926,
+        "quantiles": {
+          "p10": -0.8961124897003173,
+          "p25": -0.246321190148592,
+          "p50": 0.3157522976398468,
+          "p75": 0.7171856313943863,
+          "p90": 1.1089126706123353,
+          "p95": 1.4952638268470761
+        }
+      },
+      "body_v_mps": {
+        "n": 10000,
+        "mean": -0.2693463265991908,
+        "std": 0.5006241191755002,
+        "min": -1.287235140800476,
+        "max": 1.1970925331115723,
+        "quantiles": {
+          "p10": -0.9063966751098632,
+          "p25": -0.6936364471912384,
+          "p50": -0.30470117926597595,
+          "p75": 0.10317879915237427,
+          "p90": 0.44583958089351655,
+          "p95": 0.5983994781970974
+        }
+      },
+      "body_r_radps": {
+        "n": 10000,
+        "mean": 0.5652824492367042,
+        "std": 0.25399442603762373,
+        "min": -0.5528330206871033,
+        "max": 0.9808182120323181,
+        "quantiles": {
+          "p10": 0.20578222572803498,
+          "p25": 0.3927795812487602,
+          "p50": 0.6162891387939453,
+          "p75": 0.7600300014019012,
+          "p90": 0.8612907528877258,
+          "p95": 0.9016471058130264
+        }
+      },
+      "body_u_abs_mean_mps": 0.6650132536888123,
+      "body_v_abs_mean_mps": 0.4789198637008667,
+      "body_r_abs_mean_radps": 0.5723949074745178
+    },
+    "successor": {
+      "vessel_rows": 10000,
+      "active_fraction": 1.0,
+      "valid_ge3_count": 0,
+      "valid_ge3_fraction": 0.0,
+      "valid_ge3_among_active_fraction": 0.0,
+      "effective_members": {
+        "n": 10000,
+        "mean": 0.5484,
+        "std": 0.7376024945727345,
+        "min": 0.0,
+        "max": 2.0,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0
+        }
+      },
+      "hold_positive_count": 0,
+      "hold_positive_fraction": 0.0,
+      "hold_positive_among_active_fraction": 0.0,
+      "hold_over_T_hold": {
+        "n": 10000,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        }
+      },
+      "max_hold_fraction_of_T_hold": 0.0,
+      "range_over_R": {
+        "n": 10000,
+        "mean": 1.8213776406258344,
+        "std": 0.625640996993584,
+        "min": 0.3095601499080658,
+        "max": 3.8542213439941406,
+        "quantiles": {
+          "p10": 1.0354326963424683,
+          "p25": 1.37434121966362,
+          "p50": 1.8179641366004944,
+          "p75": 2.2354636788368225,
+          "p90": 2.645249915122986,
+          "p95": 2.872675728797911
+        }
+      },
+      "range_at_upper_clip_fraction": 0.0,
+      "effective_member_gap_degrees": {
+        "n": 10000,
+        "mean": 342.9276362976074,
+        "std": 41.45138163904083,
+        "min": 180.20799255371094,
+        "max": 360.0,
+        "quantiles": {
+          "p10": 253.28323364257812,
+          "p25": 360.0,
+          "p50": 360.0,
+          "p75": 360.0,
+          "p90": 360.0,
+          "p95": 360.0
+        }
+      },
+      "all_member_geometry": {
+        "usable_rows": 10000,
+        "usable_fraction": 1.0,
+        "gap_degrees": {
+          "n": 10000,
+          "mean": 116.91001933517457,
+          "std": 34.128572503481486,
+          "min": 72.64566802978516,
+          "max": 218.49179077148438,
+          "quantiles": {
+            "p10": 80.77469635009766,
+            "p25": 89.68409729003906,
+            "p50": 109.61872863769531,
+            "p75": 131.39013671875,
+            "p90": 178.02356414794926,
+            "p95": 189.587158203125
+          }
+        },
+        "gap_le160_fraction": 0.8546000123023987,
+        "gap_gt180_fraction": 0.08789999783039093,
+        "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+      },
+      "body_u_mps": {
+        "n": 10000,
+        "mean": 0.2217896218058595,
+        "std": 0.7932081750348127,
+        "min": -1.867145299911499,
+        "max": 2.6693081855773926,
+        "quantiles": {
+          "p10": -0.8980090379714966,
+          "p25": -0.2497185543179512,
+          "p50": 0.31547191739082336,
+          "p75": 0.7185375392436981,
+          "p90": 1.113034176826477,
+          "p95": 1.495579862594604
+        }
+      },
+      "body_v_mps": {
+        "n": 10000,
+        "mean": -0.2699155418013128,
+        "std": 0.5012484016748966,
+        "min": -1.287235140800476,
+        "max": 1.1970925331115723,
+        "quantiles": {
+          "p10": -0.9066248416900634,
+          "p25": -0.694330483675003,
+          "p50": -0.3071480095386505,
+          "p75": 0.10711583122611046,
+          "p90": 0.44657653570175176,
+          "p95": 0.5990108132362365
+        }
+      },
+      "body_r_radps": {
+        "n": 10000,
+        "mean": 0.5672748860089399,
+        "std": 0.252136237842495,
+        "min": -0.5528330206871033,
+        "max": 0.9808182120323181,
+        "quantiles": {
+          "p10": 0.20951827317476274,
+          "p25": 0.39641807973384857,
+          "p50": 0.6172758638858795,
+          "p75": 0.7606152296066284,
+          "p90": 0.8612907528877258,
+          "p95": 0.9016471058130264
+        }
+      },
+      "body_u_abs_mean_mps": 0.6658663749694824,
+      "body_v_abs_mean_mps": 0.48032596707344055,
+      "body_r_abs_mean_radps": 0.5743588805198669
+    },
+    "by_current_coalition_size": {
+      "3": {
+        "vessel_rows": 0,
+        "state": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        },
+        "successor": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        }
+      },
+      "4": {
+        "vessel_rows": 0,
+        "state": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        },
+        "successor": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        }
+      },
+      "5": {
+        "vessel_rows": 4564,
+        "state": {
+          "vessel_rows": 4564,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": 0.0,
+          "valid_ge3_among_active_fraction": 0.0,
+          "effective_members": {
+            "n": 4564,
+            "mean": 0.5836985100788782,
+            "std": 0.6433484874665906,
+            "min": 0.0,
+            "max": 2.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 1.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": 0.0,
+          "hold_positive_among_active_fraction": 0.0,
+          "hold_over_T_hold": {
+            "n": 4564,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.0,
+          "range_over_R": {
+            "n": 4564,
+            "mean": 1.7495507582512788,
+            "std": 0.6076371683329765,
+            "min": 0.3125888407230377,
+            "max": 3.2367055416107178,
+            "quantiles": {
+              "p10": 1.0410943031311035,
+              "p25": 1.3273849189281464,
+              "p50": 1.6519288420677185,
+              "p75": 2.138787627220154,
+              "p90": 2.709839344024658,
+              "p95": 2.887473225593565
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0,
+          "effective_member_gap_degrees": {
+            "n": 4564,
+            "mean": 349.28352439539356,
+            "std": 35.84688059783683,
+            "min": 180.20799255371094,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 360.0,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 4564,
+            "usable_fraction": 1.0,
+            "gap_degrees": {
+              "n": 4564,
+              "mean": 126.24447558116327,
+              "std": 31.284609618455438,
+              "min": 83.3170394897461,
+              "max": 206.72250366210938,
+              "quantiles": {
+                "p10": 92.63101196289062,
+                "p25": 103.35958862304688,
+                "p50": 117.7297592163086,
+                "p75": 145.6725616455078,
+                "p90": 178.42110748291014,
+                "p95": 188.0369415283203
+              }
+            },
+            "gap_le160_fraction": 0.8137598633766174,
+            "gap_gt180_fraction": 0.08106923848390579,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 4564,
+            "mean": 0.15136566559085207,
+            "std": 0.8084201410282152,
+            "min": -1.867145299911499,
+            "max": 2.458327293395996,
+            "quantiles": {
+              "p10": -1.1222407460212707,
+              "p25": -0.30123739689588547,
+              "p50": 0.3179885745048523,
+              "p75": 0.687403604388237,
+              "p90": 0.9855103611946099,
+              "p95": 1.3063901662826514
+            }
+          },
+          "body_v_mps": {
+            "n": 4564,
+            "mean": -0.3054634838818991,
+            "std": 0.5228041273456563,
+            "min": -1.2533292770385742,
+            "max": 0.8306950330734253,
+            "quantiles": {
+              "p10": -0.9285876095294953,
+              "p25": -0.7499024569988251,
+              "p50": -0.38637952506542206,
+              "p75": 0.09740020148456097,
+              "p90": 0.4931276977062221,
+              "p95": 0.6251734048128127
+            }
+          },
+          "body_r_radps": {
+            "n": 4564,
+            "mean": 0.6073805394299676,
+            "std": 0.23193411460182273,
+            "min": -0.029563283547759056,
+            "max": 0.9719974398612976,
+            "quantiles": {
+              "p10": 0.2418288215994835,
+              "p25": 0.45953594148159027,
+              "p50": 0.6585030853748322,
+              "p75": 0.7919995337724686,
+              "p90": 0.8738039910793304,
+              "p95": 0.9107539325952528
+            }
+          },
+          "body_u_abs_mean_mps": 0.6756450533866882,
+          "body_v_abs_mean_mps": 0.5231187343597412,
+          "body_r_abs_mean_radps": 0.6074388027191162
+        },
+        "successor": {
+          "vessel_rows": 4564,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": 0.0,
+          "valid_ge3_among_active_fraction": 0.0,
+          "effective_members": {
+            "n": 4564,
+            "mean": 0.5836985100788782,
+            "std": 0.6433484874665906,
+            "min": 0.0,
+            "max": 2.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 1.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": 0.0,
+          "hold_positive_among_active_fraction": 0.0,
+          "hold_over_T_hold": {
+            "n": 4564,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.0,
+          "range_over_R": {
+            "n": 4564,
+            "mean": 1.7482204785101985,
+            "std": 0.6080772515930041,
+            "min": 0.3095601499080658,
+            "max": 3.2376372814178467,
+            "quantiles": {
+              "p10": 1.039659070968628,
+              "p25": 1.3268725275993347,
+              "p50": 1.6515105962753296,
+              "p75": 2.136509418487549,
+              "p90": 2.712104916572571,
+              "p95": 2.8896621346473688
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0,
+          "effective_member_gap_degrees": {
+            "n": 4564,
+            "mean": 349.28352439539356,
+            "std": 35.84688059783683,
+            "min": 180.20799255371094,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 360.0,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 4564,
+            "usable_fraction": 1.0,
+            "gap_degrees": {
+              "n": 4564,
+              "mean": 126.39040205083742,
+              "std": 31.411915234067777,
+              "min": 83.3170394897461,
+              "max": 206.80319213867188,
+              "quantiles": {
+                "p10": 92.63101196289062,
+                "p25": 103.3804702758789,
+                "p50": 117.74784851074219,
+                "p75": 146.00006484985352,
+                "p90": 178.44060821533202,
+                "p95": 188.16467056274413
+              }
+            },
+            "gap_le160_fraction": 0.8115687966346741,
+            "gap_gt180_fraction": 0.08216476440429688,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 4564,
+            "mean": 0.15024722422017464,
+            "std": 0.8098703846420755,
+            "min": -1.867145299911499,
+            "max": 2.458327293395996,
+            "quantiles": {
+              "p10": -1.1297489166259767,
+              "p25": -0.30467742681503296,
+              "p50": 0.31678304076194763,
+              "p75": 0.6878698915243149,
+              "p90": 0.9887457847595212,
+              "p95": 1.3081878900527948
+            }
+          },
+          "body_v_mps": {
+            "n": 4564,
+            "mean": -0.30554971412597237,
+            "std": 0.5238350360472387,
+            "min": -1.2533292770385742,
+            "max": 0.8306950330734253,
+            "quantiles": {
+              "p10": -0.9290015399456024,
+              "p25": -0.7502274364233017,
+              "p50": -0.3875233829021454,
+              "p75": 0.1014393400400877,
+              "p90": 0.49476435780525196,
+              "p95": 0.6262072533369064
+            }
+          },
+          "body_r_radps": {
+            "n": 4564,
+            "mean": 0.609290225963686,
+            "std": 0.22951601728756882,
+            "min": -0.029563283547759056,
+            "max": 0.9719974398612976,
+            "quantiles": {
+              "p10": 0.24512895196676254,
+              "p25": 0.462088868021965,
+              "p50": 0.6589246690273285,
+              "p75": 0.7921704202890396,
+              "p90": 0.8738039910793304,
+              "p95": 0.9107539325952528
+            }
+          },
+          "body_u_abs_mean_mps": 0.6765941381454468,
+          "body_v_abs_mean_mps": 0.524660587310791,
+          "body_r_abs_mean_radps": 0.6093209981918335
+        }
+      },
+      "6": {
+        "vessel_rows": 5436,
+        "state": {
+          "vessel_rows": 5436,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": 0.0,
+          "valid_ge3_among_active_fraction": 0.0,
+          "effective_members": {
+            "n": 5436,
+            "mean": 0.5165562913907285,
+            "std": 0.8057818489589127,
+            "min": 0.0,
+            "max": 2.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 2.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": 0.0,
+          "hold_positive_among_active_fraction": 0.0,
+          "hold_over_T_hold": {
+            "n": 5436,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.0,
+          "range_over_R": {
+            "n": 5436,
+            "mean": 1.8846691438573262,
+            "std": 0.63268979809127,
+            "min": 0.31305742263793945,
+            "max": 3.8542213439941406,
+            "quantiles": {
+              "p10": 1.0347895622253418,
+              "p25": 1.529909461736679,
+              "p50": 1.9212404489517212,
+              "p75": 2.2782191038131714,
+              "p90": 2.614736318588257,
+              "p95": 2.830783247947693
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0,
+          "effective_member_gap_degrees": {
+            "n": 5436,
+            "mean": 337.735484900064,
+            "std": 44.801299729859075,
+            "min": 226.68165588378906,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 251.17776489257812,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 5436,
+            "usable_fraction": 1.0,
+            "gap_degrees": {
+              "n": 5436,
+              "mean": 108.75649676347498,
+              "std": 34.102006950049386,
+              "min": 72.64566802978516,
+              "max": 217.2349853515625,
+              "quantiles": {
+                "p10": 77.7519416809082,
+                "p25": 83.02181243896484,
+                "p50": 99.87272262573242,
+                "p75": 119.51692199707031,
+                "p90": 166.5573272705078,
+                "p95": 189.83424377441406
+              }
+            },
+            "gap_le160_fraction": 0.8918322324752808,
+            "gap_gt180_fraction": 0.09161148220300674,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 5436,
+            "mean": 0.28163972247340335,
+            "std": 0.7730544815103125,
+            "min": -1.7568519115447998,
+            "max": 2.6693081855773926,
+            "quantiles": {
+              "p10": -0.7143748998641968,
+              "p25": -0.20584210380911827,
+              "p50": 0.31329846382141113,
+              "p75": 0.7544353604316711,
+              "p90": 1.2380945086479187,
+              "p95": 1.6053694188594818
+            }
+          },
+          "body_v_mps": {
+            "n": 5436,
+            "mean": -0.23902279719553357,
+            "std": 0.4791152711037432,
+            "min": -1.287235140800476,
+            "max": 1.1970925331115723,
+            "quantiles": {
+              "p10": -0.8696643710136414,
+              "p25": -0.627516359090805,
+              "p50": -0.24730932712554932,
+              "p75": 0.10776121914386749,
+              "p90": 0.40598738193511963,
+              "p95": 0.5567261576652527
+            }
+          },
+          "body_r_radps": {
+            "n": 5436,
+            "mean": 0.5299374007374301,
+            "std": 0.2660377737464982,
+            "min": -0.5528330206871033,
+            "max": 0.9808182120323181,
+            "quantiles": {
+              "p10": 0.17769429087638855,
+              "p25": 0.3499586284160614,
+              "p50": 0.5774663090705872,
+              "p75": 0.728215754032135,
+              "p90": 0.8433369398117065,
+              "p95": 0.8921099752187729
+            }
+          },
+          "body_u_abs_mean_mps": 0.6560869812965393,
+          "body_v_abs_mean_mps": 0.4418110251426697,
+          "body_r_abs_mean_radps": 0.5429724454879761
+        },
+        "successor": {
+          "vessel_rows": 5436,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": 0.0,
+          "valid_ge3_among_active_fraction": 0.0,
+          "effective_members": {
+            "n": 5436,
+            "mean": 0.5187637969094923,
+            "std": 0.8071021771377851,
+            "min": 0.0,
+            "max": 2.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 2.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": 0.0,
+          "hold_positive_among_active_fraction": 0.0,
+          "hold_over_T_hold": {
+            "n": 5436,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.0,
+          "range_over_R": {
+            "n": 5436,
+            "mean": 1.8827995110996687,
+            "std": 0.6335245467494681,
+            "min": 0.3123858869075775,
+            "max": 3.8542213439941406,
+            "quantiles": {
+              "p10": 1.0306721329689026,
+              "p25": 1.5291970074176788,
+              "p50": 1.9179711937904358,
+              "p75": 2.275719106197357,
+              "p90": 2.6137856245040894,
+              "p95": 2.8314129114151
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0,
+          "effective_member_gap_degrees": {
+            "n": 5436,
+            "mean": 337.5913093516369,
+            "std": 44.93938498651408,
+            "min": 226.68165588378906,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 251.115966796875,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 5436,
+            "usable_fraction": 1.0,
+            "gap_degrees": {
+              "n": 5436,
+              "mean": 108.95040441348853,
+              "std": 34.28459278268636,
+              "min": 72.64566802978516,
+              "max": 218.49179077148438,
+              "quantiles": {
+                "p10": 77.7519416809082,
+                "p25": 83.02181243896484,
+                "p50": 99.97696304321289,
+                "p75": 120.27468872070312,
+                "p90": 168.14714813232422,
+                "p95": 189.84365844726562
+              }
+            },
+            "gap_le160_fraction": 0.8907284736633301,
+            "gap_gt180_fraction": 0.09271523356437683,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 5436,
+            "mean": 0.28185575546683556,
+            "std": 0.7738526358177916,
+            "min": -1.7568519115447998,
+            "max": 2.6693081855773926,
+            "quantiles": {
+              "p10": -0.7143748998641968,
+              "p25": -0.20648901164531708,
+              "p50": 0.3134996294975281,
+              "p75": 0.7553149461746216,
+              "p90": 1.2404898405075073,
+              "p95": 1.6073548793792725
+            }
+          },
+          "body_v_mps": {
+            "n": 5436,
+            "mean": -0.23999752073991723,
+            "std": 0.47942635901595376,
+            "min": -1.287235140800476,
+            "max": 1.1970925331115723,
+            "quantiles": {
+              "p10": -0.8696643710136414,
+              "p25": -0.6289242208003998,
+              "p50": -0.2515794336795807,
+              "p75": 0.10939902067184448,
+              "p90": 0.4062667638063431,
+              "p95": 0.5567261576652527
+            }
+          },
+          "body_r_radps": {
+            "n": 5436,
+            "mean": 0.5319993136113202,
+            "std": 0.26456299656510757,
+            "min": -0.5528330206871033,
+            "max": 0.9808182120323181,
+            "quantiles": {
+              "p10": 0.18166543543338776,
+              "p25": 0.35242311656475067,
+              "p50": 0.5790082514286041,
+              "p75": 0.7287524789571762,
+              "p90": 0.8433369398117065,
+              "p95": 0.8921099752187729
+            }
+          },
+          "body_u_abs_mean_mps": 0.6568595170974731,
+          "body_v_abs_mean_mps": 0.443103164434433,
+          "body_r_abs_mean_radps": 0.5450050830841064
+        }
+      }
+    },
+    "unassigned_or_other_size_rows": 0
+  },
+  "all_cached": {
+    "scope": "All currently retained vessel transitions; aggregate order is irrelevant",
+    "vessel_rows": 200000,
+    "terminal_vessel_rows": 748,
+    "either_end_valid3_or_hold_fraction": 0.02058500051498413,
+    "state": {
+      "vessel_rows": 200000,
+      "active_fraction": 1.0,
+      "valid_ge3_count": 3828,
+      "valid_ge3_fraction": 0.019139999523758888,
+      "valid_ge3_among_active_fraction": 0.019139999523758888,
+      "effective_members": {
+        "n": 200000,
+        "mean": 0.48888,
+        "std": 0.7549214168375121,
+        "min": 0.0,
+        "max": 4.0,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0
+        }
+      },
+      "hold_positive_count": 1319,
+      "hold_positive_fraction": 0.00659500015899539,
+      "hold_positive_among_active_fraction": 0.00659500015899539,
+      "hold_over_T_hold": {
+        "n": 200000,
+        "mean": 0.001994153264593915,
+        "std": 0.03182769938889126,
+        "min": 0.0,
+        "max": 0.9763324856758118,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        }
+      },
+      "max_hold_fraction_of_T_hold": 0.9763324856758118,
+      "range_over_R": {
+        "n": 200000,
+        "mean": 2.202374674616009,
+        "std": 1.0293977826357845,
+        "min": 0.31253328919410706,
+        "max": 8.0,
+        "quantiles": {
+          "p10": 1.0825067639350892,
+          "p25": 1.5255258083343506,
+          "p50": 2.0712735652923584,
+          "p75": 2.6472930312156677,
+          "p90": 3.418936419487,
+          "p95": 4.165335464477537
+        }
+      },
+      "range_at_upper_clip_fraction": 0.0007099999929778278,
+      "effective_member_gap_degrees": {
+        "n": 200000,
+        "mean": 345.40605658218385,
+        "std": 42.07800331240655,
+        "min": 121.62065887451172,
+        "max": 360.0,
+        "quantiles": {
+          "p10": 277.48699951171875,
+          "p25": 360.0,
+          "p50": 360.0,
+          "p75": 360.0,
+          "p90": 360.0,
+          "p95": 360.0
+        }
+      },
+      "all_member_geometry": {
+        "usable_rows": 193433,
+        "usable_fraction": 0.9671649932861328,
+        "gap_degrees": {
+          "n": 193433,
+          "mean": 122.82324776716995,
+          "std": 34.81708632027597,
+          "min": 65.28782653808594,
+          "max": 263.4191589355469,
+          "quantiles": {
+            "p10": 86.56045074462891,
+            "p25": 98.2053451538086,
+            "p50": 115.45548248291016,
+            "p75": 137.2249298095703,
+            "p90": 169.15176086425782,
+            "p95": 197.09164428710938
+          }
+        },
+        "gap_le160_fraction": 0.8718884587287903,
+        "gap_gt180_fraction": 0.08067392557859421,
+        "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+      },
+      "body_u_mps": {
+        "n": 200000,
+        "mean": 0.034141968576709245,
+        "std": 1.1069313556365266,
+        "min": -2.1893486976623535,
+        "max": 3.30881667137146,
+        "quantiles": {
+          "p10": -1.4404783248901367,
+          "p25": -0.9332300573587418,
+          "p50": 0.054690513759851456,
+          "p75": 0.8663115203380585,
+          "p90": 1.5402149081230163,
+          "p95": 1.8464588522911056
+        }
+      },
+      "body_v_mps": {
+        "n": 200000,
+        "mean": 0.00469000067281589,
+        "std": 0.5377337528934604,
+        "min": -1.5143318176269531,
+        "max": 1.4744503498077393,
+        "quantiles": {
+          "p10": -0.7790280997753143,
+          "p25": -0.39656852930784225,
+          "p50": 0.04851849563419819,
+          "p75": 0.46749506890773773,
+          "p90": 0.6847004652023315,
+          "p95": 0.7544313967227932
+        }
+      },
+      "body_r_radps": {
+        "n": 200000,
+        "mean": 0.36723722123920854,
+        "std": 0.3090300143182328,
+        "min": -0.9802861213684082,
+        "max": 0.9841585755348206,
+        "quantiles": {
+          "p10": -0.016589273698627942,
+          "p25": 0.16571371257305145,
+          "p50": 0.35184937715530396,
+          "p75": 0.5913222879171371,
+          "p90": 0.8009684383869171,
+          "p95": 0.8813620269298553
+        }
+      },
+      "body_u_abs_mean_mps": 0.9438326954841614,
+      "body_v_abs_mean_mps": 0.45091429352760315,
+      "body_r_abs_mean_radps": 0.40380561351776123
+    },
+    "successor": {
+      "vessel_rows": 200000,
+      "active_fraction": 0.9999750256538391,
+      "valid_ge3_count": 3857,
+      "valid_ge3_fraction": 0.01928500086069107,
+      "valid_ge3_among_active_fraction": 0.019285481423139572,
+      "effective_members": {
+        "n": 200000,
+        "mean": 0.491095,
+        "std": 0.7561552095800363,
+        "min": 0.0,
+        "max": 4.0,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 1.0,
+          "p90": 2.0,
+          "p95": 2.0
+        }
+      },
+      "hold_positive_count": 1325,
+      "hold_positive_fraction": 0.006624999921768904,
+      "hold_positive_among_active_fraction": 0.006625165697187185,
+      "hold_over_T_hold": {
+        "n": 200000,
+        "mean": 0.0019943888082547346,
+        "std": 0.031827713682772575,
+        "min": 0.0,
+        "max": 0.9763324856758118,
+        "quantiles": {
+          "p10": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "p95": 0.0
+        }
+      },
+      "max_hold_fraction_of_T_hold": 0.9763324856758118,
+      "range_over_R": {
+        "n": 200000,
+        "mean": 2.201941619488299,
+        "std": 1.0325022916726156,
+        "min": 0.0,
+        "max": 8.0,
+        "quantiles": {
+          "p10": 1.0798084974288942,
+          "p25": 1.5220581591129303,
+          "p50": 2.068929672241211,
+          "p75": 2.6484392285346985,
+          "p90": 3.424698901176453,
+          "p95": 4.171943330764768
+        }
+      },
+      "range_at_upper_clip_fraction": 0.0007399999885819852,
+      "effective_member_gap_degrees": {
+        "n": 200000,
+        "mean": 345.3285258592224,
+        "std": 42.198704677338156,
+        "min": 0.0,
+        "max": 360.0,
+        "quantiles": {
+          "p10": 276.9084777832031,
+          "p25": 360.0,
+          "p50": 360.0,
+          "p75": 360.0,
+          "p90": 360.0,
+          "p95": 360.0
+        }
+      },
+      "all_member_geometry": {
+        "usable_rows": 193394,
+        "usable_fraction": 0.9669700264930725,
+        "gap_degrees": {
+          "n": 193394,
+          "mean": 122.99132802271245,
+          "std": 34.91980788826563,
+          "min": 65.28782653808594,
+          "max": 263.4191589355469,
+          "quantiles": {
+            "p10": 86.61274948120118,
+            "p25": 98.3028507232666,
+            "p50": 115.58177185058594,
+            "p75": 137.52297592163086,
+            "p90": 169.62594604492188,
+            "p95": 197.39759826660156
+          }
+        },
+        "gap_le160_fraction": 0.8706371188163757,
+        "gap_gt180_fraction": 0.08145030587911606,
+        "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+      },
+      "body_u_mps": {
+        "n": 200000,
+        "mean": 0.033172009578164637,
+        "std": 1.1086783079508842,
+        "min": -2.1893486976623535,
+        "max": 3.30881667137146,
+        "quantiles": {
+          "p10": -1.441449761390686,
+          "p25": -0.9361413717269897,
+          "p50": 0.049029890447854996,
+          "p75": 0.8697743117809296,
+          "p90": 1.5418423175811768,
+          "p95": 1.847346144914627
+        }
+      },
+      "body_v_mps": {
+        "n": 200000,
+        "mean": 0.004697203063944994,
+        "std": 0.538768983300121,
+        "min": -1.5143318176269531,
+        "max": 1.4744503498077393,
+        "quantiles": {
+          "p10": -0.7803077638149262,
+          "p25": -0.3987148404121399,
+          "p50": 0.05044987425208092,
+          "p75": 0.4690827503800392,
+          "p90": 0.6851923882961274,
+          "p95": 0.7547856003046033
+        }
+      },
+      "body_r_radps": {
+        "n": 200000,
+        "mean": 0.3685139444062102,
+        "std": 0.3088856197853953,
+        "min": -0.9802861213684082,
+        "max": 0.9841585755348206,
+        "quantiles": {
+          "p10": -0.017612935602664935,
+          "p25": 0.16825801134109497,
+          "p50": 0.3531658798456192,
+          "p75": 0.5925266146659851,
+          "p90": 0.801543927192688,
+          "p95": 0.8816395223140716
+        }
+      },
+      "body_u_abs_mean_mps": 0.946054995059967,
+      "body_v_abs_mean_mps": 0.45253777503967285,
+      "body_r_abs_mean_radps": 0.40528199076652527
+    },
+    "by_current_coalition_size": {
+      "3": {
+        "vessel_rows": 0,
+        "state": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        },
+        "successor": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        }
+      },
+      "4": {
+        "vessel_rows": 0,
+        "state": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        },
+        "successor": {
+          "vessel_rows": 0,
+          "active_fraction": null,
+          "valid_ge3_count": 0,
+          "valid_ge3_fraction": null,
+          "valid_ge3_among_active_fraction": null,
+          "effective_members": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "hold_positive_count": 0,
+          "hold_positive_fraction": null,
+          "hold_positive_among_active_fraction": null,
+          "hold_over_T_hold": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "max_hold_fraction_of_T_hold": null,
+          "range_over_R": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "range_at_upper_clip_fraction": null,
+          "effective_member_gap_degrees": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "all_member_geometry": {
+            "usable_rows": 0,
+            "usable_fraction": null,
+            "gap_degrees": {
+              "n": 0,
+              "mean": null,
+              "std": null,
+              "min": null,
+              "max": null,
+              "quantiles": null
+            }
+          },
+          "body_u_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_v_mps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_r_radps": {
+            "n": 0,
+            "mean": null,
+            "std": null,
+            "min": null,
+            "max": null,
+            "quantiles": null
+          },
+          "body_u_abs_mean_mps": null,
+          "body_v_abs_mean_mps": null,
+          "body_r_abs_mean_radps": null
+        }
+      },
+      "5": {
+        "vessel_rows": 74600,
+        "state": {
+          "vessel_rows": 74600,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 900,
+          "valid_ge3_fraction": 0.012064343318343163,
+          "valid_ge3_among_active_fraction": 0.012064343318343163,
+          "effective_members": {
+            "n": 74600,
+            "mean": 0.4672922252010724,
+            "std": 0.7082451317272052,
+            "min": 0.0,
+            "max": 3.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 2.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 425,
+          "hold_positive_fraction": 0.00569705106317997,
+          "hold_positive_among_active_fraction": 0.00569705106317997,
+          "hold_over_T_hold": {
+            "n": 74600,
+            "mean": 0.0020601262131143467,
+            "std": 0.03355629298509513,
+            "min": 0.0,
+            "max": 0.9763324856758118,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.9763324856758118,
+          "range_over_R": {
+            "n": 74600,
+            "mean": 2.1093699655835656,
+            "std": 0.9809039444648878,
+            "min": 0.3125605285167694,
+            "max": 8.0,
+            "quantiles": {
+              "p10": 1.0363073706626893,
+              "p25": 1.4707173109054565,
+              "p50": 1.9862032532691956,
+              "p75": 2.546983301639557,
+              "p90": 3.246504855155945,
+              "p95": 3.9118295311927795
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0004825737269129604,
+          "effective_member_gap_degrees": {
+            "n": 74600,
+            "mean": 347.72489474094584,
+            "std": 38.76536133998256,
+            "min": 129.6100616455078,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 305.70245666504155,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 72636,
+            "usable_fraction": 0.9736729264259338,
+            "gap_degrees": {
+              "n": 72636,
+              "mean": 138.01927962556036,
+              "std": 37.67589865315576,
+              "min": 76.67449951171875,
+              "max": 263.4191589355469,
+              "quantiles": {
+                "p10": 99.43022155761719,
+                "p25": 113.08598136901855,
+                "p50": 128.66365814208984,
+                "p75": 151.92279434204102,
+                "p90": 198.34636688232422,
+                "p95": 223.14468383789062
+              }
+            },
+            "gap_le160_fraction": 0.7978275418281555,
+            "gap_gt180_fraction": 0.14138995110988617,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 74600,
+            "mean": -0.05846711118928385,
+            "std": 1.1035256581667514,
+            "min": -2.163998603820801,
+            "max": 3.1681604385375977,
+            "quantiles": {
+              "p10": -1.504469347000122,
+              "p25": -1.0398003458976746,
+              "p50": -0.042717769742012024,
+              "p75": 0.7637014985084534,
+              "p90": 1.442433273792267,
+              "p95": 1.7722251892089853
+            }
+          },
+          "body_v_mps": {
+            "n": 74600,
+            "mean": 0.004026948481734956,
+            "std": 0.5653317099591278,
+            "min": -1.498781681060791,
+            "max": 1.4744503498077393,
+            "quantiles": {
+              "p10": -0.8368512511253356,
+              "p25": -0.44726766645908356,
+              "p50": 0.06794985383749008,
+              "p75": 0.5099887847900391,
+              "p90": 0.6918626070022583,
+              "p95": 0.7547347247600557
+            }
+          },
+          "body_r_radps": {
+            "n": 74600,
+            "mean": 0.4090986529299561,
+            "std": 0.29755848046915295,
+            "min": -0.9695577025413513,
+            "max": 0.9841585755348206,
+            "quantiles": {
+              "p10": 0.03535522781312468,
+              "p25": 0.21133574470877647,
+              "p50": 0.3915787488222122,
+              "p75": 0.6310184448957443,
+              "p90": 0.8324934899806977,
+              "p95": 0.9006938576698303
+            }
+          },
+          "body_u_abs_mean_mps": 0.9455064535140991,
+          "body_v_abs_mean_mps": 0.48434877395629883,
+          "body_r_abs_mean_radps": 0.43320950865745544
+        },
+        "successor": {
+          "vessel_rows": 74600,
+          "active_fraction": 0.9999330043792725,
+          "valid_ge3_count": 905,
+          "valid_ge3_fraction": 0.01213136687874794,
+          "valid_ge3_among_active_fraction": 0.012132180854678154,
+          "effective_members": {
+            "n": 74600,
+            "mean": 0.4693699731903485,
+            "std": 0.7092836168830673,
+            "min": 0.0,
+            "max": 3.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 2.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 425,
+          "hold_positive_fraction": 0.00569705106317997,
+          "hold_positive_among_active_fraction": 0.005697432905435562,
+          "hold_over_T_hold": {
+            "n": 74600,
+            "mean": 0.0020601262131143467,
+            "std": 0.03355629298509514,
+            "min": 0.0,
+            "max": 0.9763324856758118,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.9763324856758118,
+          "range_over_R": {
+            "n": 74600,
+            "mean": 2.1082190657005553,
+            "std": 0.9837354393482958,
+            "min": 0.0,
+            "max": 8.0,
+            "quantiles": {
+              "p10": 1.0341089844703675,
+              "p25": 1.4668797254562378,
+              "p50": 1.9824187755584717,
+              "p75": 2.5468268990516663,
+              "p90": 3.2513640403747575,
+              "p95": 3.9156502127647417
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0005093833897262812,
+          "effective_member_gap_degrees": {
+            "n": 74600,
+            "mean": 347.6512821862269,
+            "std": 38.92829755957597,
+            "min": 0.0,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 300.52949829101567,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 72622,
+            "usable_fraction": 0.9734852313995361,
+            "gap_degrees": {
+              "n": 72622,
+              "mean": 138.18060625897886,
+              "std": 37.78384443570145,
+              "min": 76.67449951171875,
+              "max": 263.4191589355469,
+              "quantiles": {
+                "p10": 99.4809799194336,
+                "p25": 113.12281227111816,
+                "p50": 128.73394012451172,
+                "p75": 152.2610092163086,
+                "p90": 198.985595703125,
+                "p95": 223.4591522216797
+              }
+            },
+            "gap_le160_fraction": 0.7962049841880798,
+            "gap_gt180_fraction": 0.14244994521141052,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 74600,
+            "mean": -0.05907939618416526,
+            "std": 1.1054410302919306,
+            "min": -2.163998603820801,
+            "max": 3.1768805980682373,
+            "quantiles": {
+              "p10": -1.5053330898284911,
+              "p25": -1.0417020916938782,
+              "p50": -0.049536166712641716,
+              "p75": 0.7675959169864655,
+              "p90": 1.4450516343116762,
+              "p95": 1.7744206905364992
+            }
+          },
+          "body_v_mps": {
+            "n": 74600,
+            "mean": 0.003943539824340966,
+            "std": 0.5664214096953912,
+            "min": -1.498781681060791,
+            "max": 1.4744503498077393,
+            "quantiles": {
+              "p10": -0.8379470407962799,
+              "p25": -0.4496939182281494,
+              "p50": 0.07105240598320961,
+              "p75": 0.5112572312355042,
+              "p90": 0.6923743546009063,
+              "p95": 0.7550188124179842
+            }
+          },
+          "body_r_radps": {
+            "n": 74600,
+            "mean": 0.4105603994772376,
+            "std": 0.29723990800502553,
+            "min": -0.9695577025413513,
+            "max": 0.9841585755348206,
+            "quantiles": {
+              "p10": 0.04107740931212903,
+              "p25": 0.21355612948536873,
+              "p50": 0.3930318355560303,
+              "p75": 0.6320703476667404,
+              "p90": 0.8330101788043979,
+              "p95": 0.9009657144546509
+            }
+          },
+          "body_u_abs_mean_mps": 0.9479740858078003,
+          "body_v_abs_mean_mps": 0.4861055910587311,
+          "body_r_abs_mean_radps": 0.4348777234554291
+        }
+      },
+      "6": {
+        "vessel_rows": 125400,
+        "state": {
+          "vessel_rows": 125400,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 2928,
+          "valid_ge3_fraction": 0.023349281400442123,
+          "valid_ge3_among_active_fraction": 0.023349281400442123,
+          "effective_members": {
+            "n": 125400,
+            "mean": 0.5017224880382775,
+            "std": 0.7810843275954077,
+            "min": 0.0,
+            "max": 4.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 2.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 894,
+          "hold_positive_fraction": 0.007129186764359474,
+          "hold_positive_among_active_fraction": 0.007129186764359474,
+          "hold_over_T_hold": {
+            "n": 125400,
+            "mean": 0.001954906199525142,
+            "std": 0.03075323945681418,
+            "min": 0.0,
+            "max": 0.9522919654846191,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.9522919654846191,
+          "range_over_R": {
+            "n": 125400,
+            "mean": 2.25770283485381,
+            "std": 1.0533031926025138,
+            "min": 0.31253328919410706,
+            "max": 8.0,
+            "quantiles": {
+              "p10": 1.1145770192146303,
+              "p25": 1.5558006465435028,
+              "p50": 2.120669722557068,
+              "p75": 2.696921169757843,
+              "p90": 3.515487885475159,
+              "p95": 4.292045187950132
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0008452950278297067,
+          "effective_member_gap_degrees": {
+            "n": 125400,
+            "mean": 344.0265882676412,
+            "std": 43.872234401993225,
+            "min": 121.62065887451172,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 268.7826232910156,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 120797,
+            "usable_fraction": 0.9632934331893921,
+            "gap_degrees": {
+              "n": 120797,
+              "mean": 113.68577771355896,
+              "std": 29.415401128539465,
+              "min": 65.28782653808594,
+              "max": 243.03807067871094,
+              "quantiles": {
+                "p10": 83.27859497070312,
+                "p25": 91.89906311035156,
+                "p50": 107.32744598388672,
+                "p75": 127.1888198852539,
+                "p90": 153.50784912109376,
+                "p95": 176.8837127685547
+              }
+            },
+            "gap_le160_fraction": 0.9164217710494995,
+            "gap_gt180_fraction": 0.044165004044771194,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 125400,
+            "mean": 0.08923477041517083,
+            "std": 1.1052774236104772,
+            "min": -2.1893486976623535,
+            "max": 3.30881667137146,
+            "quantiles": {
+              "p10": -1.399510359764099,
+              "p25": -0.863866925239563,
+              "p50": 0.10497724637389183,
+              "p75": 0.9356186091899872,
+              "p90": 1.5878836870193482,
+              "p95": 1.8811630487442017
+            }
+          },
+          "body_v_mps": {
+            "n": 125400,
+            "mean": 0.005084447989041072,
+            "std": 0.5206218662087262,
+            "min": -1.5143318176269531,
+            "max": 1.456894874572754,
+            "quantiles": {
+              "p10": -0.7369048714637756,
+              "p25": -0.369833268225193,
+              "p50": 0.041050639003515244,
+              "p75": 0.43487895280122757,
+              "p90": 0.6794510066509248,
+              "p95": 0.7542582631111144
+            }
+          },
+          "body_r_radps": {
+            "n": 125400,
+            "mean": 0.3423340090850636,
+            "std": 0.31301195193126014,
+            "min": -0.9802861213684082,
+            "max": 0.9817608594894409,
+            "quantiles": {
+              "p10": -0.04609232805669306,
+              "p25": 0.13851041719317436,
+              "p50": 0.32932743430137634,
+              "p75": 0.565040186047554,
+              "p90": 0.7778527975082399,
+              "p95": 0.8655707985162735
+            }
+          },
+          "body_u_abs_mean_mps": 0.9428369998931885,
+          "body_v_abs_mean_mps": 0.4310242831707001,
+          "body_r_abs_mean_radps": 0.3863132894039154
+        },
+        "successor": {
+          "vessel_rows": 125400,
+          "active_fraction": 1.0,
+          "valid_ge3_count": 2952,
+          "valid_ge3_fraction": 0.023540670052170753,
+          "valid_ge3_among_active_fraction": 0.023540670052170753,
+          "effective_members": {
+            "n": 125400,
+            "mean": 0.5040191387559808,
+            "std": 0.7824223945293701,
+            "min": 0.0,
+            "max": 4.0,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 1.0,
+              "p90": 2.0,
+              "p95": 2.0
+            }
+          },
+          "hold_positive_count": 900,
+          "hold_positive_fraction": 0.007177033461630344,
+          "hold_positive_among_active_fraction": 0.007177033461630344,
+          "hold_over_T_hold": {
+            "n": 125400,
+            "mean": 0.001955281867245747,
+            "std": 0.030753263529170974,
+            "min": 0.0,
+            "max": 0.9522919654846191,
+            "quantiles": {
+              "p10": 0.0,
+              "p25": 0.0,
+              "p50": 0.0,
+              "p75": 0.0,
+              "p90": 0.0,
+              "p95": 0.0
+            }
+          },
+          "max_hold_fraction_of_T_hold": 0.9522919654846191,
+          "range_over_R": {
+            "n": 125400,
+            "mean": 2.257696822937786,
+            "std": 1.056513293372037,
+            "min": 0.3087425231933594,
+            "max": 8.0,
+            "quantiles": {
+              "p10": 1.111925745010376,
+              "p25": 1.5527878105640411,
+              "p50": 2.119527816772461,
+              "p75": 2.6990482807159424,
+              "p90": 3.5208986759185796,
+              "p95": 4.296924781799317
+            }
+          },
+          "range_at_upper_clip_fraction": 0.0008771930006332695,
+          "effective_member_gap_degrees": {
+            "n": 125400,
+            "mean": 343.9467266407652,
+            "std": 43.970997522330606,
+            "min": 121.62065887451172,
+            "max": 360.0,
+            "quantiles": {
+              "p10": 268.36743469238286,
+              "p25": 360.0,
+              "p50": 360.0,
+              "p75": 360.0,
+              "p90": 360.0,
+              "p95": 360.0
+            }
+          },
+          "all_member_geometry": {
+            "usable_rows": 120772,
+            "usable_fraction": 0.9630941152572632,
+            "gap_degrees": {
+              "n": 120772,
+              "mean": 113.85778908923334,
+              "std": 29.530158211897817,
+              "min": 65.28782653808594,
+              "max": 243.26409912109375,
+              "quantiles": {
+                "p10": 83.30870132446289,
+                "p25": 91.9804801940918,
+                "p50": 107.5107307434082,
+                "p75": 127.50702667236328,
+                "p90": 154.0296173095703,
+                "p95": 177.48011779785156
+              }
+            },
+            "gap_le160_fraction": 0.9153943061828613,
+            "gap_gt180_fraction": 0.04477031156420708,
+            "interpretation": "All crew bearings reconstructed from unclipped current observations; not the effective-member task criterion"
+          },
+          "body_u_mps": {
+            "n": 125400,
+            "mean": 0.08805203246388879,
+            "std": 1.1069584744378917,
+            "min": -2.1893486976623535,
+            "max": 3.30881667137146,
+            "quantiles": {
+              "p10": -1.4009616732597352,
+              "p25": -0.86781045794487,
+              "p50": 0.10102372616529465,
+              "p75": 0.9386520385742188,
+              "p90": 1.5896714448928835,
+              "p95": 1.8817214608192436
+            }
+          },
+          "body_v_mps": {
+            "n": 125400,
+            "mean": 0.005145554560551537,
+            "std": 0.5216231734213268,
+            "min": -1.5143318176269531,
+            "max": 1.456894874572754,
+            "quantiles": {
+              "p10": -0.7384159922599792,
+              "p25": -0.3714979588985443,
+              "p50": 0.04245327599346638,
+              "p75": 0.4367261305451393,
+              "p90": 0.6800357639789583,
+              "p95": 0.7546164602041244
+            }
+          },
+          "body_r_radps": {
+            "n": 125400,
+            "mean": 0.343500662521851,
+            "std": 0.31294116753883044,
+            "min": -0.9802861213684082,
+            "max": 0.9817608594894409,
+            "quantiles": {
+              "p10": -0.046804330870509114,
+              "p25": 0.14098882302641869,
+              "p50": 0.3306753486394882,
+              "p75": 0.5661084800958633,
+              "p90": 0.7786266207695007,
+              "p95": 0.8659186035394668
+            }
+          },
+          "body_u_abs_mean_mps": 0.9449132680892944,
+          "body_v_abs_mean_mps": 0.43256843090057373,
+          "body_r_abs_mean_radps": 0.38767555356025696
+        }
+      }
+    },
+    "unassigned_or_other_size_rows": 0
+  },
+  "training": {
+    "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/scene_sampling_curriculum_pilot001/run/train.jsonl",
+    "source_prefix_sha256": "9f39809bdd6f13991a578afe97a150bb05249fecbc68882097e172c4aa760be0",
+    "prefix_bytes": 188615,
+    "file_identity_before": {
+      "device": 2304,
+      "inode": 3221818804,
+      "bytes": 188615,
+      "mtime_ns": 1796286993920946421
+    },
+    "file_identity_after": {
+      "device": 2304,
+      "inode": 3221818804,
+      "bytes": 188615,
+      "mtime_ns": 1796286993920946421
+    },
+    "partial_final_line_excluded": false,
+    "lower_step_exclusive": 20000,
+    "upper_step_inclusive": 40000,
+    "through_checkpoint": {
+      "terminal_episodes": 156,
+      "reasons": {
+        "safe_success": 1,
+        "intra_collision": 44,
+        "inter_collision": 0,
+        "target_collision": 39,
+        "timeout": 72
+      },
+      "safe_completion_rate": 0.00641025641025641,
+      "collision_rate": 0.532051282051282,
+      "hold_resets_sum": 19
+    },
+    "latest_window": {
+      "terminal_episodes": 67,
+      "reasons": {
+        "safe_success": 1,
+        "intra_collision": 4,
+        "inter_collision": 0,
+        "target_collision": 26,
+        "timeout": 36
+      },
+      "safe_completion_rate": 0.014925373134328358,
+      "collision_rate": 0.44776119402985076,
+      "hold_resets_sum": 16
+    },
+    "by_size": {
+      "3": {
+        "terminal_episodes": 0,
+        "reasons": {
+          "safe_success": 0,
+          "intra_collision": 0,
+          "inter_collision": 0,
+          "target_collision": 0,
+          "timeout": 0
+        },
+        "safe_completion_rate": null,
+        "collision_rate": null,
+        "hold_resets_sum": 0
+      },
+      "4": {
+        "terminal_episodes": 0,
+        "reasons": {
+          "safe_success": 0,
+          "intra_collision": 0,
+          "inter_collision": 0,
+          "target_collision": 0,
+          "timeout": 0
+        },
+        "safe_completion_rate": null,
+        "collision_rate": null,
+        "hold_resets_sum": 0
+      },
+      "5": {
+        "terminal_episodes": 28,
+        "reasons": {
+          "safe_success": 1,
+          "intra_collision": 1,
+          "inter_collision": 0,
+          "target_collision": 9,
+          "timeout": 17
+        },
+        "safe_completion_rate": 0.03571428571428571,
+        "collision_rate": 0.35714285714285715,
+        "hold_resets_sum": 4
+      },
+      "6": {
+        "terminal_episodes": 39,
+        "reasons": {
+          "safe_success": 0,
+          "intra_collision": 3,
+          "inter_collision": 0,
+          "target_collision": 17,
+          "timeout": 19
+        },
+        "safe_completion_rate": 0.0,
+        "collision_rate": 0.5128205128205128,
+        "hold_resets_sum": 12
+      }
+    },
+    "by_difficulty": {
+      "low": {
+        "terminal_episodes": 67,
+        "reasons": {
+          "safe_success": 1,
+          "intra_collision": 4,
+          "inter_collision": 0,
+          "target_collision": 26,
+          "timeout": 36
+        },
+        "safe_completion_rate": 0.014925373134328358,
+        "collision_rate": 0.44776119402985076,
+        "hold_resets_sum": 16
+      }
+    },
+    "nonterminal_episode_records_through_checkpoint": 0,
+    "records": [
+      {
+        "step": 20233,
+        "episode_id": 89,
+        "scenario_id": "train-5_1-28100045",
+        "scenario_seed": 28100045,
+        "scenario_sha256": "93982483d10588a9af80fa51095ea408f9809ac06f4bfaa43e94a6209e90e905",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.3725234947248347,
+        "elapsed_s": 72.29008392297855,
+        "return": -10.946575468796254,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 114,
+        "source_line_sha256": "e7917d79706dc5d10de919f2822b478a992d81f161fd82ae937b5b4f849ceec7"
+      },
+      {
+        "step": 20678,
+        "episode_id": 90,
+        "scenario_id": "train-6_1-28100081",
+        "scenario_seed": 28100081,
+        "scenario_sha256": "7e31f64cb4fe4e42447cf68b82fe10f8a51bdf8032fd5374989f7a585e7d9a47",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.39265019128759954,
+        "elapsed_s": 69.95,
+        "return": -50.70869367389969,
+        "reason": "intra_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 115,
+        "source_line_sha256": "45a5d29d49df44c457267d8f70e3fa11f543898527b3e08c2d4ec8573d238b0f"
+      },
+      {
+        "step": 20947,
+        "episode_id": 91,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5780160649528887,
+        "elapsed_s": 71.25,
+        "return": -52.642081581473576,
+        "reason": "intra_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 116,
+        "source_line_sha256": "20db698637bb120840137ab684e027c85ede686f692260d309716e4606bbbd7c"
+      },
+      {
+        "step": 21348,
+        "episode_id": 92,
+        "scenario_id": "train-5_1-28100009",
+        "scenario_seed": 28100009,
+        "scenario_sha256": "3163de236df9d0d8032eb9103e4b0beff19afa26603e6fc7425f14aa6535f46b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.614512564010525,
+        "elapsed_s": 66.87109889309234,
+        "return": -12.126342548057437,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 118,
+        "source_line_sha256": "c675970397f381da66b8f65f54dcc843426ba8696b21a3c18f2f73aa98009991"
+      },
+      {
+        "step": 21651,
+        "episode_id": 93,
+        "scenario_id": "train-5_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "7f88dd00ce4e924b3a19aa6a3c5867c5c18b5e6ec2bdb0c1afc25c8b46dec3db",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5883792571910313,
+        "elapsed_s": 70.28924661731624,
+        "return": -10.734648606478004,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 119,
+        "source_line_sha256": "7fc622e89bfefea651577eabd8eba92c00c00f90411e16b9feb6ef378fe5b993"
+      },
+      {
+        "step": 22044,
+        "episode_id": 94,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6249776330485419,
+        "elapsed_s": 69.5,
+        "return": -54.39471139532543,
+        "reason": "intra_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 121,
+        "source_line_sha256": "63d45d5d2eac040f010647a6807a51f92beeddc32f0194aeffb4e88c2e8812c6"
+      },
+      {
+        "step": 22159,
+        "episode_id": 95,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5765019394644316,
+        "elapsed_s": 50.650000000000006,
+        "return": -51.59735247537901,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 122,
+        "source_line_sha256": "a21ea7874446953abd02f50de8ec91647fa4426af297166dc0d2faef1650b269"
+      },
+      {
+        "step": 22560,
+        "episode_id": 96,
+        "scenario_id": "train-5_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "fb7974d7264aa8ce63caa774e93b97e35d1e6e6bc8275329e2792d0331486b7b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5722712118010208,
+        "elapsed_s": 51.6,
+        "return": -55.812294770721564,
+        "reason": "intra_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 123,
+        "source_line_sha256": "4f87500dfcdd5cf90b0de4ec80be7febeed4ddf99401a7c65f173684ea4c7d01"
+      },
+      {
+        "step": 22863,
+        "episode_id": 97,
+        "scenario_id": "train-6_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "5e324c7ff4f3388ebdbe4eb6f40946976dd0fb51e765e24bdfb713e7c9137ed8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6100107784044336,
+        "elapsed_s": 70.20413050862172,
+        "return": -9.627715859183809,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 124,
+        "source_line_sha256": "2f486e5fa2961c7b603ed7e4e468668035d6d22df852f9b2641723278d77b62a"
+      },
+      {
+        "step": 23178,
+        "episode_id": 98,
+        "scenario_id": "train-6_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "041673f8dbc3f2b15bb0e1fca4d625c0206a84ee4b712321f5db6851d2121913",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6058169327620495,
+        "elapsed_s": 61.66953327133,
+        "return": -11.253980855079135,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 126,
+        "source_line_sha256": "4edc83b4b80628b5db03faa23bc721433ad0046c49be86cc8b212b3578741620"
+      },
+      {
+        "step": 23481,
+        "episode_id": 99,
+        "scenario_id": "train-6_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "041673f8dbc3f2b15bb0e1fca4d625c0206a84ee4b712321f5db6851d2121913",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5751986703685941,
+        "elapsed_s": 61.66953327133,
+        "return": -10.796159033488948,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 127,
+        "source_line_sha256": "31011c70c465aca3150bc3c59e648682c2748c0cd894f4a8793feca45e8baf32"
+      },
+      {
+        "step": 23948,
+        "episode_id": 100,
+        "scenario_id": "train-5_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "e22281bb615836b5f39c424802f26d718929561361886377e83f5cab56ce897b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5894826068897603,
+        "elapsed_s": 76.89572799893807,
+        "return": -9.33178834184946,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 128,
+        "source_line_sha256": "c7cd97693b3b6c8a249255ad5e5eac182765a80462921031a7a50d58cf6cd382"
+      },
+      {
+        "step": 24157,
+        "episode_id": 101,
+        "scenario_id": "train-6_1-28100081",
+        "scenario_seed": 28100081,
+        "scenario_sha256": "7e31f64cb4fe4e42447cf68b82fe10f8a51bdf8032fd5374989f7a585e7d9a47",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6157193910678453,
+        "elapsed_s": 67.60000000000001,
+        "return": -49.55340377450193,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 130,
+        "source_line_sha256": "bce918563770eeb4d837c5908e1839999b049a9a4bcd277d67d5097e5e2f1b2a"
+      },
+      {
+        "step": 24304,
+        "episode_id": 102,
+        "scenario_id": "train-5_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "d0595606ed09fdf5f41c92d2b0e32f77a70bdde506199f275dfa668fbd125c94",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5939031086224792,
+        "elapsed_s": 35.5,
+        "return": -48.897932745632716,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 131,
+        "source_line_sha256": "0ba88717cd2d02965c682be7343fa7737acd5041f7656bd73e29a3380fbaeb14"
+      },
+      {
+        "step": 24347,
+        "episode_id": 103,
+        "scenario_id": "train-6_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5789859329151578,
+        "elapsed_s": 18.900000000000002,
+        "return": -49.59956812747987,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 132,
+        "source_line_sha256": "b869e70c5d77fcbbd6e9189a6bc1c6502ed8f6ec5a628e95b54721906137dd0f"
+      },
+      {
+        "step": 24855,
+        "episode_id": 105,
+        "scenario_id": "train-5_1-28100063",
+        "scenario_seed": 28100063,
+        "scenario_sha256": "a3a9f49aada06988e2b9401ab0b71bbf5e708cc2ae9b451a5f9f0a3884390982",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5905292758643592,
+        "elapsed_s": 50.7,
+        "return": -49.80362029510434,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 133,
+        "source_line_sha256": "46a80d20d56c1feecda731567c49829bb1b1e4ef8627f3dbcc8edc253a33e0ff"
+      },
+      {
+        "step": 24974,
+        "episode_id": 104,
+        "scenario_id": "train-5_1-28100009",
+        "scenario_seed": 28100009,
+        "scenario_sha256": "3163de236df9d0d8032eb9103e4b0beff19afa26603e6fc7425f14aa6535f46b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.600916745057771,
+        "elapsed_s": 66.87109889309234,
+        "return": -8.250990116026514,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 134,
+        "source_line_sha256": "f1b0fe263efd700440da7cd696c791f3c26c746d8b236e2fdf566c69618b72b9"
+      },
+      {
+        "step": 25433,
+        "episode_id": 106,
+        "scenario_id": "train-6_1-28100054",
+        "scenario_seed": 28100054,
+        "scenario_sha256": "361033006efbde17a7b1ede91b06c3cc9035a9bb07c968c6377ea4fb3842e841",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6145458839569625,
+        "elapsed_s": 57.650000000000006,
+        "return": -49.18602430453757,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 136,
+        "source_line_sha256": "c298a3bb93671f540faf3f005c158846a5dd5859a3fd859f2eb1ab6261fd0094"
+      },
+      {
+        "step": 25662,
+        "episode_id": 107,
+        "scenario_id": "train-6_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6074802300092164,
+        "elapsed_s": 68.7,
+        "return": -47.01309610108001,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          4
+        ],
+        "source_line": 137,
+        "source_line_sha256": "114ce56266d4d6dbba38417fe029a676197db440b967c8515c07c7baa84fd74e"
+      },
+      {
+        "step": 25849,
+        "episode_id": 108,
+        "scenario_id": "train-6_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5815709563697372,
+        "elapsed_s": 41.6,
+        "return": -48.17746620557591,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 138,
+        "source_line_sha256": "b0ef25d77aa7275442e7d856ed36e8e2e71fe9160aac565b338b245f9cebbd3e"
+      },
+      {
+        "step": 25990,
+        "episode_id": 109,
+        "scenario_id": "train-6_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "5e324c7ff4f3388ebdbe4eb6f40946976dd0fb51e765e24bdfb713e7c9137ed8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6156059564633892,
+        "elapsed_s": 32.7,
+        "return": -48.26065153541276,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 139,
+        "source_line_sha256": "55381e116d0578a3d55776f8e6a7f48d12ed02dcc50e1156270f0f61d16fb53f"
+      },
+      {
+        "step": 26542,
+        "episode_id": 111,
+        "scenario_id": "train-6_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "5e324c7ff4f3388ebdbe4eb6f40946976dd0fb51e765e24bdfb713e7c9137ed8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5848885962481336,
+        "elapsed_s": 55.1,
+        "return": -45.91848472294805,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 141,
+        "source_line_sha256": "ddc043082ddfa15ba0681bd5b32402ac363da4f180b6b3d4d41d5740d2f22b7e"
+      },
+      {
+        "step": 26577,
+        "episode_id": 110,
+        "scenario_id": "train-5_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "d0595606ed09fdf5f41c92d2b0e32f77a70bdde506199f275dfa668fbd125c94",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6124425289353815,
+        "elapsed_s": 72.65,
+        "return": -48.14244395734568,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 142,
+        "source_line_sha256": "63db9e59d8f46ef7df4736064e59c8e2f1a11d103d7470d7fc2166796f79b6ed"
+      },
+      {
+        "step": 26661,
+        "episode_id": 113,
+        "scenario_id": "train-6_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5986460332342615,
+        "elapsed_s": 8.399999999999999,
+        "return": -50.06683518062346,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 143,
+        "source_line_sha256": "6fd82d45956cd59d859bb6315924d9fa1acf1d7784d1d67196b6f6e8b0db12ac"
+      },
+      {
+        "step": 27014,
+        "episode_id": 112,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5937773476189143,
+        "elapsed_s": 47.150000000000006,
+        "return": -48.25417277537781,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 145,
+        "source_line_sha256": "2128927f796a8ac1185e67aebe944eca53e57c07a7e285614fe6ac971ae71f99"
+      },
+      {
+        "step": 27365,
+        "episode_id": 114,
+        "scenario_id": "train-5_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "7f88dd00ce4e924b3a19aa6a3c5867c5c18b5e6ec2bdb0c1afc25c8b46dec3db",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5809124268921317,
+        "elapsed_s": 70.28924661731624,
+        "return": -5.521971031757857,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 146,
+        "source_line_sha256": "b4573874b2fdd6eebabe96e440e929ee73f48f6871055fc365a876ef5b66e087"
+      },
+      {
+        "step": 27684,
+        "episode_id": 115,
+        "scenario_id": "train-6_1-28100009",
+        "scenario_seed": 28100009,
+        "scenario_sha256": "eeff3908eeb0acb9faea2765d2ad2c4ae2933b9b743732ab9af6e3d262fef125",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6202736521077491,
+        "elapsed_s": 66.87109889309234,
+        "return": -6.74289930894156,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          1
+        ],
+        "source_line": 147,
+        "source_line_sha256": "8054a98ab83c443877ad0055431416f894fdd165059ddd3f150cd7e19d6e3585"
+      },
+      {
+        "step": 28145,
+        "episode_id": 116,
+        "scenario_id": "train-6_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5778410377659334,
+        "elapsed_s": 77.9264143337922,
+        "return": -5.3741851931517886,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          1
+        ],
+        "source_line": 149,
+        "source_line_sha256": "03bdaf505a1cf88512c93c30cbfe3b01a29e45ff5cc9b482f2bf69fd2da82b8d"
+      },
+      {
+        "step": 28375,
+        "episode_id": 118,
+        "scenario_id": "train-6_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.570627155551338,
+        "elapsed_s": 22.999999999999947,
+        "return": -47.74805593115161,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 150,
+        "source_line_sha256": "21df781450b1d1dd9a9ead7c8e0bf06756fd7d3e90fe91e69f6faa843ea1dbe6"
+      },
+      {
+        "step": 28388,
+        "episode_id": 117,
+        "scenario_id": "train-5_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "7f88dd00ce4e924b3a19aa6a3c5867c5c18b5e6ec2bdb0c1afc25c8b46dec3db",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6114854165254449,
+        "elapsed_s": 70.28924661731624,
+        "return": -5.381651024146777,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 151,
+        "source_line_sha256": "496b59209e587a431a67852fa474efcf05430605016f82d0559f39c1424d8ab4"
+      },
+      {
+        "step": 28856,
+        "episode_id": 120,
+        "scenario_id": "train-5_1-28100009",
+        "scenario_seed": 28100009,
+        "scenario_sha256": "3163de236df9d0d8032eb9103e4b0beff19afa26603e6fc7425f14aa6535f46b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5713084381214938,
+        "elapsed_s": 46.800000000000004,
+        "return": 20.37377144912898,
+        "reason": "safe_success",
+        "terminal": true,
+        "confirmed": 1,
+        "hold_resets": [
+          1
+        ],
+        "source_line": 152,
+        "source_line_sha256": "1be7c0f3ab9f4a8bf1309b98b7937cae20c6db2beb8aa8bbdc51d6efa5241006"
+      },
+      {
+        "step": 28993,
+        "episode_id": 119,
+        "scenario_id": "train-6_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "041673f8dbc3f2b15bb0e1fca4d625c0206a84ee4b712321f5db6851d2121913",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6213983289675573,
+        "elapsed_s": 61.66953327133,
+        "return": -6.396525766627747,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          1
+        ],
+        "source_line": 153,
+        "source_line_sha256": "e1f11f8d34407b8c15aeffebe6666e61c28191a4da60cc5f096f7f1c33c83bae"
+      },
+      {
+        "step": 29200,
+        "episode_id": 121,
+        "scenario_id": "train-6_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "041673f8dbc3f2b15bb0e1fca4d625c0206a84ee4b712321f5db6851d2121913",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6031678237813558,
+        "elapsed_s": 34.25,
+        "return": -49.24453491845634,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 155,
+        "source_line_sha256": "304c691b0246c6bb273d95ed2cbf72b59378a88d0c361e70459d8098225664a0"
+      },
+      {
+        "step": 29773,
+        "episode_id": 122,
+        "scenario_id": "train-6_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.623380615807624,
+        "elapsed_s": 77.9264143337922,
+        "return": -3.688939834197299,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          1
+        ],
+        "source_line": 156,
+        "source_line_sha256": "83cea1f4a37b6288b6e95715362c5a3aabea6a9e5d41a1842b3565108ea50c94"
+      },
+      {
+        "step": 29778,
+        "episode_id": 123,
+        "scenario_id": "train-5_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "fb7974d7264aa8ce63caa774e93b97e35d1e6e6bc8275329e2792d0331486b7b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.571960696373565,
+        "elapsed_s": 57.800000000000004,
+        "return": -49.465125708826235,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          3
+        ],
+        "source_line": 157,
+        "source_line_sha256": "9145b09e731dae1b16896710841ffac1c22ecf0b16ffb7060cfee86ca90fe7e0"
+      },
+      {
+        "step": 30400,
+        "episode_id": 125,
+        "scenario_id": "train-6_1-28100000",
+        "scenario_seed": 28100000,
+        "scenario_sha256": "8228398043b570bf21fe7dcffc5a7cfd136d7df8b678e00b608225a8c11ab9cd",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.610980729944187,
+        "elapsed_s": 62.1545871661154,
+        "return": -8.373894813084917,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 159,
+        "source_line_sha256": "f2303c9546e9886fc517f3364d3a07934bcd0bad2b6eed393af4b61be89f7aee"
+      },
+      {
+        "step": 30513,
+        "episode_id": 124,
+        "scenario_id": "train-6_1-28100081",
+        "scenario_seed": 28100081,
+        "scenario_sha256": "7e31f64cb4fe4e42447cf68b82fe10f8a51bdf8032fd5374989f7a585e7d9a47",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6246504679298689,
+        "elapsed_s": 73.86420171780861,
+        "return": -5.1816399672825355,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 160,
+        "source_line_sha256": "04c0d26516b3524f998e606f53e0b4671b516a92c03641fbacb42e20ba607768"
+      },
+      {
+        "step": 31022,
+        "episode_id": 126,
+        "scenario_id": "train-5_1-28100063",
+        "scenario_seed": 28100063,
+        "scenario_sha256": "a3a9f49aada06988e2b9401ab0b71bbf5e708cc2ae9b451a5f9f0a3884390982",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.620446872765681,
+        "elapsed_s": 62.05807100230208,
+        "return": -8.306070939011988,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 162,
+        "source_line_sha256": "1cae81779c332dbb578d6f0ffc7d530830716eeb5453ed2d34da6194f39d0684"
+      },
+      {
+        "step": 31289,
+        "episode_id": 127,
+        "scenario_id": "train-5_1-28100027",
+        "scenario_seed": 28100027,
+        "scenario_sha256": "729ba31668569b4185e7ec868c968ecc8eab59425d382c6d406c3273ede238ac",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5742353247169394,
+        "elapsed_s": 77.44239919798284,
+        "return": -6.905535320782292,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 163,
+        "source_line_sha256": "0e66d3935e13762a14e9b48da650aba197c97d0851e05faf06a18768247e4ba5"
+      },
+      {
+        "step": 31792,
+        "episode_id": 128,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6023123262109091,
+        "elapsed_s": 76.89572799893807,
+        "return": -7.7342311842076015,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 164,
+        "source_line_sha256": "7cc86fd660a18f3eacf1c537010a0f80b770d711c31efb26f3a443d5551a9327"
+      },
+      {
+        "step": 32069,
+        "episode_id": 129,
+        "scenario_id": "train-6_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5940033196563872,
+        "elapsed_s": 77.9264143337922,
+        "return": -7.615427724059714,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 166,
+        "source_line_sha256": "e904bd9b3202d5345c777a9d4b08f8bec15d89665d9a97aa0636d4b5e56faf1c"
+      },
+      {
+        "step": 32368,
+        "episode_id": 130,
+        "scenario_id": "train-5_1-28100009",
+        "scenario_seed": 28100009,
+        "scenario_sha256": "3163de236df9d0d8032eb9103e4b0beff19afa26603e6fc7425f14aa6535f46b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6204831451058576,
+        "elapsed_s": 57.45,
+        "return": -50.35618900161353,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 167,
+        "source_line_sha256": "ef9dbbfe34757f45758c2e247be963030907c5ec596a26c21c5f1c113dd0aad5"
+      },
+      {
+        "step": 32703,
+        "episode_id": 131,
+        "scenario_id": "train-5_1-28100081",
+        "scenario_seed": 28100081,
+        "scenario_sha256": "be3b45263896bed2e2fb8a6775aa4fd3245ccfab2f0a1f82be33c967e105bdee",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6108339694909211,
+        "elapsed_s": 63.35,
+        "return": -49.44412945644581,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 168,
+        "source_line_sha256": "c788fe6be0003381f94054bb01ef0419581abf0b91e02cd12ed41efcf1af887e"
+      },
+      {
+        "step": 32990,
+        "episode_id": 132,
+        "scenario_id": "train-5_1-28100063",
+        "scenario_seed": 28100063,
+        "scenario_sha256": "a3a9f49aada06988e2b9401ab0b71bbf5e708cc2ae9b451a5f9f0a3884390982",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5763864036984738,
+        "elapsed_s": 62.05807100230208,
+        "return": -8.452216875557497,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 169,
+        "source_line_sha256": "2050a01e139c5532bf4f9574f4488047132737cffcb398ec01cbdad5d99ad9f4"
+      },
+      {
+        "step": 33314,
+        "episode_id": 134,
+        "scenario_id": "train-6_1-28100054",
+        "scenario_seed": 28100054,
+        "scenario_sha256": "361033006efbde17a7b1ede91b06c3cc9035a9bb07c968c6377ea4fb3842e841",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5944745605668389,
+        "elapsed_s": 32.300000000000004,
+        "return": -50.277041507084505,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 171,
+        "source_line_sha256": "5780393c5df76cdcba215f8dea414d284dfde820304e78e27df087842c06cb5f"
+      },
+      {
+        "step": 33407,
+        "episode_id": 133,
+        "scenario_id": "train-5_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "fed6a2facc2c9873c65b64a8552e7e19b6a1837aaec815c9f3236a2b51b23dea",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6286916150699571,
+        "elapsed_s": 70.20413050862172,
+        "return": -5.097777518654766,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 172,
+        "source_line_sha256": "160b95381929d34e500c84a3fdd2e4f8a3460ef1f0dc6de25e1d904c8fedbf85"
+      },
+      {
+        "step": 33946,
+        "episode_id": 135,
+        "scenario_id": "train-6_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6199235378701089,
+        "elapsed_s": 63.2,
+        "return": -50.55540138964352,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 173,
+        "source_line_sha256": "a1a04a36f9581db95387713d5c77e8c63148a5a9a74dd8857fefa2a034a5768b"
+      },
+      {
+        "step": 34131,
+        "episode_id": 136,
+        "scenario_id": "train-5_1-28100045",
+        "scenario_seed": 28100045,
+        "scenario_sha256": "93982483d10588a9af80fa51095ea408f9809ac06f4bfaa43e94a6209e90e905",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6108330401321327,
+        "elapsed_s": 72.29008392297855,
+        "return": -6.804623774739412,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 175,
+        "source_line_sha256": "dd35e8e825f829bc00dd0f8b93c33ea660ad3045058c72d7f07624be7bfe4ac1"
+      },
+      {
+        "step": 34650,
+        "episode_id": 137,
+        "scenario_id": "train-6_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6231660429805684,
+        "elapsed_s": 70.28924661731624,
+        "return": -8.857289277827476,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 176,
+        "source_line_sha256": "f5ab07021e0c66e727a4256210e74be589afba00b83ab2ba5caf0d67ca730309"
+      },
+      {
+        "step": 34779,
+        "episode_id": 138,
+        "scenario_id": "train-6_1-28100054",
+        "scenario_seed": 28100054,
+        "scenario_sha256": "361033006efbde17a7b1ede91b06c3cc9035a9bb07c968c6377ea4fb3842e841",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6219084303164301,
+        "elapsed_s": 64.65530565826015,
+        "return": -8.69539133017679,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 177,
+        "source_line_sha256": "fd7334e83fb50ff756ed404353d134430f975e531c944f990e4d5d61042f949f"
+      },
+      {
+        "step": 35136,
+        "episode_id": 139,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6172292171116043,
+        "elapsed_s": 48.5,
+        "return": -49.50314509125565,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 179,
+        "source_line_sha256": "4d947fd40cf9e9c25b1e83856de5c461ea4aa376291691ee984dd136f0cceea8"
+      },
+      {
+        "step": 35401,
+        "episode_id": 140,
+        "scenario_id": "train-6_1-28100063",
+        "scenario_seed": 28100063,
+        "scenario_sha256": "36995bd432010f4c5e05ff45d577a65d743974775251873e1b7f9f1940da2018",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5828058494198645,
+        "elapsed_s": 62.05807100230208,
+        "return": -6.614814004773507,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          2
+        ],
+        "source_line": 180,
+        "source_line_sha256": "703486cdd1596ba8056ea34cf213e7ba6e4c78f9e0c895e161e9923c34e71757"
+      },
+      {
+        "step": 35906,
+        "episode_id": 141,
+        "scenario_id": "train-6_1-28100090",
+        "scenario_seed": 28100090,
+        "scenario_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.573976248842227,
+        "elapsed_s": 76.89572799893807,
+        "return": -8.446168937224456,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          2
+        ],
+        "source_line": 181,
+        "source_line_sha256": "2a37b44cde24588916634308ebc2aab21d57204da5de144cd8151c270cc55759"
+      },
+      {
+        "step": 36071,
+        "episode_id": 142,
+        "scenario_id": "train-5_1-28100009",
+        "scenario_seed": 28100009,
+        "scenario_sha256": "3163de236df9d0d8032eb9103e4b0beff19afa26603e6fc7425f14aa6535f46b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.629412811853919,
+        "elapsed_s": 66.87109889309234,
+        "return": -8.966564558788377,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 183,
+        "source_line_sha256": "b5f3490bb1edc20a77dcb81f1f300d347bc2797bea2aba4afbbcc56a7a0ceeef"
+      },
+      {
+        "step": 36610,
+        "episode_id": 143,
+        "scenario_id": "train-5_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "fed6a2facc2c9873c65b64a8552e7e19b6a1837aaec815c9f3236a2b51b23dea",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5755690855958988,
+        "elapsed_s": 70.20413050862172,
+        "return": -7.00163685190671,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 184,
+        "source_line_sha256": "08ea5f71258a2061710964920e3879d741ee41ec091f95663a4d57765d720098"
+      },
+      {
+        "step": 36851,
+        "episode_id": 144,
+        "scenario_id": "train-6_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "836ebeeca7dd0db3e2c7dc7a6398f07033ab80f825f571448e5bd5ee57e2115c",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5708784387519484,
+        "elapsed_s": 77.9264143337922,
+        "return": -5.788852080648212,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 185,
+        "source_line_sha256": "ce7628d236c47dd508ef3fc3f655d9f53bafb3d9354f20e318c8ef0b19501bd7"
+      },
+      {
+        "step": 37016,
+        "episode_id": 145,
+        "scenario_id": "train-5_1-28100045",
+        "scenario_seed": 28100045,
+        "scenario_sha256": "93982483d10588a9af80fa51095ea408f9809ac06f4bfaa43e94a6209e90e905",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5940430575081315,
+        "elapsed_s": 40.45,
+        "return": -49.742353838082636,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 187,
+        "source_line_sha256": "125f0def5c2792b668412778b2288e6982dece63b5ff281e6a44056d0ccc394b"
+      },
+      {
+        "step": 37324,
+        "episode_id": 147,
+        "scenario_id": "train-6_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "5e324c7ff4f3388ebdbe4eb6f40946976dd0fb51e765e24bdfb713e7c9137ed8",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.59296669144618,
+        "elapsed_s": 30.650000000000002,
+        "return": -48.89757707017998,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 188,
+        "source_line_sha256": "aa8f31fe03beb66587bc22e696039d5f05038dede29ea8ccebca354be2abe1b4"
+      },
+      {
+        "step": 37631,
+        "episode_id": 146,
+        "scenario_id": "train-5_1-28100099",
+        "scenario_seed": 28100099,
+        "scenario_sha256": "d0595606ed09fdf5f41c92d2b0e32f77a70bdde506199f275dfa668fbd125c94",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5927099812363659,
+        "elapsed_s": 77.9264143337922,
+        "return": -8.520263482696464,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 189,
+        "source_line_sha256": "2f59e312b35da3895d00f18d8acd612f65d60d55f5f4b3e0b8e01a3802037100"
+      },
+      {
+        "step": 38001,
+        "episode_id": 149,
+        "scenario_id": "train-5_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "fb7974d7264aa8ce63caa774e93b97e35d1e6e6bc8275329e2792d0331486b7b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5947830357388136,
+        "elapsed_s": 36.9,
+        "return": -49.95015089628873,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 191,
+        "source_line_sha256": "cd94ff0a90068f9ab91548c900624cc535e30e0611594bd13de94ee7eb12b522"
+      },
+      {
+        "step": 38028,
+        "episode_id": 148,
+        "scenario_id": "train-6_1-28100036",
+        "scenario_seed": 28100036,
+        "scenario_sha256": "0ff2e9308a23a2c33998d2aac057fcf11d2d267ff0762b52db6e1f3e0b2456aa",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6253496884067756,
+        "elapsed_s": 70.28924661731624,
+        "return": -8.754432226520294,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 192,
+        "source_line_sha256": "6e59eb09b1fdd77b7cc8203102b7a1e3144c9179626516d8ed40f6b2bb7538dc"
+      },
+      {
+        "step": 38500,
+        "episode_id": 151,
+        "scenario_id": "train-5_1-28100072",
+        "scenario_seed": 28100072,
+        "scenario_sha256": "fb7974d7264aa8ce63caa774e93b97e35d1e6e6bc8275329e2792d0331486b7b",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5880883285383083,
+        "elapsed_s": 47.050000000000004,
+        "return": -50.640672096720664,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 193,
+        "source_line_sha256": "14e87f3afee2bf6107e759d421fd67a9fb78119b0c599f562edd8d3e34dcd6d7"
+      },
+      {
+        "step": 38623,
+        "episode_id": 150,
+        "scenario_id": "train-5_1-28100063",
+        "scenario_seed": 28100063,
+        "scenario_sha256": "a3a9f49aada06988e2b9401ab0b71bbf5e708cc2ae9b451a5f9f0a3884390982",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6001753150032606,
+        "elapsed_s": 62.05807100230208,
+        "return": -9.089048537083727,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 194,
+        "source_line_sha256": "6742e5b4c44c733f9f33754a1da5f623a02d5f246f98d4a9624a4da6c6ccef00"
+      },
+      {
+        "step": 39240,
+        "episode_id": 152,
+        "scenario_id": "train-6_1-28100081",
+        "scenario_seed": 28100081,
+        "scenario_sha256": "7e31f64cb4fe4e42447cf68b82fe10f8a51bdf8032fd5374989f7a585e7d9a47",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6077459492233939,
+        "elapsed_s": 73.86420171780861,
+        "return": -5.854467019747972,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 196,
+        "source_line_sha256": "72e8483c64e7cbe10048b80f03097cd0408d7b5f624f99c994651b9dfba18846"
+      },
+      {
+        "step": 39327,
+        "episode_id": 153,
+        "scenario_id": "train-5_1-28100018",
+        "scenario_seed": 28100018,
+        "scenario_sha256": "fed6a2facc2c9873c65b64a8552e7e19b6a1837aaec815c9f3236a2b51b23dea",
+        "n_usv": 5,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6185527649599938,
+        "elapsed_s": 70.20413050862172,
+        "return": -7.767372093869199,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 197,
+        "source_line_sha256": "74adc04cf5394d6af18f56ea8599ea4b99612003b7ac0fedc0d2e3334f2a4a87"
+      },
+      {
+        "step": 39690,
+        "episode_id": 154,
+        "scenario_id": "train-6_1-28100081",
+        "scenario_seed": 28100081,
+        "scenario_sha256": "7e31f64cb4fe4e42447cf68b82fe10f8a51bdf8032fd5374989f7a585e7d9a47",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.5703470692419624,
+        "elapsed_s": 44.900000000000006,
+        "return": -48.92192290294497,
+        "reason": "target_collision",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 198,
+        "source_line_sha256": "bbcad9150e0d4643bff270160a618638a34d00a51d58059c938571a102f6e8a0"
+      },
+      {
+        "step": 39949,
+        "episode_id": 155,
+        "scenario_id": "train-6_1-28100000",
+        "scenario_seed": 28100000,
+        "scenario_sha256": "8228398043b570bf21fe7dcffc5a7cfd136d7df8b678e00b608225a8c11ab9cd",
+        "n_usv": 6,
+        "n_targets": 1,
+        "difficulty": "low",
+        "L_agi": 0.6015841507505161,
+        "elapsed_s": 62.1545871661154,
+        "return": -9.906055456598551,
+        "reason": "timeout",
+        "terminal": true,
+        "confirmed": 0,
+        "hold_resets": [
+          0
+        ],
+        "source_line": 199,
+        "source_line_sha256": "ed50cc9e9aa67aea28df67187ebd6e22934ec8a7570e64a587ecd8f4e75e5b0c"
+      }
+    ]
+  },
+  "World_steps": 0,
+  "actor_or_critic_constructed": false,
+  "policy_inference": false,
+  "optimizer_updates": 0,
+  "limitations": [
+    "Replay rows are correlated per-vessel transitions, not independent episodes or a scenario-balanced sample.",
+    "Recent and full buffers may have different curriculum/scene composition; support differences are descriptive, not causal.",
+    "Historical main 80k has retained aggregates only; this script does not claim matched initial states or identical windows.",
+    "hold is reported as fraction of T_hold; no physical-second conversion is inferred from absent per-row configuration.",
+    "range/kinematics were clipped in stored observations; ranges at 8R are upper-censored.",
+    "All-member gap is reconstructed only for active unclipped coordinates; effective-member gap remains the actual stored task metric.",
+    "Completed tasks can clear successor membership; both ends are stratified by current-state crew size."
+  ]
+}

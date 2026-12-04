@@ -1,0 +1,14 @@
+{
+  "at_utc": "2026-12-03T15:58:52.138049+00:00",
+  "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_300000_v2.json",
+  "source_sha256": "284fe237312df27fb647deaad6de59860d6105c8282f913c0b5382c0b45444c6",
+  "plot_script_sha256": "b9f6c3f7f37e131361ac80be369a3682bc15864352291d1ad6e21394a098ac92",
+  "pdf_sha256": "52db292e21b707c1779b5eefd5c16d2bb453ec8a4e07e55ec83a792e9574398a",
+  "png_sha256": "06a9479e2a14757541e14829162c71d8c9291ca2587d2f1df1cf15bdcdea6bb3",
+  "scope": "Development diagnosis only; observed common100k/200k/300k points, not the final training_curves.pdf.",
+  "new_World_steps": 0,
+  "new_optimizer_updates": 0,
+  "CPU_core": 193,
+  "used_cores_before": 15.30932842333915,
+  "font_type": "Embedded TrueType (PDF fonttype42); no external LaTeX dependency"
+}

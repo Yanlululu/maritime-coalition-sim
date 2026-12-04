@@ -1,0 +1,140 @@
+{
+  "schema": "usv-guard-reservation-preparation-check-v1",
+  "checked_at_utc": "2026-12-02T21:14:52.655981+00:00",
+  "passed": true,
+  "pure_function_and_mocked_reader_cases": [
+    {
+      "case": "one_core_reservation",
+      "passed": true,
+      "valid": true,
+      "active": true,
+      "reason": "active",
+      "effective": 16.75
+    },
+    {
+      "case": "max_two_cores_and_180s_ttl",
+      "passed": true,
+      "valid": true,
+      "active": true,
+      "reason": "active",
+      "effective": 15.75
+    },
+    {
+      "case": "never_raise_existing_dispatch_cap",
+      "passed": true,
+      "valid": true,
+      "active": true,
+      "reason": "active",
+      "effective": 15.0
+    },
+    {
+      "case": "original_manager_dispatch_first",
+      "passed": true,
+      "valid": true,
+      "active": false,
+      "reason": "deferred_to_dispatch",
+      "effective": 13.75
+    },
+    {
+      "case": "expired_at_boundary",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "expired",
+      "effective": 18.0
+    },
+    {
+      "case": "future_request",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "not_yet_valid",
+      "effective": 18.0
+    },
+    {
+      "case": "ttl_above_180",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "invalid_ttl",
+      "effective": 18.0
+    },
+    {
+      "case": "wrong_schema",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "invalid_schema",
+      "effective": 18.0
+    },
+    {
+      "case": "nonfinite_core_request",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "invalid_number",
+      "effective": 18.0
+    },
+    {
+      "case": "core_request_above_2",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "invalid_reserved_cores",
+      "effective": 18.0
+    },
+    {
+      "case": "bool_is_not_core_number",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "invalid_number",
+      "effective": 18.0
+    },
+    {
+      "case": "consumer_must_be_absolute",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "consumer_not_absolute",
+      "effective": 18.0
+    },
+    {
+      "case": "normalized_path_escape_rejected",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "consumer_outside_dev",
+      "effective": 18.0
+    },
+    {
+      "case": "dev_root_is_not_consumer",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "consumer_outside_dev",
+      "effective": 18.0
+    },
+    {
+      "case": "deeply_nested_json_falls_back",
+      "passed": true,
+      "valid": false,
+      "active": false,
+      "reason": "unreadable_or_invalid_json",
+      "effective": 18.0
+    }
+  ],
+  "cases": 15,
+  "synthetic_branch_inputs": true,
+  "simulation_steps": 0,
+  "training_started": false,
+  "guard_installed_or_restarted": false,
+  "affinity_calls": 0,
+  "max_total_cores": 18.0,
+  "max_own_pool": 8,
+  "preimage_path": "/root/autodl-tmp/usv_foundation_v12/scripts/training_affinity_guard.py",
+  "preimage_sha256": "a9fd3c80fd58f1788f499121cc152de7b0854c1510ad57483157c9f3a1d20c47",
+  "prepared_source": "C:\\Users\\yanluyao\\Documents\\Codex\\2026-12-01\\multi-usv-360-1-x20-clone-2\\work\\foundation_v12\\usv_marine_monitoring_base\\scripts\\training_affinity_guard.py",
+  "prepared_sha256": "0a163cb766f980a82fce32e182b1af44a03d5319055967b3824a57f068cd1b93",
+  "diff_sha256": "256fae10ff3dd94d1d553d065d80cec737001d5239041c134fbe6ec74d65845b"
+}

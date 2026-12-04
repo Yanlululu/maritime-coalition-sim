@@ -1,0 +1,22 @@
+{
+  "pid": 140953,
+  "pgid": 140953,
+  "cpus": [
+    194,
+    204
+  ],
+  "excluded_live_study_cpus": [
+    193,
+    195,
+    199,
+    201,
+    202,
+    206
+  ],
+  "reference_core_matches_main": true,
+  "host_busy_percent": [
+    18.4,
+    20.7
+  ],
+  "harness_sha256": "c3acbf5a91c2d3dce014827420d936726fdcd7f8a8637508867a7a995254b303"
+}

@@ -1,0 +1,281 @@
+[
+  {
+    "time": 5.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "pi": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5
+    ],
+    "reference_heading": 1.2870935799358811,
+    "before_mean_abs_phase": 1.7855078208205448,
+    "after_mean_abs_phase": 1.3894484346922737
+  },
+  {
+    "time": 7.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5
+    ],
+    "pi": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "reference_heading": 1.0457658109223242,
+    "before_mean_abs_phase": 1.4776858497973393,
+    "after_mean_abs_phase": 1.0985791750398668
+  },
+  {
+    "time": 9.999999999999993,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "pi": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "reference_heading": 0.6828630701926008,
+    "before_mean_abs_phase": 1.1093385286711979,
+    "after_mean_abs_phase": 1.068888392133607
+  },
+  {
+    "time": 12.999999999999982,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "pi": [
+      1,
+      0,
+      5,
+      4,
+      3,
+      2
+    ],
+    "reference_heading": 0.3198677300957016,
+    "before_mean_abs_phase": 0.8756294710116777,
+    "after_mean_abs_phase": 1.2239060716260795
+  },
+  {
+    "time": 15.999999999999972,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      1,
+      0,
+      5,
+      4,
+      3,
+      2
+    ],
+    "pi": [
+      0,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "reference_heading": -0.04313204663820747,
+    "before_mean_abs_phase": 0.92729462804659,
+    "after_mean_abs_phase": 1.5727620190497396
+  },
+  {
+    "time": 31.999999999999915,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      0,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "pi": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "reference_heading": -1.979132035402722,
+    "before_mean_abs_phase": 0.7614724139414267,
+    "after_mean_abs_phase": 0.579914952195565
+  },
+  {
+    "time": 46.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "pi": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5
+    ],
+    "reference_heading": 2.6100532717768505,
+    "before_mean_abs_phase": 0.8774226453884876,
+    "after_mean_abs_phase": 0.4220420494407599
+  },
+  {
+    "time": 60.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5
+    ],
+    "pi": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "reference_heading": 0.916053271776854,
+    "before_mean_abs_phase": 1.0864627922408774,
+    "after_mean_abs_phase": 0.4012318167026841
+  },
+  {
+    "time": 69.0,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "previous_pi": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4
+    ],
+    "pi": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "reference_heading": -0.17294672822314808,
+    "before_mean_abs_phase": 0.9437090559948826,
+    "after_mean_abs_phase": 0.2270865577483021
+  }
+]

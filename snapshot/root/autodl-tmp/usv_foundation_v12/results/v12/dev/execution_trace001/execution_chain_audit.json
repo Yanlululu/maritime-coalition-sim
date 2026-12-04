@@ -1,0 +1,197 @@
+{
+  "schema": "v12-execution-cli-chain-audit-v1",
+  "scope": "single old-checkpoint dev partial diagnostic",
+  "main_registry_acceptance": "NOT_RUN: old aborted attempt001 checkpoint is not a selected main registry policy",
+  "formal_evaluation": false,
+  "source_unchanged": true,
+  "source_sha256": {
+    "evaluate_foundation.py": "570bb9e8dc82e4bb4c59b9bcdb58f0ac454a91cd1081a8d8fa11616f95999c2d",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+    "scheduling/engine.py": "30b6217b02395370f33b99d7b65c7a55698914d104ff4e16757f8d4518b05df8",
+    "scripts/audit_release_evidence.py": "de7b7b70bdc6118e78cec327dc7f14c520a7dbe22bda63423eebd948379a1f7e",
+    "data/records.py": "2917c7a99a3de4e760c18f80183fe8e87899a55e586dd7f88d5a7e9bcf169c17"
+  },
+  "manifest_partial": true,
+  "execution_policy": "fleet-idle-relative-velocity-v1",
+  "checkpoint_sha256": "cc52005844c7aa0d5c22d092940d461da9fa9730cac68098cb608d6acfd94d12",
+  "physical_common_array_count": 21,
+  "physical_arrays_bitidentical": true,
+  "per_array_comparison": {
+    "time": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "state": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "target_pos": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "target_vel": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "target_heading": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "assignments": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "hold": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "gaps": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "valid_counts": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "confirmed": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "raw_action": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "applied_action": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "thrust": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "status": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "status_since": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "release_time": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "r_safe": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "r_min": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "r_max": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "phi_gap_max": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    },
+    "T_hold": {
+      "shape_equal": true,
+      "dtype_equal": true,
+      "bytes_equal": true
+    }
+  },
+  "terminal_fields_identical": {
+    "reason": true,
+    "elapsed_s": true,
+    "confirmed": true,
+    "completion_times": true,
+    "minimum_separation": true,
+    "physics_steps": true
+  },
+  "checks": {
+    "execution_policy_identity": {
+      "passed": true
+    },
+    "audit_trajectory": {
+      "passed": true
+    },
+    "audit_events": {
+      "passed": true
+    },
+    "audit_idle_execution": {
+      "passed": true
+    },
+    "audit_fusion": {
+      "passed": true
+    }
+  },
+  "values": {
+    "execution_policy_identity": "fleet-idle-relative-velocity-v1",
+    "audit_trajectory": 769,
+    "real_reinforcements": 0,
+    "audit_idle_execution": 1179,
+    "audit_fusion": [
+      5742,
+      0
+    ],
+    "active_action_values": 5742,
+    "active_policy_to_raw_bytes_equal_after_dtype_promotion": true,
+    "idle_action_values": 1179,
+    "idle_raw_action_changed": 1179
+  },
+  "result": {
+    "reason": "timeout",
+    "elapsed_s": 153.5391488262451,
+    "confirmed_count": 2,
+    "n_targets": 4,
+    "physics_steps": 3071,
+    "control_calls": 769,
+    "minimum_separation": 5.8413322198491375,
+    "constraint_violations": 0,
+    "idle_override_vessel_steps": 1179
+  },
+  "input_files": [
+    {
+      "input": "actual_cli_diagnostic",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.json",
+      "bytes": 3130,
+      "sha256": "fabcf43bea05209e0ab18bb2fb889001161412b5aaa594d3a8f1a39bd568c316"
+    },
+    {
+      "input": "actual_cli_diagnostic",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.npz",
+      "bytes": 670618,
+      "sha256": "15a39dacb73998c827611b702b97205c9bc80aaf8947a19eb6b6a13d90d0ce52"
+    },
+    {
+      "input": "actual_cli_diagnostic",
+      "path": "episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.events.jsonl",
+      "bytes": 664450,
+      "sha256": "4dae26db1a0ba2a2d0562631e442b7f768f9eea39db916d3aaf523804c5f4b54"
+    }
+  ],
+  "comparison_npz_sha256": "2612c7324802ec1a0aa4eb781c5f4a5ac9ad3497f5acc32c3c98589448b15efd"
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "size": 3,
+    "tier": "all",
+    "n": 100,
+    "safe": 0.75,
+    "collisions": 0.0,
+    "time": 38.95666666666663
+  },
+  {
+    "size": 3,
+    "tier": "low",
+    "n": 34,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 29.717647058823513
+  },
+  {
+    "size": 3,
+    "tier": "medium",
+    "n": 33,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 39.43636363636362
+  },
+  {
+    "size": 3,
+    "tier": "high",
+    "n": 33,
+    "safe": 0.24242424242424243,
+    "collisions": 0.0,
+    "time": 76.24374999999972
+  },
+  {
+    "size": 4,
+    "tier": "all",
+    "n": 100,
+    "safe": 0.77,
+    "collisions": 0.0,
+    "time": 42.806493506493496
+  },
+  {
+    "size": 4,
+    "tier": "low",
+    "n": 34,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 32.73970588235292
+  },
+  {
+    "size": 4,
+    "tier": "medium",
+    "n": 33,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 43.137878787878776
+  },
+  {
+    "size": 4,
+    "tier": "high",
+    "n": 33,
+    "safe": 0.30303030303030304,
+    "collisions": 0.0,
+    "time": 75.94
+  },
+  {
+    "size": 5,
+    "tier": "all",
+    "n": 100,
+    "safe": 0.77,
+    "collisions": 0.01,
+    "time": 36.63376623376622
+  },
+  {
+    "size": 5,
+    "tier": "low",
+    "n": 34,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 28.636764705882342
+  },
+  {
+    "size": 5,
+    "tier": "medium",
+    "n": 33,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 35.6621212121212
+  },
+  {
+    "size": 5,
+    "tier": "high",
+    "n": 33,
+    "safe": 0.30303030303030304,
+    "collisions": 0.030303030303030304,
+    "time": 67.03
+  },
+  {
+    "size": 6,
+    "tier": "all",
+    "n": 100,
+    "safe": 0.79,
+    "collisions": 0.0,
+    "time": 38.53670886075949
+  },
+  {
+    "size": 6,
+    "tier": "low",
+    "n": 34,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 29.302941176470576
+  },
+  {
+    "size": 6,
+    "tier": "medium",
+    "n": 33,
+    "safe": 1.0,
+    "collisions": 0.0,
+    "time": 35.722727272727255
+  },
+  {
+    "size": 6,
+    "tier": "high",
+    "n": 33,
+    "safe": 0.36363636363636365,
+    "collisions": 0.0,
+    "time": 72.43749999999999
+  }
+]

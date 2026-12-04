@@ -1,0 +1,2159 @@
+[
+  {
+    "group": "6_3",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-6_3-29140000",
+    "scene_sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 217.27272918211946,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 4,
+    "idle_override_vessel_steps": 1497,
+    "label": "400k",
+    "source_record": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140000.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 4,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-6_3-29140001",
+    "scene_sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 177.0429135650589,
+    "confirmed_count": 0,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140001.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 280,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "saved_coverage_without_confirmation": 2,
+      "never_dispatched": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-6_3-29140002",
+    "scene_sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 195.61162878426688,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 819,
+    "label": "400k",
+    "source_record": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140002.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 287,
+    "visible_hold_resets": 1,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-6_3-29140003",
+    "scene_sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 162.41573675388906,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 321,
+    "label": "400k",
+    "source_record": "episodes/6_3/Fixed3Parallel/seed-73/dev-6_3-29140003.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 3,
+    "three_valid_gap_bad_frames": 124,
+    "visible_hold_resets": 3,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "saved_coverage_without_confirmation": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140000",
+    "scene_sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "intra_collision",
+    "elapsed_s": 45.300000000000004,
+    "confirmed_count": 0,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 6,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140000.json",
+    "real_wait_segments": 4,
+    "real_wait_seconds": 90.60000000000001,
+    "waits_with_busy_crew": 4,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 2,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 9,
+    "visible_hold_resets": 1,
+    "task_phase_counts": {
+      "never_dispatched": 2,
+      "saved_coverage_without_confirmation": 1
+    },
+    "collision": {
+      "reason": "intra_collision",
+      "time_s": 45.300000000000004,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "intra_collision",
+          "first": 3,
+          "second": 5,
+          "terminal_endpoint_distance_m": 4.979556352666142,
+          "last_control_interval_chord_min_m": 4.979556352666142,
+          "endpoint_violates": true,
+          "assignments": [
+            2,
+            2
+          ],
+          "statuses": [
+            "APPROACHING",
+            "ENGAGED"
+          ],
+          "first_ground_velocity_mps": [
+            0.4638936392646696,
+            -0.28906337365618184
+          ],
+          "second_ground_velocity_mps": [
+            0.7468069243493322,
+            1.1060811928232723
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.28291328508466257,
+            1.3951445664794542
+          ],
+          "instantaneous_relative_speed_mps": 1.4235407574967918,
+          "instantaneous_radial_closing_speed_mps": 0.8752324212329784,
+          "recorded_interval_relative_velocity_mps": [
+            0.6205649099687972,
+            1.4398352719328118
+          ],
+          "recorded_interval_s": 0.10000000000000142
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "intra_collision",
+          "first": 3,
+          "second": 5,
+          "terminal_endpoint_distance_m": 4.979556352666142,
+          "last_control_interval_chord_min_m": 4.979556352666142,
+          "endpoint_violates": true,
+          "assignments": [
+            2,
+            2
+          ],
+          "statuses": [
+            "APPROACHING",
+            "ENGAGED"
+          ],
+          "first_ground_velocity_mps": [
+            0.4638936392646696,
+            -0.28906337365618184
+          ],
+          "second_ground_velocity_mps": [
+            0.7468069243493322,
+            1.1060811928232723
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.28291328508466257,
+            1.3951445664794542
+          ],
+          "instantaneous_relative_speed_mps": 1.4235407574967918,
+          "instantaneous_radial_closing_speed_mps": 0.8752324212329784,
+          "recorded_interval_relative_velocity_mps": [
+            0.6205649099687972,
+            1.4398352719328118
+          ],
+          "recorded_interval_s": 0.10000000000000142
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "scene_sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 177.0429135650589,
+    "confirmed_count": 1,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 1190,
+    "label": "400k",
+    "source_record": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140001.json",
+    "real_wait_segments": 17,
+    "real_wait_seconds": 235.09291356505892,
+    "waits_with_busy_crew": 17,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 62,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_dispatched": 1,
+      "never_three_valid_in_saved_frames": 1,
+      "confirmed": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "scene_sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 178.60986650015502,
+    "confirmed_count": 1,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140002.json",
+    "real_wait_segments": 13,
+    "real_wait_seconds": 194.8,
+    "waits_with_busy_crew": 13,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 270,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "three_valid_but_no_saved_angular_coverage": 1,
+      "confirmed": 1,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "scene_sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 162.41573675388906,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 642,
+    "label": "400k",
+    "source_record": "episodes/6_3/GenericALNS/seed-73/dev-6_3-29140003.json",
+    "real_wait_segments": 8,
+    "real_wait_seconds": 195.7,
+    "waits_with_busy_crew": 8,
+    "real_reinforcements": 1,
+    "reinforced_members": 1,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 42,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "scene_sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "intra_collision",
+    "elapsed_s": 85.65,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 6,
+    "idle_override_vessel_steps": 165,
+    "label": "400k",
+    "source_record": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140000.json",
+    "real_wait_segments": 6,
+    "real_wait_seconds": 129.35,
+    "waits_with_busy_crew": 6,
+    "real_reinforcements": 2,
+    "reinforced_members": 2,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 25,
+    "visible_hold_resets": 1,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": {
+      "reason": "intra_collision",
+      "time_s": 85.65,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "intra_collision",
+          "first": 0,
+          "second": 5,
+          "terminal_endpoint_distance_m": 4.992156662661891,
+          "last_control_interval_chord_min_m": 4.992156662661891,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            1
+          ],
+          "statuses": [
+            "APPROACHING",
+            "APPROACHING"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7732120432269604,
+            -0.7044593086388277
+          ],
+          "second_ground_velocity_mps": [
+            -0.4696711522069906,
+            -0.375110010716111
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.3035408910199697,
+            0.32934929792271667
+          ],
+          "instantaneous_relative_speed_mps": 0.447892880679503,
+          "instantaneous_radial_closing_speed_mps": 0.22259397443213227,
+          "recorded_interval_relative_velocity_mps": [
+            0.2691498347237951,
+            0.5412107494968916
+          ],
+          "recorded_interval_s": 0.15000000000000568
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "intra_collision",
+          "first": 0,
+          "second": 5,
+          "terminal_endpoint_distance_m": 4.992156662661891,
+          "last_control_interval_chord_min_m": 4.992156662661891,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            1
+          ],
+          "statuses": [
+            "APPROACHING",
+            "APPROACHING"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7732120432269604,
+            -0.7044593086388277
+          ],
+          "second_ground_velocity_mps": [
+            -0.4696711522069906,
+            -0.375110010716111
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.3035408910199697,
+            0.32934929792271667
+          ],
+          "instantaneous_relative_speed_mps": 0.447892880679503,
+          "instantaneous_radial_closing_speed_mps": 0.22259397443213227,
+          "recorded_interval_relative_velocity_mps": [
+            0.2691498347237951,
+            0.5412107494968916
+          ],
+          "recorded_interval_s": 0.15000000000000568
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140001",
+    "scene_sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 166.70000000000002,
+    "confirmed_count": 1,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 3,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140001.json",
+    "real_wait_segments": 5,
+    "real_wait_seconds": 224.75000000000003,
+    "waits_with_busy_crew": 5,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 62,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 1,
+      "never_dispatched": 1,
+      "confirmed": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 166.70000000000002,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 1,
+          "terminal_endpoint_distance_m": 4.974682195333851,
+          "last_control_interval_chord_min_m": 4.974682195333851,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.8737407134579935,
+            0.783462533145699
+          ],
+          "second_ground_velocity_mps": [
+            0.7001429958093582,
+            0.3784937852906801
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.5738837092673519,
+            -0.4049687478550189
+          ],
+          "instantaneous_relative_speed_mps": 1.6251491060934748,
+          "instantaneous_radial_closing_speed_mps": 1.624431984235116,
+          "recorded_interval_relative_velocity_mps": [
+            1.5999741686119717,
+            -0.5685507112549681
+          ],
+          "recorded_interval_s": 0.05000000000219984
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 1,
+          "terminal_endpoint_distance_m": 4.974682195333851,
+          "last_control_interval_chord_min_m": 4.974682195333851,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.8737407134579935,
+            0.783462533145699
+          ],
+          "second_ground_velocity_mps": [
+            0.7001429958093582,
+            0.3784937852906801
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.5738837092673519,
+            -0.4049687478550189
+          ],
+          "instantaneous_relative_speed_mps": 1.6251491060934748,
+          "instantaneous_radial_closing_speed_mps": 1.624431984235116,
+          "recorded_interval_relative_velocity_mps": [
+            1.5999741686119717,
+            -0.5685507112549681
+          ],
+          "recorded_interval_s": 0.05000000000219984
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "scene_sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 195.61162878426688,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 822,
+    "label": "400k",
+    "source_record": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140002.json",
+    "real_wait_segments": 8,
+    "real_wait_seconds": 246.5999999999988,
+    "waits_with_busy_crew": 8,
+    "real_reinforcements": 1,
+    "reinforced_members": 1,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 296,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140003",
+    "scene_sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 163.97067702987943,
+    "confirmed_count": 1,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140003.json",
+    "real_wait_segments": 3,
+    "real_wait_seconds": 246.32067702987945,
+    "waits_with_busy_crew": 3,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 75,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "never_dispatched": 1,
+      "confirmed": 1,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "scene_sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 217.27272918211946,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 782,
+    "label": "400k",
+    "source_record": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140000.json",
+    "real_wait_segments": 6,
+    "real_wait_seconds": 226.49999999999886,
+    "waits_with_busy_crew": 6,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 282,
+    "visible_hold_resets": 4,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140001",
+    "scene_sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 166.70000000000002,
+    "confirmed_count": 1,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 3,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140001.json",
+    "real_wait_segments": 5,
+    "real_wait_seconds": 224.75000000000003,
+    "waits_with_busy_crew": 5,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 62,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 1,
+      "never_dispatched": 1,
+      "confirmed": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 166.70000000000002,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 1,
+          "terminal_endpoint_distance_m": 4.974682195333851,
+          "last_control_interval_chord_min_m": 4.974682195333851,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.8737407134579935,
+            0.783462533145699
+          ],
+          "second_ground_velocity_mps": [
+            0.7001429958093582,
+            0.3784937852906801
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.5738837092673519,
+            -0.4049687478550189
+          ],
+          "instantaneous_relative_speed_mps": 1.6251491060934748,
+          "instantaneous_radial_closing_speed_mps": 1.624431984235116,
+          "recorded_interval_relative_velocity_mps": [
+            1.5999741686119717,
+            -0.5685507112549681
+          ],
+          "recorded_interval_s": 0.05000000000219984
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 1,
+          "terminal_endpoint_distance_m": 4.974682195333851,
+          "last_control_interval_chord_min_m": 4.974682195333851,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.8737407134579935,
+            0.783462533145699
+          ],
+          "second_ground_velocity_mps": [
+            0.7001429958093582,
+            0.3784937852906801
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.5738837092673519,
+            -0.4049687478550189
+          ],
+          "instantaneous_relative_speed_mps": 1.6251491060934748,
+          "instantaneous_radial_closing_speed_mps": 1.624431984235116,
+          "recorded_interval_relative_velocity_mps": [
+            1.5999741686119717,
+            -0.5685507112549681
+          ],
+          "recorded_interval_s": 0.05000000000219984
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "scene_sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 195.61162878426688,
+    "confirmed_count": 2,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 962,
+    "label": "400k",
+    "source_record": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140002.json",
+    "real_wait_segments": 7,
+    "real_wait_seconds": 246.05,
+    "waits_with_busy_crew": 7,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 287,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140003",
+    "scene_sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 163.97067702987943,
+    "confirmed_count": 1,
+    "n_targets": 3,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140003.json",
+    "real_wait_segments": 3,
+    "real_wait_seconds": 246.32067702987945,
+    "waits_with_busy_crew": 3,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 75,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "never_dispatched": 1,
+      "confirmed": 1,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "9_4",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-9_4-29150000",
+    "scene_sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 24.3,
+    "confirmed_count": 0,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 3,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150000.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 0,
+    "three_valid_gap_bad_frames": 0,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 3,
+      "never_dispatched": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 24.3,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.943719522058763,
+          "last_control_interval_chord_min_m": 4.943719522058763,
+          "endpoint_violates": true,
+          "assignments": [
+            3,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            0.2646992460311492,
+            -0.5252460532436835
+          ],
+          "second_ground_velocity_mps": [
+            -1.7496591373802028,
+            -1.2871279423625626
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -2.014358383411352,
+            -0.7618818891188791
+          ],
+          "instantaneous_relative_speed_mps": 2.15362571255707,
+          "instantaneous_radial_closing_speed_mps": 1.9210479080185259,
+          "recorded_interval_relative_velocity_mps": [
+            -2.1486775271033047,
+            -0.9070761961005536
+          ],
+          "recorded_interval_s": 0.10000000000005826
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.943719522058763,
+          "last_control_interval_chord_min_m": 4.943719522058763,
+          "endpoint_violates": true,
+          "assignments": [
+            3,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            0.2646992460311492,
+            -0.5252460532436835
+          ],
+          "second_ground_velocity_mps": [
+            -1.7496591373802028,
+            -1.2871279423625626
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -2.014358383411352,
+            -0.7618818891188791
+          ],
+          "instantaneous_relative_speed_mps": 2.15362571255707,
+          "instantaneous_radial_closing_speed_mps": 1.9210479080185259,
+          "recorded_interval_relative_velocity_mps": [
+            -2.1486775271033047,
+            -0.9070761961005536
+          ],
+          "recorded_interval_s": 0.10000000000005826
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-9_4-29150001",
+    "scene_sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 37.050000000000004,
+    "confirmed_count": 0,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 4,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150001.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 0,
+    "three_valid_gap_bad_frames": 0,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 3,
+      "never_dispatched": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 37.050000000000004,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 3,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.997838888649147,
+          "last_control_interval_chord_min_m": 4.997838888649147,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            0.5954577955510935,
+            -0.04068852559684767
+          ],
+          "second_ground_velocity_mps": [
+            0.4489679972781483,
+            0.44004220572071856
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -0.14648979827294517,
+            0.4807307313175662
+          ],
+          "instantaneous_relative_speed_mps": 0.5025547701804951,
+          "instantaneous_radial_closing_speed_mps": 0.2025131727236862,
+          "recorded_interval_relative_velocity_mps": [
+            -0.1765379183382323,
+            0.6011934671807405
+          ],
+          "recorded_interval_s": 0.050000000000018474
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 3,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.997838888649147,
+          "last_control_interval_chord_min_m": 4.997838888649147,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            0.5954577955510935,
+            -0.04068852559684767
+          ],
+          "second_ground_velocity_mps": [
+            0.4489679972781483,
+            0.44004220572071856
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -0.14648979827294517,
+            0.4807307313175662
+          ],
+          "instantaneous_relative_speed_mps": 0.5025547701804951,
+          "instantaneous_radial_closing_speed_mps": 0.2025131727236862,
+          "recorded_interval_relative_velocity_mps": [
+            -0.1765379183382323,
+            0.6011934671807405
+          ],
+          "recorded_interval_s": 0.050000000000018474
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-9_4-29150002",
+    "scene_sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 27.85,
+    "confirmed_count": 0,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 4,
+    "idle_override_vessel_steps": 0,
+    "label": "400k",
+    "source_record": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150002.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 0,
+    "three_valid_gap_bad_frames": 0,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 3,
+      "never_dispatched": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 27.85,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.981644086114119,
+          "last_control_interval_chord_min_m": 4.981644086114119,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7399947968448949,
+            -0.15928874299153287
+          ],
+          "second_ground_velocity_mps": [
+            1.2461681385411068,
+            -0.42933522545864555
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.9861629353860017,
+            -0.2700464824671127
+          ],
+          "instantaneous_relative_speed_mps": 2.0044371550622384,
+          "instantaneous_radial_closing_speed_mps": 0.6328788117373715,
+          "recorded_interval_relative_velocity_mps": [
+            2.0035811943601463,
+            -0.13241447576315046
+          ],
+          "recorded_interval_s": 0.050000000000071765
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 2,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.981644086114119,
+          "last_control_interval_chord_min_m": 4.981644086114119,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7399947968448949,
+            -0.15928874299153287
+          ],
+          "second_ground_velocity_mps": [
+            1.2461681385411068,
+            -0.42933522545864555
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.9861629353860017,
+            -0.2700464824671127
+          ],
+          "instantaneous_relative_speed_mps": 2.0044371550622384,
+          "instantaneous_radial_closing_speed_mps": 0.6328788117373715,
+          "recorded_interval_relative_velocity_mps": [
+            2.0035811943601463,
+            -0.13241447576315046
+          ],
+          "recorded_interval_s": 0.050000000000071765
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "Fixed3Parallel",
+    "scene_id": "dev-9_4-29150003",
+    "scene_sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 161.6255865935862,
+    "confirmed_count": 2,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 156,
+    "label": "400k",
+    "source_record": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150003.json",
+    "real_wait_segments": 0,
+    "real_wait_seconds": 0,
+    "waits_with_busy_crew": 0,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 2,
+    "three_valid_gap_bad_frames": 305,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 2,
+      "confirmed": 2
+    },
+    "collision": null
+  },
+  {
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "scene_sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 203.5919131333813,
+    "confirmed_count": 2,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 4,
+    "idle_override_vessel_steps": 730,
+    "label": "400k",
+    "source_record": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150000.json",
+    "real_wait_segments": 13,
+    "real_wait_seconds": 171.70000000000002,
+    "waits_with_busy_crew": 13,
+    "real_reinforcements": 1,
+    "reinforced_members": 1,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 20,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "confirmed": 2,
+      "never_three_valid_in_saved_frames": 2
+    },
+    "collision": null
+  },
+  {
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "scene_sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "intra_collision",
+    "elapsed_s": 118.5,
+    "confirmed_count": 1,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 6,
+    "idle_override_vessel_steps": 720,
+    "label": "400k",
+    "source_record": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150001.json",
+    "real_wait_segments": 17,
+    "real_wait_seconds": 222.05,
+    "waits_with_busy_crew": 17,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 3,
+    "three_valid_gap_bad_frames": 406,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "saved_coverage_without_confirmation": 1,
+      "confirmed": 1,
+      "never_dispatched": 1,
+      "three_valid_but_no_saved_angular_coverage": 1
+    },
+    "collision": {
+      "reason": "intra_collision",
+      "time_s": 118.5,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "intra_collision",
+          "first": 1,
+          "second": 4,
+          "terminal_endpoint_distance_m": 4.9946618877048286,
+          "last_control_interval_chord_min_m": 4.9946618877048286,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            0
+          ],
+          "statuses": [
+            "ENGAGED",
+            "APPROACHING"
+          ],
+          "first_ground_velocity_mps": [
+            0.15330175852816846,
+            -0.7476088509293102
+          ],
+          "second_ground_velocity_mps": [
+            -0.17331240437851164,
+            -0.6139312630593908
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -0.3266141629066801,
+            0.13367758786991935
+          ],
+          "instantaneous_relative_speed_mps": 0.352911474607941,
+          "instantaneous_radial_closing_speed_mps": 0.3143032012126056,
+          "recorded_interval_relative_velocity_mps": [
+            -0.45097285920341984,
+            0.22682428491238094
+          ],
+          "recorded_interval_s": 0.14999999999999147
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "intra_collision",
+          "first": 1,
+          "second": 4,
+          "terminal_endpoint_distance_m": 4.9946618877048286,
+          "last_control_interval_chord_min_m": 4.9946618877048286,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            0
+          ],
+          "statuses": [
+            "ENGAGED",
+            "APPROACHING"
+          ],
+          "first_ground_velocity_mps": [
+            0.15330175852816846,
+            -0.7476088509293102
+          ],
+          "second_ground_velocity_mps": [
+            -0.17331240437851164,
+            -0.6139312630593908
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -0.3266141629066801,
+            0.13367758786991935
+          ],
+          "instantaneous_relative_speed_mps": 0.352911474607941,
+          "instantaneous_radial_closing_speed_mps": 0.3143032012126056,
+          "recorded_interval_relative_velocity_mps": [
+            -0.45097285920341984,
+            0.22682428491238094
+          ],
+          "recorded_interval_s": 0.14999999999999147
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "scene_sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 81.65,
+    "confirmed_count": 1,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 2,
+    "idle_override_vessel_steps": 360,
+    "label": "400k",
+    "source_record": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150002.json",
+    "real_wait_segments": 13,
+    "real_wait_seconds": 154.89999999999995,
+    "waits_with_busy_crew": 13,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 3,
+    "three_valid_gap_bad_frames": 67,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "confirmed": 1,
+      "never_dispatched": 1,
+      "three_valid_but_no_saved_angular_coverage": 2
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 81.65,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 0,
+          "second": 3,
+          "terminal_endpoint_distance_m": 4.993764164577607,
+          "last_control_interval_chord_min_m": 4.993764164577607,
+          "endpoint_violates": true,
+          "assignments": [
+            3,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7265370022000628,
+            -0.9806777981334721
+          ],
+          "second_ground_velocity_mps": [
+            0.3292177928730562,
+            -1.2562808106592602
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.055754795073119,
+            -0.2756030125257881
+          ],
+          "instantaneous_relative_speed_mps": 1.0911348256898288,
+          "instantaneous_radial_closing_speed_mps": 0.7334430961903211,
+          "recorded_interval_relative_velocity_mps": [
+            0.8765439599428024,
+            -0.4478527256114554
+          ],
+          "recorded_interval_s": 0.20000000000000284
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 0,
+          "second": 3,
+          "terminal_endpoint_distance_m": 4.993764164577607,
+          "last_control_interval_chord_min_m": 4.993764164577607,
+          "endpoint_violates": true,
+          "assignments": [
+            3,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7265370022000628,
+            -0.9806777981334721
+          ],
+          "second_ground_velocity_mps": [
+            0.3292177928730562,
+            -1.2562808106592602
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.055754795073119,
+            -0.2756030125257881
+          ],
+          "instantaneous_relative_speed_mps": 1.0911348256898288,
+          "instantaneous_radial_closing_speed_mps": 0.7334430961903211,
+          "recorded_interval_relative_velocity_mps": [
+            0.8765439599428024,
+            -0.4478527256114554
+          ],
+          "recorded_interval_s": 0.20000000000000284
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "scene_sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 33.9,
+    "confirmed_count": 0,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 4,
+    "idle_override_vessel_steps": 510,
+    "label": "400k",
+    "source_record": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150003.json",
+    "real_wait_segments": 9,
+    "real_wait_seconds": 101.69999999999999,
+    "waits_with_busy_crew": 8,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 3,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 0,
+    "three_valid_gap_bad_frames": 0,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_dispatched": 3,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 33.9,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 6,
+          "second": 2,
+          "terminal_endpoint_distance_m": 4.997011883257442,
+          "last_control_interval_chord_min_m": 4.997011883257442,
+          "endpoint_violates": true,
+          "assignments": [
+            -1,
+            "target"
+          ],
+          "statuses": [
+            "IDLE",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            1.0110465739625063,
+            -0.7920102571600336
+          ],
+          "second_ground_velocity_mps": [
+            0.30531915488278416,
+            -1.3091355247397347
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -0.7057274190797221,
+            -0.5171252675797011
+          ],
+          "instantaneous_relative_speed_mps": 0.874911271164284,
+          "instantaneous_radial_closing_speed_mps": 0.08050037243479134,
+          "recorded_interval_relative_velocity_mps": [
+            -0.6687503969439146,
+            -0.5363526219199672
+          ],
+          "recorded_interval_s": 0.10000000000005826
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 6,
+          "second": 2,
+          "terminal_endpoint_distance_m": 4.997011883257442,
+          "last_control_interval_chord_min_m": 4.997011883257442,
+          "endpoint_violates": true,
+          "assignments": [
+            -1,
+            "target"
+          ],
+          "statuses": [
+            "IDLE",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            1.0110465739625063,
+            -0.7920102571600336
+          ],
+          "second_ground_velocity_mps": [
+            0.30531915488278416,
+            -1.3091355247397347
+          ],
+          "instantaneous_relative_velocity_mps": [
+            -0.7057274190797221,
+            -0.5171252675797011
+          ],
+          "instantaneous_relative_speed_mps": 0.874911271164284,
+          "instantaneous_radial_closing_speed_mps": 0.08050037243479134,
+          "recorded_interval_relative_velocity_mps": [
+            -0.6687503969439146,
+            -0.5363526219199672
+          ],
+          "recorded_interval_s": 0.10000000000005826
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "scene_sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "inter_collision",
+    "elapsed_s": 43.300000000000004,
+    "confirmed_count": 1,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 6,
+    "idle_override_vessel_steps": 736,
+    "label": "400k",
+    "source_record": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150000.json",
+    "real_wait_segments": 13,
+    "real_wait_seconds": 129.55,
+    "waits_with_busy_crew": 12,
+    "real_reinforcements": 1,
+    "reinforced_members": 1,
+    "unstarted_targets": 2,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 20,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 1,
+      "confirmed": 1,
+      "never_dispatched": 2
+    },
+    "collision": {
+      "reason": "inter_collision",
+      "time_s": 43.300000000000004,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "inter_collision",
+          "first": 1,
+          "second": 4,
+          "terminal_endpoint_distance_m": 4.993425016615469,
+          "last_control_interval_chord_min_m": 4.993425016615469,
+          "endpoint_violates": true,
+          "assignments": [
+            -1,
+            0
+          ],
+          "statuses": [
+            "IDLE",
+            "APPROACHING"
+          ],
+          "first_ground_velocity_mps": [
+            -0.061887500368023374,
+            -0.6344906884338362
+          ],
+          "second_ground_velocity_mps": [
+            -0.02718886416319198,
+            -0.480517609896922
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.03469863620483139,
+            0.15397307853691417
+          ],
+          "instantaneous_relative_speed_mps": 0.15783442041775925,
+          "instantaneous_radial_closing_speed_mps": 0.14002421337267396,
+          "recorded_interval_relative_velocity_mps": [
+            -0.1906089271860641,
+            0.2132168316293242
+          ],
+          "recorded_interval_s": 0.14999999999999858
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "inter_collision",
+          "first": 1,
+          "second": 4,
+          "terminal_endpoint_distance_m": 4.993425016615469,
+          "last_control_interval_chord_min_m": 4.993425016615469,
+          "endpoint_violates": true,
+          "assignments": [
+            -1,
+            0
+          ],
+          "statuses": [
+            "IDLE",
+            "APPROACHING"
+          ],
+          "first_ground_velocity_mps": [
+            -0.061887500368023374,
+            -0.6344906884338362
+          ],
+          "second_ground_velocity_mps": [
+            -0.02718886416319198,
+            -0.480517609896922
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.03469863620483139,
+            0.15397307853691417
+          ],
+          "instantaneous_relative_speed_mps": 0.15783442041775925,
+          "instantaneous_radial_closing_speed_mps": 0.14002421337267396,
+          "recorded_interval_relative_velocity_mps": [
+            -0.1906089271860641,
+            0.2132168316293242
+          ],
+          "recorded_interval_s": 0.14999999999999858
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "scene_sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 86.2,
+    "confirmed_count": 1,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 5,
+    "idle_override_vessel_steps": 1396,
+    "label": "400k",
+    "source_record": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150001.json",
+    "real_wait_segments": 17,
+    "real_wait_seconds": 225.10000000000002,
+    "waits_with_busy_crew": 16,
+    "real_reinforcements": 2,
+    "reinforced_members": 2,
+    "unstarted_targets": 2,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 35,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "confirmed": 1,
+      "never_three_valid_in_saved_frames": 1,
+      "never_dispatched": 2
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 86.2,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 3,
+          "second": 3,
+          "terminal_endpoint_distance_m": 4.98618279818858,
+          "last_control_interval_chord_min_m": 4.98618279818858,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.24659954711190785,
+            0.32564433237930374
+          ],
+          "second_ground_velocity_mps": [
+            0.6467105183230624,
+            0.27144511271915595
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.8933100654349702,
+            -0.05419921966014779
+          ],
+          "instantaneous_relative_speed_mps": 0.8949527520596826,
+          "instantaneous_radial_closing_speed_mps": 0.8878526306148351,
+          "recorded_interval_relative_velocity_mps": [
+            0.8891243160958034,
+            -0.2682838109488525
+          ],
+          "recorded_interval_s": 0.09999999999999432
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 3,
+          "second": 3,
+          "terminal_endpoint_distance_m": 4.98618279818858,
+          "last_control_interval_chord_min_m": 4.98618279818858,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.24659954711190785,
+            0.32564433237930374
+          ],
+          "second_ground_velocity_mps": [
+            0.6467105183230624,
+            0.27144511271915595
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.8933100654349702,
+            -0.05419921966014779
+          ],
+          "instantaneous_relative_speed_mps": 0.8949527520596826,
+          "instantaneous_radial_closing_speed_mps": 0.8878526306148351,
+          "recorded_interval_relative_velocity_mps": [
+            0.8891243160958034,
+            -0.2682838109488525
+          ],
+          "recorded_interval_s": 0.09999999999999432
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "scene_sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 197.44692530262256,
+    "confirmed_count": 3,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 2482,
+    "label": "400k",
+    "source_record": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150002.json",
+    "real_wait_segments": 19,
+    "real_wait_seconds": 208.75,
+    "waits_with_busy_crew": 17,
+    "real_reinforcements": 2,
+    "reinforced_members": 2,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 3,
+    "three_valid_gap_bad_frames": 312,
+    "visible_hold_resets": 2,
+    "task_phase_counts": {
+      "confirmed": 3,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "scene_sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 152.09222546369236,
+    "confirmed_count": 1,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 2025,
+    "label": "400k",
+    "source_record": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150003.json",
+    "real_wait_segments": 18,
+    "real_wait_seconds": 409.24222546369236,
+    "waits_with_busy_crew": 18,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 430,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 2,
+      "confirmed": 1,
+      "never_dispatched": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "scene_sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 26.450000000000003,
+    "confirmed_count": 0,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 4,
+    "idle_override_vessel_steps": 532,
+    "label": "400k",
+    "source_record": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150000.json",
+    "real_wait_segments": 7,
+    "real_wait_seconds": 79.35000000000001,
+    "waits_with_busy_crew": 6,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 3,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 0,
+    "three_valid_gap_bad_frames": 0,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_dispatched": 3,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 26.450000000000003,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 0,
+          "second": 1,
+          "terminal_endpoint_distance_m": 4.989895623431331,
+          "last_control_interval_chord_min_m": 4.989895623431331,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.4592208215466716,
+            0.1829738787304409
+          ],
+          "second_ground_velocity_mps": [
+            0.1103297604473627,
+            -0.7679099754071425
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.5695505819940343,
+            -0.9508838541375834
+          ],
+          "instantaneous_relative_speed_mps": 1.108407853413755,
+          "instantaneous_radial_closing_speed_mps": 0.1724047625852562,
+          "recorded_interval_relative_velocity_mps": [
+            0.5238272537554381,
+            -0.96679219795472
+          ],
+          "recorded_interval_s": 0.05000000000006821
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 0,
+          "second": 1,
+          "terminal_endpoint_distance_m": 4.989895623431331,
+          "last_control_interval_chord_min_m": 4.989895623431331,
+          "endpoint_violates": true,
+          "assignments": [
+            1,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.4592208215466716,
+            0.1829738787304409
+          ],
+          "second_ground_velocity_mps": [
+            0.1103297604473627,
+            -0.7679099754071425
+          ],
+          "instantaneous_relative_velocity_mps": [
+            0.5695505819940343,
+            -0.9508838541375834
+          ],
+          "instantaneous_relative_speed_mps": 1.108407853413755,
+          "instantaneous_radial_closing_speed_mps": 0.1724047625852562,
+          "recorded_interval_relative_velocity_mps": [
+            0.5238272537554381,
+            -0.96679219795472
+          ],
+          "recorded_interval_s": 0.05000000000006821
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150001",
+    "scene_sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "target_collision",
+    "elapsed_s": 31.35,
+    "confirmed_count": 0,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 3,
+    "idle_override_vessel_steps": 785,
+    "label": "400k",
+    "source_record": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150001.json",
+    "real_wait_segments": 4,
+    "real_wait_seconds": 94.05000000000001,
+    "waits_with_busy_crew": 3,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 3,
+    "expired_unconfirmed_targets": 0,
+    "three_valid_gap_bad_targets": 0,
+    "three_valid_gap_bad_frames": 0,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 1,
+      "never_dispatched": 3
+    },
+    "collision": {
+      "reason": "target_collision",
+      "time_s": 31.35,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "matching_endpoint_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 3,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.993654318573348,
+          "last_control_interval_chord_min_m": 4.993654318573348,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7919511981210141,
+            0.46923274797759
+          ],
+          "second_ground_velocity_mps": [
+            0.3424065047505013,
+            0.5272259391381
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.1343577028715153,
+            0.057993191160509994
+          ],
+          "instantaneous_relative_speed_mps": 1.135839164796196,
+          "instantaneous_radial_closing_speed_mps": 0.10192320426369884,
+          "recorded_interval_relative_velocity_mps": [
+            0.9839987151041114,
+            0.14707866209009357
+          ],
+          "recorded_interval_s": 0.15000000000008384
+        }
+      ],
+      "all_recorded_candidates": [
+        {
+          "kind": "target_collision",
+          "first": 3,
+          "second": 0,
+          "terminal_endpoint_distance_m": 4.993654318573348,
+          "last_control_interval_chord_min_m": 4.993654318573348,
+          "endpoint_violates": true,
+          "assignments": [
+            0,
+            "target"
+          ],
+          "statuses": [
+            "APPROACHING",
+            "target"
+          ],
+          "first_ground_velocity_mps": [
+            -0.7919511981210141,
+            0.46923274797759
+          ],
+          "second_ground_velocity_mps": [
+            0.3424065047505013,
+            0.5272259391381
+          ],
+          "instantaneous_relative_velocity_mps": [
+            1.1343577028715153,
+            0.057993191160509994
+          ],
+          "instantaneous_relative_speed_mps": 1.135839164796196,
+          "instantaneous_radial_closing_speed_mps": 0.10192320426369884,
+          "recorded_interval_relative_velocity_mps": [
+            0.9839987151041114,
+            0.14707866209009357
+          ],
+          "recorded_interval_s": 0.15000000000008384
+        }
+      ],
+      "matching_chord_candidate_count": 1,
+      "limitation": "last_collision physics-substep witness is not serialized; chord is a recorded-control-frame approximation"
+    }
+  },
+  {
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "scene_sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 197.44692530262256,
+    "confirmed_count": 3,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 3827,
+    "label": "400k",
+    "source_record": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150002.json",
+    "real_wait_segments": 17,
+    "real_wait_seconds": 218.95000000000002,
+    "waits_with_busy_crew": 15,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 0,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 3,
+    "three_valid_gap_bad_frames": 154,
+    "visible_hold_resets": 3,
+    "task_phase_counts": {
+      "confirmed": 3,
+      "never_three_valid_in_saved_frames": 1
+    },
+    "collision": null
+  },
+  {
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "scene_sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f",
+    "trained_seed": 73,
+    "checkpoint_sha256": "c27da63f61fbbd7687f684acba42e52d0a1a5265ed79290e341f890580828d90",
+    "reason": "timeout",
+    "elapsed_s": 152.09222546369236,
+    "confirmed_count": 1,
+    "n_targets": 4,
+    "constraint_violations": 0,
+    "safety_interventions": 0,
+    "idle_override_vessel_steps": 2025,
+    "label": "400k",
+    "source_record": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150003.json",
+    "real_wait_segments": 18,
+    "real_wait_seconds": 409.24222546369236,
+    "waits_with_busy_crew": 18,
+    "real_reinforcements": 0,
+    "reinforced_members": 0,
+    "unstarted_targets": 1,
+    "expired_unconfirmed_targets": 1,
+    "three_valid_gap_bad_targets": 1,
+    "three_valid_gap_bad_frames": 430,
+    "visible_hold_resets": 0,
+    "task_phase_counts": {
+      "never_three_valid_in_saved_frames": 2,
+      "confirmed": 1,
+      "never_dispatched": 1
+    },
+    "collision": null
+  }
+]

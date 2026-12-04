@@ -1,0 +1,82 @@
+{
+  "at_utc": "2026-12-03T12:52:55.827696+00:00",
+  "protocol_sha256": "fa7d92d9030ba6488fc7e97400f5fe515686d4af14639f3e68f170b84dc450e0",
+  "episodes": 72,
+  "summaries": {
+    "Boids": {
+      "arms": {
+        "original_margin3": {
+          "terminal_counts": {
+            "safe_success": 7,
+            "intra_collision": 3,
+            "timeout": 5,
+            "target_collision": 2,
+            "inter_collision": 1
+          },
+          "collisions": 6,
+          "target_collisions": 2,
+          "single_safe": 7,
+          "multi_safe": 0,
+          "multi_confirmed_targets": 6,
+          "constraint_violations": 0
+        },
+        "earlier_margin8": {
+          "terminal_counts": {
+            "safe_success": 5,
+            "intra_collision": 3,
+            "timeout": 8,
+            "inter_collision": 1,
+            "target_collision": 1
+          },
+          "collisions": 5,
+          "target_collisions": 1,
+          "single_safe": 5,
+          "multi_safe": 0,
+          "multi_confirmed_targets": 6,
+          "constraint_violations": 0
+        }
+      },
+      "development_screen_passed": false
+    },
+    "ARBoids": {
+      "arms": {
+        "original_margin3": {
+          "terminal_counts": {
+            "safe_success": 9,
+            "timeout": 4,
+            "target_collision": 4,
+            "inter_collision": 1
+          },
+          "collisions": 5,
+          "target_collisions": 4,
+          "single_safe": 9,
+          "multi_safe": 0,
+          "multi_confirmed_targets": 5,
+          "constraint_violations": 0
+        },
+        "earlier_margin8": {
+          "terminal_counts": {
+            "safe_success": 10,
+            "timeout": 3,
+            "intra_collision": 1,
+            "target_collision": 3,
+            "inter_collision": 1
+          },
+          "collisions": 5,
+          "target_collisions": 3,
+          "single_safe": 10,
+          "multi_safe": 0,
+          "multi_confirmed_targets": 3,
+          "constraint_violations": 0
+        }
+      },
+      "development_screen_passed": false
+    }
+  },
+  "World_steps": 25193,
+  "physics_steps": 100639,
+  "optimizer_updates": 0,
+  "automatic_adoption": false,
+  "formal_evaluation": false,
+  "raw_records_sha256": "86fbc5451a19638780b7148646c148ff34d760a5a5b010a2e32172a0ab78ebe0"
+}

@@ -1,0 +1,102 @@
+{
+  "complete": true,
+  "initial_physical_outcomes_match": true,
+  "points": [
+    {
+      "step": 20000,
+      "pilot_safe": 0,
+      "pilot_collisions": 27,
+      "main_safe": 0,
+      "main_collisions": 60,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 40000,
+      "pilot_safe": 0,
+      "pilot_collisions": 14,
+      "main_safe": 0,
+      "main_collisions": 38,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 60000,
+      "pilot_safe": 0,
+      "pilot_collisions": 28,
+      "main_safe": 0,
+      "main_collisions": 23,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 80000,
+      "pilot_safe": 0,
+      "pilot_collisions": 22,
+      "main_safe": 0,
+      "main_collisions": 26,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 100000,
+      "pilot_safe": 0,
+      "pilot_collisions": 8,
+      "main_safe": 0,
+      "main_collisions": 59,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 120000,
+      "pilot_safe": 0,
+      "pilot_collisions": 14,
+      "main_safe": 0,
+      "main_collisions": 27,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 140000,
+      "pilot_safe": 1,
+      "pilot_collisions": 22,
+      "main_safe": 0,
+      "main_collisions": 14,
+      "safe_scene_seeds": 1,
+      "screen_passed": false
+    },
+    {
+      "step": 160000,
+      "pilot_safe": 0,
+      "pilot_collisions": 36,
+      "main_safe": 0,
+      "main_collisions": 19,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    },
+    {
+      "step": 180000,
+      "pilot_safe": 1,
+      "pilot_collisions": 18,
+      "main_safe": 0,
+      "main_collisions": 25,
+      "safe_scene_seeds": 1,
+      "screen_passed": false
+    },
+    {
+      "step": 200000,
+      "pilot_safe": 0,
+      "pilot_collisions": 29,
+      "main_safe": 0,
+      "main_collisions": 12,
+      "safe_scene_seeds": 0,
+      "screen_passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "formal_performance_claim": false,
+  "convergence_claim": false,
+  "automatic_extension": false,
+  "automatic_adoption": false,
+  "protocol_sha256": "ae703f35bb74d22a9c63282c6de7d6e4452f083e861e92a5e46a6d69409df949"
+}

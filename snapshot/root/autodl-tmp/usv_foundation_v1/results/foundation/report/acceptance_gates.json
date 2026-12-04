@@ -1,0 +1,356 @@
+{
+  "schema": "usv-foundation-gates-v1",
+  "overall_status": "PASS",
+  "generated_at_utc": "2026-12-01T16:34:54.683270+00:00",
+  "gates": {
+    "evaluation_records": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Real terminal episode records and evidence files.",
+      "errors": [],
+      "episodes": 5600
+    },
+    "categorical_partition": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "The five terminal categories are mutually exclusive and exhaustive.",
+      "errors": []
+    },
+    "physical_holding_duration": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Benchmark initial states are outside the ring; each confirmation is later than T_hold and includes at least T_hold after assignment.",
+      "errors": [],
+      "confirmations_checked": 7570
+    },
+    "evaluation_provenance": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Frozen scene identities, evaluation fingerprints and distinct learned checkpoint contents per training role.",
+      "errors": [],
+      "checkpoint_sha256_by_role_seed": {
+        "ARBoids:109": "898289c5e66eece71631995e6d425cb10f888dcfbb6011ce2d93494208d8a891",
+        "ARBoids:41": "d4123ce451a9852fcdbf92619fb4c8550385edcfc16de89be7f551aca394ce09",
+        "ARBoids:73": "f128b4830086deb56d4d39e86f29389dde3ff1cd77819d3fce47292532b21999",
+        "SAC:41": "937ad7d56fe1df955bb73effdd76bf8f0cbbc1b477d722f64d111c0770a68f90",
+        "SAC:73": "f39206500a2d1a3d3a17d2320eed4c6b8774a11cc087eb69877190be7d6d2435",
+        "SAC:109": "4f72a359f99989f9bf52fd15e07c3016f4af84b803a095650e3d4d9ed545b524"
+      }
+    },
+    "single_complete_grid": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Every required method and seed uses the same 100 frozen initial scenes.",
+      "seeds": [
+        41,
+        73,
+        109
+      ],
+      "missing": [],
+      "invalid": []
+    },
+    "multi_complete_grid": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Every required method and seed uses the same 100 frozen initial scenes.",
+      "seeds": [
+        41
+      ],
+      "missing": [],
+      "invalid": []
+    },
+    "zero_constraint_violations": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "All supplied evaluations must have zero scheduling constraint violations.",
+      "invalid_records": []
+    },
+    "shared_multi_controller": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Scheduler methods share the same frozen ARBoids controller for a seed.",
+      "errors": []
+    },
+    "frozen_dataset_manifest": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "All six groups have 100 frozen scene identities.",
+      "errors": [],
+      "sha256": "c9817963978628406b1c75d16444e2a518f23c305511cec8c4deb51472866663"
+    },
+    "single_ARBoids_per_seed_performance": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Every seed separately: sizes 3/4 success >= .90 and collision <= .02; sizes 5/6 >= .85 and <= .05.",
+      "failures": [],
+      "evaluated_cells": 12
+    },
+    "single_ArrivalCost+Fusion_per_seed_performance": {
+      "status": "PASS",
+      "mandatory": false,
+      "details": "Every seed separately: sizes 3/4 success >= .90 and collision <= .02; sizes 5/6 >= .85 and <= .05.",
+      "failures": [],
+      "evaluated_cells": 12
+    },
+    "multi_primary_collision_rates": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "NearestDistance and GenericALNS collision <= .05 in both scales, for every reported controller seed.",
+      "failures": []
+    },
+    "empirical_training_plateau": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Three independent fusion seeds, and any claimed independent SAC seeds, need real updates and five final-curriculum validation points demonstrating the declared plateau.",
+      "role_seed": [
+        [
+          "ARBoids",
+          41
+        ],
+        [
+          "ARBoids",
+          73
+        ],
+        [
+          "ARBoids",
+          109
+        ],
+        [
+          "SAC",
+          41
+        ],
+        [
+          "SAC",
+          73
+        ],
+        [
+          "SAC",
+          109
+        ]
+      ],
+      "missing_role_seed": [],
+      "duplicate_seed_logs": false,
+      "per_seed": [
+        {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Observed five-point empirical plateau; not proof of convergence or optimality.",
+          "seed": 41,
+          "steps": [
+            15000,
+            20000,
+            25000,
+            30000,
+            35000
+          ],
+          "checks": {
+            "success_floor": true,
+            "collision_ceiling": true,
+            "success_stability": true,
+            "return_stability": true,
+            "time_stability": true,
+            "actual_SAC_updates": true
+          },
+          "success_span": 0.0,
+          "return_relative_span": 3.767449403029382e-07,
+          "time_relative_span": 0.0,
+          "stopping_reason": "empirical_plateau_criterion",
+          "baseline": "ARBoids"
+        },
+        {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Observed five-point empirical plateau; not proof of convergence or optimality.",
+          "seed": 73,
+          "steps": [
+            15000,
+            20000,
+            25000,
+            30000,
+            35000
+          ],
+          "checks": {
+            "success_floor": true,
+            "collision_ceiling": true,
+            "success_stability": true,
+            "return_stability": true,
+            "time_stability": true,
+            "actual_SAC_updates": true
+          },
+          "success_span": 0.0,
+          "return_relative_span": 3.799009784007112e-07,
+          "time_relative_span": 3.7358876842692635e-05,
+          "stopping_reason": "empirical_plateau_criterion",
+          "baseline": "ARBoids"
+        },
+        {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Observed five-point empirical plateau; not proof of convergence or optimality.",
+          "seed": 109,
+          "steps": [
+            15000,
+            20000,
+            25000,
+            30000,
+            35000
+          ],
+          "checks": {
+            "success_floor": true,
+            "collision_ceiling": true,
+            "success_stability": true,
+            "return_stability": true,
+            "time_stability": true,
+            "actual_SAC_updates": true
+          },
+          "success_span": 0.0,
+          "return_relative_span": 5.005307107866503e-06,
+          "time_relative_span": 0.0001504845602841385,
+          "stopping_reason": "empirical_plateau_criterion",
+          "baseline": "ARBoids"
+        },
+        {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Observed five-point empirical plateau; not proof of convergence or optimality.",
+          "seed": 41,
+          "steps": [
+            60000,
+            65000,
+            70000,
+            75000,
+            80000
+          ],
+          "checks": {
+            "success_floor": true,
+            "collision_ceiling": true,
+            "success_stability": true,
+            "return_stability": true,
+            "time_stability": true,
+            "actual_SAC_updates": true
+          },
+          "success_span": 0.0,
+          "return_relative_span": 0.00549494567927813,
+          "time_relative_span": 0.04688452341881901,
+          "stopping_reason": "empirical_plateau_criterion",
+          "baseline": "SAC"
+        },
+        {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Observed five-point empirical plateau; not proof of convergence or optimality.",
+          "seed": 73,
+          "steps": [
+            25000,
+            30000,
+            35000,
+            40000,
+            45000
+          ],
+          "checks": {
+            "success_floor": true,
+            "collision_ceiling": true,
+            "success_stability": true,
+            "return_stability": true,
+            "time_stability": true,
+            "actual_SAC_updates": true
+          },
+          "success_span": 0.0,
+          "return_relative_span": 0.006152648216348014,
+          "time_relative_span": 0.04501862995407923,
+          "stopping_reason": "empirical_plateau_criterion",
+          "baseline": "SAC"
+        },
+        {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Observed five-point empirical plateau; not proof of convergence or optimality.",
+          "seed": 109,
+          "steps": [
+            30000,
+            35000,
+            40000,
+            45000,
+            50000
+          ],
+          "checks": {
+            "success_floor": true,
+            "collision_ceiling": true,
+            "success_stability": true,
+            "return_stability": true,
+            "time_stability": true,
+            "actual_SAC_updates": true
+          },
+          "success_span": 0.0,
+          "return_relative_span": 0.004032761635526331,
+          "time_relative_span": 0.025469829711053722,
+          "stopping_reason": "empirical_plateau_criterion",
+          "baseline": "SAC"
+        }
+      ]
+    },
+    "ch4_schema_and_real_labels": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "JSON Schema plus semantic real-rollout validation, exact restoration identities, snapshot presence and collection checksum.",
+      "dataset": "/root/autodl-tmp/usv_foundation_v1/results/foundation/ch4/dataset.jsonl",
+      "schema": "/root/autodl-tmp/usv_foundation_v1/data/ch4_rollout.schema.json",
+      "records_checked": 1728,
+      "errors": []
+    },
+    "ch5_schema_and_real_labels": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "JSON Schema plus semantic real-rollout validation, exact restoration identities, snapshot presence and collection checksum.",
+      "dataset": "/root/autodl-tmp/usv_foundation_v1/results/foundation/ch5/dataset.jsonl",
+      "schema": "/root/autodl-tmp/usv_foundation_v1/data/ch5_efficacy.schema.json",
+      "records_checked": 118,
+      "errors": []
+    },
+    "pytest": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Status comes only from the supplied actual command exit code and existing log.",
+      "records": [
+        {
+          "name": "pytest",
+          "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 -m pytest -q",
+          "exit_code": 0,
+          "executed": true,
+          "log": "pytest.log",
+          "log_sha256": "67f4c4f329c7dbbeee80023c2ce78d001b38532dade22e627a27b5279b665f91",
+          "finished_at_utc": "2026-12-01T16:28:20.210401+00:00"
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "smoke": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Status comes only from the supplied actual command exit code and existing log.",
+      "records": [
+        {
+          "name": "smoke",
+          "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 scripts/smoke_foundation.py --out results/foundation/checks_final/smoke --checkpoint results/foundation/training/fusion_seed_41/stable_best.pt",
+          "exit_code": 0,
+          "executed": true,
+          "log": "smoke.log",
+          "log_sha256": "601a84657be9933fec9640e30db5bbc448dd730fc20d6a15c22ca29038665804",
+          "finished_at_utc": "2026-12-01T16:28:34.676560+00:00"
+        }
+      ],
+      "errors": [],
+      "missing": []
+    },
+    "measured_report_figures": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "Training curves and representative trajectories must come from supplied measured logs.",
+      "errors": [],
+      "training_curves": true,
+      "trajectories": true,
+      "skipped": false
+    }
+  }
+}

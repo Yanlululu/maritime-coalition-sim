@@ -1,0 +1,9 @@
+{
+  "report_path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/zero_step_external_velocity_observability001/report001/OBSERVABILITY_REPORT.md",
+  "report_sha256": "be69965b48a57e30d25b8611f31b4c137155501db41ee9fb999af94b5fd5d40f",
+  "root_evidence_manifest_sha256": "4c7e09187b88dd071ae03221190d30badbfa7251e00f8adac11227bab6794366",
+  "new_physics_steps": 0,
+  "new_actor_calls": 0,
+  "new_checkpoint_loads": 0,
+  "implemented_design_options": []
+}

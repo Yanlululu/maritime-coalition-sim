@@ -1,0 +1,10 @@
+{
+  "actor": "c2871065232349517ae7841d30976a617a0d610ba92271b80d1dbddd3e446358",
+  "critic": "86a12fc482aa0700979fe7749e01ef770d152aba273662592c1ec8ab80879a31",
+  "target": "86a12fc482aa0700979fe7749e01ef770d152aba273662592c1ec8ab80879a31",
+  "CPU_RNG_sha256": "c31d9edb7584698f86e110fed7344ca084563db4d79d734e10c9825e09883ea2",
+  "CUDA_RNG_sha256": "b9b0030223d3ad1ed3b4c79d6b18a2b7fc9524632fdf00e6b3f5ed082bd2fe54",
+  "RL_updates": 0,
+  "BC_updates": 0,
+  "checkpoint_loaded": false
+}

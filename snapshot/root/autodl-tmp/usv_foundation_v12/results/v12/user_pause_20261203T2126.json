@@ -1,0 +1,166 @@
+{
+  "at_utc": "2026-12-03T21:25:40.625533+00:00",
+  "reason": "Explicit user request to pause and report progress",
+  "method": "SIGSTOP task-owned groups; exact live process state retained in memory; no signal sent to other projects",
+  "checkpoint_claim": "No synthetic checkpoint or forced serialization; latest previously completed on-disk checkpoints will be reported separately.",
+  "records": [
+    {
+      "name": "main_fusion_41",
+      "pid": 180726,
+      "pgid": 180726,
+      "status": "OS_PAUSED_SIGSTOP",
+      "members": [
+        {
+          "pid": 180726,
+          "state": "T"
+        },
+        {
+          "pid": 180880,
+          "state": "T"
+        },
+        {
+          "pid": 182065,
+          "state": "T"
+        },
+        {
+          "pid": 182066,
+          "state": "T"
+        }
+      ],
+      "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/harness.py",
+      "source_sha256": "148510c8132f0e28513dc5d538cd5af3ce3f66a0e9f8a55819ab118f05b4e76d"
+    },
+    {
+      "name": "main_fusion_73",
+      "pid": 190574,
+      "pgid": 190574,
+      "status": "OS_PAUSED_SIGSTOP",
+      "members": [
+        {
+          "pid": 190574,
+          "state": "T"
+        },
+        {
+          "pid": 190753,
+          "state": "T"
+        },
+        {
+          "pid": 192135,
+          "state": "T"
+        },
+        {
+          "pid": 192136,
+          "state": "T"
+        }
+      ],
+      "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/harness.py",
+      "source_sha256": "148510c8132f0e28513dc5d538cd5af3ce3f66a0e9f8a55819ab118f05b4e76d"
+    },
+    {
+      "name": "main_fusion_109",
+      "pid": 204363,
+      "pgid": 204363,
+      "status": "OS_PAUSED_SIGSTOP",
+      "members": [
+        {
+          "pid": 204363,
+          "state": "T"
+        },
+        {
+          "pid": 204403,
+          "state": "T"
+        },
+        {
+          "pid": 205388,
+          "state": "T"
+        },
+        {
+          "pid": 205389,
+          "state": "T"
+        }
+      ],
+      "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/harness.py",
+      "source_sha256": "148510c8132f0e28513dc5d538cd5af3ce3f66a0e9f8a55819ab118f05b4e76d"
+    },
+    {
+      "name": "pure_observed_motion",
+      "pid": 332194,
+      "pgid": 332194,
+      "status": "OS_PAUSED_SIGSTOP",
+      "members": [
+        {
+          "pid": 332194,
+          "state": "T"
+        },
+        {
+          "pid": 332206,
+          "state": "T"
+        },
+        {
+          "pid": 332298,
+          "state": "T"
+        },
+        {
+          "pid": 332299,
+          "state": "T"
+        },
+        {
+          "pid": 333796,
+          "state": "T"
+        },
+        {
+          "pid": 333799,
+          "state": "T"
+        }
+      ],
+      "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/pure_observed_acceleration001/harness.py",
+      "source_sha256": "7b4a67d8e8254432bbd15a45bfc03678bb15fd1e3f26aaf949a717efcc266052"
+    },
+    {
+      "name": "fusion_speed_pair",
+      "pid": 333559,
+      "pgid": 333559,
+      "status": "OS_PAUSED_SIGSTOP",
+      "members": [
+        {
+          "pid": 333559,
+          "state": "T"
+        },
+        {
+          "pid": 333560,
+          "state": "T"
+        },
+        {
+          "pid": 333561,
+          "state": "T"
+        },
+        {
+          "pid": 333583,
+          "state": "T"
+        },
+        {
+          "pid": 333584,
+          "state": "T"
+        },
+        {
+          "pid": 333786,
+          "state": "T"
+        },
+        {
+          "pid": 333787,
+          "state": "T"
+        },
+        {
+          "pid": 333818,
+          "state": "T"
+        },
+        {
+          "pid": 333819,
+          "state": "T"
+        }
+      ],
+      "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_speed_training_pair001/harness.py",
+      "source_sha256": "c469cdd76c39cc8f9a22bb787d1218c24a57246345bda94d697daffe9dcb5bf8"
+    }
+  ]
+}

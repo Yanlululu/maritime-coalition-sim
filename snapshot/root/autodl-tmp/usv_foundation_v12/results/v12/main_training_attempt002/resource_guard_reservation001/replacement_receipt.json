@@ -1,0 +1,18 @@
+{
+  "event": "diagnostic_cpu_reservation_guard_installed",
+  "unix_time": 1796246150.57232,
+  "previous_pid": 818075,
+  "new_pid": 837564,
+  "previous_guard_sha256": "a9fd3c80fd58f1788f499121cc152de7b0854c1510ad57483157c9f3a1d20c47",
+  "new_guard_sha256": "0a163cb766f980a82fce32e182b1af44a03d5319055967b3824a57f068cd1b93",
+  "target_cores": 18,
+  "maximum_own_pool": 8,
+  "unchanged_manager_target_cores": 17,
+  "initial_protocol_sha256": "3cd6d129256089236fadee0d97c408a1362c8f5bb2b0c9f5acda9242bae5253a",
+  "checks_sha256": "46c42a58ba650d8a5b470c0dcf647eff5ef9108ddedb064751db53bb0271abab",
+  "install_helper_sha256": "6ceaebba29dc60d755912d373b1d8bae1b9e818ed1030093d42c3a4325756c22",
+  "reason": "Reserve inside the unchanged total CPU budget before admitting an additional task-owned diagnostic.",
+  "training_core_unchanged": true,
+  "learner_processes_interrupted": false,
+  "other_research_processes_changed": false
+}

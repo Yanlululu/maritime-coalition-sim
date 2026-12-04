@@ -1,0 +1,52 @@
+{
+  "schema": "v12-execution-trace-diagnostic-v1",
+  "split": "dev",
+  "partial": true,
+  "main_acceptance_eligible": false,
+  "training_registry_claim": false,
+  "checkpoint_origin": "aborted attempt001, early fusion41@30000 RL world steps / 13001 SAC updates",
+  "expected_checkpoint_sha256": "cc52005844c7aa0d5c22d092940d461da9fa9730cac68098cb608d6acfd94d12",
+  "efficacy_calibration": null,
+  "comparison": "fixed third arm of idle_standby_three_arm_v1",
+  "command": [
+    "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+    "-u",
+    "/root/autodl-tmp/usv_foundation_v12/evaluate_foundation.py",
+    "multi",
+    "--dataset",
+    "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/execution_trace001",
+    "--checkpoint",
+    "ARBoids:41=/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt001/fusion_seed_41/lower.pt",
+    "--trained-seeds",
+    "41",
+    "--scene-seeds",
+    "29150000",
+    "--groups",
+    "9_4",
+    "--methods",
+    "GenericALNS",
+    "--controller-baseline",
+    "ARBoids",
+    "--workers",
+    "1",
+    "--device",
+    "cpu",
+    "--alns-iterations",
+    "16",
+    "--allow-partial"
+  ],
+  "cwd": "/root/autodl-tmp/usv_foundation_v12",
+  "started_utc": "2026-12-02T15:44:07.116874+00:00",
+  "cpu_affinity": [
+    0
+  ],
+  "source_sha256": {
+    "evaluate_foundation.py": "570bb9e8dc82e4bb4c59b9bcdb58f0ac454a91cd1081a8d8fa11616f95999c2d",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+    "scheduling/engine.py": "30b6217b02395370f33b99d7b65c7a55698914d104ff4e16757f8d4518b05df8",
+    "scripts/audit_release_evidence.py": "de7b7b70bdc6118e78cec327dc7f14c520a7dbe22bda63423eebd948379a1f7e",
+    "data/records.py": "2917c7a99a3de4e760c18f80183fe8e87899a55e586dd7f88d5a7e9bcf169c17"
+  }
+}

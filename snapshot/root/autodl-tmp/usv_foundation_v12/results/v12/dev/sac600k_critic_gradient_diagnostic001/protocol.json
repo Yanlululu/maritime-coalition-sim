@@ -1,0 +1,20 @@
+{
+  "schema": "pure-sac-readonly-critic-gradient-v1",
+  "at_utc": "2026-12-03T08:31:50.757973+00:00",
+  "checkpoint": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/lower.pt",
+  "checkpoint_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+  "expected_step": 600000,
+  "analysis_random_seed": 171203,
+  "batches": 64,
+  "vessel_rows_per_batch": 256,
+  "sampling": "uniform current retained Replay; with replacement",
+  "optimizer_updates": 0,
+  "World_steps": 0,
+  "harness_sha256": "f095446feffcca1498cf028e85dde61d4bb5989807cc7c31fe461127400164fb",
+  "hypothesis_screen": {
+    "batch_gradient_clipping_fraction_min": 0.8,
+    "terminal_squared_error_share_min": 0.8,
+    "terminal_row_fraction_max": 0.02
+  },
+  "interpretation": "A screen for proposing a later stability experiment, never causal proof or release acceptance"
+}

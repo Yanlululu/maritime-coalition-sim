@@ -1,0 +1,34 @@
+{
+  "checkpoint_sha256": "59a67a05aa9d440ee2ccc005e2e82238d9eb64d5ce5c5442df9667e10f5f70f3",
+  "actor_parameters": 602630,
+  "parent_checkpoints": [
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/checkpoints/validation_000560000.pt",
+      "step": 560000,
+      "sha256": "fed525d0c8c4e9b963bc3c22e34384aa521a4c033f70b643600bab09d464b1e0"
+    },
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/checkpoints/validation_000570000.pt",
+      "step": 570000,
+      "sha256": "1c994c294872b63749c4c0f516db332e39ae7004e20b0e08354c438913ab4d0d"
+    },
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/checkpoints/validation_000580000.pt",
+      "step": 580000,
+      "sha256": "125ef584bb96bfa5974af697b51d8eb5b992d47f571ab38b155d5c9fce60d231"
+    },
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/checkpoints/validation_000590000.pt",
+      "step": 590000,
+      "sha256": "f693b35b1e9a57297ebff38cc880df5f9b265ef95eeefdbfccee589353fce6ac"
+    },
+    {
+      "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/checkpoints/validation_000600000.pt",
+      "step": 600000,
+      "sha256": "f1a220effcbfd574b97ac56fbb350d798e314cc577e2c1d2b94b7a8d123d6d94"
+    }
+  ],
+  "full_architecture_preserved": true,
+  "new_optimizer_updates": 0,
+  "historical_BC_updates": 0
+}

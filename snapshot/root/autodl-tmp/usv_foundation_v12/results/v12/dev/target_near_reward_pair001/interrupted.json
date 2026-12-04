@@ -1,0 +1,4 @@
+{
+  "at_utc": "2026-12-03T16:24:30.080179+00:00",
+  "error": "Traceback (most recent call last):\n  File \"/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair001/harness.py\", line 292, in <module>\n    else:globals()[args.command]()\n         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair001/harness.py\", line 145, in preflight\n    assert sa['initial_sha256']==sb['initial_sha256'] and len(sa['steps'])==len(sb['steps'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

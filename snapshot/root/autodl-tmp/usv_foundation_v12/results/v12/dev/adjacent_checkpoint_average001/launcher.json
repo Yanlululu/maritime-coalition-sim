@@ -1,0 +1,17 @@
+{
+  "pid": 150326,
+  "pgid": 150326,
+  "cpu": 207,
+  "excluded_live_cpus": [
+    193,
+    194,
+    195,
+    199,
+    201,
+    202,
+    204,
+    206
+  ],
+  "host_busy_percent": 2.3,
+  "harness_sha256": "e5db43220e48010ee31180869af37b2d216ea2b2932176cd50e113cf39d45756"
+}

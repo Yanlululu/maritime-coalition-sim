@@ -1,0 +1,2 @@
+{"event": "resource_pause", "memory_available": 38378389504, "disk_free": 11245031424, "other_idle_stage_cores": 17.23153754596883, "stage": "prepare_parent_metadata", "at_utc": "2026-12-03T16:25:15.127799+00:00"}
+{"event": "resource_pause", "memory_available": 38121123840, "disk_free": 11244904448, "other_idle_stage_cores": 18.107396588677442, "stage": "prepare_parent_metadata", "at_utc": "2026-12-03T16:25:31.128933+00:00"}

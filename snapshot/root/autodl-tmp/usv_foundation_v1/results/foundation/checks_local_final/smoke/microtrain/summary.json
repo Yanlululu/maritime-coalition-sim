@@ -1,0 +1,26 @@
+{
+  "event": "finish",
+  "step": 32,
+  "SAC_updates": 7,
+  "policy_mode": "fusion",
+  "target_entropy": -3.0,
+  "vessel_transitions": 176,
+  "episodes_started": 2,
+  "imitation_env_steps": 16,
+  "imitation_updates": 2,
+  "wall_seconds": 0.3440000000409782,
+  "checkpoint": "lower.pt",
+  "validation_history": [],
+  "empirical_plateau": {
+    "met": false,
+    "status": "insufficient_final_curriculum_points",
+    "window": 5,
+    "eligible_points": 0,
+    "mathematical_convergence_claim": false
+  },
+  "stable_selection": null,
+  "selected_checkpoint": "lower.pt",
+  "stopping_reason": "budget_exhausted",
+  "physical_workers": 1,
+  "convergence_proven": false
+}

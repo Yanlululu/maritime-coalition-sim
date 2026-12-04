@@ -1,0 +1,37 @@
+{
+  "schema": "readonly-diagnostic-archive-v1",
+  "created_at_utc": "2026-12-02T18:28:32.423587+00:00",
+  "actual_checkpoint_step": 300000,
+  "checkpoint_expected_sha256": "c14ce7251b400f6ed6105b9e90e4546ceea731fe55a275adb5ca14245b2fd8a5",
+  "checkpoint_retention_managed_separately": true,
+  "files": {
+    "comparison.md": {
+      "size_bytes": 6136,
+      "sha256": "8e6bb1bbf42e999db9cc8c92c5a88dc3320be5a3c75ff5d105876433cbe5b649"
+    },
+    "diagnostic.json": {
+      "size_bytes": 45833,
+      "sha256": "221e6ea23d9b3ed9abbb6b992bc6c647db2b6d5b295914b6280222599a42a9d4"
+    },
+    "diagnose_v12_sac41_300k.py": {
+      "size_bytes": 7625,
+      "sha256": "2e3096c9e646b86f51ac8ee4fced079962446f9a116d197818c6372f3b4247c3"
+    },
+    "success_lineage.json": {
+      "size_bytes": 1922,
+      "sha256": "d6a0728d5c7708c07c24d42ea1d4dd82b503f67e48224e96bb316692c4224f32"
+    },
+    "read_v12_training_successes.py": {
+      "size_bytes": 2221,
+      "sha256": "9a44a14f121cd832d9626bffa52c19eb15c331977045e7d3ed60cccdb16695e5"
+    },
+    "prior_evidence.json": {
+      "size_bytes": 35393,
+      "sha256": "514bfab5a5dee5e91642dbdfff3e71ee859308bbb650239f730aecaa9fc11b48"
+    },
+    "observation_milestones.jsonl": {
+      "size_bytes": 168507,
+      "sha256": "339d05372ccaa5587821c9207f8eefc1a38c55fcf4aaa43b5ac9b7b1f7ceb01b"
+    }
+  }
+}

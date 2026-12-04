@@ -1,0 +1,45 @@
+{
+  "interface_checks_passed": true,
+  "complete_train_scene_episodes": 6,
+  "episode_outcomes": [
+    {
+      "group": "3_1",
+      "reason": "safe_success",
+      "elapsed_s": 21.99999999999995
+    },
+    {
+      "group": "4_1",
+      "reason": "safe_success",
+      "elapsed_s": 24.35
+    },
+    {
+      "group": "5_1",
+      "reason": "safe_success",
+      "elapsed_s": 25.399999999999938
+    },
+    {
+      "group": "6_1",
+      "reason": "safe_success",
+      "elapsed_s": 24.75
+    },
+    {
+      "group": "6_3",
+      "reason": "timeout",
+      "elapsed_s": 170.03187416673634
+    },
+    {
+      "group": "9_4",
+      "reason": "timeout",
+      "elapsed_s": 193.3800086853583
+    }
+  ],
+  "collector_World_steps": 2048,
+  "collector_strata": {
+    "single": 1024,
+    "multi": 1024
+  },
+  "idle_excluded_rows": 420,
+  "optimizer_updates": 0,
+  "performance_or_convergence_claim": false,
+  "protocol_sha256": "1463bc3dbcf6ded2303e69ddc9ad714a9c9824daeaabe9ce53654beaa0c13061"
+}

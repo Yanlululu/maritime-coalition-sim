@@ -1,0 +1,197 @@
+{
+  "schema": "usv-guidance-target-margin-probe-v1",
+  "created_at_utc": "2026-12-03T12:49:09.278064+00:00",
+  "harness_sha256": "173bed4bea05fe26312d612422544caae12478c9a7eee1b8a8877f8aa0b855ec",
+  "files": {
+    "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+    "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+    "control/collectors.py": "f5437f8c347ba0cb67f6d96a3d1bc8c5c158dfe96a7582c2331963b19642b957",
+    "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+    "control/controller.py": "82d55fd54196ea5e702b99a5274b2773e5d0982d949dc4c4ecc4e3525e674330",
+    "control/features.py": "2f7cc040dca2397c1fd0e00c23b1d01a0eaa44ae7e96b8152159ff91afb2b7ba",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+    "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+    "control/mission_collectors.py": "1d05a527a729dfd40fdb61ea6936a952438edcbf702d5c28e01719b0bdac9ef6",
+    "control/observations.py": "16aefa26befebfecfe332665db7ae493e33b261d8b4eda612091c010145a964a",
+    "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+    "control/sac.py": "73858ea31fb6f1927d72b04cca37d600978d75150fa7c09cdbca2d96158d6e07",
+    "control/train.py": "36ec4bb23b926be41830b0df20f2a658e502dfd0d29c7941722db85794806bef",
+    "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c",
+    "scheduling/__init__.py": "7a0a9999ce047eb6353b9f4a9299c002fa013599afe02c9e1755e0d71a5651e9",
+    "scheduling/alns.py": "e7e91446b5a0f3fcdcf3526985e6cff7b2d87088400c85e4481c7e6c9aceb836",
+    "scheduling/attention_baselines.py": "d0c9f6e0850a9c75a530a13e56e1bd3762d87ba0722a2ba413f6324d50f02651",
+    "scheduling/attention_smoke.py": "739452bbfc907cbb59de06a9d4fa7467da8dd2332d25a1e032525c9243e9c64e",
+    "scheduling/base.py": "ee057880d3360e1618fe644f80a5bca0a2f1b806e82a23174f7e6ebbbe1c9f95",
+    "scheduling/baselines.py": "d582ef44b28c1dd72f21ab369d519b5ff67f72be81b28524570ae0fbd9c7d6d3",
+    "scheduling/calibration.py": "7b719f68b53ae2d632cee7ca18ffcb9ab95382869ba70911e184fc420031edab",
+    "scheduling/engine.py": "e37e52959e63cbcea43d7df2874a85b1064980488ea2baac1133f8b4e7198cf6",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+    "scheduling/model_core.py": "3f85261b310b95d9c27fecf8363002d957db396bbcb7d92268c000237bb64236",
+    "data/__init__.py": "4883391043719b3ba4ac3a0b919d113d80775ddce9c2804a3e28ccff4fa61519",
+    "data/acquisition.py": "d05833a4ac19821b2edfac51e66e6ab554c69cf04500d1cd5a3c4dd30bc55b6d",
+    "data/collecting.py": "f5ac9d022c333b65c58226e90ed99b854243453016395c1600233ffe88ac7747",
+    "data/foundation_gates.py": "4d497cc49ab28e2cc9bfb43e70b280a00776e67430f41875bf42b43f4029455d",
+    "data/quality.py": "473f1e4d2ed467d18c8580b4ae00042a318657a30a6dbcff34aa79cdb63e4b06",
+    "data/records.py": "65fa21346c16d502d93125b173533cb91269e0d961e40f84f0ff80578e2db05f",
+    "data/scenarios.py": "23eb111d101e698c768326f02aa53ee68bb788908178a7afa6dadf478c3e0e9b",
+    "evaluate_foundation.py": "6bb9ddb0dccab81bd041ef12cc0ca51e5510321d64c98eb6c8ede23338ab5805"
+  },
+  "checkpoint": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/averaged_checkpoints/average_000100000.pt",
+  "checkpoint_sha256": "93e0c0b61fb522cf4655257b83378d4cf42aa86dc40e20eaebb364270b29fd57",
+  "cases": [
+    {
+      "relative": "3_1/000.json",
+      "sha256": "4231e74bae227fc37298dc797c35d30169f094ef45feb1aefbff0fce91b18fdf",
+      "group": "3_1",
+      "difficulty": "low"
+    },
+    {
+      "relative": "3_1/001.json",
+      "sha256": "5fe8e7e7b1f6f0c6fd7b53b43d554ad077925cc0d7099b1866cfefebe41ac87a",
+      "group": "3_1",
+      "difficulty": "medium"
+    },
+    {
+      "relative": "3_1/002.json",
+      "sha256": "9b759f060c18b51b7c9fc284ef4ae67d2608596e549b1f96f31f9a6f670e3d2e",
+      "group": "3_1",
+      "difficulty": "high"
+    },
+    {
+      "relative": "4_1/000.json",
+      "sha256": "30adfea3475340cf465ffb9efb5ec3e847abb380554e6519dd4fb63a09117d03",
+      "group": "4_1",
+      "difficulty": "low"
+    },
+    {
+      "relative": "4_1/001.json",
+      "sha256": "7e15cfeee13032676f0c1a4795f2aeaca0c663fe55baa06090a8edf90d04a60d",
+      "group": "4_1",
+      "difficulty": "medium"
+    },
+    {
+      "relative": "4_1/002.json",
+      "sha256": "e65b69b9da89ad9c9761683cb63e522fa3f0cd9416ca4d4beca97f2d7d92f68f",
+      "group": "4_1",
+      "difficulty": "high"
+    },
+    {
+      "relative": "5_1/000.json",
+      "sha256": "c43069ba694669b0b6e613c3a36a6bdabf65583734d32b8f40e182ad22d7cc94",
+      "group": "5_1",
+      "difficulty": "low"
+    },
+    {
+      "relative": "5_1/001.json",
+      "sha256": "e24b76fbbc6b9f2a8e8f75530da55bfd89a11ac1b876b163ffafdc57b73bc151",
+      "group": "5_1",
+      "difficulty": "medium"
+    },
+    {
+      "relative": "5_1/002.json",
+      "sha256": "27a6c38211324d6f3ed9d16e3b61235b948e4989cef60f2f333241efe8df10e5",
+      "group": "5_1",
+      "difficulty": "high"
+    },
+    {
+      "relative": "6_1/000.json",
+      "sha256": "d01a3e9a58b8fbd9bd01f4cd8aa3560da61c24f2e01eddade92ab973bfd3f3f2",
+      "group": "6_1",
+      "difficulty": "low"
+    },
+    {
+      "relative": "6_1/001.json",
+      "sha256": "d63861d72bf9300d3080bfca0a548978e74c8212f29f361ffe08aaf5c3b3741e",
+      "group": "6_1",
+      "difficulty": "medium"
+    },
+    {
+      "relative": "6_1/002.json",
+      "sha256": "e67ee631a05aa265a76ed8639b98128ac7e0c6f8d6dee2945a1e1a6f3c722b3d",
+      "group": "6_1",
+      "difficulty": "high"
+    },
+    {
+      "relative": "6_3/000.json",
+      "sha256": "de6ec93cc3467be3bd75f19ebe2d5a2e1b65e1f6908cef99ca606331aa41a398",
+      "group": "6_3",
+      "difficulty": "low"
+    },
+    {
+      "relative": "6_3/001.json",
+      "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688",
+      "group": "6_3",
+      "difficulty": "medium"
+    },
+    {
+      "relative": "6_3/002.json",
+      "sha256": "b0511d705762570f668421f872740ccedbb3f41a58c2a0ddd3b7ce060d71c9bd",
+      "group": "6_3",
+      "difficulty": "high"
+    },
+    {
+      "relative": "9_4/000.json",
+      "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6",
+      "group": "9_4",
+      "difficulty": "low"
+    },
+    {
+      "relative": "9_4/001.json",
+      "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+      "group": "9_4",
+      "difficulty": "medium"
+    },
+    {
+      "relative": "9_4/002.json",
+      "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e",
+      "group": "9_4",
+      "difficulty": "high"
+    }
+  ],
+  "arms": {
+    "original_margin3": 3.0,
+    "earlier_margin8": 8.0
+  },
+  "controller_methods": [
+    "Boids",
+    "ARBoids"
+  ],
+  "multitarget_scheduler": "Fixed3Parallel",
+  "episodes": 72,
+  "optimizer_updates": 0,
+  "scientific_change": "Only the existing instantaneous geometric Boids target-repulsion onset: r_safe+3m -> r_safe+8m. No forecast or target-internal state is supplied.",
+  "unchanged": [
+    "frozen source scene bytes",
+    "Fossen dynamics/thruster limits",
+    "target motion",
+    "initial state",
+    "natural deadline",
+    "hold and collision definitions",
+    "reactive safety horizon0.5s",
+    "full learned Actor weights",
+    "all other control parameters"
+  ],
+  "interpretation": "Inference transfer of one early frozen fusion Actor plus a rule-only pair. Does not establish trained-policy benefit, final convergence, or formal evaluation performance.",
+  "screen_per_controller": {
+    "target_collision_fraction_reduction_min": 0.25,
+    "total_collisions_must_not_increase": true,
+    "single_safe_loss_max": 1,
+    "multi_confirmed_targets_must_not_decrease": true,
+    "constraint_violations": 0
+  },
+  "automatic_adoption": false,
+  "formal_evaluation": false,
+  "CPU_affinity": [
+    193
+  ],
+  "quota_target": 18,
+  "available_RAM_min_GiB": 4,
+  "free_disk_min_GiB": 1
+}

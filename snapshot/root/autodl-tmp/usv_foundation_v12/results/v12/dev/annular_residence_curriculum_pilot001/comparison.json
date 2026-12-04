@@ -1,0 +1,122 @@
+{
+  "complete": true,
+  "initial_physical_outcomes_match": true,
+  "points": [
+    {
+      "step": 20000,
+      "pilot_safe": 0,
+      "pilot_collisions": 32,
+      "main_safe": 0,
+      "main_collisions": 60,
+      "safe_scene_seeds": 0,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 27
+    },
+    {
+      "step": 40000,
+      "pilot_safe": 0,
+      "pilot_collisions": 17,
+      "main_safe": 0,
+      "main_collisions": 38,
+      "safe_scene_seeds": 0,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 14
+    },
+    {
+      "step": 60000,
+      "pilot_safe": 1,
+      "pilot_collisions": 62,
+      "main_safe": 0,
+      "main_collisions": 23,
+      "safe_scene_seeds": 1,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 28
+    },
+    {
+      "step": 80000,
+      "pilot_safe": 0,
+      "pilot_collisions": 23,
+      "main_safe": 0,
+      "main_collisions": 26,
+      "safe_scene_seeds": 0,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 22
+    },
+    {
+      "step": 100000,
+      "pilot_safe": 2,
+      "pilot_collisions": 25,
+      "main_safe": 0,
+      "main_collisions": 59,
+      "safe_scene_seeds": 2,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 8
+    },
+    {
+      "step": 120000,
+      "pilot_safe": 3,
+      "pilot_collisions": 15,
+      "main_safe": 0,
+      "main_collisions": 27,
+      "safe_scene_seeds": 3,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 14
+    },
+    {
+      "step": 140000,
+      "pilot_safe": 4,
+      "pilot_collisions": 27,
+      "main_safe": 0,
+      "main_collisions": 14,
+      "safe_scene_seeds": 3,
+      "screen_passed": false,
+      "sampling_safe": 1,
+      "sampling_collisions": 22
+    },
+    {
+      "step": 160000,
+      "pilot_safe": 3,
+      "pilot_collisions": 38,
+      "main_safe": 0,
+      "main_collisions": 19,
+      "safe_scene_seeds": 2,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 36
+    },
+    {
+      "step": 180000,
+      "pilot_safe": 3,
+      "pilot_collisions": 21,
+      "main_safe": 0,
+      "main_collisions": 25,
+      "safe_scene_seeds": 3,
+      "screen_passed": false,
+      "sampling_safe": 1,
+      "sampling_collisions": 18
+    },
+    {
+      "step": 200000,
+      "pilot_safe": 4,
+      "pilot_collisions": 36,
+      "main_safe": 0,
+      "main_collisions": 12,
+      "safe_scene_seeds": 4,
+      "screen_passed": false,
+      "sampling_safe": 0,
+      "sampling_collisions": 29
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "formal_performance_claim": false,
+  "convergence_claim": false,
+  "automatic_extension": false,
+  "automatic_adoption": false,
+  "protocol_sha256": "22e084c2d01f5e1f46380c0a2b063a440d90ee082e3ec959e691623aafbe4051"
+}

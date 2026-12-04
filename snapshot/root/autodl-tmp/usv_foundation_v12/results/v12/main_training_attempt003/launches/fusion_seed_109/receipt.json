@@ -1,0 +1,13 @@
+{
+  "pid": 204363,
+  "pgid": 204363,
+  "cpus": [
+    194,
+    202,
+    207
+  ],
+  "at_utc": "2026-12-03T11:45:34.634260+00:00",
+  "protocol_sha256": "8dfc8f1cc772cdbdb0e3c428c3cc468856133b52ba031aeecc1728dc624f55f0",
+  "from_scratch": true,
+  "checkpoint_loaded": false
+}

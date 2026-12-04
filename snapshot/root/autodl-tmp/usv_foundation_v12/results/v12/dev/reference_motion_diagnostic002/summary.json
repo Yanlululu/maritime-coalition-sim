@@ -1,0 +1,631 @@
+{
+  "protocol_sha256": "2b3c4d47bd2787e0fc886774ec08bfd87c45405f350620d9495d3b5de9c783c1",
+  "episodes": 100,
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "by_size_and_difficulty": {
+    "3:low": {
+      "episodes": 9,
+      "safe": 9,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 9,
+        "mean": 0.47081830911236033,
+        "median": 0.4538152610441777
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 9,
+        "mean": 0.3562413010089414,
+        "median": 0.35761589403973476
+      },
+      "max_hold_s": {
+        "n": 9,
+        "mean": 8.0,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 9,
+        "mean": 0.3333333333333333,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    },
+    "3:medium": {
+      "episodes": 8,
+      "safe": 5,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.051118370608942726,
+        "median": 0.021952273530450192
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.2931352779287133,
+        "median": 0.23314632238873212
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.5074068674770107,
+        "median": 0.5303590486619294
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.31110899480916476,
+        "median": 0.302842196665594
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 6.3966514323058306,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.375,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    },
+    "3:high": {
+      "episodes": 8,
+      "safe": 2,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.1702879267939454,
+        "median": 0.12248431574052394
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.6733913170615605,
+        "median": 0.6096429494345864
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.4228810943327096,
+        "median": 0.4663709180602761
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.21121277603047822,
+        "median": 0.2125528687314578
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 3.47395792230451,
+        "median": 2.4753791394517224
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.25,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.0008680555555555555,
+        "median": 0.0
+      }
+    },
+    "4:low": {
+      "episodes": 9,
+      "safe": 9,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 9,
+        "mean": 0.4685829921619702,
+        "median": 0.47891156462585144
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 9,
+        "mean": 0.42418765512708123,
+        "median": 0.4115456238361277
+      },
+      "max_hold_s": {
+        "n": 9,
+        "mean": 8.0,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 9,
+        "mean": 0.1111111111111111,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    },
+    "4:medium": {
+      "episodes": 8,
+      "safe": 4,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.04977455612000409,
+        "median": 0.012072575444822745
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.2760618401481799,
+        "median": 0.16455230102267654
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.4679934472155301,
+        "median": 0.4674538289534978
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.3250572659402125,
+        "median": 0.24734650915270606
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 4.432561056179761,
+        "median": 5.720320016552861
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.5,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.0004148230088495575,
+        "median": 0.0
+      }
+    },
+    "4:high": {
+      "episodes": 8,
+      "safe": 5,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.21903257235352608,
+        "median": 0.16211925544913797
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.6843690769297557,
+        "median": 0.6849444143834319
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.3760602343594539,
+        "median": 0.3462239516003938
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.30430990846855205,
+        "median": 0.31565015824086196
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 5.202767624375683,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.375,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    },
+    "5:low": {
+      "episodes": 9,
+      "safe": 8,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 9,
+        "mean": 0.39734971200457087,
+        "median": 0.3844580777096121
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 9,
+        "mean": 0.4164001932636666,
+        "median": 0.4393700787401586
+      },
+      "max_hold_s": {
+        "n": 9,
+        "mean": 7.846864373352405,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 9,
+        "mean": 0.0013468013468013469,
+        "median": 0.0
+      }
+    },
+    "5:medium": {
+      "episodes": 8,
+      "safe": 5,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.07654009608570797,
+        "median": 0.013196814562002272
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.3028811059158454,
+        "median": 0.26895275595878393
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.38779599406521037,
+        "median": 0.3928569012293055
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.4087028529439478,
+        "median": 0.3994905518683143
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 5.362234716375124,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.75,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.00026737967914438503,
+        "median": 0.0
+      }
+    },
+    "5:high": {
+      "episodes": 8,
+      "safe": 6,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.18300087157664877,
+        "median": 0.14944472347787252
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.6758227454404184,
+        "median": 0.590859558140983
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.3258402312473603,
+        "median": 0.26291758970115986
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.32434109324928667,
+        "median": 0.324347648152598
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 6.0,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.25,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.0006313131313131314,
+        "median": 0.0
+      }
+    },
+    "6:low": {
+      "episodes": 9,
+      "safe": 9,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 9,
+        "mean": 0.39561008391844066,
+        "median": 0.38313525749858646
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 9,
+        "mean": 0.4797866369542597,
+        "median": 0.4838709677419364
+      },
+      "max_hold_s": {
+        "n": 9,
+        "mean": 8.0,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 9,
+        "mean": 1.4444444444444444,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 9,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    },
+    "6:medium": {
+      "episodes": 8,
+      "safe": 5,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.0442646036731255,
+        "median": 0.006513052991681533
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.2632299755204433,
+        "median": 0.13691408788099452
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.40062386486407214,
+        "median": 0.3564347369026213
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.49367444607492966,
+        "median": 0.47168481732418743
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 6.953754974807811,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.625,
+        "median": 0.5
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.00031952965235173826,
+        "median": 0.0
+      }
+    },
+    "6:high": {
+      "episodes": 8,
+      "safe": 5,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 8,
+        "mean": 0.18931716892127914,
+        "median": 0.15819496732983598
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 8,
+        "mean": 0.6473022451528635,
+        "median": 0.5970592021610572
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 8,
+        "mean": 0.2973150265926101,
+        "median": 0.3152491127146729
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 8,
+        "mean": 0.3407632737835399,
+        "median": 0.3239283776451456
+      },
+      "max_hold_s": {
+        "n": 8,
+        "mean": 5.3396539143089585,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 8,
+        "mean": 0.625,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 8,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    }
+  },
+  "by_terminal": {
+    "intra_collision": {
+      "episodes": 1,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 1,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 1,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 1,
+        "mean": 0.41928934010152363,
+        "median": 0.41928934010152363
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 1,
+        "mean": 0.3401015228426406,
+        "median": 0.3401015228426406
+      },
+      "max_hold_s": {
+        "n": 1,
+        "mean": 6.621779360171653,
+        "median": 6.621779360171653
+      },
+      "hold_resets": {
+        "n": 1,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 1,
+        "mean": 0.012121212121212121,
+        "median": 0.012121212121212121
+      }
+    },
+    "safe_success": {
+      "episodes": 72,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 72,
+        "mean": 0.041191001288846764,
+        "median": 0.0
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 72,
+        "mean": 0.23029812792962195,
+        "median": 0.0
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 72,
+        "mean": 0.41825848350980444,
+        "median": 0.4315294197581193
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 72,
+        "mean": 0.4082140073538015,
+        "median": 0.41180955732488833
+      },
+      "max_hold_s": {
+        "n": 72,
+        "mean": 8.0,
+        "median": 8.0
+      },
+      "hold_resets": {
+        "n": 72,
+        "mean": 0.4166666666666667,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 72,
+        "mean": 0.00010564919818498552,
+        "median": 0.0
+      }
+    },
+    "target_collision": {
+      "episodes": 3,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 3,
+        "mean": 0.26367430726104524,
+        "median": 0.13824514400535795
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 3,
+        "mean": 0.5891429416530646,
+        "median": 0.6666666666666666
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 3,
+        "mean": 0.3046163324532998,
+        "median": 0.34877913429522756
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 3,
+        "mean": 0.14466647784617748,
+        "median": 0.11986681465038802
+      },
+      "max_hold_s": {
+        "n": 3,
+        "mean": 0.00661613877745613,
+        "median": 0.0
+      },
+      "hold_resets": {
+        "n": 3,
+        "mean": 0.3333333333333333,
+        "median": 0.0
+      },
+      "safety_intervention_fraction": {
+        "n": 3,
+        "mean": 0.004134021982798662,
+        "median": 0.00331858407079646
+      }
+    },
+    "timeout": {
+      "episodes": 24,
+      "required_slot_speed_exceeds_straight_bound_fraction": {
+        "n": 24,
+        "mean": 0.17124642977022228,
+        "median": 0.12248431574052393
+      },
+      "required_slot_speed_exceeds_boids_cap_fraction": {
+        "n": 24,
+        "mean": 0.5075272765370944,
+        "median": 0.540035484928977
+      },
+      "annular_resident_vessel_time_fraction": {
+        "n": 24,
+        "mean": 0.4012847835766831,
+        "median": 0.4534656120051423
+      },
+      "at_least3_valid_time_fraction": {
+        "n": 24,
+        "mean": 0.2782248950721479,
+        "median": 0.19114750180037984
+      },
+      "max_hold_s": {
+        "n": 24,
+        "mean": 2.053033529538711,
+        "median": 0.1546450430614463
+      },
+      "hold_resets": {
+        "n": 24,
+        "mean": 0.6666666666666666,
+        "median": 0.5
+      },
+      "safety_intervention_fraction": {
+        "n": 24,
+        "mean": 0.0,
+        "median": 0.0
+      }
+    }
+  },
+  "not_causal_or_release_evidence": true
+}

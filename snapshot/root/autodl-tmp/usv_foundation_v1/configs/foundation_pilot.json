@@ -1,0 +1,15 @@
+{
+  "seed": 31,
+  "steps": 10000,
+  "device": "cuda:0",
+  "threads": 2,
+  "worlds": 5,
+  "validation_every": 5000,
+  "validation_episodes": 12,
+  "checkpoint_every": 5000,
+  "log_every": 500,
+  "imitation_steps": 1500,
+  "imitation_updates": 1000,
+  "curriculum_steps": 6000,
+  "save_replay": true
+}

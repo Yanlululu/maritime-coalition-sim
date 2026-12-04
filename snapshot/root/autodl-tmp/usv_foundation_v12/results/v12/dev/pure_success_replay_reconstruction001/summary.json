@@ -1,0 +1,153 @@
+{
+  "protocol_sha256": "6c9bead272fb17bb3f8dd62d60ab60899fe31652dfb1d2e640f250569c287748",
+  "checkpoints": [
+    {
+      "checkpoint_step": 40000,
+      "checkpoint_sha256": "0305bc3bc8b883377bddb59fb5a5472abd5b101bf4895f2c7aaa1ef25663bdf4",
+      "Replay_rows": 200000,
+      "success_terminal_rows": 5,
+      "unique_recovered_transitions": 1170,
+      "logged_safe_episodes_up_to_checkpoint": [
+        {
+          "step": 28856,
+          "scenario_id": "train-5_1-28100009",
+          "n_usv": 5,
+          "L_agi": 0.5713084381214938,
+          "elapsed_s": 46.800000000000004,
+          "steps": null,
+          "control_steps": null,
+          "reason": "safe_success"
+        }
+      ],
+      "actual_transition_file": "actual_transitions_040000.npz",
+      "parent_unchanged": true,
+      "chain_summary": [
+        {
+          "last_fifo_row": 138293,
+          "crew_size": 5,
+          "transitions": 234,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 135730,
+          "final_reward": 12.080928802490234,
+          "first_range_R": 2.2586162090301514,
+          "max_hold_fraction": 0.9763324856758118
+        },
+        {
+          "last_fifo_row": 138294,
+          "crew_size": 5,
+          "transitions": 234,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 135731,
+          "final_reward": 12.11973762512207,
+          "first_range_R": 2.0997776985168457,
+          "max_hold_fraction": 0.9763324856758118
+        },
+        {
+          "last_fifo_row": 138295,
+          "crew_size": 5,
+          "transitions": 234,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 135732,
+          "final_reward": 12.100473403930664,
+          "first_range_R": 2.4701318740844727,
+          "max_hold_fraction": 0.9763324856758118
+        },
+        {
+          "last_fifo_row": 138296,
+          "crew_size": 5,
+          "transitions": 234,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 135733,
+          "final_reward": 12.10669994354248,
+          "first_range_R": 2.0880866050720215,
+          "max_hold_fraction": 0.9763324856758118
+        },
+        {
+          "last_fifo_row": 138297,
+          "crew_size": 5,
+          "transitions": 234,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 135734,
+          "final_reward": 12.100961685180664,
+          "first_range_R": 1.790000319480896,
+          "max_hold_fraction": 0.9763324856758118
+        }
+      ]
+    },
+    {
+      "checkpoint_step": 120000,
+      "checkpoint_sha256": "725001f97832634edf3c1da503d2fb447a790707c1eefa1e2e3fdbf196fe165f",
+      "Replay_rows": 200000,
+      "success_terminal_rows": 3,
+      "unique_recovered_transitions": 486,
+      "logged_safe_episodes_up_to_checkpoint": [
+        {
+          "step": 28856,
+          "scenario_id": "train-5_1-28100009",
+          "n_usv": 5,
+          "L_agi": 0.5713084381214938,
+          "elapsed_s": 46.800000000000004,
+          "steps": null,
+          "control_steps": null,
+          "reason": "safe_success"
+        },
+        {
+          "step": 53112,
+          "scenario_id": "train-6_1-28100018",
+          "n_usv": 6,
+          "L_agi": 0.7862368128715127,
+          "elapsed_s": 52.45,
+          "steps": null,
+          "control_steps": null,
+          "reason": "safe_success"
+        },
+        {
+          "step": 113972,
+          "scenario_id": "train-3_1-28100018",
+          "n_usv": 3,
+          "L_agi": 1.0,
+          "elapsed_s": 32.300000000000004,
+          "steps": null,
+          "control_steps": null,
+          "reason": "safe_success"
+        }
+      ],
+      "actual_transition_file": "actual_transitions_120000.npz",
+      "parent_unchanged": true,
+      "chain_summary": [
+        {
+          "last_fifo_row": 173336,
+          "crew_size": 3,
+          "transitions": 162,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 172370,
+          "final_reward": 12.043265342712402,
+          "first_range_R": 1.962214708328247,
+          "max_hold_fraction": 0.9899914860725403
+        },
+        {
+          "last_fifo_row": 173337,
+          "crew_size": 3,
+          "transitions": 162,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 172371,
+          "final_reward": 12.032187461853027,
+          "first_range_R": 2.5733563899993896,
+          "max_hold_fraction": 0.9899914860725403
+        },
+        {
+          "last_fifo_row": 173338,
+          "crew_size": 3,
+          "transitions": 162,
+          "stop_reason": "no_recorded_predecessor",
+          "first_fifo_row": 172372,
+          "final_reward": 12.020158767700195,
+          "first_range_R": 2.6403493881225586,
+          "max_hold_fraction": 0.9899914860725403
+        }
+      ]
+    }
+  ],
+  "World_steps": 0,
+  "optimizer_updates": 0
+}

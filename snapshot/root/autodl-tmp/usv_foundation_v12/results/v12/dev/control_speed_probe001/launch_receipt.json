@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-12-03T21:03:17.088623+00:00",
+  "pid": 332540,
+  "pgid": 332540,
+  "admission": {
+    "total_cores": 6.696179037874414,
+    "available_RAM_GiB": 29.481853485107422
+  },
+  "protocol_sha256": "a029bc1f59c6643f40541779cdfe32a8dfa5d40908fd606c1324c13e9048d9a3"
+}

@@ -1,0 +1,95 @@
+{
+  "checks_passed": true,
+  "cases": [
+    {
+      "group": "3_1",
+      "source_sha256": "7d9546af9d1389f21356bf75cb4c3f11cc50f4af8bd08665113ad1b9c18b051f",
+      "actor_max_abs_difference": 0.0,
+      "critic_and_target_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pure_input_sha256": "c507090bf07d9e02d7d8dfdba6ef22b85e3c955ce99ede7deb057b7c98a7332b"
+    },
+    {
+      "group": "4_1",
+      "source_sha256": "c49a1e36b04b60ca89c1d612a95030fad85a3f24d06fc312d62ae4263ec70c90",
+      "actor_max_abs_difference": 0.0,
+      "critic_and_target_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pure_input_sha256": "da6257d6e9ed60afda8f6433b5cbf7cdc39f4456b5b103b035a5679844975556"
+    },
+    {
+      "group": "5_1",
+      "source_sha256": "6207927dff2eff44a5cc9f2881d39c961da7ff63667273ccf073074c1d25a399",
+      "actor_max_abs_difference": 0.0,
+      "critic_and_target_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pure_input_sha256": "ee2b671ae06a5a91ea670bf0c426fdaf001fe10ca726a09306b3e2b08d4a2bf1"
+    },
+    {
+      "group": "6_1",
+      "source_sha256": "8228398043b570bf21fe7dcffc5a7cfd136d7df8b678e00b608225a8c11ab9cd",
+      "actor_max_abs_difference": 0.0,
+      "critic_and_target_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pure_input_sha256": "f305684f9380df6abadf5032d0cb8d95a9a93c0bc148abc3f8f94192b6098264"
+    },
+    {
+      "group": "6_3",
+      "source_sha256": "b146fee3c7f1430738c5fef8f6e74177564f981823b555d7f0321efe4b9229f1",
+      "actor_max_abs_difference": 0.0,
+      "critic_and_target_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pure_input_sha256": "b1f181733167c8c78aa35e91a0a82a4c6c87a64e6a45d32a871826e1988bc83f"
+    },
+    {
+      "group": "9_4",
+      "source_sha256": "4e7ad1a778fd08684eb43ed4c9e0c1539fdc47ce05654a98f88459fce5f7787f",
+      "actor_max_abs_difference": 0.0,
+      "critic_and_target_max_abs_differences": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pure_input_sha256": "3f3f4eb5397ee1718fe0f9f9c48ba6f72f884d19856acec87cad92c507a71fae"
+    }
+  ],
+  "counterfactual_legacy_and_nearest_alias": true,
+  "counterfactual_external_context_changes": true,
+  "confirmed_foreign_target_excluded": true,
+  "external_helper_world_attributes": [
+    "assignments",
+    "boat_velocities",
+    "confirmed",
+    "n_usv",
+    "radius",
+    "state",
+    "target_pos",
+    "target_vel"
+  ],
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "main_deployed": false,
+  "protocol_sha256": "754981668b350e855c2ed35fe5583236f329167ea743c00e4df47bb9ca2f7c97",
+  "limitation": "Only nearest external hull and target are represented; secondary external threats remain omitted."
+}

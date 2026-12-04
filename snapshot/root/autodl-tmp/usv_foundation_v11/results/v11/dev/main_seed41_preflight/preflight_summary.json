@@ -1,0 +1,166 @@
+{
+  "schema": "usv-main-seed41-dev-preflight-summary-v1",
+  "diagnostic_only": true,
+  "definition": {
+    "schema": "usv-main-seed41-dev-preflight-v1",
+    "split": "dev",
+    "training_summary_sha256": "76e7f4803ad17b396f44eeb79330a8af10895f978c670c4b61ebb5e2323ab8b9",
+    "checkpoint_source": "/root/autodl-tmp/usv_foundation_v11/results/v11/main_training/fusion_seed_41/stable_best.pt",
+    "checkpoint_sha256": "f72ccd1c74439b2f4606c920c89e6e125a8516a4b440704c3bbcf84d0175b887",
+    "dataset_manifest_sha256": "cbc4422048723c7106fcf4a3d4658ed5febb15cbcdbd54bcf883fcdffa315e28",
+    "states": 240,
+    "horizon_s": 180,
+    "groups": [
+      "6_3",
+      "9_4"
+    ],
+    "expected_episodes": 800,
+    "workers": 8,
+    "collect_command": [
+      "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+      "-u",
+      "/root/autodl-tmp/usv_foundation_v11/scripts/collect_ch5_efficacy_data.py",
+      "--out",
+      "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/ch5",
+      "--checkpoint",
+      "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/checkpoints/stable_best.pt",
+      "--baseline",
+      "ARBoids",
+      "--states",
+      "240",
+      "--horizon",
+      "180",
+      "--split",
+      "dev",
+      "--scenario-dataset",
+      "/root/autodl-tmp/usv_foundation_v11/data/benchmarks_v11/dev",
+      "--workers",
+      "8"
+    ],
+    "evaluate_command": [
+      "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+      "-u",
+      "/root/autodl-tmp/usv_foundation_v11/evaluate_foundation.py",
+      "multi",
+      "--dataset",
+      "/root/autodl-tmp/usv_foundation_v11/data/benchmarks_v11/dev",
+      "--out",
+      "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/multi",
+      "--checkpoint",
+      "41=/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/checkpoints/stable_best.pt",
+      "--trained-seeds",
+      "41",
+      "--groups",
+      "6_3",
+      "9_4",
+      "--allow-partial",
+      "--workers",
+      "8",
+      "--alns-iterations",
+      "16",
+      "--efficacy-calibration",
+      "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/ch5/efficacy_calibration.json"
+    ]
+  },
+  "calibration_sha256": "da01b74640a8d455a2fde0113bbdb23537c5935d3700f10f39351052a3c280ae",
+  "aggregates": [
+    {
+      "group": "6_3",
+      "method": "Fixed3Parallel",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 97,
+        "timeout": 3
+      },
+      "success_rate": 0.97,
+      "reinforcements": 0,
+      "constraint_violations": 0
+    },
+    {
+      "group": "6_3",
+      "method": "GenericALNS",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 97,
+        "timeout": 3
+      },
+      "success_rate": 0.97,
+      "reinforcements": 6,
+      "constraint_violations": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NearestDistance",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 98,
+        "timeout": 2
+      },
+      "success_rate": 0.98,
+      "reinforcements": 322,
+      "constraint_violations": 0
+    },
+    {
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 97,
+        "timeout": 3
+      },
+      "success_rate": 0.97,
+      "reinforcements": 0,
+      "constraint_violations": 0
+    },
+    {
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 96,
+        "timeout": 4
+      },
+      "success_rate": 0.96,
+      "reinforcements": 0,
+      "constraint_violations": 0
+    },
+    {
+      "group": "9_4",
+      "method": "GenericALNS",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 98,
+        "timeout": 2
+      },
+      "success_rate": 0.98,
+      "reinforcements": 7,
+      "constraint_violations": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NearestDistance",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 96,
+        "timeout": 4
+      },
+      "success_rate": 0.96,
+      "reinforcements": 419,
+      "constraint_violations": 0
+    },
+    {
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "n": 100,
+      "terminal_counts": {
+        "safe_success": 96,
+        "timeout": 4
+      },
+      "success_rate": 0.96,
+      "reinforcements": 0,
+      "constraint_violations": 0
+    }
+  ],
+  "horizon_analysis": "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/horizon_analysis.json",
+  "evaluation_manifest": "/root/autodl-tmp/usv_foundation_v11/results/v11/dev/main_seed41_preflight/multi/evaluation_manifest.json"
+}

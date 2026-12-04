@@ -1,0 +1,9 @@
+{
+  "measured_used_cores": 9.604941392507708,
+  "cpu": 200,
+  "cpu_busy_percent": 0.3,
+  "memory_headroom_bytes": 36171923456,
+  "total_target_cores": 18,
+  "candidate_budget_cores": 1,
+  "admitted": true
+}

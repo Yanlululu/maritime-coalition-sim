@@ -1,0 +1,17 @@
+{
+  "protocol": "pressure-v1",
+  "purpose": "independent generated-dev confirmation, not final training data or natural calibration",
+  "pid": 462350,
+  "started_at_utc": "2026-12-01T18:57:33.603272+00:00",
+  "states_requested": 384,
+  "seed_start": 2700000,
+  "workers": 8,
+  "horizon_s": 180.0,
+  "checkpoint_sha256": "f72ccd1c74439b2f4606c920c89e6e125a8516a4b440704c3bbcf84d0175b887",
+  "source_files_sha256": {
+    "scripts/collect_ch5_efficacy_data.py": "2e10a55469442b64e7b039e4a286eb874316ad1b451b437efc88b2fb50f0482b",
+    "data/records.py": "a488895568a51981422526fba127196c374cea20325e420ca0ef8123f3ec57c0",
+    "data/ch5_efficacy.schema.json": "803e6d112f38d1a2565ff2296855b42ad4a0569ddd53c339d21abc68085db622"
+  },
+  "prior_protocol_receipt_sha256": "d54165a125e76ab726193630b07b27adf455b2b11ba2bc9b0c4bc5044c84c4b7"
+}

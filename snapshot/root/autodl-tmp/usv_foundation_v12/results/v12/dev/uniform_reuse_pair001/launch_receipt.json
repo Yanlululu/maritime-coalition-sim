@@ -1,0 +1,16 @@
+{
+  "at_utc": "2026-12-03T15:16:21.288233+00:00",
+  "pid": 237113,
+  "cpus": [
+    196,
+    203
+  ],
+  "resources": {
+    "memory_available": 31928557568,
+    "disk_free": 5433171968,
+    "other_idle_stage_cores": 13.872848292110135,
+    "stage": "before_learner_allocation",
+    "at_utc": "2026-12-03T15:16:19.579131+00:00"
+  },
+  "parent_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a"
+}

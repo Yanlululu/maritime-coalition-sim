@@ -1,0 +1,50 @@
+--- external_v5/control/train.py
++++ long_mission/control/train.py
+@@ -484,7 +484,7 @@
+             -duration if duration is not None else -math.inf)
+ 
+ 
+-def train(config, out, resume=None):
++def train(config, out, resume=None, observer=None):
+     out = Path(out)
+     out.mkdir(parents=True, exist_ok=True)
+     checkpoint_path, log_path = out / "lower.pt", out / "train.jsonl"
+@@ -652,6 +652,11 @@
+               "physical_workers": min(settings["workers"], settings["worlds"]),
+               "worker_threads": 1, "learner_threads": settings["threads"]})
+ 
++        # Observers may measure/save policies and manage shared resources;
++        # they never provide actions, rewards or synthetic physical transitions.
++        if observer is not None:
++            observer("initialized", sac, settings, step, out, None)
++
+         if not resume and settings["imitation_steps"]:
+             slot = None
+             for index in range(int(settings["imitation_steps"])):
+@@ -718,6 +723,8 @@
+                 from .collectors import ProcessCollector
+                 collector = ProcessCollector(settings, rng, sac.actor, episode_id)
+             while step < settings["steps"]:
++                if observer is not None and step % settings["log_every"] == 0:
++                    observer("boundary", sac, settings, step, out, None)
+                 previous_step = step
+                 stop_for_plateau = False
+                 if collector is not None:
+@@ -797,6 +804,8 @@
+                     checkpoint_directory = out / "checkpoints"
+                     checkpoint_directory.mkdir(exist_ok=True)
+                     save(checkpoint_directory / f"validation_{step:09d}.pt", include_replay=False, inference_only=True)
++                    if observer is not None:
++                        observer("validation", sac, settings, step, out, measured)
+                     if compact["final_curriculum"] and (best_previous is None or _validation_rank(compact) > best_previous):
+                         save(out / "best.pt", include_replay=False, inference_only=True)
+                     elif not compact["final_curriculum"]:
+@@ -844,6 +853,8 @@
+                    "stopping_reason": stopping_reason, "physical_workers": min(settings["workers"], settings["worlds"]),
+                    "convergence_proven": False}
+         emit(summary)
++        if observer is not None:
++            observer("finished", sac, settings, step, out, summary)
+         (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+     return summary
+ 

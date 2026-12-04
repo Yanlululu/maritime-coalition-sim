@@ -1,0 +1,2 @@
+mode,group,method,trained_seed,episodes,safe_success,intra_collision,inter_collision,target_collision,timeout,safe_completion_rate,collision_rate,success_time_mean_s,success_time_median_s,success_time_std_s,mean_stop_time_s,inference_mean_ms,constraint_violations
+multi,9_4,GenericALNS,41,1,0,0,0,0,1,0.0,0.0,,,,153.5391488262451,2.4185861970730347,0

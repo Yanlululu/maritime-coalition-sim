@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "schema": {
+    "label": "context77",
+    "mode": "fusion",
+    "schema": "marine-fusion-physical-context-v4",
+    "packed_dim": 77
+  },
+  "world_steps": 8,
+  "worker_strata_steps": {
+    "single": 4,
+    "multi": 4
+  },
+  "replay_vessel_rows": 32,
+  "optimizer_updates": 0,
+  "physical_vessel_rows": 48,
+  "replay_vessel_insertions": 32,
+  "option_terminal_rows": 0,
+  "active_assignment_changes_observed": 0,
+  "BC_updates": 0,
+  "checkpoint_loading": false,
+  "random_actor_unchanged": true,
+  "idle_vessel_action_samples": 16,
+  "nonempty_idle_coverage_observed": true,
+  "formal_evaluation": false,
+  "performance_claim": false
+}

@@ -1,0 +1,94 @@
+{
+  "source_summary_sha256": "5a65339f10fbb14d626b5d26158b986a30f1a8d98cbdfe697ffbd5aafc548fd3",
+  "records": [
+    {
+      "seed": 41,
+      "strata": [
+        {
+          "stratum": "collision_own_CV_risk",
+          "n": 68,
+          "Q_mean": -38.161163330078125,
+          "target_mean": -50.07648468017578,
+          "signed_TD_error_mean": 11.915314674377441,
+          "TD_RMSE": 17.65814781188965
+        },
+        {
+          "stratum": "collision_without_own_CV_risk",
+          "n": 134,
+          "Q_mean": -21.515148162841797,
+          "target_mean": -50.03059387207031,
+          "signed_TD_error_mean": 28.51544761657715,
+          "TD_RMSE": 30.354217529296875
+        },
+        {
+          "stratum": "nonterminal_own_CV_risk",
+          "n": 47,
+          "Q_mean": -17.957130432128906,
+          "target_mean": -17.59712791442871,
+          "signed_TD_error_mean": -0.3600045144557953,
+          "TD_RMSE": 1.0984351634979248
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "strata": [
+        {
+          "stratum": "collision_own_CV_risk",
+          "n": 121,
+          "Q_mean": -43.960960388183594,
+          "target_mean": -50.041873931884766,
+          "signed_TD_error_mean": 6.0809149742126465,
+          "TD_RMSE": 12.108899116516113
+        },
+        {
+          "stratum": "collision_without_own_CV_risk",
+          "n": 193,
+          "Q_mean": -26.8161678314209,
+          "target_mean": -49.99856185913086,
+          "signed_TD_error_mean": 23.182392120361328,
+          "TD_RMSE": 25.78730010986328
+        },
+        {
+          "stratum": "nonterminal_own_CV_risk",
+          "n": 116,
+          "Q_mean": -22.89156150817871,
+          "target_mean": -22.227779388427734,
+          "signed_TD_error_mean": -0.6637807488441467,
+          "TD_RMSE": 1.3560000658035278
+        }
+      ]
+    },
+    {
+      "seed": 109,
+      "strata": [
+        {
+          "stratum": "collision_own_CV_risk",
+          "n": 68,
+          "Q_mean": -39.68657302856445,
+          "target_mean": -50.06387710571289,
+          "signed_TD_error_mean": 10.377305030822754,
+          "TD_RMSE": 16.810596466064453
+        },
+        {
+          "stratum": "collision_without_own_CV_risk",
+          "n": 106,
+          "Q_mean": -23.703990936279297,
+          "target_mean": -50.026588439941406,
+          "signed_TD_error_mean": 26.322599411010742,
+          "TD_RMSE": 28.42767333984375
+        },
+        {
+          "stratum": "nonterminal_own_CV_risk",
+          "n": 79,
+          "Q_mean": -18.564075469970703,
+          "target_mean": -18.151094436645508,
+          "signed_TD_error_mean": -0.41298192739486694,
+          "TD_RMSE": 0.9100305438041687
+        }
+      ]
+    }
+  ],
+  "risk_definition": "Minimum observable constant-velocity closest distance over one0.2s control step to the current nearest hull/target <=5.5m; diagnostic only, not safety-filter or target-model change.",
+  "limitations": "Own CV risk is a current observable proxy, not actual collision-participant identity. Shared terminal penalty contains other-member failures; one sampled transition is not an expected return. No additional inference, optimizer update or World step."
+}

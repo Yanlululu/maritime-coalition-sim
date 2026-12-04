@@ -1,0 +1,9 @@
+{
+  "report_sha256": "38a0a7c3d121f1017eba7765c2583274b66a4c5efd3666f7fdd2c5872b8116a0",
+  "analysis_dependency_sha256": {
+    "/root/autodl-tmp/usv_foundation_v12/env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "/root/autodl-tmp/usv_foundation_v12/scripts/audit_release_evidence.py": "27f754b1e217c6ab6ee7257c638955751dae5b6ce282bb1d9d8deab2fadbfb5c"
+  },
+  "new_simulations": 0,
+  "raw_evidence_modified": false
+}

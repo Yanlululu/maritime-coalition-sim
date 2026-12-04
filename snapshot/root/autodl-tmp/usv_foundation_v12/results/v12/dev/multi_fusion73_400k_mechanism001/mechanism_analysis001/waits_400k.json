@@ -1,0 +1,6479 @@
+[
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      3,
+      1,
+      4,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      3,
+      1,
+      4,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      5,
+      4,
+      2,
+      3,
+      1,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      5,
+      4,
+      2,
+      3,
+      1,
+      0
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 11.999999999999986,
+    "end_s": 45.300000000000004,
+    "duration_s": 33.30000000000002,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 45.300000000000004,
+    "duration_s": 33.30000000000002,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      2,
+      1,
+      4,
+      5,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      2,
+      1,
+      4,
+      5,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      3,
+      1,
+      0,
+      4,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      1,
+      0,
+      4,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 6,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      3,
+      1,
+      4,
+      0,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      1,
+      4,
+      0,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 7,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 8,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      1,
+      4,
+      3,
+      0,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      4,
+      3,
+      0,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 9,
+    "start_s": 48.0,
+    "end_s": 58.050000000000004,
+    "duration_s": 10.050000000000004,
+    "outcome": "dispatched",
+    "members": [
+      1,
+      2,
+      5,
+      0,
+      4,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      2,
+      5,
+      0,
+      4,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 10,
+    "start_s": 48.0,
+    "end_s": 58.050000000000004,
+    "duration_s": 10.050000000000004,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 11,
+    "start_s": 58.050000000000004,
+    "end_s": 72.05,
+    "duration_s": 13.999999999999993,
+    "outcome": "replanned",
+    "members": [
+      0,
+      5,
+      1,
+      4,
+      2,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      5,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 12,
+    "start_s": 72.05,
+    "end_s": 84.05000000000001,
+    "duration_s": 12.000000000000014,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      5,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      5,
+      2
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 13,
+    "start_s": 84.05000000000001,
+    "end_s": 96.05000000000001,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 14,
+    "start_s": 96.05000000000001,
+    "end_s": 108.05000000000001,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 15,
+    "start_s": 108.05000000000001,
+    "end_s": 120.05000000000001,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      2,
+      0,
+      1,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      0,
+      1,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 16,
+    "start_s": 120.05000000000001,
+    "end_s": 128.05,
+    "duration_s": 8.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 17,
+    "start_s": 128.05,
+    "end_s": 177.0429135650589,
+    "duration_s": 48.9929135650589,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 3,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      1,
+      4,
+      5,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      0,
+      1,
+      4,
+      5,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      2,
+      1,
+      4,
+      5,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      2,
+      1,
+      4,
+      5,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 35.99999999999997,
+    "end_s": 60.0,
+    "duration_s": 24.00000000000003,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 6,
+    "start_s": 35.99999999999997,
+    "end_s": 60.0,
+    "duration_s": 24.00000000000003,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 7,
+    "start_s": 60.0,
+    "end_s": 72.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 8,
+    "start_s": 60.0,
+    "end_s": 72.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      3,
+      4,
+      1,
+      5,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      3,
+      4,
+      1,
+      5,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 10,
+    "start_s": 72.0,
+    "end_s": 84.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 9,
+    "start_s": 72.0,
+    "end_s": 96.0,
+    "duration_s": 24.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      3,
+      4,
+      1,
+      5,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      3,
+      4,
+      1,
+      5,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 11,
+    "start_s": 84.0,
+    "end_s": 96.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      0,
+      1,
+      3,
+      5,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      0,
+      1,
+      3,
+      5,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 12,
+    "start_s": 96.0,
+    "end_s": 97.4,
+    "duration_s": 1.4000000000000057,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 13,
+    "start_s": 96.0,
+    "end_s": 97.4,
+    "duration_s": 1.4000000000000057,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      5,
+      4,
+      2,
+      3,
+      1,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      5,
+      4,
+      2,
+      3,
+      1,
+      0
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      4,
+      2,
+      1,
+      3,
+      5,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      2,
+      1,
+      3,
+      5,
+      0
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 66.3,
+    "duration_s": 66.3,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 35.99999999999997,
+    "end_s": 66.3,
+    "duration_s": 30.300000000000026,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 6,
+    "start_s": 66.3,
+    "end_s": 67.10000000000001,
+    "duration_s": 0.8000000000000114,
+    "outcome": "replanned",
+    "members": [
+      3,
+      2,
+      4,
+      5,
+      1,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      4,
+      5,
+      1,
+      0
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 7,
+    "start_s": 67.10000000000001,
+    "end_s": 95.10000000000001,
+    "duration_s": 28.0,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "GenericALNS",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 1,
+    "wait_id": 8,
+    "start_s": 95.10000000000001,
+    "end_s": 129.4,
+    "duration_s": 34.3,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "duration_s": 1.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      5,
+      3,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 1.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 10.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 31.999999999999915,
+    "duration_s": 19.99999999999993,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 6,
+    "start_s": 31.999999999999915,
+    "end_s": 43.85,
+    "duration_s": 11.850000000000087,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 85.5,
+    "duration_s": 73.50000000000001,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 58.050000000000004,
+    "duration_s": 58.050000000000004,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 35.99999999999997,
+    "end_s": 166.70000000000002,
+    "duration_s": 130.70000000000005,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 60.0,
+    "duration_s": 60.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 60.0,
+    "end_s": 96.0,
+    "duration_s": 36.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 97.4,
+    "duration_s": 97.4,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 96.0,
+    "end_s": 97.4,
+    "duration_s": 1.4000000000000057,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 97.4,
+    "end_s": 108.0,
+    "duration_s": 10.599999999999994,
+    "outcome": "replanned",
+    "members": [
+      5,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 6,
+    "start_s": 108.0,
+    "end_s": 120.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      5,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 7,
+    "start_s": 120.0,
+    "end_s": 122.0,
+    "duration_s": 2.0,
+    "outcome": "replanned",
+    "members": [
+      5,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 8,
+    "start_s": 122.0,
+    "end_s": 149.1999999999988,
+    "duration_s": 27.199999999998795,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 82.35000000000001,
+    "duration_s": 82.35000000000001,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 108.15,
+    "duration_s": 108.15,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NearestDistance",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 108.15,
+    "end_s": 163.97067702987943,
+    "duration_s": 55.82067702987942,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      5,
+      3,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 11.999999999999986,
+    "end_s": 48.0,
+    "duration_s": 36.000000000000014,
+    "outcome": "replanned",
+    "members": [
+      4,
+      3,
+      0,
+      1,
+      2,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 5,
+    "start_s": 48.0,
+    "end_s": 72.0,
+    "duration_s": 24.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      0,
+      1,
+      2,
+      5,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 0,
+    "wait_id": 6,
+    "start_s": 72.0,
+    "end_s": 78.05000000000001,
+    "duration_s": 6.050000000000011,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      5,
+      4,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140000",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 148.44999999999885,
+    "duration_s": 136.44999999999885,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "idle_count_after_dispatch": 2
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 58.050000000000004,
+    "duration_s": 58.050000000000004,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140001",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 35.99999999999997,
+    "end_s": 166.70000000000002,
+    "duration_s": 130.70000000000005,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 60.0,
+    "duration_s": 60.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 60.0,
+    "end_s": 96.0,
+    "duration_s": 36.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 97.4,
+    "duration_s": 97.4,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 96.0,
+    "end_s": 97.4,
+    "duration_s": 1.4000000000000057,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 97.4,
+    "end_s": 108.0,
+    "duration_s": 10.599999999999994,
+    "outcome": "replanned",
+    "members": [
+      5,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 6,
+    "start_s": 108.0,
+    "end_s": 120.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      5,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140002",
+    "target_id": 2,
+    "wait_id": 7,
+    "start_s": 120.0,
+    "end_s": 148.65,
+    "duration_s": 28.650000000000006,
+    "outcome": "dispatched",
+    "members": [
+      5,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 1
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 82.35000000000001,
+    "duration_s": 82.35000000000001,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 108.15,
+    "duration_s": 108.15,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "6_3",
+    "method": "NoReinforcement",
+    "scene_id": "dev-6_3-29140003",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 108.15,
+    "end_s": 163.97067702987943,
+    "duration_s": 55.82067702987942,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      7,
+      8,
+      5,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      2,
+      4,
+      6
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      5,
+      7,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 16.999999999999968,
+    "duration_s": 4.999999999999982,
+    "outcome": "replanned",
+    "members": [
+      7,
+      8,
+      5,
+      2,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 16.999999999999968,
+    "duration_s": 4.999999999999982,
+    "outcome": "replanned",
+    "members": [
+      2,
+      5,
+      7,
+      8,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 6,
+    "start_s": 11.999999999999986,
+    "end_s": 16.999999999999968,
+    "duration_s": 4.999999999999982,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      6
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      6
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 8,
+    "start_s": 16.999999999999968,
+    "end_s": 23.999999999999943,
+    "duration_s": 6.999999999999975,
+    "outcome": "replanned",
+    "members": [
+      2,
+      5,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 7,
+    "start_s": 16.999999999999968,
+    "end_s": 35.99999999999997,
+    "duration_s": 19.000000000000004,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 10,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 9,
+    "start_s": 16.999999999999968,
+    "end_s": 42.95,
+    "duration_s": 25.950000000000035,
+    "outcome": "dispatched",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 42.95,
+    "duration_s": 6.950000000000031,
+    "outcome": "dispatched",
+    "members": [
+      2,
+      5,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 12,
+    "start_s": 35.99999999999997,
+    "end_s": 42.95,
+    "duration_s": 6.950000000000031,
+    "outcome": "replanned",
+    "members": [
+      2,
+      5,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 13,
+    "start_s": 42.95,
+    "end_s": 85.80000000000001,
+    "duration_s": 42.85000000000001,
+    "outcome": "dispatched",
+    "members": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      3,
+      1,
+      6
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      7,
+      2,
+      4,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      4,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      3,
+      6,
+      2,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      3,
+      6,
+      7,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      3,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 6,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      2,
+      4,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      4,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 7,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      0,
+      2,
+      4,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      8,
+      5,
+      0,
+      2,
+      4,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "wait_id": 8,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      7,
+      0,
+      1,
+      2,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 9,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      6,
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 10,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      8,
+      0,
+      2,
+      4,
+      5,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      8,
+      0,
+      2,
+      4,
+      5,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      3,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 12,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 14,
+    "start_s": 48.0,
+    "end_s": 49.0,
+    "duration_s": 1.0,
+    "outcome": "replanned",
+    "members": [
+      2,
+      1,
+      4,
+      8,
+      0,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      1,
+      4,
+      8,
+      0,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 0,
+    "wait_id": 13,
+    "start_s": 48.0,
+    "end_s": 55.550000000000004,
+    "duration_s": 7.550000000000004,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 15,
+    "start_s": 49.0,
+    "end_s": 55.550000000000004,
+    "duration_s": 6.550000000000004,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 16,
+    "start_s": 55.550000000000004,
+    "end_s": 60.150000000000006,
+    "duration_s": 4.600000000000001,
+    "outcome": "replanned",
+    "members": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      0
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 17,
+    "start_s": 60.150000000000006,
+    "end_s": 118.5,
+    "duration_s": 58.349999999999994,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      8,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      6,
+      0,
+      3,
+      7,
+      4,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      3,
+      4,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "dispatched",
+    "members": [
+      8,
+      2,
+      5,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      5,
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 6,
+    "start_s": 23.999999999999943,
+    "end_s": 24.99999999999994,
+    "duration_s": 0.9999999999999964,
+    "outcome": "replanned",
+    "members": [
+      2,
+      5,
+      1,
+      4,
+      0,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      5,
+      1,
+      4,
+      0,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 7,
+    "start_s": 23.999999999999943,
+    "end_s": 24.99999999999994,
+    "duration_s": 0.9999999999999964,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 8,
+    "start_s": 24.99999999999994,
+    "end_s": 35.99999999999997,
+    "duration_s": 11.000000000000032,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 9,
+    "start_s": 24.99999999999994,
+    "end_s": 35.99999999999997,
+    "duration_s": 11.000000000000032,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      6,
+      7,
+      8,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      2,
+      0,
+      1,
+      5,
+      3,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      0,
+      1,
+      5,
+      3,
+      4
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 10,
+    "start_s": 35.99999999999997,
+    "end_s": 49.25,
+    "duration_s": 13.250000000000028,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 12,
+    "start_s": 48.0,
+    "end_s": 60.050000000000004,
+    "duration_s": 12.050000000000004,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      4,
+      2,
+      1,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      0,
+      4,
+      2,
+      1,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 13,
+    "start_s": 60.050000000000004,
+    "end_s": 81.65,
+    "duration_s": 21.6,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      6,
+      3,
+      0,
+      7,
+      4,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      3,
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      2,
+      5,
+      8,
+      1,
+      4,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      5,
+      8,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 2,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      6,
+      3,
+      7,
+      4,
+      0,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      0,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      1,
+      2,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      2,
+      8
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 6,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      3,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 2,
+    "wait_id": 7,
+    "start_s": 23.999999999999943,
+    "end_s": 33.9,
+    "duration_s": 9.900000000000055,
+    "outcome": "mission_ended",
+    "members": [
+      6,
+      7,
+      4,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 8,
+    "start_s": 23.999999999999943,
+    "end_s": 33.9,
+    "duration_s": 9.900000000000055,
+    "outcome": "mission_ended",
+    "members": [
+      3,
+      5,
+      8,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      5,
+      8,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "GenericALNS",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 9,
+    "start_s": 23.999999999999943,
+    "end_s": 33.9,
+    "duration_s": 9.900000000000055,
+    "outcome": "mission_ended",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      7,
+      8,
+      5,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      2,
+      4,
+      6,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 16.999999999999968,
+    "duration_s": 16.999999999999968,
+    "outcome": "replanned",
+    "members": [
+      5,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 16.999999999999968,
+    "duration_s": 4.999999999999982,
+    "outcome": "replanned",
+    "members": [
+      7,
+      8,
+      5,
+      2,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 16.999999999999968,
+    "duration_s": 4.999999999999982,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      6,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 6,
+    "start_s": 16.999999999999968,
+    "end_s": 35.99999999999997,
+    "duration_s": 19.000000000000004,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 7,
+    "start_s": 16.999999999999968,
+    "end_s": 35.99999999999997,
+    "duration_s": 19.000000000000004,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 8,
+    "start_s": 16.999999999999968,
+    "end_s": 35.99999999999997,
+    "duration_s": 19.000000000000004,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 9,
+    "start_s": 35.99999999999997,
+    "end_s": 42.95,
+    "duration_s": 6.950000000000031,
+    "outcome": "dispatched",
+    "members": [
+      2,
+      5,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 10,
+    "start_s": 35.99999999999997,
+    "end_s": 42.95,
+    "duration_s": 6.950000000000031,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 42.95,
+    "duration_s": 6.950000000000031,
+    "outcome": "replanned",
+    "members": [
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 12,
+    "start_s": 42.95,
+    "end_s": 43.300000000000004,
+    "duration_s": 0.3500000000000014,
+    "outcome": "mission_ended",
+    "members": [
+      1,
+      3,
+      0,
+      2,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 13,
+    "start_s": 42.95,
+    "end_s": 43.300000000000004,
+    "duration_s": 0.3500000000000014,
+    "outcome": "mission_ended",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      6,
+      7,
+      8
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "duration_s": 1.0,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      7,
+      2,
+      4,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 1.0,
+    "duration_s": 1.0,
+    "outcome": "replanned",
+    "members": [
+      1,
+      3,
+      6,
+      0,
+      2,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      3,
+      6,
+      0
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 18.99999999999996,
+    "duration_s": 18.99999999999996,
+    "outcome": "replanned",
+    "members": [
+      5,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 4,
+    "start_s": 1.0,
+    "end_s": 18.99999999999996,
+    "duration_s": 17.99999999999996,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      7,
+      2,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 5,
+    "start_s": 1.0,
+    "end_s": 18.99999999999996,
+    "duration_s": 17.99999999999996,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      6,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 6,
+    "start_s": 18.99999999999996,
+    "end_s": 23.999999999999943,
+    "duration_s": 4.999999999999982,
+    "outcome": "replanned",
+    "members": [
+      5,
+      8,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 7,
+    "start_s": 18.99999999999996,
+    "end_s": 35.99999999999997,
+    "duration_s": 17.00000000000001,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 1,
+    "wait_id": 8,
+    "start_s": 18.99999999999996,
+    "end_s": 35.99999999999997,
+    "duration_s": 17.00000000000001,
+    "outcome": "replanned",
+    "members": [
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 9,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      5,
+      2,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 10,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      2,
+      5,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 1,
+    "wait_id": 12,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 1,
+    "wait_id": 13,
+    "start_s": 48.0,
+    "end_s": 52.7,
+    "duration_s": 4.700000000000003,
+    "outcome": "dispatched",
+    "members": [
+      5,
+      2,
+      8,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 14,
+    "start_s": 48.0,
+    "end_s": 52.7,
+    "duration_s": 4.700000000000003,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 15,
+    "start_s": 48.0,
+    "end_s": 52.7,
+    "duration_s": 4.700000000000003,
+    "outcome": "replanned",
+    "members": [
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 16,
+    "start_s": 52.7,
+    "end_s": 86.2,
+    "duration_s": 33.5,
+    "outcome": "mission_ended",
+    "members": [
+      1,
+      6,
+      0,
+      2,
+      3,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      3,
+      4
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 17,
+    "start_s": 52.7,
+    "end_s": 86.2,
+    "duration_s": 33.5,
+    "outcome": "mission_ended",
+    "members": [
+      5,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      5,
+      7,
+      8
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      8,
+      7,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 6,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 7,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      8,
+      7,
+      0,
+      1,
+      2,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 8,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      6,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 9,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      4,
+      5,
+      6
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 10,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 12,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 49.25,
+    "duration_s": 13.250000000000028,
+    "outcome": "dispatched",
+    "members": [
+      8,
+      7,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 13,
+    "start_s": 48.0,
+    "end_s": 49.25,
+    "duration_s": 1.25,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 15,
+    "start_s": 49.25,
+    "end_s": 50.050000000000004,
+    "duration_s": 0.8000000000000043,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      4,
+      2,
+      5,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 14,
+    "start_s": 48.0,
+    "end_s": 60.050000000000004,
+    "duration_s": 12.050000000000004,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 16,
+    "start_s": 50.050000000000004,
+    "end_s": 60.050000000000004,
+    "duration_s": 10.0,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      4,
+      2,
+      1,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      5
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 17,
+    "start_s": 60.050000000000004,
+    "end_s": 66.05,
+    "duration_s": 5.999999999999993,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      0,
+      2,
+      1,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      5
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 18,
+    "start_s": 60.050000000000004,
+    "end_s": 79.75,
+    "duration_s": 19.699999999999996,
+    "outcome": "dispatched",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      6,
+      7,
+      8
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 19,
+    "start_s": 66.05,
+    "end_s": 79.75,
+    "duration_s": 13.700000000000003,
+    "outcome": "dispatched",
+    "members": [
+      3,
+      0,
+      2,
+      1,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 72.0,
+    "duration_s": 48.00000000000006,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 23.999999999999943,
+    "end_s": 72.0,
+    "duration_s": 48.00000000000006,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 6,
+    "start_s": 23.999999999999943,
+    "end_s": 72.0,
+    "duration_s": 48.00000000000006,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 8,
+    "start_s": 72.0,
+    "end_s": 84.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 9,
+    "start_s": 72.0,
+    "end_s": 84.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 7,
+    "start_s": 72.0,
+    "end_s": 96.0,
+    "duration_s": 24.0,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 10,
+    "start_s": 84.0,
+    "end_s": 96.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 11,
+    "start_s": 84.0,
+    "end_s": 96.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 13,
+    "start_s": 96.0,
+    "end_s": 108.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 14,
+    "start_s": 96.0,
+    "end_s": 108.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 12,
+    "start_s": 96.0,
+    "end_s": 120.0,
+    "duration_s": 24.0,
+    "outcome": "dispatched",
+    "members": [
+      5,
+      8,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 15,
+    "start_s": 108.0,
+    "end_s": 120.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 16,
+    "start_s": 108.0,
+    "end_s": 120.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 18,
+    "start_s": 120.0,
+    "end_s": 137.15,
+    "duration_s": 17.150000000000006,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NearestDistance",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 17,
+    "start_s": 120.0,
+    "end_s": 152.09222546369236,
+    "duration_s": 32.09222546369236,
+    "outcome": "mission_ended",
+    "members": [
+      2,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      7,
+      8,
+      5,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      2,
+      4,
+      6,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      5,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      6,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 26.450000000000003,
+    "duration_s": 14.450000000000017,
+    "outcome": "mission_ended",
+    "members": [
+      7,
+      8,
+      5,
+      2,
+      0,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 3,
+    "wait_id": 6,
+    "start_s": 23.999999999999943,
+    "end_s": 26.450000000000003,
+    "duration_s": 2.4500000000000597,
+    "outcome": "mission_ended",
+    "members": [
+      3,
+      4,
+      6
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      6
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150000",
+    "target_id": 2,
+    "wait_id": 7,
+    "start_s": 23.999999999999943,
+    "end_s": 26.450000000000003,
+    "duration_s": 2.4500000000000597,
+    "outcome": "mission_ended",
+    "members": [
+      0,
+      1,
+      2,
+      5,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 4
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      7,
+      2,
+      4,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 3,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 31.35,
+    "duration_s": 31.35,
+    "outcome": "mission_ended",
+    "members": [
+      1,
+      3,
+      6,
+      0,
+      2,
+      4
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1,
+      3,
+      6,
+      0
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 1,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 31.35,
+    "duration_s": 31.35,
+    "outcome": "mission_ended",
+    "members": [
+      5,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150001",
+    "target_id": 2,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 31.35,
+    "duration_s": 7.350000000000058,
+    "outcome": "mission_ended",
+    "members": [
+      5,
+      2,
+      8,
+      4,
+      7,
+      0
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      8,
+      7,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 11.999999999999986,
+    "duration_s": 11.999999999999986,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 4,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 5,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 6,
+    "start_s": 11.999999999999986,
+    "end_s": 23.999999999999943,
+    "duration_s": 11.999999999999957,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 7,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      8,
+      7,
+      0,
+      1,
+      2,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 8,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      6,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 9,
+    "start_s": 23.999999999999943,
+    "end_s": 35.99999999999997,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      4,
+      5,
+      6
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 10,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 12,
+    "start_s": 35.99999999999997,
+    "end_s": 48.0,
+    "duration_s": 12.000000000000028,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 2,
+    "wait_id": 11,
+    "start_s": 35.99999999999997,
+    "end_s": 49.25,
+    "duration_s": 13.250000000000028,
+    "outcome": "dispatched",
+    "members": [
+      8,
+      7,
+      6,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 13,
+    "start_s": 48.0,
+    "end_s": 49.25,
+    "duration_s": 1.25,
+    "outcome": "replanned",
+    "members": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3,
+      4,
+      5,
+      0,
+      1,
+      2
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 14,
+    "start_s": 48.0,
+    "end_s": 60.050000000000004,
+    "duration_s": 12.050000000000004,
+    "outcome": "replanned",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 15,
+    "start_s": 49.25,
+    "end_s": 60.050000000000004,
+    "duration_s": 10.800000000000004,
+    "outcome": "replanned",
+    "members": [
+      3,
+      0,
+      4,
+      2,
+      5,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 3,
+    "wait_id": 16,
+    "start_s": 60.050000000000004,
+    "end_s": 84.85000000000001,
+    "duration_s": 24.800000000000004,
+    "outcome": "dispatched",
+    "members": [
+      3,
+      4,
+      0,
+      2,
+      5,
+      1
+    ],
+    "busy_members_after_same_time_dispatch": [
+      1
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150002",
+    "target_id": 1,
+    "wait_id": 17,
+    "start_s": 60.050000000000004,
+    "end_s": 84.85000000000001,
+    "duration_s": 24.800000000000004,
+    "outcome": "dispatched",
+    "members": [
+      6,
+      7,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      6,
+      7,
+      8
+    ],
+    "idle_count_after_dispatch": 5
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 1,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 2,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7,
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7,
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 3,
+    "start_s": 0.0,
+    "end_s": 23.999999999999943,
+    "duration_s": 23.999999999999943,
+    "outcome": "replanned",
+    "members": [
+      3,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 4,
+    "start_s": 23.999999999999943,
+    "end_s": 72.0,
+    "duration_s": 48.00000000000006,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 5,
+    "start_s": 23.999999999999943,
+    "end_s": 72.0,
+    "duration_s": 48.00000000000006,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 6,
+    "start_s": 23.999999999999943,
+    "end_s": 72.0,
+    "duration_s": 48.00000000000006,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 8,
+    "start_s": 72.0,
+    "end_s": 84.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 9,
+    "start_s": 72.0,
+    "end_s": 84.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 7,
+    "start_s": 72.0,
+    "end_s": 96.0,
+    "duration_s": 24.0,
+    "outcome": "replanned",
+    "members": [
+      8,
+      5,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 10,
+    "start_s": 84.0,
+    "end_s": 96.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 11,
+    "start_s": 84.0,
+    "end_s": 96.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 13,
+    "start_s": 96.0,
+    "end_s": 108.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 14,
+    "start_s": 96.0,
+    "end_s": 108.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 1,
+    "wait_id": 12,
+    "start_s": 96.0,
+    "end_s": 120.0,
+    "duration_s": 24.0,
+    "outcome": "dispatched",
+    "members": [
+      5,
+      8,
+      2,
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 15,
+    "start_s": 108.0,
+    "end_s": 120.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      4,
+      6,
+      7
+    ],
+    "busy_members_after_same_time_dispatch": [
+      4,
+      6,
+      7
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 16,
+    "start_s": 108.0,
+    "end_s": 120.0,
+    "duration_s": 12.0,
+    "outcome": "replanned",
+    "members": [
+      0,
+      1,
+      2
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1
+    ],
+    "idle_count_after_dispatch": 3
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 0,
+    "wait_id": 18,
+    "start_s": 120.0,
+    "end_s": 137.15,
+    "duration_s": 17.150000000000006,
+    "outcome": "dispatched",
+    "members": [
+      0,
+      1,
+      3
+    ],
+    "busy_members_after_same_time_dispatch": [
+      0,
+      1,
+      3
+    ],
+    "idle_count_after_dispatch": 0
+  },
+  {
+    "label": "400k",
+    "group": "9_4",
+    "method": "NoReinforcement",
+    "scene_id": "dev-9_4-29150003",
+    "target_id": 3,
+    "wait_id": 17,
+    "start_s": 120.0,
+    "end_s": 152.09222546369236,
+    "duration_s": 32.09222546369236,
+    "outcome": "mission_ended",
+    "members": [
+      2,
+      5,
+      8
+    ],
+    "busy_members_after_same_time_dispatch": [
+      2,
+      5,
+      8
+    ],
+    "idle_count_after_dispatch": 0
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "at_utc": "2026-12-03T16:58:12.203773+00:00",
+  "harness_sha256": "94770a41eca48406bc8419468d7ef63336479e8eaed6eaa9021f135f3781a159",
+  "parent_sha256": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+  "terminal_fit_sha256": "9985529fc7639a40b5dd4bbe890e30db06face01db285b11ddcaf8116e76ac03",
+  "horizon_s": 0.2,
+  "threshold_m": 5.5,
+  "population": "Every retained vessel row in the original600k pure-SAC41 Replay; no outcome-dependent sampling.",
+  "hypothesis": "Current coalition geometry may encode shared collision risk more directly than own-nearest context. Existing MOE already receives neighbor positions/velocities; this is a representation/credit hypothesis, not missing physical information proof.",
+  "methods": [
+    "own nearest observed hull/target CV cue",
+    "own all-coalition hull/target CV cue",
+    "all coalition hull-pair and target-pair CV cue"
+  ],
+  "labels": "Recorded terminal=True and reward<-30 is a collision-sized terminal-penalty proxy; no reconstructed episode label.",
+  "limitations": "Correlated training Replay, rare-event prevalence and clipped observations; not held-out risk calibration, causal attribution or a learned-model claim.",
+  "World_steps": 0,
+  "optimizer_updates": 0
+}

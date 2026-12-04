@@ -1,0 +1,43 @@
+{
+  "checkpoint": "stable_best.pt",
+  "validation": {
+    "event": "validation",
+    "step": 70002,
+    "episodes": 60,
+    "policy_mode": "sac",
+    "successes": 60,
+    "collisions": 0,
+    "timeouts": 0,
+    "safe_completion_rate": 1.0,
+    "success_mean_completion_s": 27.192499999999992,
+    "mean_return": 26.715611451320488,
+    "fusion_weight_mean": 1.0,
+    "final_curriculum": true,
+    "split": "validation",
+    "independent_test_claim": false,
+    "validation_workers": 4,
+    "inference_device": "cpu"
+  },
+  "plateau_window": {
+    "met": true,
+    "status": "empirical_plateau",
+    "window": 5,
+    "eligible_points": 13,
+    "mathematical_convergence_claim": false,
+    "checks": {
+      "success_floor": true,
+      "collision_ceiling": true,
+      "success_stability": true,
+      "return_stability": true,
+      "completion_time_stability": true
+    },
+    "first_step": 50004,
+    "last_step": 70002,
+    "minimum_success_rate": 0.9833333333333333,
+    "maximum_collision_rate": 0.0,
+    "success_rate_span": 0.01666666666666672,
+    "return_relative_span": 0.018238846139874858,
+    "completion_time_relative_span": 0.058562925923373976
+  },
+  "criterion": "success, fewer collisions, shorter successful time"
+}

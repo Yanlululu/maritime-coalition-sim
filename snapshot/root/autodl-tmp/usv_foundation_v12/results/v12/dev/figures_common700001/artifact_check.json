@@ -1,0 +1,12 @@
+{
+  "pdf_sha256": "b2b1caa3b864f4f7cb6aab2062e2ff5d69aead42897b46c4cfbfff41467b1a30",
+  "embedded_font_counts": {
+    "/FontFile2": 2,
+    "/CIDFontType2": 2,
+    "/Type3": 0
+  },
+  "plot_script_sha256": "78e63ed58cc052a1664003fa08942c1a593ca39f8698992f098967fd0b7b974e",
+  "PNG_visual_review": "Reviewed plotted100k..700k values and panel/legend/footer layout; no overlap or clipping seen.",
+  "World_steps": 0,
+  "optimizer_updates": 0
+}

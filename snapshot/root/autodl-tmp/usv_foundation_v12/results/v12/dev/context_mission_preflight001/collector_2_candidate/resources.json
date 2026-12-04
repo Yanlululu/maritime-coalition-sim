@@ -1,0 +1,11 @@
+{
+  "platform": "linux",
+  "interpreter": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+  "cpu_affinity": [
+    200
+  ],
+  "available_memory_bytes": 977519808512,
+  "threads_per_process": 1,
+  "device": "cpu",
+  "recorded_at_utc": "2026-12-03T07:46:54.482886+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "arm": "masked_effective_action",
+  "checkpoint_sha256": "82306981e8b9b0ba43a789c7d8c22af6e68f80239a8725a7dee8cf11fb80ef5a",
+  "rows": 1024,
+  "multiple_alias_rows": 983,
+  "min_Q_alias_range": {
+    "mean": 0.07572106357629763,
+    "median": 0.04218721389770508,
+    "p95": 0.24476671218872043,
+    "maximum": 1.1563778519630432
+  },
+  "native_null_norm_fraction": {
+    "mean": 0.4267959654332737,
+    "median": 0.3894737850529785,
+    "p95": 0.933664052543422,
+    "maximum": 0.9968315405622612
+  },
+  "native_null_squared_fraction_mean": 0.25997923503146664,
+  "null_rows": 903,
+  "fixed_inputs_sha256": "d2d74c9d7d15b735d6c236b671764ab2bd4f0c493c0de8d48abc162500ab8d34",
+  "private_code_sha256": "adffcfa4ed41a277e1fd0f846a56a6ecc94bd14396219a28da423efbd8599edf",
+  "World_steps": 0,
+  "optimizer_updates": 0
+}

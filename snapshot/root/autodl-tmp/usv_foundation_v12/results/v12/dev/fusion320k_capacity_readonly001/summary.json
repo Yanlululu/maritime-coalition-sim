@@ -1,0 +1,557 @@
+{
+  "schema": "fixed-fusion-capacity-development-readonly-v1",
+  "observed_at_utc": "2026-12-02T18:58:33.653443+00:00",
+  "fixed_requests": [
+    [
+      73,
+      320000
+    ],
+    [
+      41,
+      310000
+    ]
+  ],
+  "status": "COMPLETE",
+  "no_model_or_replay_loaded": true,
+  "no_new_rollouts": true,
+  "eval_or_holdout_read": false,
+  "no_checkpoint_selection": true,
+  "no_three_seed_claim": true,
+  "script_sha256": "796c0b0175b3581488ed2a2480e7c825518d6dd1e79b94d87661611ae802f209",
+  "source_runs": [
+    {
+      "label": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "status": "READ",
+      "source_log": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/fusion_seed_73/validation.jsonl",
+        "read_sha256": "a8ede2f647204abc1eb7b3433c9dd26cab477fbebcf67933bc795efd4a9f3246",
+        "read_bytes": 3029064,
+        "descriptor_stat_before": [
+          11381619400,
+          3029064,
+          1796237844885714108
+        ],
+        "descriptor_stat_after": [
+          11381619400,
+          3029064,
+          1796237844885714108
+        ],
+        "changed_during_read": false
+      },
+      "source_config": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/fusion_seed_73/config.json",
+        "read_sha256": "344f3d5f25b14daff941eff63c14a2af8dcac5eee91e2f3167c710d991c83e46",
+        "read_bytes": 4804,
+        "descriptor_stat_before": [
+          11380508396,
+          4804,
+          1796220541313085488
+        ],
+        "descriptor_stat_after": [
+          11380508396,
+          4804,
+          1796220541313085488
+        ],
+        "changed_during_read": false
+      },
+      "selected_line_number": 32,
+      "selected_line_sha256": "a47b34c3142d6b330c70c975e173afe2a07c5a352b9bf624db6d2a1e58c85121",
+      "records": 100,
+      "difficulty_source": "original explicit record fields",
+      "difficulty_fallback_inputs": [],
+      "aggregate": {
+        "n": 100,
+        "safe": 72,
+        "collision": 3,
+        "timeout": 25,
+        "safe_percent": 72.0,
+        "collision_percent": 3.0,
+        "success_time_mean_s": 34.17638888888888,
+        "success_time_median_s": 30.94999999999996,
+        "reason_counts": {
+          "inter_collision": 0,
+          "intra_collision": 0,
+          "safe_success": 72,
+          "target_collision": 3,
+          "timeout": 25
+        }
+      }
+    },
+    {
+      "label": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "status": "READ",
+      "source_log": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/fusion_seed_41/validation.jsonl",
+        "read_sha256": "88637e7f52b7f5c0f2d1bdc270dd16c29375b4079bcf847830f9a8c456937b84",
+        "read_bytes": 2846265,
+        "descriptor_stat_before": [
+          7528272741,
+          2846265,
+          1796237555722504579
+        ],
+        "descriptor_stat_after": [
+          7528272741,
+          2846265,
+          1796237555722504579
+        ],
+        "changed_during_read": false
+      },
+      "source_config": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/fusion_seed_41/config.json",
+        "read_sha256": "e806bd9be2c849102ccc373a079f196e3813677759a6378070088879922272de",
+        "read_bytes": 4804,
+        "descriptor_stat_before": [
+          7528272738,
+          4804,
+          1796220477205523298
+        ],
+        "descriptor_stat_after": [
+          7528272738,
+          4804,
+          1796220477205523298
+        ],
+        "changed_during_read": false
+      },
+      "selected_line_number": 31,
+      "selected_line_sha256": "b1e6f5a0c691446f496295988592a8482bc160875da54559c156ffbd7a37c06c",
+      "records": 100,
+      "difficulty_source": "original explicit record fields",
+      "difficulty_fallback_inputs": [],
+      "aggregate": {
+        "n": 100,
+        "safe": 59,
+        "collision": 6,
+        "timeout": 35,
+        "safe_percent": 59.0,
+        "collision_percent": 6.0,
+        "success_time_mean_s": 33.5415254237288,
+        "success_time_median_s": 29.35,
+        "reason_counts": {
+          "inter_collision": 0,
+          "intra_collision": 2,
+          "safe_success": 59,
+          "target_collision": 4,
+          "timeout": 35
+        }
+      }
+    }
+  ],
+  "table": [
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "all",
+      "size": 3,
+      "n": 25,
+      "safe": 15,
+      "collision": 0,
+      "timeout": 10,
+      "safe_percent": 60.0,
+      "collision_percent": 0.0,
+      "success_time_mean_s": 33.843333333333334,
+      "success_time_median_s": 30.900000000000002,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 15,
+        "target_collision": 0,
+        "timeout": 10
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "all",
+      "size": 4,
+      "n": 25,
+      "safe": 18,
+      "collision": 1,
+      "timeout": 6,
+      "safe_percent": 72.0,
+      "collision_percent": 4.0,
+      "success_time_mean_s": 35.952777777777776,
+      "success_time_median_s": 30.775,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 18,
+        "target_collision": 1,
+        "timeout": 6
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "all",
+      "size": 5,
+      "n": 25,
+      "safe": 20,
+      "collision": 2,
+      "timeout": 3,
+      "safe_percent": 80.0,
+      "collision_percent": 8.0,
+      "success_time_mean_s": 33.367499999999986,
+      "success_time_median_s": 31.44999999999996,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 20,
+        "target_collision": 2,
+        "timeout": 3
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "all",
+      "size": 6,
+      "n": 25,
+      "safe": 19,
+      "collision": 0,
+      "timeout": 6,
+      "safe_percent": 76.0,
+      "collision_percent": 0.0,
+      "success_time_mean_s": 33.60789473684209,
+      "success_time_median_s": 29.900000000000002,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 19,
+        "target_collision": 0,
+        "timeout": 6
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "high",
+      "size": 3,
+      "n": 8,
+      "safe": 3,
+      "collision": 0,
+      "timeout": 5,
+      "safe_percent": 37.5,
+      "collision_percent": 0.0,
+      "success_time_mean_s": 51.00000000000001,
+      "success_time_median_s": 53.2,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 3,
+        "target_collision": 0,
+        "timeout": 5
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "high",
+      "size": 4,
+      "n": 8,
+      "safe": 5,
+      "collision": 1,
+      "timeout": 2,
+      "safe_percent": 62.5,
+      "collision_percent": 12.5,
+      "success_time_mean_s": 48.96,
+      "success_time_median_s": 43.050000000000004,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 5,
+        "target_collision": 1,
+        "timeout": 2
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "high",
+      "size": 5,
+      "n": 8,
+      "safe": 5,
+      "collision": 1,
+      "timeout": 2,
+      "safe_percent": 62.5,
+      "collision_percent": 12.5,
+      "success_time_mean_s": 42.760000000000005,
+      "success_time_median_s": 35.300000000000004,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 5,
+        "target_collision": 1,
+        "timeout": 2
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "seed": 73,
+      "step": 320000,
+      "subset": "high",
+      "size": 6,
+      "n": 8,
+      "safe": 3,
+      "collision": 0,
+      "timeout": 5,
+      "safe_percent": 37.5,
+      "collision_percent": 0.0,
+      "success_time_mean_s": 50.96666666666667,
+      "success_time_median_s": 47.1,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 3,
+        "target_collision": 0,
+        "timeout": 5
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "all",
+      "size": 3,
+      "n": 25,
+      "safe": 13,
+      "collision": 1,
+      "timeout": 11,
+      "safe_percent": 52.0,
+      "collision_percent": 4.0,
+      "success_time_mean_s": 41.42307692307691,
+      "success_time_median_s": 34.799999999999955,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 13,
+        "target_collision": 1,
+        "timeout": 11
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "all",
+      "size": 4,
+      "n": 25,
+      "safe": 14,
+      "collision": 2,
+      "timeout": 9,
+      "safe_percent": 56.0,
+      "collision_percent": 8.0,
+      "success_time_mean_s": 31.94285714285712,
+      "success_time_median_s": 29.54999999999996,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 14,
+        "target_collision": 2,
+        "timeout": 9
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "all",
+      "size": 5,
+      "n": 25,
+      "safe": 16,
+      "collision": 1,
+      "timeout": 8,
+      "safe_percent": 64.0,
+      "collision_percent": 4.0,
+      "success_time_mean_s": 31.83749999999999,
+      "success_time_median_s": 30.35,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 16,
+        "target_collision": 1,
+        "timeout": 8
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "all",
+      "size": 6,
+      "n": 25,
+      "safe": 16,
+      "collision": 2,
+      "timeout": 7,
+      "safe_percent": 64.0,
+      "collision_percent": 8.0,
+      "success_time_mean_s": 30.240624999999987,
+      "success_time_median_s": 26.225,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 2,
+        "safe_success": 16,
+        "target_collision": 0,
+        "timeout": 7
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "high",
+      "size": 3,
+      "n": 8,
+      "safe": 0,
+      "collision": 1,
+      "timeout": 7,
+      "safe_percent": 0.0,
+      "collision_percent": 12.5,
+      "success_time_mean_s": null,
+      "success_time_median_s": null,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 0,
+        "target_collision": 1,
+        "timeout": 7
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "high",
+      "size": 4,
+      "n": 8,
+      "safe": 1,
+      "collision": 1,
+      "timeout": 6,
+      "safe_percent": 12.5,
+      "collision_percent": 12.5,
+      "success_time_mean_s": 55.75,
+      "success_time_median_s": 55.75,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 1,
+        "target_collision": 1,
+        "timeout": 6
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "high",
+      "size": 5,
+      "n": 8,
+      "safe": 2,
+      "collision": 1,
+      "timeout": 5,
+      "safe_percent": 25.0,
+      "collision_percent": 12.5,
+      "success_time_mean_s": 43.725,
+      "success_time_median_s": 43.725,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 0,
+        "safe_success": 2,
+        "target_collision": 1,
+        "timeout": 5
+      }
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "seed": 41,
+      "step": 310000,
+      "subset": "high",
+      "size": 6,
+      "n": 8,
+      "safe": 0,
+      "collision": 1,
+      "timeout": 7,
+      "safe_percent": 0.0,
+      "collision_percent": 12.5,
+      "success_time_mean_s": null,
+      "success_time_median_s": null,
+      "reason_counts": {
+        "inter_collision": 0,
+        "intra_collision": 1,
+        "safe_success": 0,
+        "target_collision": 0,
+        "timeout": 7
+      }
+    }
+  ],
+  "comparisons_3_to_5": [
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "subset": "all",
+      "paired_cases": 25,
+      "safe_change_percentage_points": 20.0,
+      "collision_change_percentage_points": 8.0,
+      "gains_3_failure_5_success": 7,
+      "losses_3_success_5_failure": 2,
+      "common_safe_cases": 13,
+      "common_safe_mean_time_3_s": 31.373076923076926,
+      "common_safe_mean_time_5_s": 31.39615384615383,
+      "common_safe_mean_time_change_5_minus_3_s": 0.02307692307690619,
+      "scope": "single fixed checkpoint, descriptive paired dev comparison; no formal eval or multi-seed inference"
+    },
+    {
+      "checkpoint": "fusion_seed_73_step_320000",
+      "subset": "high",
+      "paired_cases": 8,
+      "safe_change_percentage_points": 25.0,
+      "collision_change_percentage_points": 12.5,
+      "gains_3_failure_5_success": 4,
+      "losses_3_success_5_failure": 2,
+      "common_safe_cases": 1,
+      "common_safe_mean_time_3_s": 53.2,
+      "common_safe_mean_time_5_s": 62.800000000000004,
+      "common_safe_mean_time_change_5_minus_3_s": 9.600000000000001,
+      "scope": "single fixed checkpoint, descriptive paired dev comparison; no formal eval or multi-seed inference"
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "subset": "all",
+      "paired_cases": 25,
+      "safe_change_percentage_points": 12.0,
+      "collision_change_percentage_points": 0.0,
+      "gains_3_failure_5_success": 4,
+      "losses_3_success_5_failure": 1,
+      "common_safe_cases": 12,
+      "common_safe_mean_time_3_s": 39.029166666666654,
+      "common_safe_mean_time_5_s": 27.149999999999988,
+      "common_safe_mean_time_change_5_minus_3_s": -11.879166666666668,
+      "scope": "single fixed checkpoint, descriptive paired dev comparison; no formal eval or multi-seed inference"
+    },
+    {
+      "checkpoint": "fusion_seed_41_step_310000",
+      "subset": "high",
+      "paired_cases": 8,
+      "safe_change_percentage_points": 25.0,
+      "collision_change_percentage_points": 0.0,
+      "gains_3_failure_5_success": 2,
+      "losses_3_success_5_failure": 0,
+      "common_safe_cases": 0,
+      "common_safe_mean_time_3_s": null,
+      "common_safe_mean_time_5_s": null,
+      "common_safe_mean_time_change_5_minus_3_s": null,
+      "scope": "single fixed checkpoint, descriptive paired dev comparison; no formal eval or multi-seed inference"
+    }
+  ],
+  "timing_note": "Per-cell success times condition on that cell succeeding. Paired times use only common-safe cases and report their n.",
+  "checkpoint_identity": "recorded fixed validation step; no weight file loaded or hashed"
+}

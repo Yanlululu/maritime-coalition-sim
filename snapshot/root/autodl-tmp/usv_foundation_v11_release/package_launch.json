@@ -1,0 +1,18 @@
+{
+  "pid": 469716,
+  "command": [
+    "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+    "-u",
+    "scripts/package_foundation.py",
+    "--evidence-root",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/reproduction",
+    "--training-root",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/main_training",
+    "--diagnostics-root",
+    "/root/autodl-tmp/usv_foundation_v11/results/v11/dev",
+    "--diagnostics-root",
+    "/root/autodl-tmp/usv_foundation_v11_safety_pilot/results/v11/dev/safety_diagnostics",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v11_release/assets"
+  ]
+}

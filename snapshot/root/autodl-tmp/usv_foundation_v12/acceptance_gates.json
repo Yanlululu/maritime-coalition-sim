@@ -1,0 +1,460 @@
+{
+  "schema": "usv-foundation-gates-v1",
+  "foundation_version": "v1.2",
+  "generated_at_utc": "2026-12-03T21:24:13.414627+00:00",
+  "work_status": "IN_PROGRESS",
+  "overall_status": "FAIL",
+  "release_ready": false,
+  "evidence_status": "INCOMPLETE",
+  "formal_single_episodes": 0,
+  "formal_multi_episodes": 0,
+  "final_datasets_executed": false,
+  "measured_formal_performance_status": "NOT_EVALUATED",
+  "interpretation": "Executed55-test remote core suite and weight-loaded functional smoke are source/hash verified after the selected-checkpoint path fix. The other six mandatory groups remain closed because complete research/release evidence is absent. Engineering checks imply no convergence or formal benchmark outcome.",
+  "generation": {
+    "call": "grouped_acceptance(external_checks(actual_checks), {}, release_ready=False)",
+    "details": {
+      "pytest": {
+        "status": "PASS",
+        "mandatory": true,
+        "details": "Status comes only from the supplied actual command exit code and existing log.",
+        "records": [
+          {
+            "name": "pytest",
+            "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 -m pytest -q --junitxml /root/autodl-tmp/usv_foundation_v12/results/v12/checks/selected_policy_origin_validation001/pytest-junit.xml",
+            "exit_code": 0,
+            "executed": true,
+            "log": "pytest.log",
+            "log_sha256": "bda01f883d203b5bd75fbcef9f58ab8a7bc43a650708dfe733545cc8618211d8",
+            "finished_at_utc": "2026-12-03T15:24:05.666977+00:00",
+            "junit": "pytest-junit.xml",
+            "junit_sha256": "24baa8319098983ffc3052c72f17b4ab5145221309274f791a3164faabef1d14",
+            "test_counts": {
+              "collected": 55,
+              "failed": 0,
+              "errors": 0,
+              "skipped": 0,
+              "passed": 55,
+              "lean_gate_passed": true
+            },
+            "scope": "v1.2 lean core only; archived suites are not collected"
+          }
+        ],
+        "errors": [],
+        "missing": []
+      },
+      "smoke": {
+        "status": "PASS",
+        "mandatory": true,
+        "details": "Status comes only from the supplied actual command exit code and existing log.",
+        "records": [
+          {
+            "name": "smoke",
+            "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 scripts/smoke_foundation.py --out /root/autodl-tmp/usv_foundation_v12/results/v12/checks/selected_policy_origin_validation001/smoke --sadcher-source-root /root/autodl-tmp/usv_v12_external_cache/SADCHER",
+            "exit_code": 0,
+            "executed": true,
+            "log": "smoke.log",
+            "log_sha256": "6f6f2822eb2905a260e8a69e556eb1af4f30bda9527178567b872394f7c3dd0b",
+            "finished_at_utc": "2026-12-03T15:24:20.378743+00:00",
+            "smoke_json": "smoke/smoke.json",
+            "smoke_sha256": "96bc7819dee430313f1efe98f5819823169729ecae4f0bf3889e73657d0d7e40"
+          }
+        ],
+        "errors": [],
+        "missing": []
+      }
+    },
+    "interface_audit": {},
+    "release_ready": false,
+    "actual_checks_sha256": "102591a4b882c424dcb15c339f337a5408d84bcb0f38387c5a264263ed6e0c87"
+  },
+  "progress": {
+    "main_training_runs_started": 9,
+    "main_training_runs_completed": 6,
+    "fusion_400k_runs_without_plateau": [
+      "fusion_seed_41",
+      "fusion_seed_73",
+      "fusion_seed_109"
+    ],
+    "pure_sac_600k_runs_without_plateau": [
+      "sac_seed_41",
+      "sac_seed_73",
+      "sac_seed_109"
+    ],
+    "formal_evaluation_executed": false,
+    "attempt003": {
+      "started_seeds": [
+        41,
+        73,
+        109
+      ],
+      "registered_pending_seeds": [],
+      "steps_per_seed": 1200000,
+      "completed_seeds": [],
+      "protocol_sha256": "8dfc8f1cc772cdbdb0e3c428c3cc468856133b52ba031aeecc1728dc624f55f0",
+      "convergence_claim": false,
+      "current_affinity_cores_per_seed": 2,
+      "resource_amendment_sha256": "1ebf3dd676ee8035c04962e10510f0081fd7d6c23c5685ace7d56f4e3a73a482",
+      "common_300k_development": {
+        "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_300000_v2.json",
+        "sha256": "284fe237312df27fb647deaad6de59860d6105c8282f913c0b5382c0b45444c6",
+        "policies": {
+          "validation": {
+            "episodes": 300,
+            "safe_successes": 185,
+            "collisions": 18,
+            "timeouts": 97
+          },
+          "averaged_validation": {
+            "episodes": 300,
+            "safe_successes": 218,
+            "collisions": 14,
+            "timeouts": 68
+          },
+          "multi_validation": {
+            "episodes": 96,
+            "safe_successes": 0,
+            "collisions": 35,
+            "confirmed_targets": 55,
+            "constraint_violations": 0,
+            "reinforcements": 25,
+            "timeouts": 61
+          }
+        },
+        "formal_evaluation": false
+      }
+    },
+    "updated_at_utc": "2026-12-03T21:24:13.414627+00:00",
+    "positive_initial_thrust_pilot": {
+      "started": true,
+      "protocol_sha256": "8ffb6f173959ae34262e20092f6f13adbf07d381c689b720a197e1d64c151845",
+      "formal_release_eligible": false,
+      "execution_state": "COMPLETED_FAILED_SCREEN",
+      "resource_pause_at_utc": "2026-12-03T12:13:40+00:00",
+      "resource_resume_at_utc": "2026-12-03T12:34:26.081403+00:00",
+      "final_World_steps": 200000,
+      "actual_RL_updates": 98001,
+      "final_dev": {
+        "episodes": 100,
+        "successes": 0,
+        "collisions": 15,
+        "timeouts": 85
+      },
+      "comparison_sha256": "b31440f896be0f36524551c8a4725ec9453da947c0c3f57d3663f7c5a72ab10d",
+      "adopted": false
+    },
+    "remote_core_checks": {
+      "passed": 55,
+      "failed": 0,
+      "skipped": 0,
+      "smoke": "PASS",
+      "receipt_sha256": "102591a4b882c424dcb15c339f337a5408d84bcb0f38387c5a264263ed6e0c87"
+    },
+    "local_full_suite_completed": false,
+    "derived_policy_verifier_implemented": true,
+    "final_average_verified": false,
+    "selected_checkpoint_path_regression_fixed": true,
+    "uniform_reuse_pair001": {
+      "protocol_sha256": "112869901ca9632f02efae21bb080b9c1d21b3ab4f1e1286d23660fec473a3db",
+      "started": true,
+      "complete": true,
+      "interrupted": false,
+      "formal_release_eligible": false,
+      "diagnostic_screen_met": false,
+      "comparison_sha256": "218f0328d4639c7a8358e4f939c18fa74e2b71d141bd7f605ee05c5ce63d26db",
+      "adopted": false
+    },
+    "large_batch_conditional001": {
+      "protocol_sha256": "ba527917eb4b3cbe5ea9151361358ff21cb7652849f441b8166903595016f63d",
+      "started": true,
+      "complete": true,
+      "interrupted": false,
+      "formal_release_eligible": false,
+      "diagnostic_screen_met": false,
+      "comparison_sha256": "c97f23e2dc2a04f44b79f49a70b5cf762705080fc906e68218266f7030db0bb8",
+      "adopted": false
+    },
+    "target_near_reward_pair002": {
+      "protocol_sha256": "77346f0c250beabe39199339ae0d0b6407d4699ac5ec6a7c4490c7a3216971ed",
+      "started": true,
+      "complete": true,
+      "interrupted": false,
+      "formal_release_eligible": false,
+      "diagnostic_screen_met": false,
+      "comparison_sha256": "6eae3a089f09800618e17e0fea5582274eba3f3eee013dee655c9f3ff021d6c0",
+      "adopted": false
+    },
+    "reuse_terminal_fit_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/reuse_terminal_fit_audit001/summary.json",
+      "sha256": "fcb5dfd4d402117df26148edda128eecad4720f06dd4ddcd5171632b7d2fe885",
+      "formal_evaluation": false
+    },
+    "target_nearfield_feedback_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_nearfield_feedback_audit001/summary.json",
+      "sha256": "59dd231d4022e35565a8e4548211fd5f48eb2f6d790340d8f52b6c28d6d16663",
+      "formal_evaluation": false
+    },
+    "common_300k_controller_details": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_300000_controller_details.json",
+      "sha256": "c11947849e4a216f9a2a9be0b961e2a00ebb65cd8bd6bf9e4584e64c5fc39194",
+      "formal_evaluation": false
+    },
+    "common_400k_development": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_400000.json",
+      "sha256": "caf21deeda7abf30aec95cdd784505f4233ab5005eaf82937d83946684fad974",
+      "formal_evaluation": false
+    },
+    "global_risk_representation_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/global_risk_representation_audit001/summary.json",
+      "sha256": "a0909495363201249d9c61b65f6212ef4156c706fbd0138fd74f883e2d2a603d",
+      "formal_evaluation": false
+    },
+    "common_500k_development": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_500000.json",
+      "sha256": "33dd3dd34c765fb9a3dfe67ad9abb21dfb8d6c1768b496edaaa787270c3096e5",
+      "formal_evaluation": false
+    },
+    "GPU_resource_benchmark": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/sac_gpu_headroom_benchmark001/summary.json",
+      "sha256": "958adec899068f0a77898bbdafaaaf525e2cf73a1252f89b68fef5ca7a868a07",
+      "formal_evaluation": false
+    },
+    "pure_angular_geometry_pair001": {
+      "protocol_sha256": "638cc12062b7d3ceec78ae5564812e8d3e46578b0f141c4d63fdea32e7aaba7b",
+      "started": true,
+      "complete": true,
+      "interrupted": false,
+      "formal_release_eligible": false,
+      "diagnostic_screen_met": false,
+      "comparison_sha256": "dbc8f7dc380366b5406dd8ccf3231a9af5169988e62b0064d82e4737f2ae816e",
+      "adopted": false
+    },
+    "target_near_prefix_causal_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair002/prefix_causal_audit001/summary.json",
+      "sha256": "02fc9f2b30a064a5adc5c2b00767fdf55f692aa2899adfddd32aeac033b67b7c",
+      "formal_evaluation": false
+    },
+    "fusion_action_equivalence_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_action_equivalence_audit001/summary.json",
+      "sha256": "e22031f4cc76becb29c89ea309751c138163dc487177a54d4efa5b029badda0e",
+      "formal_evaluation": false
+    },
+    "restore_three_core_amendment": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/resource_amendment_restore_three_core002.json",
+      "sha256": "479528542a8740e3a99e8ac72748dbcfc8028ff11edab002813f5eeab12cf5ce",
+      "formal_evaluation": false
+    },
+    "common_600k_development": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_600000.json",
+      "sha256": "4cd1c49d65a89bbb966a7e81d3d9dcefd2406917a97cf94b4702fc2a5899d5ec",
+      "formal_evaluation": false
+    },
+    "reference_motion_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/reference_motion_audit001/summary.json",
+      "sha256": "c95fddeca062fe3b711ea77c20de1e5cfdbb30442fc1d1db4398950eb43c8804",
+      "formal_evaluation": false
+    },
+    "effective_action_critic_pair001": {
+      "protocol_sha256": "97d8dca83f0e43c0bd9188dbb5c6767e274008609b4c343d451d34cc3a5fb26a",
+      "started": true,
+      "complete": true,
+      "interrupted": false,
+      "formal_release_eligible": false,
+      "diagnostic_screen_met": false,
+      "comparison_sha256": "8b58ce0c9a81bed9434bddc4bb5b44beac01b9f9f29beebfbf4dc9d4c853a9fe",
+      "adopted": false
+    },
+    "fusion_gradient_projection": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion_gradient_projection001/summary.json",
+      "sha256": "ca8b81681d003f86540701c3b3d9c5087bb90a4c209a25a095975dc8cedf217d",
+      "formal_evaluation": false
+    },
+    "local_role_refresh_probe": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/local_role_refresh_probe001/summary.json",
+      "sha256": "698075396c49269ceec4b8f9665ee57f65d16b62fdad39ce153434818f67246b",
+      "formal_evaluation": false
+    },
+    "common_700k_development": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/common_dev_700000.json",
+      "sha256": "a8db7bea4b80f19797c19b918dfde65c673cf1c47948cab6cbbe288435f0a5e7",
+      "formal_evaluation": false
+    },
+    "natural_training_100k_600k": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/training_windows_100k_to_600k.json",
+      "sha256": "43087087012aaabd37a55ca2aa2832aad441e70e765ffe27e1e2bf40230184c4",
+      "formal_evaluation": false
+    },
+    "pure_observed_acceleration001": {
+      "protocol_sha256": "e345c0e728719d33b9892c0389243afe8e83a6cd1d743838d69ef378ec21bc7c",
+      "started": true,
+      "complete": false,
+      "interrupted": false,
+      "formal_release_eligible": false
+    },
+    "effective_action_critic_mechanism": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/effective_action_critic_pair001/mechanism_audit/summary.json",
+      "sha256": "5fb34e1a0323061eb8971cab742280135131ef95c87695868c33f28a0786b3e8",
+      "formal_evaluation": false
+    },
+    "pure_actor_representation_audit": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/pure_actor_representation_audit001/summary.json",
+      "sha256": "0e59866d6953913f7a07bfccc9fe95c3fd4fba16407f9c5e323908bdfea4c69e",
+      "formal_evaluation": false
+    },
+    "common700_development_figure": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/figures_common700001/fig_dev_common700.pdf",
+      "sha256": "b2b1caa3b864f4f7cb6aab2062e2ff5d69aead42897b46c4cfbfff41467b1a30",
+      "formal_evaluation": false
+    },
+    "fusion_speed_training_pair001": {
+      "protocol_sha256": "ea8975dee241cee382c71bf30ebce82602ef7f06206004940267fb3a7ff7513c",
+      "started": true,
+      "complete": false,
+      "interrupted": false,
+      "formal_release_eligible": false
+    },
+    "controller_speed_broad_transfer": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/control_speed_replication001/summary.json",
+      "sha256": "071de246260e911f46670836712910c9af8da2332689d488a6d5905ae2d6bb1f",
+      "formal_evaluation": false
+    },
+    "controller_speed_small_transfer": {
+      "artifact": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/control_speed_probe001/summary.json",
+      "sha256": "2c580f844902b698dfb0c030e51022cfe8537a04c15a08410516f1a5f2373998",
+      "formal_evaluation": false
+    },
+    "execution_paused_by_user": {
+      "paused": true,
+      "at_utc": "2026-12-03T21:26:37.278264+00:00",
+      "status_sha256": "68662673d72c22a4bdb901fc638f4e8a084af1ea86e72bd45990909cacd6a8b7",
+      "resume_requires_user_request": true,
+      "main_logged_World_steps": {
+        "41": 840000,
+        "73": 806000,
+        "109": 792000
+      }
+    }
+  },
+  "gates": {
+    "lean_core_tests_and_smoke": {
+      "status": "PASS",
+      "mandatory": true,
+      "details": "40–60 actual passing core tests, zero skips, plus weight-loaded functional smoke.",
+      "checks": {
+        "pytest": {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Status comes only from the supplied actual command exit code and existing log.",
+          "records": [
+            {
+              "name": "pytest",
+              "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 -m pytest -q --junitxml /root/autodl-tmp/usv_foundation_v12/results/v12/checks/selected_policy_origin_validation001/pytest-junit.xml",
+              "exit_code": 0,
+              "executed": true,
+              "log": "pytest.log",
+              "log_sha256": "bda01f883d203b5bd75fbcef9f58ab8a7bc43a650708dfe733545cc8618211d8",
+              "finished_at_utc": "2026-12-03T15:24:05.666977+00:00",
+              "junit": "pytest-junit.xml",
+              "junit_sha256": "24baa8319098983ffc3052c72f17b4ab5145221309274f791a3164faabef1d14",
+              "test_counts": {
+                "collected": 55,
+                "failed": 0,
+                "errors": 0,
+                "skipped": 0,
+                "passed": 55,
+                "lean_gate_passed": true
+              },
+              "scope": "v1.2 lean core only; archived suites are not collected"
+            }
+          ],
+          "errors": [],
+          "missing": []
+        },
+        "smoke": {
+          "status": "PASS",
+          "mandatory": true,
+          "details": "Status comes only from the supplied actual command exit code and existing log.",
+          "records": [
+            {
+              "name": "smoke",
+              "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 scripts/smoke_foundation.py --out /root/autodl-tmp/usv_foundation_v12/results/v12/checks/selected_policy_origin_validation001/smoke --sadcher-source-root /root/autodl-tmp/usv_v12_external_cache/SADCHER",
+              "exit_code": 0,
+              "executed": true,
+              "log": "smoke.log",
+              "log_sha256": "6f6f2822eb2905a260e8a69e556eb1af4f30bda9527178567b872394f7c3dd0b",
+              "finished_at_utc": "2026-12-03T15:24:20.378743+00:00",
+              "smoke_json": "smoke/smoke.json",
+              "smoke_sha256": "96bc7819dee430313f1efe98f5819823169729ecae4f0bf3889e73657d0d7e40"
+            }
+          ],
+          "errors": [],
+          "missing": []
+        }
+      }
+    },
+    "anti_cheating_safety_and_sac": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Source plus real-runtime evidence: bounded CV-only emergency projection; removed confirmed targets; independent zero-BC pure SAC; complete training identity.",
+      "interface_audit": {}
+    },
+    "single_target_goldilocks_zone": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Required measured evidence is missing"
+    },
+    "arboids_own_capability_gradient": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Required measured evidence is missing"
+    },
+    "multi_target_goldilocks_and_separation": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "Required measured evidence is missing"
+    },
+    "final_spec_interfaces_and_natural_data": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "All six interface contracts, honest attention wrapper smoke, frozen three-split protocol and actual natural-deadline datasets.",
+      "interfaces": {},
+      "data": null
+    },
+    "release_integrity": {
+      "status": "FAIL",
+      "mandatory": true,
+      "details": "All raw evidence reconciled, source/results SHA-bound, credential scan passed; publication remains forbidden until every mandatory group passes.",
+      "component_status": {
+        "evaluation_records": "MISSING",
+        "categorical_partition": "MISSING",
+        "physical_holding_duration": "MISSING",
+        "evaluation_provenance": "MISSING",
+        "single_complete_grid": "MISSING",
+        "multi_complete_grid": "MISSING",
+        "zero_constraint_violations": "MISSING",
+        "shared_multi_controller": "MISSING",
+        "frozen_dataset_manifest": "MISSING",
+        "release_evidence_integrity": "MISSING",
+        "measured_report_figures": "MISSING"
+      }
+    }
+  },
+  "historical_release": {
+    "foundation_version": "v1.1",
+    "files": {
+      "acceptance_gates.json": {
+        "path": "baselines/archived_v11_release/acceptance_gates.json",
+        "sha256": "9c09219a80d07f4677cf28fe1f62d0c00fa4366fa9df64e8ad52fbfa89bc5336",
+        "bytes": 255194
+      },
+      "FOUNDATION_REPORT.md": {
+        "path": "baselines/archived_v11_release/FOUNDATION_REPORT.md",
+        "sha256": "756884252f7dac5a61fd143e30fe0eba1555244b4d4751639174482faa223e2e",
+        "bytes": 48433
+      }
+    },
+    "interpretation": "Archived v1.1 PASS applies only to its original evidence and cannot satisfy v1.2 acceptance."
+  },
+  "research_plan": "RESEARCH_PLAN.md",
+  "replacement_policy": "The measured report builder replaces these in-progress publication files after collecting and auditing the actual v1.2 evidence."
+}

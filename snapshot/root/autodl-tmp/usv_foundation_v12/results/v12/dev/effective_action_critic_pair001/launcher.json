@@ -1,0 +1,17 @@
+{
+  "at_utc": "2026-12-03T20:07:59.795975+00:00",
+  "pid": 329398,
+  "pgid": 329398,
+  "arm_cpus": {
+    "masked_effective_action": [
+      196,
+      203
+    ],
+    "observed_effective_action": [
+      197,
+      199
+    ]
+  },
+  "GPU": 0,
+  "resource_guard_inside_harness": true
+}

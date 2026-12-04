@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-12-03T11:48:58.217870+00:00",
+  "pid": 205612,
+  "pgid": 205612,
+  "cpus": [
+    196
+  ],
+  "protocol_sha256": "8ffb6f173959ae34262e20092f6f13adbf07d381c689b720a197e1d64c151845",
+  "from_scratch": true,
+  "checkpoint_loaded": false,
+  "BC_updates": 0
+}

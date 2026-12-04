@@ -1,0 +1,4 @@
+{
+  "passed": true,
+  "criterion": "Run all three arms on the four predeclared cases iff either modified arm on the primary case succeeds or remains collision-free through 28.75 s (five seconds beyond the original 23.75 s collision). This gate denotes an early encounter mechanism improvement only, not mission success."
+}

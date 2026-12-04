@@ -1,0 +1,23 @@
+{
+  "schema": "usv-foundation-checks-v1",
+  "checks": [
+    {
+      "name": "pytest",
+      "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 -m pytest -q",
+      "exit_code": 0,
+      "executed": true,
+      "log": "pytest.log",
+      "log_sha256": "5fef083a62933caf914dbc3b0f2f5822230952f6d68fc8ec2afceee2e256570f",
+      "finished_at_utc": "2026-12-01T19:17:21.750991+00:00"
+    },
+    {
+      "name": "smoke",
+      "command": "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python -X utf8 scripts/smoke_foundation.py --out /root/autodl-tmp/usv_foundation_v11/results/v11/reproduction/checks/smoke --checkpoint /root/autodl-tmp/usv_foundation_v11/results/v11/main_training/fusion_seed_41/stable_best.pt",
+      "exit_code": 0,
+      "executed": true,
+      "log": "smoke.log",
+      "log_sha256": "59428066cb5f1efa9cbfb4a4fea2e400fb8f4ea3afdbeb5f2ed30f9deac1d839",
+      "finished_at_utc": "2026-12-01T19:17:35.137313+00:00"
+    }
+  ]
+}

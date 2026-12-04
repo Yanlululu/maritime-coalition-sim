@@ -1,0 +1,320 @@
+{
+  "schema": "v12-fusion130k-four-size-diagnostic-v1",
+  "split": "dev",
+  "partial": true,
+  "formal_evaluation": false,
+  "main_acceptance_eligible": false,
+  "overall_performance_claim": false,
+  "checkpoint_origin": "attempt002 fusion seed73 exact validation_000130000.pt; diagnostic, not a selected release policy",
+  "checkpoint_sha256": "c56314cb4a07595003086ad4b6d7ef6076a2d9049e3eba2c4e8be53c2ba9643d",
+  "validation_step": 130000,
+  "validation_records": 100,
+  "selection_rule": "First record in original order with n_usv=3, difficulty=high and reason=timeout; reuse its seed in all four sizes without replacement.",
+  "selected_original_index": 8,
+  "selected_scene_seed": 29100002,
+  "selected": [
+    {
+      "m": 3,
+      "scene_id": "dev-3_1-29100002",
+      "entry": {
+        "difficulty": "high",
+        "id": "dev-3_1-29100002",
+        "path": "3_1/002.json",
+        "seed": 29100002,
+        "sha256": "9b759f060c18b51b7c9fc284ef4ae67d2608596e549b1f96f31f9a6f670e3d2e"
+      },
+      "originals": [
+        {
+          "original_index": 8,
+          "record": {
+            "event": "validation_episode",
+            "step": 130000,
+            "episode_id": 8,
+            "scenario_seed": 29100002,
+            "mode": "sine",
+            "L_agi": 1.0,
+            "difficulty": "high",
+            "n_usv": 3,
+            "n_targets": 1,
+            "return": -3.430130976019427,
+            "policy_steps": 314,
+            "elapsed_s": 62.73273560071664,
+            "reason": "timeout",
+            "terminal": true,
+            "confirmed": 0,
+            "safety_interventions": 0,
+            "fusion_weight_mean": 0.547827812390216,
+            "fusion_weight_std": 0.17647237310961272,
+            "fusion_weight_temporal_std_mean": 0.16683239239538525,
+            "fusion_weight_member_std": [
+              0.10383508465989523,
+              0.16615101951917755,
+              0.2305110730070829
+            ],
+            "fusion_weight_sample_count": 942,
+            "scenario_id": "dev-3_1-29100002",
+            "scenario_sha256": "9b759f060c18b51b7c9fc284ef4ae67d2608596e549b1f96f31f9a6f670e3d2e",
+            "scenario_path": "3_1/002.json",
+            "library_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+            "hold_resets": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "m": 4,
+      "scene_id": "dev-4_1-29100002",
+      "entry": {
+        "difficulty": "high",
+        "id": "dev-4_1-29100002",
+        "path": "4_1/002.json",
+        "seed": 29100002,
+        "sha256": "e65b69b9da89ad9c9761683cb63e522fa3f0cd9416ca4d4beca97f2d7d92f68f"
+      },
+      "originals": [
+        {
+          "original_index": 9,
+          "record": {
+            "event": "validation_episode",
+            "step": 130000,
+            "episode_id": 9,
+            "scenario_seed": 29100002,
+            "mode": "sine",
+            "L_agi": 1.0,
+            "difficulty": "high",
+            "n_usv": 4,
+            "n_targets": 1,
+            "return": 1.2820574501529336,
+            "policy_steps": 314,
+            "elapsed_s": 62.73273560071664,
+            "reason": "timeout",
+            "terminal": true,
+            "confirmed": 0,
+            "safety_interventions": 0,
+            "fusion_weight_mean": 0.48404638191602034,
+            "fusion_weight_std": 0.21528800375907045,
+            "fusion_weight_temporal_std_mean": 0.19146641225472077,
+            "fusion_weight_member_std": [
+              0.1504459421519618,
+              0.1901755384263643,
+              0.26561576893014976,
+              0.1596283995104073
+            ],
+            "fusion_weight_sample_count": 1256,
+            "scenario_id": "dev-4_1-29100002",
+            "scenario_sha256": "e65b69b9da89ad9c9761683cb63e522fa3f0cd9416ca4d4beca97f2d7d92f68f",
+            "scenario_path": "4_1/002.json",
+            "library_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+            "hold_resets": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "m": 5,
+      "scene_id": "dev-5_1-29100002",
+      "entry": {
+        "difficulty": "high",
+        "id": "dev-5_1-29100002",
+        "path": "5_1/002.json",
+        "seed": 29100002,
+        "sha256": "27a6c38211324d6f3ed9d16e3b61235b948e4989cef60f2f333241efe8df10e5"
+      },
+      "originals": [
+        {
+          "original_index": 10,
+          "record": {
+            "event": "validation_episode",
+            "step": 130000,
+            "episode_id": 10,
+            "scenario_seed": 29100002,
+            "mode": "sine",
+            "L_agi": 1.0,
+            "difficulty": "high",
+            "n_usv": 5,
+            "n_targets": 1,
+            "return": -46.532933599781245,
+            "policy_steps": 59,
+            "elapsed_s": 11.75,
+            "reason": "target_collision",
+            "terminal": true,
+            "confirmed": 0,
+            "safety_interventions": 4,
+            "fusion_weight_mean": 0.6818514446080741,
+            "fusion_weight_std": 0.24259346439767657,
+            "fusion_weight_temporal_std_mean": 0.20259614820306743,
+            "fusion_weight_member_std": [
+              0.27752931932714464,
+              0.20997490447678155,
+              0.2561768155155426,
+              0.10427390970172892,
+              0.16502579199413933
+            ],
+            "fusion_weight_sample_count": 295,
+            "scenario_id": "dev-5_1-29100002",
+            "scenario_sha256": "27a6c38211324d6f3ed9d16e3b61235b948e4989cef60f2f333241efe8df10e5",
+            "scenario_path": "5_1/002.json",
+            "library_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+            "hold_resets": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "m": 6,
+      "scene_id": "dev-6_1-29100002",
+      "entry": {
+        "difficulty": "high",
+        "id": "dev-6_1-29100002",
+        "path": "6_1/002.json",
+        "seed": 29100002,
+        "sha256": "e67ee631a05aa265a76ed8639b98128ac7e0c6f8d6dee2945a1e1a6f3c722b3d"
+      },
+      "originals": [
+        {
+          "original_index": 11,
+          "record": {
+            "event": "validation_episode",
+            "step": 130000,
+            "episode_id": 11,
+            "scenario_seed": 29100002,
+            "mode": "sine",
+            "L_agi": 1.0,
+            "difficulty": "high",
+            "n_usv": 6,
+            "n_targets": 1,
+            "return": -5.808609395207895,
+            "policy_steps": 314,
+            "elapsed_s": 62.73273560071664,
+            "reason": "timeout",
+            "terminal": true,
+            "confirmed": 0,
+            "safety_interventions": 0,
+            "fusion_weight_mean": 0.576145030526472,
+            "fusion_weight_std": 0.18290625704373503,
+            "fusion_weight_temporal_std_mean": 0.17599681228338163,
+            "fusion_weight_member_std": [
+              0.1108304011489957,
+              0.13763103739183855,
+              0.2237273595454343,
+              0.1641311174753668,
+              0.22351496604512758,
+              0.19614599209352696
+            ],
+            "fusion_weight_sample_count": 1884,
+            "scenario_id": "dev-6_1-29100002",
+            "scenario_sha256": "e67ee631a05aa265a76ed8639b98128ac7e0c6f8d6dee2945a1e1a6f3c722b3d",
+            "scenario_path": "6_1/002.json",
+            "library_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+            "hold_resets": [
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "validation_source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/fusion_seed_73/validation.jsonl",
+  "validation_line_sha256": "ffe5d64a0bf704b0b9061188e2d4c18107971c27a2fdd0797a84b7bb1da21232",
+  "homologous_inputs": {
+    "3": {
+      "target_pos": true,
+      "target_velocity": true,
+      "target_heading": true,
+      "targets": true,
+      "current": true,
+      "config": true
+    },
+    "4": {
+      "target_pos": true,
+      "target_velocity": true,
+      "target_heading": true,
+      "targets": true,
+      "current": true,
+      "config": true
+    },
+    "5": {
+      "target_pos": true,
+      "target_velocity": true,
+      "target_heading": true,
+      "targets": true,
+      "current": true,
+      "config": true
+    },
+    "6": {
+      "target_pos": true,
+      "target_velocity": true,
+      "target_heading": true,
+      "targets": true,
+      "current": true,
+      "config": true
+    }
+  },
+  "metric_protocol": {
+    "quantiles": [
+      0.05,
+      0.5,
+      0.95,
+      1.0
+    ],
+    "clock": "Recorded real control timestamps; interval-duration weighted left-state statistics. No interpolation or additional physical rollout.",
+    "effective": "Current distance within frozen r_min..r_max; report >=3 and all-members effective separately.",
+    "gaps": "Maximum angular gap among currently effective members; also gap among all assigned members, reported separately.",
+    "hold": "Physical hold array and original validation hold_resets; endpoint-observed reset count is separately labeled because CLI NPZ omits the exact reset counter.",
+    "roles": "Fixed initial coalition pi from the real World initializer, unchanged under ARBoids; position and wrapped angular errors relative to observed target-motion-front-clockwise roles.",
+    "heading": "atan2 of observed target velocity with recorded heading fallback; backward/current interval wrapped differences divided by actual dt.",
+    "tangent": "radius*abs(observed reference-heading difference/dt), geometric demand only, never used by the controller or safety.",
+    "no_model": "No target advance/prediction function or future model is used in analysis."
+  },
+  "command": [
+    "/root/autodl-tmp/usv_marine_monitoring/usv_marine_monitoring_base/.venv/bin/python",
+    "-u",
+    "/root/autodl-tmp/usv_foundation_v12/evaluate_foundation.py",
+    "single",
+    "--dataset",
+    "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev",
+    "--out",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/fusion130k_four_size_diagnostic001",
+    "--checkpoint",
+    "ARBoids:73=/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/fusion_seed_73/checkpoints/validation_000130000.pt",
+    "--trained-seeds",
+    "73",
+    "--scene-seeds",
+    "29100002",
+    "--groups",
+    "3_1",
+    "4_1",
+    "5_1",
+    "6_1",
+    "--methods",
+    "ARBoids",
+    "--workers",
+    "1",
+    "--device",
+    "cpu",
+    "--allow-partial"
+  ],
+  "cwd": "/root/autodl-tmp/usv_foundation_v12",
+  "cpu_affinity": [
+    0
+  ],
+  "started_utc": "2026-12-02T16:13:10.447544+00:00",
+  "source_sha256": {
+    "evaluate_foundation.py": "570bb9e8dc82e4bb4c59b9bcdb58f0ac454a91cd1081a8d8fa11616f95999c2d",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+    "control/controller.py": "46c70523f0d3bba54042ca700a8f6bfbf39c5f2fb8d28388dede11d196afd9ae",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+    "control/sac.py": "91fc0995821df42ebb44d83119001b8ce1d7f06f409bf21abc4ce4c275aa8773",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11"
+  }
+}

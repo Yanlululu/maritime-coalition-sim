@@ -1,0 +1,46 @@
+[
+  {
+    "time": 16.999999999999968,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2
+    ],
+    "previous_pi": [
+      0,
+      2,
+      1
+    ],
+    "pi": [
+      2,
+      1,
+      0
+    ],
+    "reference_heading": -2.6901832606651506,
+    "before_mean_abs_phase": 1.2455952903200602,
+    "after_mean_abs_phase": 1.2901164657142055
+  },
+  {
+    "time": 31.999999999999915,
+    "target_id": 0,
+    "member_ids": [
+      0,
+      1,
+      2
+    ],
+    "previous_pi": [
+      2,
+      1,
+      0
+    ],
+    "pi": [
+      0,
+      2,
+      1
+    ],
+    "reference_heading": -2.63670515318279,
+    "before_mean_abs_phase": 1.1024302480788022,
+    "after_mean_abs_phase": 1.1326990759854112
+  }
+]

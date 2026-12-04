@@ -1,0 +1,54 @@
+{
+  "at_utc": "2026-12-03T12:33:33.504344+00:00",
+  "reason": "Repeated conservative runtime waits while independent jobs compete for the shared20-core quota. Reduce each main learner hard cap from3to2; its original reserve-of3 runtime guard is unchanged and remains conservative.",
+  "changes": [
+    {
+      "seed": 41,
+      "pid": 180726,
+      "before": [
+        198,
+        201,
+        205
+      ],
+      "after": [
+        198,
+        201
+      ],
+      "native_threads_updated": 8
+    },
+    {
+      "seed": 73,
+      "pid": 190574,
+      "before": [
+        195,
+        200,
+        204
+      ],
+      "after": [
+        195,
+        200
+      ],
+      "native_threads_updated": 8
+    },
+    {
+      "seed": 109,
+      "pid": 204363,
+      "before": [
+        194,
+        202,
+        207
+      ],
+      "after": [
+        194,
+        202
+      ],
+      "native_threads_updated": 8
+    }
+  ],
+  "scientific_settings_changed": false,
+  "learner_threads_changed": false,
+  "training_state_restarted": false,
+  "source_or_protocol_rewritten": false,
+  "other_research_touched": false,
+  "original_protocol_sha256": "8dfc8f1cc772cdbdb0e3c428c3cc468856133b52ba031aeecc1728dc624f55f0"
+}

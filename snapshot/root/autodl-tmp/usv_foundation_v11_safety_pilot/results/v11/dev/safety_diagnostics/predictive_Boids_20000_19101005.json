@@ -1,0 +1,28 @@
+{
+  "version": "predictive",
+  "method": "Boids",
+  "checkpoint_step": 20000,
+  "validation_index": 5,
+  "scene_seed": 19101005,
+  "n_usv": 4,
+  "difficulty": "medium",
+  "target_mode": "linear",
+  "terminal_reason": "safe_success",
+  "elapsed_s": 49.0,
+  "wall_s": 0.7746664546430111,
+  "hold_resets": [
+    0
+  ],
+  "safety_interventions": 0,
+  "rejections": 0,
+  "calls": 245,
+  "prediction_calls": 0,
+  "predicted_candidates": 0,
+  "infeasible_predictions": 0,
+  "mean_filter_ms": 0.5569345412813888,
+  "max_filter_ms": 0.7922053337097168,
+  "minimum_separation_m": 11.795457819959102,
+  "reference": null,
+  "safety_source_sha256": "c8536194965d4758dd026cab07f97a4ae38f36811cf3ceb6fdfa43df202732a7",
+  "scenario_source_sha256": "ea5e737bd60e81c33bff45d2d325d0384cd919301159b04fa8e244e70e808bc4"
+}

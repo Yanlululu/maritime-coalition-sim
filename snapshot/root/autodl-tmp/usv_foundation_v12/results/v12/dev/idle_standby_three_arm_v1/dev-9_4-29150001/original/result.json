@@ -1,0 +1,58 @@
+{
+  "scene_id": "dev-9_4-29150001",
+  "scene_sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4",
+  "arm": "original",
+  "reason": "target_collision",
+  "elapsed_s": 54.2,
+  "safe_success": false,
+  "confirmed": 0,
+  "n_targets": 4,
+  "n_usv": 9,
+  "completion_times": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "minimum_global_distance_m": 4.9806328236508115,
+  "last_collision": {
+    "time": 54.2,
+    "reason": "target_collision",
+    "first": 3,
+    "second": 0,
+    "distance": 4.9806328236508115,
+    "simultaneous_count": 1
+  },
+  "physics_steps": 1084,
+  "control_calls": 271,
+  "constraint_violations": 0,
+  "idle_vessel_control_steps": 540,
+  "changed_idle_action_steps": 0,
+  "velocity_aware_trigger_steps": 0,
+  "idle_vessel_ids": [
+    3,
+    6,
+    7
+  ],
+  "velocity_trigger_vessel_ids": [],
+  "safety_interventions": 3,
+  "safety_infeasible_predictions": 1,
+  "reinforcement_count": 0,
+  "wait_for_crew_count": 9,
+  "wall_seconds": 5.667806558310986,
+  "original_matches_historical_npz": {
+    "time": true,
+    "state": true,
+    "target_pos": true,
+    "target_vel": true,
+    "target_heading": true,
+    "assignments": true,
+    "hold": true,
+    "gaps": true,
+    "confirmed": true,
+    "raw_action": true,
+    "applied_action": true
+  },
+  "minimum_usv8_target0_m": null,
+  "min_usv8_target0_before_28p75_m": null
+}

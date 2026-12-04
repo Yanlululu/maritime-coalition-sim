@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "World_steps": 64,
+  "discarded_functional_RL_updates": 1,
+  "no_preflight_weights_saved": true,
+  "identical_initial_neural_parameters_to_completed_control": true,
+  "original67_inputs_bit_identical": true,
+  "original_physical_fields_and_rewards_bit_identical": true,
+  "history_snapshot_restore_bit_identical": true,
+  "observed_nonzero_history_frames": 28,
+  "Boids_calls": 0,
+  "BC_updates": 0,
+  "records": [
+    {
+      "n_usv": 3,
+      "scene_id": "train-3_1-28100001",
+      "original_physical_fields_bit_identical": true
+    },
+    {
+      "n_usv": 4,
+      "scene_id": "train-4_1-28100001",
+      "original_physical_fields_bit_identical": true
+    },
+    {
+      "n_usv": 5,
+      "scene_id": "train-5_1-28100001",
+      "original_physical_fields_bit_identical": true
+    },
+    {
+      "n_usv": 6,
+      "scene_id": "train-6_1-28100001",
+      "original_physical_fields_bit_identical": true
+    }
+  ]
+}

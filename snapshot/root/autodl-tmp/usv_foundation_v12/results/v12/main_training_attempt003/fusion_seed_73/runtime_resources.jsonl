@@ -1,0 +1,995 @@
+{"memory_available": 31772311552, "disk_free": 5831081984, "other_idle_stage_cores": 15.487129763299212, "at_utc": "2026-12-03T11:11:00.760334+00:00", "step": 0, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31792885760, "disk_free": 5828403200, "other_idle_stage_cores": 12.743216912007417, "at_utc": "2026-12-03T11:11:17.761515+00:00", "step": 0, "own_max_cores": 3}
+{"memory_available": 31753216000, "disk_free": 5802962944, "other_idle_stage_cores": 12.770949380441547, "at_utc": "2026-12-03T11:11:24.172156+00:00", "step": 1000, "own_max_cores": 3}
+{"memory_available": 31766949888, "disk_free": 5825753088, "other_idle_stage_cores": 12.714502598425634, "at_utc": "2026-12-03T11:11:30.212199+00:00", "step": 2000, "own_max_cores": 3}
+{"memory_available": 31762939904, "disk_free": 5825740800, "other_idle_stage_cores": 12.790390103308297, "at_utc": "2026-12-03T11:11:37.021737+00:00", "step": 3000, "own_max_cores": 3}
+{"memory_available": 31725735936, "disk_free": 5825601536, "other_idle_stage_cores": 12.809083474884751, "at_utc": "2026-12-03T11:11:43.962094+00:00", "step": 4000, "own_max_cores": 3}
+{"memory_available": 31020646400, "disk_free": 5776310272, "other_idle_stage_cores": 12.565715659035131, "at_utc": "2026-12-03T11:12:18.483318+00:00", "step": 5000, "own_max_cores": 3}
+{"memory_available": 31011975168, "disk_free": 5773438976, "other_idle_stage_cores": 13.666975271501823, "at_utc": "2026-12-03T11:12:52.366085+00:00", "step": 6000, "own_max_cores": 3}
+{"memory_available": 31631790080, "disk_free": 5763420160, "other_idle_stage_cores": 12.962092719580916, "at_utc": "2026-12-03T11:13:26.622695+00:00", "step": 7000, "own_max_cores": 3}
+{"memory_available": 31619530752, "disk_free": 5763309568, "other_idle_stage_cores": 13.766102828219017, "at_utc": "2026-12-03T11:14:00.629496+00:00", "step": 8000, "own_max_cores": 3}
+{"memory_available": 31617056768, "disk_free": 5760294912, "other_idle_stage_cores": 12.53245521508974, "at_utc": "2026-12-03T11:14:34.579423+00:00", "step": 9000, "own_max_cores": 3}
+{"memory_available": 31610847232, "disk_free": 5755543552, "other_idle_stage_cores": 13.463303867141155, "at_utc": "2026-12-03T11:15:07.795943+00:00", "step": 10000, "own_max_cores": 3}
+{"memory_available": 31591927808, "disk_free": 5752999936, "other_idle_stage_cores": 12.770863224099658, "at_utc": "2026-12-03T11:15:42.017647+00:00", "step": 11000, "own_max_cores": 3}
+{"memory_available": 31596318720, "disk_free": 5749825536, "other_idle_stage_cores": 13.702462762360815, "at_utc": "2026-12-03T11:16:15.725611+00:00", "step": 12000, "own_max_cores": 3}
+{"memory_available": 31590653952, "disk_free": 5749755904, "other_idle_stage_cores": 14.591581872697143, "at_utc": "2026-12-03T11:16:49.813196+00:00", "step": 13000, "own_max_cores": 3}
+{"memory_available": 31573590016, "disk_free": 5743878144, "other_idle_stage_cores": 12.62607317239972, "at_utc": "2026-12-03T11:17:23.557883+00:00", "step": 14000, "own_max_cores": 3}
+{"memory_available": 31576408064, "disk_free": 5737762816, "other_idle_stage_cores": 12.712805210608707, "at_utc": "2026-12-03T11:17:57.643724+00:00", "step": 15000, "own_max_cores": 3}
+{"memory_available": 31570247680, "disk_free": 5737500672, "other_idle_stage_cores": 13.802437294772325, "at_utc": "2026-12-03T11:18:31.907409+00:00", "step": 16000, "own_max_cores": 3}
+{"memory_available": 31557640192, "disk_free": 5732372480, "other_idle_stage_cores": 14.56058692254819, "at_utc": "2026-12-03T11:19:06.413618+00:00", "step": 17000, "own_max_cores": 3}
+{"memory_available": 31555944448, "disk_free": 5732376576, "other_idle_stage_cores": 14.356350948030082, "at_utc": "2026-12-03T11:19:39.551351+00:00", "step": 18000, "own_max_cores": 3}
+{"memory_available": 31542325248, "disk_free": 5727440896, "other_idle_stage_cores": 13.399405546647966, "at_utc": "2026-12-03T11:20:12.766258+00:00", "step": 19000, "own_max_cores": 3}
+{"memory_available": 30926049280, "disk_free": 5605826560, "other_idle_stage_cores": 13.76509372753775, "at_utc": "2026-12-03T11:21:42.342217+00:00", "step": 20000, "own_max_cores": 3}
+{"memory_available": 30723686400, "disk_free": 5574332416, "other_idle_stage_cores": 12.715603486168511, "at_utc": "2026-12-03T11:22:15.485261+00:00", "step": 21000, "own_max_cores": 3}
+{"memory_available": 30725668864, "disk_free": 5574332416, "other_idle_stage_cores": 12.853156971780418, "at_utc": "2026-12-03T11:22:48.544848+00:00", "step": 22000, "own_max_cores": 3}
+{"memory_available": 31361605632, "disk_free": 5571674112, "other_idle_stage_cores": 12.177245089843929, "at_utc": "2026-12-03T11:23:22.347650+00:00", "step": 23000, "own_max_cores": 3}
+{"memory_available": 31362355200, "disk_free": 5568749568, "other_idle_stage_cores": 13.632608454106913, "at_utc": "2026-12-03T11:23:55.801198+00:00", "step": 24000, "own_max_cores": 3}
+{"memory_available": 30701957120, "disk_free": 5568987136, "other_idle_stage_cores": 13.544400759212039, "at_utc": "2026-12-03T11:24:29.196354+00:00", "step": 25000, "own_max_cores": 3}
+{"memory_available": 30538391552, "disk_free": 5405638656, "other_idle_stage_cores": 12.913680820765808, "at_utc": "2026-12-03T11:25:01.888596+00:00", "step": 26000, "own_max_cores": 3}
+{"memory_available": 30450655232, "disk_free": 5345562624, "other_idle_stage_cores": 13.749939662634956, "at_utc": "2026-12-03T11:25:35.168747+00:00", "step": 27000, "own_max_cores": 3}
+{"memory_available": 31114387456, "disk_free": 5338374144, "other_idle_stage_cores": 13.095403446427552, "at_utc": "2026-12-03T11:26:08.480256+00:00", "step": 28000, "own_max_cores": 3}
+{"memory_available": 31101558784, "disk_free": 5335728128, "other_idle_stage_cores": 12.831123934529238, "at_utc": "2026-12-03T11:26:42.520901+00:00", "step": 29000, "own_max_cores": 3}
+{"memory_available": 31087751168, "disk_free": 5331435520, "other_idle_stage_cores": 13.760106737162037, "at_utc": "2026-12-03T11:27:16.526754+00:00", "step": 30000, "own_max_cores": 3}
+{"memory_available": 31296745472, "disk_free": 5540671488, "other_idle_stage_cores": 14.378816743626942, "at_utc": "2026-12-03T11:27:50.656896+00:00", "step": 31000, "own_max_cores": 3}
+{"memory_available": 31282872320, "disk_free": 5538205696, "other_idle_stage_cores": 13.74662178600827, "at_utc": "2026-12-03T11:28:24.663162+00:00", "step": 32000, "own_max_cores": 3}
+{"memory_available": 31284191232, "disk_free": 5533093888, "other_idle_stage_cores": 13.56027399034049, "at_utc": "2026-12-03T11:28:59.215342+00:00", "step": 33000, "own_max_cores": 3}
+{"memory_available": 31287488512, "disk_free": 5530251264, "other_idle_stage_cores": 13.671131869235694, "at_utc": "2026-12-03T11:29:33.450230+00:00", "step": 34000, "own_max_cores": 3}
+{"memory_available": 31295905792, "disk_free": 5527879680, "other_idle_stage_cores": 14.580735957634388, "at_utc": "2026-12-03T11:30:07.103289+00:00", "step": 35000, "own_max_cores": 3}
+{"memory_available": 31283544064, "disk_free": 5525254144, "other_idle_stage_cores": 13.881338095567896, "at_utc": "2026-12-03T11:30:40.688185+00:00", "step": 36000, "own_max_cores": 3}
+{"memory_available": 31287951360, "disk_free": 5522104320, "other_idle_stage_cores": 13.498534644785712, "at_utc": "2026-12-03T11:31:14.262603+00:00", "step": 37000, "own_max_cores": 3}
+{"memory_available": 31265431552, "disk_free": 5517283328, "other_idle_stage_cores": 12.685453575785425, "at_utc": "2026-12-03T11:31:47.209810+00:00", "step": 38000, "own_max_cores": 3}
+{"memory_available": 31259860992, "disk_free": 5514772480, "other_idle_stage_cores": 13.661934576356547, "at_utc": "2026-12-03T11:32:21.710616+00:00", "step": 39000, "own_max_cores": 3}
+{"memory_available": 30552735744, "disk_free": 5455118336, "other_idle_stage_cores": 12.72603886664662, "at_utc": "2026-12-03T11:33:45.662263+00:00", "step": 40000, "own_max_cores": 3}
+{"memory_available": 31215214592, "disk_free": 5452292096, "other_idle_stage_cores": 12.72551174954211, "at_utc": "2026-12-03T11:34:19.804979+00:00", "step": 41000, "own_max_cores": 3}
+{"memory_available": 31216181248, "disk_free": 5452271616, "other_idle_stage_cores": 12.873363627976993, "at_utc": "2026-12-03T11:34:54.552686+00:00", "step": 42000, "own_max_cores": 3}
+{"memory_available": 31211159552, "disk_free": 5450133504, "other_idle_stage_cores": 12.76781599180194, "at_utc": "2026-12-03T11:35:28.901829+00:00", "step": 43000, "own_max_cores": 3}
+{"memory_available": 31208095744, "disk_free": 5450051584, "other_idle_stage_cores": 11.716130071295876, "at_utc": "2026-12-03T11:36:02.613147+00:00", "step": 44000, "own_max_cores": 3}
+{"memory_available": 31203958784, "disk_free": 5447516160, "other_idle_stage_cores": 12.640566659995518, "at_utc": "2026-12-03T11:36:36.569532+00:00", "step": 45000, "own_max_cores": 3}
+{"memory_available": 31200133120, "disk_free": 5444632576, "other_idle_stage_cores": 13.638971953988166, "at_utc": "2026-12-03T11:37:10.846967+00:00", "step": 46000, "own_max_cores": 3}
+{"memory_available": 30565634048, "disk_free": 5444153344, "other_idle_stage_cores": 13.548679927726123, "at_utc": "2026-12-03T11:37:45.178749+00:00", "step": 47000, "own_max_cores": 3}
+{"memory_available": 30122074112, "disk_free": 5430951936, "other_idle_stage_cores": 13.321707137909742, "at_utc": "2026-12-03T11:38:20.040400+00:00", "step": 48000, "own_max_cores": 3}
+{"memory_available": 30125998080, "disk_free": 5429854208, "other_idle_stage_cores": 13.957941544507694, "at_utc": "2026-12-03T11:38:53.462898+00:00", "step": 49000, "own_max_cores": 3}
+{"memory_available": 30749126656, "disk_free": 5423374336, "other_idle_stage_cores": 14.091231475838025, "at_utc": "2026-12-03T11:39:26.564674+00:00", "step": 50000, "own_max_cores": 3}
+{"memory_available": 30657413120, "disk_free": 5419597824, "other_idle_stage_cores": 13.447641479452155, "at_utc": "2026-12-03T11:39:59.972096+00:00", "step": 51000, "own_max_cores": 3}
+{"memory_available": 30648197120, "disk_free": 5415788544, "other_idle_stage_cores": 13.562144774406567, "at_utc": "2026-12-03T11:40:33.390247+00:00", "step": 52000, "own_max_cores": 3}
+{"memory_available": 30599372800, "disk_free": 5412851712, "other_idle_stage_cores": 13.227596052238372, "at_utc": "2026-12-03T11:41:06.818857+00:00", "step": 53000, "own_max_cores": 3}
+{"memory_available": 30599782400, "disk_free": 5410721792, "other_idle_stage_cores": 12.67075622249563, "at_utc": "2026-12-03T11:41:41.300351+00:00", "step": 54000, "own_max_cores": 3}
+{"memory_available": 30924013568, "disk_free": 5409361920, "other_idle_stage_cores": 14.36811125638897, "at_utc": "2026-12-03T11:42:15.488948+00:00", "step": 55000, "own_max_cores": 3}
+{"memory_available": 30914719744, "disk_free": 5401341952, "other_idle_stage_cores": 13.680475944647661, "at_utc": "2026-12-03T11:42:49.317189+00:00", "step": 56000, "own_max_cores": 3}
+{"memory_available": 30914285568, "disk_free": 5401157632, "other_idle_stage_cores": 13.245456745846012, "at_utc": "2026-12-03T11:43:22.561876+00:00", "step": 57000, "own_max_cores": 3}
+{"memory_available": 30902575104, "disk_free": 5395881984, "other_idle_stage_cores": 13.700359012452969, "at_utc": "2026-12-03T11:43:56.962515+00:00", "step": 58000, "own_max_cores": 3}
+{"memory_available": 30254231552, "disk_free": 5393895424, "other_idle_stage_cores": 13.65744141671279, "at_utc": "2026-12-03T11:44:31.784252+00:00", "step": 59000, "own_max_cores": 3}
+{"memory_available": 31681060864, "disk_free": 5230759936, "other_idle_stage_cores": 12.96512951496648, "at_utc": "2026-12-03T11:46:53.097247+00:00", "step": 60000, "own_max_cores": 3}
+{"memory_available": 31637258240, "disk_free": 5225824256, "other_idle_stage_cores": 12.797873892630474, "at_utc": "2026-12-03T11:47:27.002365+00:00", "step": 61000, "own_max_cores": 3}
+{"memory_available": 30985838592, "disk_free": 5225943040, "other_idle_stage_cores": 12.185800287166733, "at_utc": "2026-12-03T11:47:59.741496+00:00", "step": 62000, "own_max_cores": 3}
+{"memory_available": 31017512960, "disk_free": 5223141376, "other_idle_stage_cores": 11.857569651819352, "at_utc": "2026-12-03T11:48:33.378315+00:00", "step": 63000, "own_max_cores": 3}
+{"memory_available": 29914238976, "disk_free": 5222780928, "other_idle_stage_cores": 12.69336452233117, "at_utc": "2026-12-03T11:49:07.644699+00:00", "step": 64000, "own_max_cores": 3}
+{"memory_available": 29910491136, "disk_free": 5222772736, "other_idle_stage_cores": 13.509712150495798, "at_utc": "2026-12-03T11:49:41.834249+00:00", "step": 65000, "own_max_cores": 3}
+{"memory_available": 29311545344, "disk_free": 5222776832, "other_idle_stage_cores": 13.66565244511238, "at_utc": "2026-12-03T11:50:15.234018+00:00", "step": 66000, "own_max_cores": 3}
+{"memory_available": 29260353536, "disk_free": 5220163584, "other_idle_stage_cores": 14.365689842875073, "at_utc": "2026-12-03T11:50:48.430727+00:00", "step": 67000, "own_max_cores": 3}
+{"memory_available": 29174337536, "disk_free": 5212602368, "other_idle_stage_cores": 14.616823902465844, "at_utc": "2026-12-03T11:51:22.177301+00:00", "step": 68000, "own_max_cores": 3}
+{"memory_available": 29170495488, "disk_free": 5212585984, "other_idle_stage_cores": 14.205772653925635, "at_utc": "2026-12-03T11:51:55.150193+00:00", "step": 69000, "own_max_cores": 3}
+{"memory_available": 29154279424, "disk_free": 5200936960, "other_idle_stage_cores": 13.321815068710393, "at_utc": "2026-12-03T11:52:28.559107+00:00", "step": 70000, "own_max_cores": 3}
+{"memory_available": 29099864064, "disk_free": 5190643712, "other_idle_stage_cores": 12.685015893017056, "at_utc": "2026-12-03T11:53:03.697162+00:00", "step": 71000, "own_max_cores": 3}
+{"memory_available": 29779517440, "disk_free": 5184774144, "other_idle_stage_cores": 12.696874917718716, "at_utc": "2026-12-03T11:53:38.284938+00:00", "step": 72000, "own_max_cores": 3}
+{"memory_available": 29769719808, "disk_free": 5184544768, "other_idle_stage_cores": 13.087351414070797, "at_utc": "2026-12-03T11:54:12.606876+00:00", "step": 73000, "own_max_cores": 3}
+{"memory_available": 29743116288, "disk_free": 5181837312, "other_idle_stage_cores": 12.043369033127453, "at_utc": "2026-12-03T11:54:47.274224+00:00", "step": 74000, "own_max_cores": 3}
+{"memory_available": 29738213376, "disk_free": 5182099456, "other_idle_stage_cores": 13.489690396964933, "at_utc": "2026-12-03T11:55:22.665640+00:00", "step": 75000, "own_max_cores": 3}
+{"memory_available": 29724143616, "disk_free": 5176934400, "other_idle_stage_cores": 12.79295610987504, "at_utc": "2026-12-03T11:55:58.470912+00:00", "step": 76000, "own_max_cores": 3}
+{"memory_available": 32204623872, "disk_free": 7661907968, "other_idle_stage_cores": 15.238709491112996, "at_utc": "2026-12-03T11:56:34.201024+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31142649856, "disk_free": 7661674496, "other_idle_stage_cores": 17.716940269430328, "at_utc": "2026-12-03T11:56:51.202431+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30979571712, "disk_free": 7632699392, "other_idle_stage_cores": 16.754206756526074, "at_utc": "2026-12-03T11:57:08.203933+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30920740864, "disk_free": 7632699392, "other_idle_stage_cores": 16.06763496495327, "at_utc": "2026-12-03T11:57:25.205268+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30862495744, "disk_free": 7632838656, "other_idle_stage_cores": 16.374235782555186, "at_utc": "2026-12-03T11:57:42.207465+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30623625216, "disk_free": 7632887808, "other_idle_stage_cores": 17.143607321350196, "at_utc": "2026-12-03T11:57:59.209410+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30599086080, "disk_free": 7627579392, "other_idle_stage_cores": 15.394899025137935, "at_utc": "2026-12-03T11:58:16.210571+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29842935808, "disk_free": 7524642816, "other_idle_stage_cores": 15.578852004105402, "at_utc": "2026-12-03T11:58:33.211781+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29847642112, "disk_free": 7524450304, "other_idle_stage_cores": 16.506031406513994, "at_utc": "2026-12-03T11:58:50.213106+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29844193280, "disk_free": 7524450304, "other_idle_stage_cores": 15.352588410468522, "at_utc": "2026-12-03T11:59:07.214292+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30475259904, "disk_free": 7517024256, "other_idle_stage_cores": 15.512553292125398, "at_utc": "2026-12-03T11:59:24.215505+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30473220096, "disk_free": 7516798976, "other_idle_stage_cores": 15.200162133158226, "at_utc": "2026-12-03T11:59:41.216657+00:00", "step": 77000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30424498176, "disk_free": 7474876416, "other_idle_stage_cores": 14.167143791954393, "at_utc": "2026-12-03T11:59:58.217830+00:00", "step": 77000, "own_max_cores": 3}
+{"memory_available": 30448185344, "disk_free": 7507492864, "other_idle_stage_cores": 14.487469526919286, "at_utc": "2026-12-03T12:00:33.172476+00:00", "step": 78000, "own_max_cores": 3}
+{"memory_available": 30445035520, "disk_free": 7507492864, "other_idle_stage_cores": 14.176102187873708, "at_utc": "2026-12-03T12:01:07.410537+00:00", "step": 79000, "own_max_cores": 3}
+{"memory_available": 30391201792, "disk_free": 7497256960, "other_idle_stage_cores": 11.735668419160797, "at_utc": "2026-12-03T12:03:25.942740+00:00", "step": 80000, "own_max_cores": 3}
+{"memory_available": 29666562048, "disk_free": 7413702656, "other_idle_stage_cores": 14.128778720015449, "at_utc": "2026-12-03T12:04:00.371476+00:00", "step": 81000, "own_max_cores": 3}
+{"memory_available": 29667835904, "disk_free": 7413571584, "other_idle_stage_cores": 12.517637295885315, "at_utc": "2026-12-03T12:04:33.960081+00:00", "step": 82000, "own_max_cores": 3}
+{"memory_available": 29659914240, "disk_free": 7413571584, "other_idle_stage_cores": 13.125066474189468, "at_utc": "2026-12-03T12:05:09.079957+00:00", "step": 83000, "own_max_cores": 3}
+{"memory_available": 30295212032, "disk_free": 7406325760, "other_idle_stage_cores": 13.098973183435554, "at_utc": "2026-12-03T12:05:42.989821+00:00", "step": 84000, "own_max_cores": 3}
+{"memory_available": 30287671296, "disk_free": 7406288896, "other_idle_stage_cores": 13.450761630215807, "at_utc": "2026-12-03T12:06:16.931501+00:00", "step": 85000, "own_max_cores": 3}
+{"memory_available": 30277926912, "disk_free": 7399153664, "other_idle_stage_cores": 13.594619882424974, "at_utc": "2026-12-03T12:06:50.524171+00:00", "step": 86000, "own_max_cores": 3}
+{"memory_available": 30208266240, "disk_free": 7343943680, "other_idle_stage_cores": 13.238035379094162, "at_utc": "2026-12-03T12:07:25.519500+00:00", "step": 87000, "own_max_cores": 3}
+{"memory_available": 30204690432, "disk_free": 7343939584, "other_idle_stage_cores": 12.40813128063017, "at_utc": "2026-12-03T12:08:00.794132+00:00", "step": 88000, "own_max_cores": 3}
+{"memory_available": 30199566336, "disk_free": 7344463872, "other_idle_stage_cores": 16.18859181029183, "at_utc": "2026-12-03T12:08:36.582644+00:00", "step": 89000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30201298944, "disk_free": 7344111616, "other_idle_stage_cores": 16.054896932295, "at_utc": "2026-12-03T12:08:53.584370+00:00", "step": 89000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30157922304, "disk_free": 7288889344, "other_idle_stage_cores": 15.349604029762487, "at_utc": "2026-12-03T12:09:10.585573+00:00", "step": 89000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30141116416, "disk_free": 7281664000, "other_idle_stage_cores": 16.048965740332733, "at_utc": "2026-12-03T12:09:27.586758+00:00", "step": 89000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31720386560, "disk_free": 7274500096, "other_idle_stage_cores": 12.062708735152029, "at_utc": "2026-12-03T12:09:44.587938+00:00", "step": 89000, "own_max_cores": 3}
+{"memory_available": 31716028416, "disk_free": 7272054784, "other_idle_stage_cores": 12.109276089956953, "at_utc": "2026-12-03T12:10:20.609465+00:00", "step": 90000, "own_max_cores": 3}
+{"memory_available": 31703580672, "disk_free": 7272103936, "other_idle_stage_cores": 13.213509660059005, "at_utc": "2026-12-03T12:10:55.204801+00:00", "step": 91000, "own_max_cores": 3}
+{"memory_available": 30867611648, "disk_free": 7271530496, "other_idle_stage_cores": 14.654433979968006, "at_utc": "2026-12-03T12:11:29.528583+00:00", "step": 92000, "own_max_cores": 3}
+{"memory_available": 29757808640, "disk_free": 7215702016, "other_idle_stage_cores": 14.46373413067613, "at_utc": "2026-12-03T12:12:04.344204+00:00", "step": 93000, "own_max_cores": 3}
+{"memory_available": 29867016192, "disk_free": 7210749952, "other_idle_stage_cores": 14.444308751003339, "at_utc": "2026-12-03T12:12:39.879585+00:00", "step": 94000, "own_max_cores": 3}
+{"memory_available": 29609488384, "disk_free": 7155539968, "other_idle_stage_cores": 13.25853234001792, "at_utc": "2026-12-03T12:13:14.023228+00:00", "step": 95000, "own_max_cores": 3}
+{"memory_available": 29577674752, "disk_free": 7137087488, "other_idle_stage_cores": 13.177437934363034, "at_utc": "2026-12-03T12:13:47.958409+00:00", "step": 96000, "own_max_cores": 3}
+{"memory_available": 29576871936, "disk_free": 7136837632, "other_idle_stage_cores": 13.510861628357773, "at_utc": "2026-12-03T12:14:21.145093+00:00", "step": 97000, "own_max_cores": 3}
+{"memory_available": 29577633792, "disk_free": 7136837632, "other_idle_stage_cores": 13.417363566865664, "at_utc": "2026-12-03T12:14:55.661191+00:00", "step": 98000, "own_max_cores": 3}
+{"memory_available": 29573791744, "disk_free": 7136899072, "other_idle_stage_cores": 13.70566352087443, "at_utc": "2026-12-03T12:15:29.815065+00:00", "step": 99000, "own_max_cores": 3}
+{"memory_available": 29379264512, "disk_free": 7006003200, "other_idle_stage_cores": 15.42115517174589, "at_utc": "2026-12-03T12:19:33.213699+00:00", "step": 100000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29371207680, "disk_free": 7006134272, "other_idle_stage_cores": 15.326069955860895, "at_utc": "2026-12-03T12:19:50.214953+00:00", "step": 100000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29375950848, "disk_free": 7005978624, "other_idle_stage_cores": 14.809427533186794, "at_utc": "2026-12-03T12:20:07.216170+00:00", "step": 100000, "own_max_cores": 3}
+{"memory_available": 29365534720, "disk_free": 7005532160, "other_idle_stage_cores": 14.443651456910402, "at_utc": "2026-12-03T12:20:40.900600+00:00", "step": 101000, "own_max_cores": 3}
+{"memory_available": 28709404672, "disk_free": 6989676544, "other_idle_stage_cores": 15.19114536415512, "at_utc": "2026-12-03T12:21:14.325241+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28709036032, "disk_free": 6989660160, "other_idle_stage_cores": 16.3473601024391, "at_utc": "2026-12-03T12:21:31.326532+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28695445504, "disk_free": 6987161600, "other_idle_stage_cores": 15.627022507136752, "at_utc": "2026-12-03T12:21:48.327867+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28669681664, "disk_free": 6979637248, "other_idle_stage_cores": 16.231618620288234, "at_utc": "2026-12-03T12:22:05.328894+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28670287872, "disk_free": 6979993600, "other_idle_stage_cores": 17.550928385782175, "at_utc": "2026-12-03T12:22:22.330155+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28668293120, "disk_free": 6979989504, "other_idle_stage_cores": 15.28739593789985, "at_utc": "2026-12-03T12:22:39.331175+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29331374080, "disk_free": 6979952640, "other_idle_stage_cores": 17.326877543080542, "at_utc": "2026-12-03T12:22:56.332259+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29327638528, "disk_free": 6979923968, "other_idle_stage_cores": 16.923148421931316, "at_utc": "2026-12-03T12:23:13.333480+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29248135168, "disk_free": 6895636480, "other_idle_stage_cores": 15.027106075646797, "at_utc": "2026-12-03T12:23:30.334634+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28794683392, "disk_free": 6893264896, "other_idle_stage_cores": 15.531036015968667, "at_utc": "2026-12-03T12:23:47.335787+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27700158464, "disk_free": 6893223936, "other_idle_stage_cores": 15.66406736019273, "at_utc": "2026-12-03T12:24:04.336997+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27358179328, "disk_free": 6893481984, "other_idle_stage_cores": 15.5624242450891, "at_utc": "2026-12-03T12:24:21.338075+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27323035648, "disk_free": 6893486080, "other_idle_stage_cores": 15.259356693279091, "at_utc": "2026-12-03T12:24:38.339165+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26947354624, "disk_free": 6885941248, "other_idle_stage_cores": 15.612703727305439, "at_utc": "2026-12-03T12:24:55.340332+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26903162880, "disk_free": 6870179840, "other_idle_stage_cores": 16.325246538231966, "at_utc": "2026-12-03T12:25:12.341498+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26836230144, "disk_free": 6827761664, "other_idle_stage_cores": 16.341295439792855, "at_utc": "2026-12-03T12:25:29.342754+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27264954368, "disk_free": 6825230336, "other_idle_stage_cores": 16.68379169002677, "at_utc": "2026-12-03T12:25:46.344217+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28707475456, "disk_free": 6824341504, "other_idle_stage_cores": 17.472313161111714, "at_utc": "2026-12-03T12:26:03.345330+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28260384768, "disk_free": 6824665088, "other_idle_stage_cores": 15.489475176563149, "at_utc": "2026-12-03T12:26:20.346444+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27916435456, "disk_free": 6824501248, "other_idle_stage_cores": 15.422598120156403, "at_utc": "2026-12-03T12:26:37.347508+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27877773312, "disk_free": 6824370176, "other_idle_stage_cores": 17.344295899966916, "at_utc": "2026-12-03T12:26:54.348746+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27487227904, "disk_free": 6782398464, "other_idle_stage_cores": 16.34623112500766, "at_utc": "2026-12-03T12:27:11.349944+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27457789952, "disk_free": 6782521344, "other_idle_stage_cores": 16.179299727419973, "at_utc": "2026-12-03T12:27:28.351114+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27434479616, "disk_free": 6782521344, "other_idle_stage_cores": 16.282414064953034, "at_utc": "2026-12-03T12:27:45.353095+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27106246656, "disk_free": 6779592704, "other_idle_stage_cores": 15.530748837999234, "at_utc": "2026-12-03T12:28:02.354305+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28650274816, "disk_free": 6778716160, "other_idle_stage_cores": 15.592561104021168, "at_utc": "2026-12-03T12:28:19.355559+00:00", "step": 102000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27173179392, "disk_free": 6776385536, "other_idle_stage_cores": 13.964919566586763, "at_utc": "2026-12-03T12:28:36.356927+00:00", "step": 102000, "own_max_cores": 3}
+{"memory_available": 28829544448, "disk_free": 6773907456, "other_idle_stage_cores": 14.652239420381783, "at_utc": "2026-12-03T12:29:10.118987+00:00", "step": 103000, "own_max_cores": 3}
+{"memory_available": 28451524608, "disk_free": 6773981184, "other_idle_stage_cores": 14.484539507971117, "at_utc": "2026-12-03T12:29:43.405546+00:00", "step": 104000, "own_max_cores": 3}
+{"memory_available": 28160147456, "disk_free": 6773690368, "other_idle_stage_cores": 12.807877038587499, "at_utc": "2026-12-03T12:30:16.855652+00:00", "step": 105000, "own_max_cores": 3}
+{"memory_available": 29237915648, "disk_free": 6772916224, "other_idle_stage_cores": 14.370040187686053, "at_utc": "2026-12-03T12:30:50.628038+00:00", "step": 106000, "own_max_cores": 3}
+{"memory_available": 28819218432, "disk_free": 6770245632, "other_idle_stage_cores": 13.317841632797782, "at_utc": "2026-12-03T12:31:24.449612+00:00", "step": 107000, "own_max_cores": 3}
+{"memory_available": 28437958656, "disk_free": 6767816704, "other_idle_stage_cores": 13.641860416588829, "at_utc": "2026-12-03T12:31:58.295590+00:00", "step": 108000, "own_max_cores": 3}
+{"memory_available": 28236541952, "disk_free": 6767685632, "other_idle_stage_cores": 13.956191402751223, "at_utc": "2026-12-03T12:32:32.032697+00:00", "step": 109000, "own_max_cores": 3}
+{"memory_available": 29412519936, "disk_free": 6764412928, "other_idle_stage_cores": 13.444926005707952, "at_utc": "2026-12-03T12:33:06.785047+00:00", "step": 110000, "own_max_cores": 3}
+{"memory_available": 28831305728, "disk_free": 6758440960, "other_idle_stage_cores": 13.283224390084985, "at_utc": "2026-12-03T12:33:40.422345+00:00", "step": 111000, "own_max_cores": 3}
+{"memory_available": 28728635392, "disk_free": 6748561408, "other_idle_stage_cores": 14.176589814002892, "at_utc": "2026-12-03T12:34:16.175369+00:00", "step": 112000, "own_max_cores": 3}
+{"memory_available": 28040105984, "disk_free": 6748348416, "other_idle_stage_cores": 15.546883834356642, "at_utc": "2026-12-03T12:34:51.841651+00:00", "step": 113000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27991171072, "disk_free": 6733324288, "other_idle_stage_cores": 15.501848009205528, "at_utc": "2026-12-03T12:35:08.843301+00:00", "step": 113000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27968970752, "disk_free": 6730649600, "other_idle_stage_cores": 15.35764386276274, "at_utc": "2026-12-03T12:35:25.844548+00:00", "step": 113000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27836784640, "disk_free": 6684110848, "other_idle_stage_cores": 14.968891154448935, "at_utc": "2026-12-03T12:35:42.845632+00:00", "step": 113000, "own_max_cores": 3}
+{"memory_available": 27726561280, "disk_free": 6681194496, "other_idle_stage_cores": 15.316666172779861, "at_utc": "2026-12-03T12:36:18.516956+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28394291200, "disk_free": 6681038848, "other_idle_stage_cores": 16.102213975240257, "at_utc": "2026-12-03T12:36:35.518193+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28392509440, "disk_free": 6681333760, "other_idle_stage_cores": 16.02933548774052, "at_utc": "2026-12-03T12:36:52.519402+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28391481344, "disk_free": 6681247744, "other_idle_stage_cores": 15.441930863745966, "at_utc": "2026-12-03T12:37:09.520578+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28386099200, "disk_free": 6676152320, "other_idle_stage_cores": 17.130474309311822, "at_utc": "2026-12-03T12:37:26.521817+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28382457856, "disk_free": 6676148224, "other_idle_stage_cores": 15.02123006524168, "at_utc": "2026-12-03T12:37:43.523004+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28383113216, "disk_free": 6675845120, "other_idle_stage_cores": 16.11488215798353, "at_utc": "2026-12-03T12:38:00.524147+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28369940480, "disk_free": 6667993088, "other_idle_stage_cores": 17.0703727590913, "at_utc": "2026-12-03T12:38:17.525321+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27851177984, "disk_free": 6665375744, "other_idle_stage_cores": 16.221448488413053, "at_utc": "2026-12-03T12:38:34.526493+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27713548288, "disk_free": 6662877184, "other_idle_stage_cores": 15.182200783083806, "at_utc": "2026-12-03T12:38:51.527670+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27700166656, "disk_free": 6662938624, "other_idle_stage_cores": 16.363501690807244, "at_utc": "2026-12-03T12:39:08.528905+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27712630784, "disk_free": 6663217152, "other_idle_stage_cores": 16.15688346174554, "at_utc": "2026-12-03T12:39:25.530065+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27697561600, "disk_free": 6655881216, "other_idle_stage_cores": 15.984073219344173, "at_utc": "2026-12-03T12:39:42.531257+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27696275456, "disk_free": 6655504384, "other_idle_stage_cores": 17.194853816735996, "at_utc": "2026-12-03T12:39:59.532457+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27693305856, "disk_free": 6655873024, "other_idle_stage_cores": 15.23183668587769, "at_utc": "2026-12-03T12:40:16.533551+00:00", "step": 114000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28362158080, "disk_free": 6653022208, "other_idle_stage_cores": 14.341228217137608, "at_utc": "2026-12-03T12:40:33.534656+00:00", "step": 114000, "own_max_cores": 3}
+{"memory_available": 28360650752, "disk_free": 6652755968, "other_idle_stage_cores": 12.624925018828293, "at_utc": "2026-12-03T12:41:09.727998+00:00", "step": 115000, "own_max_cores": 3}
+{"memory_available": 28357439488, "disk_free": 6652755968, "other_idle_stage_cores": 12.925626702048588, "at_utc": "2026-12-03T12:41:46.518797+00:00", "step": 116000, "own_max_cores": 3}
+{"memory_available": 28348878848, "disk_free": 6650081280, "other_idle_stage_cores": 13.492920128974285, "at_utc": "2026-12-03T12:42:23.380094+00:00", "step": 117000, "own_max_cores": 3}
+{"memory_available": 27665227776, "disk_free": 6603816960, "other_idle_stage_cores": 13.400043262981077, "at_utc": "2026-12-03T12:42:59.814379+00:00", "step": 118000, "own_max_cores": 3}
+{"memory_available": 27651506176, "disk_free": 6603816960, "other_idle_stage_cores": 14.115083452314527, "at_utc": "2026-12-03T12:43:34.921775+00:00", "step": 119000, "own_max_cores": 3}
+{"memory_available": 29868920832, "disk_free": 6588555264, "other_idle_stage_cores": 12.908665696822897, "at_utc": "2026-12-03T12:46:02.605805+00:00", "step": 120000, "own_max_cores": 3}
+{"memory_available": 29856378880, "disk_free": 6588338176, "other_idle_stage_cores": 13.281353792151005, "at_utc": "2026-12-03T12:46:38.499658+00:00", "step": 121000, "own_max_cores": 3}
+{"memory_available": 29861326848, "disk_free": 6588321792, "other_idle_stage_cores": 11.726974601489506, "at_utc": "2026-12-03T12:47:15.515488+00:00", "step": 122000, "own_max_cores": 3}
+{"memory_available": 29449367552, "disk_free": 6585163776, "other_idle_stage_cores": 13.995638718442715, "at_utc": "2026-12-03T12:47:52.386049+00:00", "step": 123000, "own_max_cores": 3}
+{"memory_available": 29851402240, "disk_free": 6583037952, "other_idle_stage_cores": 12.604446940834658, "at_utc": "2026-12-03T12:48:28.159911+00:00", "step": 124000, "own_max_cores": 3}
+{"memory_available": 29844082688, "disk_free": 6582906880, "other_idle_stage_cores": 13.501832663303624, "at_utc": "2026-12-03T12:49:04.006857+00:00", "step": 125000, "own_max_cores": 3}
+{"memory_available": 29516840960, "disk_free": 6582587392, "other_idle_stage_cores": 15.785162716700116, "at_utc": "2026-12-03T12:49:40.513380+00:00", "step": 126000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29511069696, "disk_free": 6581743616, "other_idle_stage_cores": 16.747425401735754, "at_utc": "2026-12-03T12:49:57.514612+00:00", "step": 126000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29506531328, "disk_free": 6580764672, "other_idle_stage_cores": 16.636197671085988, "at_utc": "2026-12-03T12:50:14.515762+00:00", "step": 126000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29490581504, "disk_free": 6579625984, "other_idle_stage_cores": 15.638354453435333, "at_utc": "2026-12-03T12:50:31.517025+00:00", "step": 126000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29495271424, "disk_free": 6576291840, "other_idle_stage_cores": 14.556195641807818, "at_utc": "2026-12-03T12:50:48.518174+00:00", "step": 126000, "own_max_cores": 3}
+{"memory_available": 29500710912, "disk_free": 6567796736, "other_idle_stage_cores": 14.24525926185809, "at_utc": "2026-12-03T12:51:25.337105+00:00", "step": 127000, "own_max_cores": 3}
+{"memory_available": 29491535872, "disk_free": 6565040128, "other_idle_stage_cores": 15.659192071516813, "at_utc": "2026-12-03T12:52:01.786470+00:00", "step": 128000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28846354432, "disk_free": 6560792576, "other_idle_stage_cores": 15.755638297647202, "at_utc": "2026-12-03T12:52:18.787738+00:00", "step": 128000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28833234944, "disk_free": 6559690752, "other_idle_stage_cores": 16.405222304312584, "at_utc": "2026-12-03T12:52:35.788934+00:00", "step": 128000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31577661440, "disk_free": 6557802496, "other_idle_stage_cores": 15.11531582345921, "at_utc": "2026-12-03T12:52:52.790171+00:00", "step": 128000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 33969434624, "disk_free": 6547206144, "other_idle_stage_cores": 14.734321913759556, "at_utc": "2026-12-03T12:53:09.791355+00:00", "step": 128000, "own_max_cores": 3}
+{"memory_available": 33338953728, "disk_free": 6544392192, "other_idle_stage_cores": 14.530518445314174, "at_utc": "2026-12-03T12:53:44.963528+00:00", "step": 129000, "own_max_cores": 3}
+{"memory_available": 32930615296, "disk_free": 6531022848, "other_idle_stage_cores": 16.34311761996893, "at_utc": "2026-12-03T12:54:20.223237+00:00", "step": 130000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32931831808, "disk_free": 6531014656, "other_idle_stage_cores": 16.39943059802955, "at_utc": "2026-12-03T12:54:37.224552+00:00", "step": 130000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32936984576, "disk_free": 6531014656, "other_idle_stage_cores": 16.172988556834355, "at_utc": "2026-12-03T12:54:54.225729+00:00", "step": 130000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32611205120, "disk_free": 6530560000, "other_idle_stage_cores": 15.444066258144144, "at_utc": "2026-12-03T12:55:11.226886+00:00", "step": 130000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32408961024, "disk_free": 6522068992, "other_idle_stage_cores": 15.273596282809493, "at_utc": "2026-12-03T12:55:28.228134+00:00", "step": 130000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 34413584384, "disk_free": 6516846592, "other_idle_stage_cores": 14.527871244927136, "at_utc": "2026-12-03T12:55:45.229307+00:00", "step": 130000, "own_max_cores": 3}
+{"memory_available": 33542553600, "disk_free": 6509535232, "other_idle_stage_cores": 13.647198590661723, "at_utc": "2026-12-03T12:56:20.933493+00:00", "step": 131000, "own_max_cores": 3}
+{"memory_available": 33624772608, "disk_free": 6501920768, "other_idle_stage_cores": 15.382565013681573, "at_utc": "2026-12-03T12:56:56.281603+00:00", "step": 132000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 33481707520, "disk_free": 6477000704, "other_idle_stage_cores": 15.77827336106295, "at_utc": "2026-12-03T12:57:13.282934+00:00", "step": 132000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 33351512064, "disk_free": 6467727360, "other_idle_stage_cores": 15.541788917326711, "at_utc": "2026-12-03T12:57:30.284121+00:00", "step": 132000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 33148125184, "disk_free": 6455894016, "other_idle_stage_cores": 14.01875204874948, "at_utc": "2026-12-03T12:57:47.284994+00:00", "step": 132000, "own_max_cores": 3}
+{"memory_available": 34655031296, "disk_free": 6434287616, "other_idle_stage_cores": 14.34512099162746, "at_utc": "2026-12-03T12:58:23.576713+00:00", "step": 133000, "own_max_cores": 3}
+{"memory_available": 33520599040, "disk_free": 6417567744, "other_idle_stage_cores": 16.277691827378515, "at_utc": "2026-12-03T12:58:59.880835+00:00", "step": 134000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32989298688, "disk_free": 6417534976, "other_idle_stage_cores": 15.851754432931354, "at_utc": "2026-12-03T12:59:16.882064+00:00", "step": 134000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32842547200, "disk_free": 6417530880, "other_idle_stage_cores": 18.0618395396872, "at_utc": "2026-12-03T12:59:33.883502+00:00", "step": 134000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32839995392, "disk_free": 6416461824, "other_idle_stage_cores": 15.270010820204439, "at_utc": "2026-12-03T12:59:50.885055+00:00", "step": 134000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32261148672, "disk_free": 6225412096, "other_idle_stage_cores": 14.399761151736593, "at_utc": "2026-12-03T13:00:07.886319+00:00", "step": 134000, "own_max_cores": 3}
+{"memory_available": 32059113472, "disk_free": 6122434560, "other_idle_stage_cores": 12.509237126422038, "at_utc": "2026-12-03T13:00:43.032446+00:00", "step": 135000, "own_max_cores": 3}
+{"memory_available": 31684345856, "disk_free": 6122393600, "other_idle_stage_cores": 13.406544518271374, "at_utc": "2026-12-03T13:01:19.957696+00:00", "step": 136000, "own_max_cores": 3}
+{"memory_available": 30656655360, "disk_free": 6102712320, "other_idle_stage_cores": 14.58545794563869, "at_utc": "2026-12-03T13:01:55.923704+00:00", "step": 137000, "own_max_cores": 3}
+{"memory_available": 30400819200, "disk_free": 6074400768, "other_idle_stage_cores": 12.231356470380865, "at_utc": "2026-12-03T13:02:31.018213+00:00", "step": 138000, "own_max_cores": 3}
+{"memory_available": 30294331392, "disk_free": 5976293376, "other_idle_stage_cores": 12.558860484017824, "at_utc": "2026-12-03T13:03:06.910887+00:00", "step": 139000, "own_max_cores": 3}
+{"memory_available": 31133753344, "disk_free": 6211203072, "other_idle_stage_cores": 12.883352302200842, "at_utc": "2026-12-03T13:05:36.061092+00:00", "step": 140000, "own_max_cores": 3}
+{"memory_available": 31118307328, "disk_free": 6210408448, "other_idle_stage_cores": 12.846925805986437, "at_utc": "2026-12-03T13:06:12.170007+00:00", "step": 141000, "own_max_cores": 3}
+{"memory_available": 31116152832, "disk_free": 6210457600, "other_idle_stage_cores": 13.60024720248941, "at_utc": "2026-12-03T13:06:48.628378+00:00", "step": 142000, "own_max_cores": 3}
+{"memory_available": 30494248960, "disk_free": 6210330624, "other_idle_stage_cores": 13.614607440060873, "at_utc": "2026-12-03T13:07:24.817627+00:00", "step": 143000, "own_max_cores": 3}
+{"memory_available": 30472130560, "disk_free": 6210179072, "other_idle_stage_cores": 13.862197422854866, "at_utc": "2026-12-03T13:08:00.342291+00:00", "step": 144000, "own_max_cores": 3}
+{"memory_available": 30444011520, "disk_free": 6202662912, "other_idle_stage_cores": 13.5430240539888, "at_utc": "2026-12-03T13:08:36.098706+00:00", "step": 145000, "own_max_cores": 3}
+{"memory_available": 30465781760, "disk_free": 6202281984, "other_idle_stage_cores": 13.635463279682009, "at_utc": "2026-12-03T13:09:11.896057+00:00", "step": 146000, "own_max_cores": 3}
+{"memory_available": 30461341696, "disk_free": 6202265600, "other_idle_stage_cores": 13.646187559511194, "at_utc": "2026-12-03T13:09:48.043784+00:00", "step": 147000, "own_max_cores": 3}
+{"memory_available": 30437974016, "disk_free": 6194593792, "other_idle_stage_cores": 13.543838543359875, "at_utc": "2026-12-03T13:10:24.942182+00:00", "step": 148000, "own_max_cores": 3}
+{"memory_available": 30434070528, "disk_free": 6194790400, "other_idle_stage_cores": 12.282459718350244, "at_utc": "2026-12-03T13:11:00.628637+00:00", "step": 149000, "own_max_cores": 3}
+{"memory_available": 31103049728, "disk_free": 6192128000, "other_idle_stage_cores": 15.226197950919493, "at_utc": "2026-12-03T13:11:36.497736+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31100248064, "disk_free": 6192128000, "other_idle_stage_cores": 16.377957189074095, "at_utc": "2026-12-03T13:11:53.498811+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31092711424, "disk_free": 6192332800, "other_idle_stage_cores": 16.29781421583489, "at_utc": "2026-12-03T13:12:10.501546+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31096774656, "disk_free": 6192357376, "other_idle_stage_cores": 18.354680701396955, "at_utc": "2026-12-03T13:12:27.503381+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31032553472, "disk_free": 6141091840, "other_idle_stage_cores": 15.905330561284499, "at_utc": "2026-12-03T13:12:44.504629+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31023345664, "disk_free": 6138875904, "other_idle_stage_cores": 15.606605705958437, "at_utc": "2026-12-03T13:13:01.505834+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31020032000, "disk_free": 6138724352, "other_idle_stage_cores": 15.109823525486751, "at_utc": "2026-12-03T13:13:18.506916+00:00", "step": 150000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30985453568, "disk_free": 6094139392, "other_idle_stage_cores": 14.4610422478685, "at_utc": "2026-12-03T13:13:35.508022+00:00", "step": 150000, "own_max_cores": 3}
+{"memory_available": 31020544000, "disk_free": 6140350464, "other_idle_stage_cores": 15.40020265073522, "at_utc": "2026-12-03T13:14:12.652662+00:00", "step": 151000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31064539136, "disk_free": 6177304576, "other_idle_stage_cores": 13.053689738172896, "at_utc": "2026-12-03T13:14:29.654424+00:00", "step": 151000, "own_max_cores": 3}
+{"memory_available": 31064780800, "disk_free": 6174875648, "other_idle_stage_cores": 14.286152024694063, "at_utc": "2026-12-03T13:15:06.730390+00:00", "step": 152000, "own_max_cores": 3}
+{"memory_available": 31048749056, "disk_free": 6172438528, "other_idle_stage_cores": 14.303640786803962, "at_utc": "2026-12-03T13:15:43.386102+00:00", "step": 153000, "own_max_cores": 3}
+{"memory_available": 31051636736, "disk_free": 6172434432, "other_idle_stage_cores": 13.930688824972425, "at_utc": "2026-12-03T13:16:20.127485+00:00", "step": 154000, "own_max_cores": 3}
+{"memory_available": 31044403200, "disk_free": 6169665536, "other_idle_stage_cores": 13.67882839846547, "at_utc": "2026-12-03T13:16:56.530185+00:00", "step": 155000, "own_max_cores": 3}
+{"memory_available": 31041400832, "disk_free": 6167236608, "other_idle_stage_cores": 13.505400623080373, "at_utc": "2026-12-03T13:17:33.395571+00:00", "step": 156000, "own_max_cores": 3}
+{"memory_available": 31041343488, "disk_free": 6167273472, "other_idle_stage_cores": 13.63618666368265, "at_utc": "2026-12-03T13:18:10.350423+00:00", "step": 157000, "own_max_cores": 3}
+{"memory_available": 31029952512, "disk_free": 6167412736, "other_idle_stage_cores": 13.283185501579892, "at_utc": "2026-12-03T13:18:46.120269+00:00", "step": 158000, "own_max_cores": 3}
+{"memory_available": 31028174848, "disk_free": 6167224320, "other_idle_stage_cores": 12.921456678502699, "at_utc": "2026-12-03T13:19:21.806250+00:00", "step": 159000, "own_max_cores": 3}
+{"memory_available": 29738622976, "disk_free": 6159290368, "other_idle_stage_cores": 12.363650935957384, "at_utc": "2026-12-03T13:21:52.159524+00:00", "step": 160000, "own_max_cores": 3}
+{"memory_available": 30342881280, "disk_free": 6149652480, "other_idle_stage_cores": 12.823902733528142, "at_utc": "2026-12-03T13:22:29.050971+00:00", "step": 161000, "own_max_cores": 3}
+{"memory_available": 29957763072, "disk_free": 6146080768, "other_idle_stage_cores": 13.720514955637382, "at_utc": "2026-12-03T13:23:05.841606+00:00", "step": 162000, "own_max_cores": 3}
+{"memory_available": 29681995776, "disk_free": 6137376768, "other_idle_stage_cores": 13.886238288323668, "at_utc": "2026-12-03T13:23:42.579282+00:00", "step": 163000, "own_max_cores": 3}
+{"memory_available": 29643571200, "disk_free": 6122754048, "other_idle_stage_cores": 16.492142654081253, "at_utc": "2026-12-03T13:24:19.143189+00:00", "step": 164000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30326751232, "disk_free": 6120112128, "other_idle_stage_cores": 16.216898097007828, "at_utc": "2026-12-03T13:24:36.144416+00:00", "step": 164000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30334021632, "disk_free": 6119948288, "other_idle_stage_cores": 14.409156600996463, "at_utc": "2026-12-03T13:24:53.146274+00:00", "step": 164000, "own_max_cores": 3}
+{"memory_available": 30908903424, "disk_free": 6065848320, "other_idle_stage_cores": 12.6077718744478, "at_utc": "2026-12-03T13:25:29.904241+00:00", "step": 165000, "own_max_cores": 3}
+{"memory_available": 30912163840, "disk_free": 6065844224, "other_idle_stage_cores": 13.760235667274353, "at_utc": "2026-12-03T13:26:06.331501+00:00", "step": 166000, "own_max_cores": 3}
+{"memory_available": 30958899200, "disk_free": 6112165888, "other_idle_stage_cores": 14.139331672511235, "at_utc": "2026-12-03T13:26:42.175369+00:00", "step": 167000, "own_max_cores": 3}
+{"memory_available": 30957064192, "disk_free": 6107119616, "other_idle_stage_cores": 12.451224943822181, "at_utc": "2026-12-03T13:27:18.259208+00:00", "step": 168000, "own_max_cores": 3}
+{"memory_available": 30850879488, "disk_free": 6079545344, "other_idle_stage_cores": 11.970502715969605, "at_utc": "2026-12-03T13:27:54.979240+00:00", "step": 169000, "own_max_cores": 3}
+{"memory_available": 30945943552, "disk_free": 6099267584, "other_idle_stage_cores": 12.671223247151705, "at_utc": "2026-12-03T13:28:31.985915+00:00", "step": 170000, "own_max_cores": 3}
+{"memory_available": 30945964032, "disk_free": 6099136512, "other_idle_stage_cores": 12.932180248812909, "at_utc": "2026-12-03T13:29:09.121987+00:00", "step": 171000, "own_max_cores": 3}
+{"memory_available": 30945054720, "disk_free": 6099267584, "other_idle_stage_cores": 12.53486961686913, "at_utc": "2026-12-03T13:29:45.236493+00:00", "step": 172000, "own_max_cores": 3}
+{"memory_available": 30888910848, "disk_free": 6096568320, "other_idle_stage_cores": 12.519174836783165, "at_utc": "2026-12-03T13:30:21.387746+00:00", "step": 173000, "own_max_cores": 3}
+{"memory_available": 30887452672, "disk_free": 6096605184, "other_idle_stage_cores": 12.950310909085887, "at_utc": "2026-12-03T13:30:57.495539+00:00", "step": 174000, "own_max_cores": 3}
+{"memory_available": 30891601920, "disk_free": 6094008320, "other_idle_stage_cores": 12.848462425807805, "at_utc": "2026-12-03T13:31:33.430402+00:00", "step": 175000, "own_max_cores": 3}
+{"memory_available": 30886367232, "disk_free": 6091558912, "other_idle_stage_cores": 11.953855418701787, "at_utc": "2026-12-03T13:32:10.289276+00:00", "step": 176000, "own_max_cores": 3}
+{"memory_available": 30885744640, "disk_free": 6091599872, "other_idle_stage_cores": 11.84899885035201, "at_utc": "2026-12-03T13:32:47.235881+00:00", "step": 177000, "own_max_cores": 3}
+{"memory_available": 30883061760, "disk_free": 6091489280, "other_idle_stage_cores": 11.638853915277531, "at_utc": "2026-12-03T13:33:23.624339+00:00", "step": 178000, "own_max_cores": 3}
+{"memory_available": 30884057088, "disk_free": 6091317248, "other_idle_stage_cores": 12.840194517290579, "at_utc": "2026-12-03T13:33:59.745478+00:00", "step": 179000, "own_max_cores": 3}
+{"memory_available": 30743617536, "disk_free": 6075219968, "other_idle_stage_cores": 13.446192529175859, "at_utc": "2026-12-03T13:36:32.049985+00:00", "step": 180000, "own_max_cores": 3}
+{"memory_available": 29883977728, "disk_free": 6039543808, "other_idle_stage_cores": 13.554612369182898, "at_utc": "2026-12-03T13:37:07.828764+00:00", "step": 181000, "own_max_cores": 3}
+{"memory_available": 29614141440, "disk_free": 5981790208, "other_idle_stage_cores": 16.448554292901907, "at_utc": "2026-12-03T13:37:44.073018+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29833101312, "disk_free": 5974405120, "other_idle_stage_cores": 16.396693663244445, "at_utc": "2026-12-03T13:38:01.074168+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28903882752, "disk_free": 5974409216, "other_idle_stage_cores": 16.544763776724103, "at_utc": "2026-12-03T13:38:18.075372+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28180754432, "disk_free": 5974409216, "other_idle_stage_cores": 19.00520163535897, "at_utc": "2026-12-03T13:38:35.076660+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27977273344, "disk_free": 5967179776, "other_idle_stage_cores": 16.546105670468584, "at_utc": "2026-12-03T13:38:52.078054+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28618919936, "disk_free": 5959442432, "other_idle_stage_cores": 17.461530521971493, "at_utc": "2026-12-03T13:39:09.079280+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28533088256, "disk_free": 5959442432, "other_idle_stage_cores": 16.863967913948017, "at_utc": "2026-12-03T13:39:26.080447+00:00", "step": 182000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28513632256, "disk_free": 5954564096, "other_idle_stage_cores": 14.996523097403097, "at_utc": "2026-12-03T13:39:43.081465+00:00", "step": 182000, "own_max_cores": 3}
+{"memory_available": 29177933824, "disk_free": 5952036864, "other_idle_stage_cores": 14.018787940766844, "at_utc": "2026-12-03T13:40:20.105021+00:00", "step": 183000, "own_max_cores": 3}
+{"memory_available": 29815132160, "disk_free": 5946720256, "other_idle_stage_cores": 13.597392608013497, "at_utc": "2026-12-03T13:40:56.928100+00:00", "step": 184000, "own_max_cores": 3}
+{"memory_available": 29811466240, "disk_free": 5946724352, "other_idle_stage_cores": 14.38309212457998, "at_utc": "2026-12-03T13:41:33.762552+00:00", "step": 185000, "own_max_cores": 3}
+{"memory_available": 29863972864, "disk_free": 5946720256, "other_idle_stage_cores": 13.887936154436144, "at_utc": "2026-12-03T13:42:09.932221+00:00", "step": 186000, "own_max_cores": 3}
+{"memory_available": 29850161152, "disk_free": 5944635392, "other_idle_stage_cores": 13.603966532099838, "at_utc": "2026-12-03T13:42:45.821497+00:00", "step": 187000, "own_max_cores": 3}
+{"memory_available": 29860380672, "disk_free": 5944512512, "other_idle_stage_cores": 13.612642354791644, "at_utc": "2026-12-03T13:43:21.625514+00:00", "step": 188000, "own_max_cores": 3}
+{"memory_available": 29860040704, "disk_free": 5944188928, "other_idle_stage_cores": 13.271294554545776, "at_utc": "2026-12-03T13:43:57.690080+00:00", "step": 189000, "own_max_cores": 3}
+{"memory_available": 29853237248, "disk_free": 5941682176, "other_idle_stage_cores": 13.568454594708069, "at_utc": "2026-12-03T13:44:34.050296+00:00", "step": 190000, "own_max_cores": 3}
+{"memory_available": 29844672512, "disk_free": 5939101696, "other_idle_stage_cores": 13.54820618321996, "at_utc": "2026-12-03T13:45:10.540857+00:00", "step": 191000, "own_max_cores": 3}
+{"memory_available": 29855080448, "disk_free": 5938991104, "other_idle_stage_cores": 13.610300683590832, "at_utc": "2026-12-03T13:45:46.948939+00:00", "step": 192000, "own_max_cores": 3}
+{"memory_available": 29852413952, "disk_free": 5935751168, "other_idle_stage_cores": 13.527689316229, "at_utc": "2026-12-03T13:46:23.041481+00:00", "step": 193000, "own_max_cores": 3}
+{"memory_available": 29837631488, "disk_free": 5935747072, "other_idle_stage_cores": 13.56840925170562, "at_utc": "2026-12-03T13:46:59.064807+00:00", "step": 194000, "own_max_cores": 3}
+{"memory_available": 29853286400, "disk_free": 5935747072, "other_idle_stage_cores": 13.471684280277058, "at_utc": "2026-12-03T13:47:36.026979+00:00", "step": 195000, "own_max_cores": 3}
+{"memory_available": 29852561408, "disk_free": 5935656960, "other_idle_stage_cores": 13.545328331034705, "at_utc": "2026-12-03T13:48:13.331753+00:00", "step": 196000, "own_max_cores": 3}
+{"memory_available": 29852467200, "disk_free": 5935665152, "other_idle_stage_cores": 13.495131963299201, "at_utc": "2026-12-03T13:48:50.466596+00:00", "step": 197000, "own_max_cores": 3}
+{"memory_available": 29851619328, "disk_free": 5935607808, "other_idle_stage_cores": 13.439492367981488, "at_utc": "2026-12-03T13:49:27.523128+00:00", "step": 198000, "own_max_cores": 3}
+{"memory_available": 29851160576, "disk_free": 5935349760, "other_idle_stage_cores": 13.441352768572592, "at_utc": "2026-12-03T13:50:04.951627+00:00", "step": 199000, "own_max_cores": 3}
+{"memory_available": 29766795264, "disk_free": 5883854848, "other_idle_stage_cores": 13.468418079645076, "at_utc": "2026-12-03T13:54:02.260928+00:00", "step": 200000, "own_max_cores": 3}
+{"memory_available": 29120323584, "disk_free": 5883805696, "other_idle_stage_cores": 14.508433305665855, "at_utc": "2026-12-03T13:54:38.802130+00:00", "step": 201000, "own_max_cores": 3}
+{"memory_available": 29091725312, "disk_free": 5876047872, "other_idle_stage_cores": 14.413564894123429, "at_utc": "2026-12-03T13:55:15.330245+00:00", "step": 202000, "own_max_cores": 3}
+{"memory_available": 29762199552, "disk_free": 5873418240, "other_idle_stage_cores": 13.572259975384988, "at_utc": "2026-12-03T13:55:51.926671+00:00", "step": 203000, "own_max_cores": 3}
+{"memory_available": 29759954944, "disk_free": 5873336320, "other_idle_stage_cores": 13.173460360142784, "at_utc": "2026-12-03T13:56:29.306810+00:00", "step": 204000, "own_max_cores": 3}
+{"memory_available": 29759766528, "disk_free": 5873373184, "other_idle_stage_cores": 13.654723916920764, "at_utc": "2026-12-03T13:57:06.303255+00:00", "step": 205000, "own_max_cores": 3}
+{"memory_available": 29115285504, "disk_free": 5873500160, "other_idle_stage_cores": 13.40356446745097, "at_utc": "2026-12-03T13:57:42.673464+00:00", "step": 206000, "own_max_cores": 3}
+{"memory_available": 29112463360, "disk_free": 5873491968, "other_idle_stage_cores": 13.296977306345594, "at_utc": "2026-12-03T13:58:20.044276+00:00", "step": 207000, "own_max_cores": 3}
+{"memory_available": 29112307712, "disk_free": 5873541120, "other_idle_stage_cores": 13.468829749675383, "at_utc": "2026-12-03T13:58:57.784369+00:00", "step": 208000, "own_max_cores": 3}
+{"memory_available": 29106585600, "disk_free": 5870948352, "other_idle_stage_cores": 13.487093881892934, "at_utc": "2026-12-03T13:59:35.415798+00:00", "step": 209000, "own_max_cores": 3}
+{"memory_available": 29734543360, "disk_free": 5865832448, "other_idle_stage_cores": 13.669710608745158, "at_utc": "2026-12-03T14:00:12.309419+00:00", "step": 210000, "own_max_cores": 3}
+{"memory_available": 29734150144, "disk_free": 5865943040, "other_idle_stage_cores": 13.457938454850378, "at_utc": "2026-12-03T14:00:49.369776+00:00", "step": 211000, "own_max_cores": 3}
+{"memory_available": 29730054144, "disk_free": 5865746432, "other_idle_stage_cores": 13.646317186336992, "at_utc": "2026-12-03T14:01:26.209933+00:00", "step": 212000, "own_max_cores": 3}
+{"memory_available": 29713948672, "disk_free": 5863124992, "other_idle_stage_cores": 13.823958910221522, "at_utc": "2026-12-03T14:02:03.398259+00:00", "step": 213000, "own_max_cores": 3}
+{"memory_available": 29730660352, "disk_free": 5863120896, "other_idle_stage_cores": 13.68131046702807, "at_utc": "2026-12-03T14:02:39.869758+00:00", "step": 214000, "own_max_cores": 3}
+{"memory_available": 29726986240, "disk_free": 5863362560, "other_idle_stage_cores": 13.404068092769974, "at_utc": "2026-12-03T14:03:16.072708+00:00", "step": 215000, "own_max_cores": 3}
+{"memory_available": 29730754560, "disk_free": 5863350272, "other_idle_stage_cores": 13.424171186150627, "at_utc": "2026-12-03T14:03:52.934035+00:00", "step": 216000, "own_max_cores": 3}
+{"memory_available": 29732823040, "disk_free": 5863133184, "other_idle_stage_cores": 13.52963690818299, "at_utc": "2026-12-03T14:04:30.084978+00:00", "step": 217000, "own_max_cores": 3}
+{"memory_available": 29731123200, "disk_free": 5863104512, "other_idle_stage_cores": 14.751474608525974, "at_utc": "2026-12-03T14:05:06.725995+00:00", "step": 218000, "own_max_cores": 3}
+{"memory_available": 29090709504, "disk_free": 5863129088, "other_idle_stage_cores": 15.364252796103623, "at_utc": "2026-12-03T14:05:42.727862+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29086248960, "disk_free": 5863092224, "other_idle_stage_cores": 17.35569386523788, "at_utc": "2026-12-03T14:05:59.729172+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28957237248, "disk_free": 5740871680, "other_idle_stage_cores": 16.302849374016688, "at_utc": "2026-12-03T14:06:16.730461+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28866580480, "disk_free": 5672198144, "other_idle_stage_cores": 15.51871359509509, "at_utc": "2026-12-03T14:06:33.731801+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28802519040, "disk_free": 5611028480, "other_idle_stage_cores": 15.848445851904621, "at_utc": "2026-12-03T14:06:50.732952+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28795187200, "disk_free": 5608517632, "other_idle_stage_cores": 15.18548265813559, "at_utc": "2026-12-03T14:07:07.734215+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28785168384, "disk_free": 5606989824, "other_idle_stage_cores": 15.444230888503936, "at_utc": "2026-12-03T14:07:24.735505+00:00", "step": 219000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28772511744, "disk_free": 5597757440, "other_idle_stage_cores": 14.430000706598205, "at_utc": "2026-12-03T14:07:41.736801+00:00", "step": 219000, "own_max_cores": 3}
+{"memory_available": 27991646208, "disk_free": 5522006016, "other_idle_stage_cores": 14.794802489546168, "at_utc": "2026-12-03T14:10:11.887163+00:00", "step": 220000, "own_max_cores": 3}
+{"memory_available": 27224911872, "disk_free": 5486379008, "other_idle_stage_cores": 14.783389977037178, "at_utc": "2026-12-03T14:10:48.419568+00:00", "step": 221000, "own_max_cores": 3}
+{"memory_available": 27159191552, "disk_free": 5478961152, "other_idle_stage_cores": 14.459114146556596, "at_utc": "2026-12-03T14:11:25.068804+00:00", "step": 222000, "own_max_cores": 3}
+{"memory_available": 27108216832, "disk_free": 5465169920, "other_idle_stage_cores": 14.749555480263165, "at_utc": "2026-12-03T14:12:01.385719+00:00", "step": 223000, "own_max_cores": 3}
+{"memory_available": 27674705920, "disk_free": 5428150272, "other_idle_stage_cores": 14.687865394026108, "at_utc": "2026-12-03T14:12:37.863004+00:00", "step": 224000, "own_max_cores": 3}
+{"memory_available": 27539972096, "disk_free": 5377609728, "other_idle_stage_cores": 14.406381262809795, "at_utc": "2026-12-03T14:13:14.883091+00:00", "step": 225000, "own_max_cores": 3}
+{"memory_available": 27490082816, "disk_free": 5377568768, "other_idle_stage_cores": 13.454501231249498, "at_utc": "2026-12-03T14:13:51.955518+00:00", "step": 226000, "own_max_cores": 3}
+{"memory_available": 27486453760, "disk_free": 5377576960, "other_idle_stage_cores": 13.401362540172174, "at_utc": "2026-12-03T14:14:28.161832+00:00", "step": 227000, "own_max_cores": 3}
+{"memory_available": 27482062848, "disk_free": 5377626112, "other_idle_stage_cores": 14.790938758267783, "at_utc": "2026-12-03T14:15:05.664667+00:00", "step": 228000, "own_max_cores": 3}
+{"memory_available": 27466399744, "disk_free": 5374054400, "other_idle_stage_cores": 14.327043937988082, "at_utc": "2026-12-03T14:15:42.666755+00:00", "step": 229000, "own_max_cores": 3}
+{"memory_available": 27471376384, "disk_free": 5371625472, "other_idle_stage_cores": 15.377693853412405, "at_utc": "2026-12-03T14:16:19.583825+00:00", "step": 230000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26976104448, "disk_free": 5369073664, "other_idle_stage_cores": 15.187562824112558, "at_utc": "2026-12-03T14:16:36.585158+00:00", "step": 230000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26823630848, "disk_free": 5369065472, "other_idle_stage_cores": 15.051000615057974, "at_utc": "2026-12-03T14:16:53.587423+00:00", "step": 230000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26823524352, "disk_free": 5368885248, "other_idle_stage_cores": 14.893206191667884, "at_utc": "2026-12-03T14:17:10.588664+00:00", "step": 230000, "own_max_cores": 3}
+{"memory_available": 26813124608, "disk_free": 5365686272, "other_idle_stage_cores": 13.196594035935428, "at_utc": "2026-12-03T14:17:47.505362+00:00", "step": 231000, "own_max_cores": 3}
+{"memory_available": 26817052672, "disk_free": 5365415936, "other_idle_stage_cores": 15.229893159358776, "at_utc": "2026-12-03T14:18:25.190442+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26821103616, "disk_free": 5365559296, "other_idle_stage_cores": 15.14779288657308, "at_utc": "2026-12-03T14:18:42.191629+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27460694016, "disk_free": 5360349184, "other_idle_stage_cores": 15.620366786220304, "at_utc": "2026-12-03T14:18:59.193052+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27455946752, "disk_free": 5360357376, "other_idle_stage_cores": 17.106749824915752, "at_utc": "2026-12-03T14:19:16.194319+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27460849664, "disk_free": 5360422912, "other_idle_stage_cores": 15.29756080049585, "at_utc": "2026-12-03T14:19:33.195578+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27463786496, "disk_free": 5356605440, "other_idle_stage_cores": 15.384251410279058, "at_utc": "2026-12-03T14:19:50.196814+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27460636672, "disk_free": 5356867584, "other_idle_stage_cores": 16.15408901049262, "at_utc": "2026-12-03T14:20:07.200327+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27455729664, "disk_free": 5354348544, "other_idle_stage_cores": 17.321250917999937, "at_utc": "2026-12-03T14:20:24.201638+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27437838336, "disk_free": 5351763968, "other_idle_stage_cores": 16.316481704550114, "at_utc": "2026-12-03T14:20:41.202829+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27422818304, "disk_free": 5344243712, "other_idle_stage_cores": 16.014190349296527, "at_utc": "2026-12-03T14:20:58.204133+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29169766400, "disk_free": 5337862144, "other_idle_stage_cores": 15.104560656810564, "at_utc": "2026-12-03T14:21:15.205255+00:00", "step": 232000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29172879360, "disk_free": 5335322624, "other_idle_stage_cores": 13.30879127192765, "at_utc": "2026-12-03T14:21:32.206873+00:00", "step": 232000, "own_max_cores": 3}
+{"memory_available": 29165088768, "disk_free": 5332860928, "other_idle_stage_cores": 11.603757928470843, "at_utc": "2026-12-03T14:22:10.007306+00:00", "step": 233000, "own_max_cores": 3}
+{"memory_available": 29167579136, "disk_free": 5332803584, "other_idle_stage_cores": 11.764415360498862, "at_utc": "2026-12-03T14:22:47.405187+00:00", "step": 234000, "own_max_cores": 3}
+{"memory_available": 28216422400, "disk_free": 5329485824, "other_idle_stage_cores": 13.312123651521244, "at_utc": "2026-12-03T14:23:25.275892+00:00", "step": 235000, "own_max_cores": 3}
+{"memory_available": 27242868736, "disk_free": 5329608704, "other_idle_stage_cores": 14.696345726728625, "at_utc": "2026-12-03T14:24:03.144424+00:00", "step": 236000, "own_max_cores": 3}
+{"memory_available": 27007000576, "disk_free": 5329559552, "other_idle_stage_cores": 15.32809014406698, "at_utc": "2026-12-03T14:24:40.126073+00:00", "step": 237000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27002986496, "disk_free": 5329448960, "other_idle_stage_cores": 15.459150283717209, "at_utc": "2026-12-03T14:24:57.128625+00:00", "step": 237000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 26974023680, "disk_free": 5321940992, "other_idle_stage_cores": 15.182376356580294, "at_utc": "2026-12-03T14:25:14.129903+00:00", "step": 237000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 27164274688, "disk_free": 5511389184, "other_idle_stage_cores": 14.402172782280694, "at_utc": "2026-12-03T14:25:31.131111+00:00", "step": 237000, "own_max_cores": 3}
+{"memory_available": 27803074560, "disk_free": 5507829760, "other_idle_stage_cores": 14.159800349497234, "at_utc": "2026-12-03T14:26:08.469436+00:00", "step": 238000, "own_max_cores": 3}
+{"memory_available": 27241189376, "disk_free": 5507694592, "other_idle_stage_cores": 13.33655759813466, "at_utc": "2026-12-03T14:26:45.195021+00:00", "step": 239000, "own_max_cores": 3}
+{"memory_available": 29331632128, "disk_free": 5488918528, "other_idle_stage_cores": 13.322817171261061, "at_utc": "2026-12-03T14:29:12.366669+00:00", "step": 240000, "own_max_cores": 3}
+{"memory_available": 29329178624, "disk_free": 5488865280, "other_idle_stage_cores": 13.652655863655129, "at_utc": "2026-12-03T14:29:48.883919+00:00", "step": 241000, "own_max_cores": 3}
+{"memory_available": 29326290944, "disk_free": 5488758784, "other_idle_stage_cores": 13.609942611315729, "at_utc": "2026-12-03T14:30:25.877145+00:00", "step": 242000, "own_max_cores": 3}
+{"memory_available": 28871032832, "disk_free": 5488046080, "other_idle_stage_cores": 15.27472719278337, "at_utc": "2026-12-03T14:31:03.661348+00:00", "step": 243000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29323173888, "disk_free": 5485789184, "other_idle_stage_cores": 13.545582014193222, "at_utc": "2026-12-03T14:31:20.662671+00:00", "step": 243000, "own_max_cores": 3}
+{"memory_available": 29314211840, "disk_free": 5485768704, "other_idle_stage_cores": 13.704371089704793, "at_utc": "2026-12-03T14:31:58.479813+00:00", "step": 244000, "own_max_cores": 3}
+{"memory_available": 29318828032, "disk_free": 5485768704, "other_idle_stage_cores": 14.121602257604714, "at_utc": "2026-12-03T14:32:35.303093+00:00", "step": 245000, "own_max_cores": 3}
+{"memory_available": 29320650752, "disk_free": 5485813760, "other_idle_stage_cores": 15.54079288490515, "at_utc": "2026-12-03T14:33:13.087550+00:00", "step": 246000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29318352896, "disk_free": 5485813760, "other_idle_stage_cores": 15.324615822081348, "at_utc": "2026-12-03T14:33:30.092174+00:00", "step": 246000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29305995264, "disk_free": 5485813760, "other_idle_stage_cores": 17.439436622564703, "at_utc": "2026-12-03T14:33:47.097082+00:00", "step": 246000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29307195392, "disk_free": 5481230336, "other_idle_stage_cores": 15.417600873723508, "at_utc": "2026-12-03T14:34:04.098504+00:00", "step": 246000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29293441024, "disk_free": 5481324544, "other_idle_stage_cores": 15.374179376855757, "at_utc": "2026-12-03T14:34:21.099747+00:00", "step": 246000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29304623104, "disk_free": 5478858752, "other_idle_stage_cores": 15.401883452091953, "at_utc": "2026-12-03T14:34:38.100870+00:00", "step": 246000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 32012414976, "disk_free": 5473886208, "other_idle_stage_cores": 14.692699332095586, "at_utc": "2026-12-03T14:34:55.102043+00:00", "step": 246000, "own_max_cores": 3}
+{"memory_available": 36603285504, "disk_free": 5461385216, "other_idle_stage_cores": 12.061992049320384, "at_utc": "2026-12-03T14:35:33.508683+00:00", "step": 247000, "own_max_cores": 3}
+{"memory_available": 38588747776, "disk_free": 5461078016, "other_idle_stage_cores": 11.565417426184863, "at_utc": "2026-12-03T14:36:10.659558+00:00", "step": 248000, "own_max_cores": 3}
+{"memory_available": 37694734336, "disk_free": 5450956800, "other_idle_stage_cores": 12.323867251708759, "at_utc": "2026-12-03T14:36:48.515685+00:00", "step": 249000, "own_max_cores": 3}
+{"memory_available": 37360934912, "disk_free": 5423497216, "other_idle_stage_cores": 13.25534580050014, "at_utc": "2026-12-03T14:37:25.941026+00:00", "step": 250000, "own_max_cores": 3}
+{"memory_available": 37004648448, "disk_free": 5420769280, "other_idle_stage_cores": 12.444861996965173, "at_utc": "2026-12-03T14:38:03.574511+00:00", "step": 251000, "own_max_cores": 3}
+{"memory_available": 35355639808, "disk_free": 5387075584, "other_idle_stage_cores": 13.311679260689138, "at_utc": "2026-12-03T14:38:41.537590+00:00", "step": 252000, "own_max_cores": 3}
+{"memory_available": 34744528896, "disk_free": 5387177984, "other_idle_stage_cores": 12.621658196556197, "at_utc": "2026-12-03T14:39:18.459984+00:00", "step": 253000, "own_max_cores": 3}
+{"memory_available": 33400877056, "disk_free": 5387022336, "other_idle_stage_cores": 14.592225372406388, "at_utc": "2026-12-03T14:39:55.322979+00:00", "step": 254000, "own_max_cores": 3}
+{"memory_available": 32530587648, "disk_free": 5336567808, "other_idle_stage_cores": 13.22302027373055, "at_utc": "2026-12-03T14:40:32.188170+00:00", "step": 255000, "own_max_cores": 3}
+{"memory_available": 31333687296, "disk_free": 5337006080, "other_idle_stage_cores": 16.454488578527055, "at_utc": "2026-12-03T14:41:09.600871+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31101648896, "disk_free": 5336997888, "other_idle_stage_cores": 16.67804135574381, "at_utc": "2026-12-03T14:41:26.602156+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31138172928, "disk_free": 5681934336, "other_idle_stage_cores": 16.677429720771503, "at_utc": "2026-12-03T14:41:43.603423+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30400720896, "disk_free": 5605957632, "other_idle_stage_cores": 16.140942099555662, "at_utc": "2026-12-03T14:42:00.604688+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30304817152, "disk_free": 5510328320, "other_idle_stage_cores": 17.428883256986577, "at_utc": "2026-12-03T14:42:17.606005+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29663858688, "disk_free": 5510193152, "other_idle_stage_cores": 18.31915786551725, "at_utc": "2026-12-03T14:42:34.607146+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29655306240, "disk_free": 5507653632, "other_idle_stage_cores": 17.013421245748155, "at_utc": "2026-12-03T14:42:51.608350+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29519867904, "disk_free": 5401956352, "other_idle_stage_cores": 15.491634115476751, "at_utc": "2026-12-03T14:43:08.609589+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29416398848, "disk_free": 5394456576, "other_idle_stage_cores": 15.420766532379242, "at_utc": "2026-12-03T14:43:25.610942+00:00", "step": 256000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29339316224, "disk_free": 5394440192, "other_idle_stage_cores": 14.64727461219438, "at_utc": "2026-12-03T14:43:42.615681+00:00", "step": 256000, "own_max_cores": 3}
+{"memory_available": 29996269568, "disk_free": 5388009472, "other_idle_stage_cores": 13.712141797909775, "at_utc": "2026-12-03T14:44:19.585506+00:00", "step": 257000, "own_max_cores": 3}
+{"memory_available": 29982330880, "disk_free": 5380096000, "other_idle_stage_cores": 13.791095786505084, "at_utc": "2026-12-03T14:44:56.975600+00:00", "step": 258000, "own_max_cores": 3}
+{"memory_available": 29924659200, "disk_free": 5372637184, "other_idle_stage_cores": 13.318011756499988, "at_utc": "2026-12-03T14:45:36.553803+00:00", "step": 259000, "own_max_cores": 3}
+{"memory_available": 30796353536, "disk_free": 5571801088, "other_idle_stage_cores": 13.721379959703262, "at_utc": "2026-12-03T14:48:11.435007+00:00", "step": 260000, "own_max_cores": 3}
+{"memory_available": 30792552448, "disk_free": 5571641344, "other_idle_stage_cores": 13.639188848115865, "at_utc": "2026-12-03T14:48:48.209268+00:00", "step": 261000, "own_max_cores": 3}
+{"memory_available": 30792773632, "disk_free": 5571653632, "other_idle_stage_cores": 13.769736032924419, "at_utc": "2026-12-03T14:49:26.072152+00:00", "step": 262000, "own_max_cores": 3}
+{"memory_available": 30794076160, "disk_free": 5571506176, "other_idle_stage_cores": 13.710810604165548, "at_utc": "2026-12-03T14:50:04.003050+00:00", "step": 263000, "own_max_cores": 3}
+{"memory_available": 30777929728, "disk_free": 5569060864, "other_idle_stage_cores": 13.791178076369668, "at_utc": "2026-12-03T14:50:40.540981+00:00", "step": 264000, "own_max_cores": 3}
+{"memory_available": 30791831552, "disk_free": 5569630208, "other_idle_stage_cores": 13.567215122590765, "at_utc": "2026-12-03T14:51:17.464202+00:00", "step": 265000, "own_max_cores": 3}
+{"memory_available": 30788915200, "disk_free": 5569040384, "other_idle_stage_cores": 13.258598688906783, "at_utc": "2026-12-03T14:51:54.371497+00:00", "step": 266000, "own_max_cores": 3}
+{"memory_available": 30784135168, "disk_free": 5566615552, "other_idle_stage_cores": 13.809224425804024, "at_utc": "2026-12-03T14:52:32.003576+00:00", "step": 267000, "own_max_cores": 3}
+{"memory_available": 30784479232, "disk_free": 5566607360, "other_idle_stage_cores": 15.45030274127104, "at_utc": "2026-12-03T14:53:09.047443+00:00", "step": 268000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30787506176, "disk_free": 5566599168, "other_idle_stage_cores": 16.456051952702566, "at_utc": "2026-12-03T14:53:26.048710+00:00", "step": 268000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30781517824, "disk_free": 5566574592, "other_idle_stage_cores": 16.093155397727497, "at_utc": "2026-12-03T14:53:43.050569+00:00", "step": 268000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30730158080, "disk_free": 5517766656, "other_idle_stage_cores": 15.050077262361546, "at_utc": "2026-12-03T14:54:00.051783+00:00", "step": 268000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30669893632, "disk_free": 5512843264, "other_idle_stage_cores": 13.680142857811873, "at_utc": "2026-12-03T14:54:17.056900+00:00", "step": 268000, "own_max_cores": 3}
+{"memory_available": 30737944576, "disk_free": 5559238656, "other_idle_stage_cores": 15.364986688828154, "at_utc": "2026-12-03T14:54:54.047427+00:00", "step": 269000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30091997184, "disk_free": 5559205888, "other_idle_stage_cores": 15.545784902435043, "at_utc": "2026-12-03T14:55:11.048741+00:00", "step": 269000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30094659584, "disk_free": 5559132160, "other_idle_stage_cores": 16.331352572602334, "at_utc": "2026-12-03T14:55:28.049869+00:00", "step": 269000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30013747200, "disk_free": 5510311936, "other_idle_stage_cores": 14.589697538926682, "at_utc": "2026-12-03T14:55:45.051616+00:00", "step": 269000, "own_max_cores": 3}
+{"memory_available": 29490999296, "disk_free": 5551742976, "other_idle_stage_cores": 14.8654092715153, "at_utc": "2026-12-03T14:56:22.106892+00:00", "step": 270000, "own_max_cores": 3}
+{"memory_available": 29400690688, "disk_free": 5549686784, "other_idle_stage_cores": 13.838248359869715, "at_utc": "2026-12-03T14:56:59.209127+00:00", "step": 271000, "own_max_cores": 3}
+{"memory_available": 30008971264, "disk_free": 5536919552, "other_idle_stage_cores": 12.691270129067163, "at_utc": "2026-12-03T14:57:37.144799+00:00", "step": 272000, "own_max_cores": 3}
+{"memory_available": 29653405696, "disk_free": 5534461952, "other_idle_stage_cores": 13.619655604023851, "at_utc": "2026-12-03T14:58:13.881368+00:00", "step": 273000, "own_max_cores": 3}
+{"memory_available": 30032166912, "disk_free": 5534195712, "other_idle_stage_cores": 13.601764490718557, "at_utc": "2026-12-03T14:58:50.678763+00:00", "step": 274000, "own_max_cores": 3}
+{"memory_available": 29999591424, "disk_free": 5526659072, "other_idle_stage_cores": 13.711363175436306, "at_utc": "2026-12-03T14:59:27.711732+00:00", "step": 275000, "own_max_cores": 3}
+{"memory_available": 30679498752, "disk_free": 5526556672, "other_idle_stage_cores": 13.536272389768287, "at_utc": "2026-12-03T15:00:04.923976+00:00", "step": 276000, "own_max_cores": 3}
+{"memory_available": 30680338432, "disk_free": 5526474752, "other_idle_stage_cores": 13.733712944570419, "at_utc": "2026-12-03T15:00:42.771505+00:00", "step": 277000, "own_max_cores": 3}
+{"memory_available": 30675075072, "disk_free": 5526433792, "other_idle_stage_cores": 13.765337922526038, "at_utc": "2026-12-03T15:01:20.498537+00:00", "step": 278000, "own_max_cores": 3}
+{"memory_available": 30677622784, "disk_free": 5526339584, "other_idle_stage_cores": 13.42727123189202, "at_utc": "2026-12-03T15:01:58.215883+00:00", "step": 279000, "own_max_cores": 3}
+{"memory_available": 30654197760, "disk_free": 5508333568, "other_idle_stage_cores": 13.843654967942353, "at_utc": "2026-12-03T15:04:26.187491+00:00", "step": 280000, "own_max_cores": 3}
+{"memory_available": 30645686272, "disk_free": 5505839104, "other_idle_stage_cores": 14.412900604738445, "at_utc": "2026-12-03T15:05:03.095826+00:00", "step": 281000, "own_max_cores": 3}
+{"memory_available": 30645563392, "disk_free": 5505839104, "other_idle_stage_cores": 14.328952232878379, "at_utc": "2026-12-03T15:05:40.489709+00:00", "step": 282000, "own_max_cores": 3}
+{"memory_available": 30535700480, "disk_free": 5403410432, "other_idle_stage_cores": 12.63121601587434, "at_utc": "2026-12-03T15:06:17.179035+00:00", "step": 283000, "own_max_cores": 3}
+{"memory_available": 30536036352, "disk_free": 5403533312, "other_idle_stage_cores": 12.546083737387786, "at_utc": "2026-12-03T15:06:54.041540+00:00", "step": 284000, "own_max_cores": 3}
+{"memory_available": 30626156544, "disk_free": 5493776384, "other_idle_stage_cores": 11.77407922957033, "at_utc": "2026-12-03T15:07:31.397792+00:00", "step": 285000, "own_max_cores": 3}
+{"memory_available": 30624952320, "disk_free": 5493485568, "other_idle_stage_cores": 12.762109520427442, "at_utc": "2026-12-03T15:08:08.388477+00:00", "step": 286000, "own_max_cores": 3}
+{"memory_available": 30623645696, "disk_free": 5493370880, "other_idle_stage_cores": 13.31976143262369, "at_utc": "2026-12-03T15:08:46.133152+00:00", "step": 287000, "own_max_cores": 3}
+{"memory_available": 30622937088, "disk_free": 5493239808, "other_idle_stage_cores": 12.953322986528365, "at_utc": "2026-12-03T15:09:23.789763+00:00", "step": 288000, "own_max_cores": 3}
+{"memory_available": 30626217984, "disk_free": 5493219328, "other_idle_stage_cores": 13.96995091614637, "at_utc": "2026-12-03T15:10:01.145334+00:00", "step": 289000, "own_max_cores": 3}
+{"memory_available": 30647422976, "disk_free": 5485842432, "other_idle_stage_cores": 12.766607457544211, "at_utc": "2026-12-03T15:10:39.060130+00:00", "step": 290000, "own_max_cores": 3}
+{"memory_available": 30679478272, "disk_free": 5483679744, "other_idle_stage_cores": 12.612111433716679, "at_utc": "2026-12-03T15:11:16.412398+00:00", "step": 291000, "own_max_cores": 3}
+{"memory_available": 30675927040, "disk_free": 5483425792, "other_idle_stage_cores": 14.208911958142496, "at_utc": "2026-12-03T15:11:53.736092+00:00", "step": 292000, "own_max_cores": 3}
+{"memory_available": 30098911232, "disk_free": 5480775680, "other_idle_stage_cores": 13.703619939873622, "at_utc": "2026-12-03T15:12:30.456034+00:00", "step": 293000, "own_max_cores": 3}
+{"memory_available": 30096945152, "disk_free": 5473603584, "other_idle_stage_cores": 13.498523625301338, "at_utc": "2026-12-03T15:13:06.845179+00:00", "step": 294000, "own_max_cores": 3}
+{"memory_available": 29063389184, "disk_free": 5473357824, "other_idle_stage_cores": 14.639265854185854, "at_utc": "2026-12-03T15:13:44.283920+00:00", "step": 295000, "own_max_cores": 3}
+{"memory_available": 29418078208, "disk_free": 5436305408, "other_idle_stage_cores": 13.655533829572809, "at_utc": "2026-12-03T15:14:20.979482+00:00", "step": 296000, "own_max_cores": 3}
+{"memory_available": 30090260480, "disk_free": 5435912192, "other_idle_stage_cores": 13.67861859666623, "at_utc": "2026-12-03T15:14:56.872772+00:00", "step": 297000, "own_max_cores": 3}
+{"memory_available": 30075981824, "disk_free": 5436084224, "other_idle_stage_cores": 13.488119620833972, "at_utc": "2026-12-03T15:15:32.760170+00:00", "step": 298000, "own_max_cores": 3}
+{"memory_available": 30085480448, "disk_free": 5435899904, "other_idle_stage_cores": 12.80420131365081, "at_utc": "2026-12-03T15:16:09.042608+00:00", "step": 299000, "own_max_cores": 3}
+{"memory_available": 29687468032, "disk_free": 5371375616, "other_idle_stage_cores": 14.686695901338153, "at_utc": "2026-12-03T15:20:35.088919+00:00", "step": 300000, "own_max_cores": 3}
+{"memory_available": 29675327488, "disk_free": 5369114624, "other_idle_stage_cores": 14.602578431323643, "at_utc": "2026-12-03T15:21:12.770740+00:00", "step": 301000, "own_max_cores": 3}
+{"memory_available": 29669380096, "disk_free": 5364359168, "other_idle_stage_cores": 14.566070321925146, "at_utc": "2026-12-03T15:21:49.771357+00:00", "step": 302000, "own_max_cores": 3}
+{"memory_available": 29646995456, "disk_free": 5361725440, "other_idle_stage_cores": 16.466281931104493, "at_utc": "2026-12-03T15:22:27.041901+00:00", "step": 303000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29667930112, "disk_free": 5361639424, "other_idle_stage_cores": 16.234133042301014, "at_utc": "2026-12-03T15:22:44.043166+00:00", "step": 303000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29663850496, "disk_free": 5361860608, "other_idle_stage_cores": 17.30929845515646, "at_utc": "2026-12-03T15:23:01.044309+00:00", "step": 303000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29019222016, "disk_free": 5360005120, "other_idle_stage_cores": 17.269276643943435, "at_utc": "2026-12-03T15:23:18.045600+00:00", "step": 303000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29055299584, "disk_free": 5359960064, "other_idle_stage_cores": 17.250468967130825, "at_utc": "2026-12-03T15:23:35.046937+00:00", "step": 303000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29019250688, "disk_free": 5359632384, "other_idle_stage_cores": 16.83197463489357, "at_utc": "2026-12-03T15:23:52.048216+00:00", "step": 303000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28716400640, "disk_free": 5352132608, "other_idle_stage_cores": 14.429937623524546, "at_utc": "2026-12-03T15:24:09.049389+00:00", "step": 303000, "own_max_cores": 3}
+{"memory_available": 29629169664, "disk_free": 5320355840, "other_idle_stage_cores": 12.594419485912024, "at_utc": "2026-12-03T15:24:45.632557+00:00", "step": 304000, "own_max_cores": 3}
+{"memory_available": 29626597376, "disk_free": 5317165056, "other_idle_stage_cores": 13.346805309243956, "at_utc": "2026-12-03T15:25:22.404374+00:00", "step": 305000, "own_max_cores": 3}
+{"memory_available": 29626429440, "disk_free": 5314674688, "other_idle_stage_cores": 14.35019101556222, "at_utc": "2026-12-03T15:25:59.664280+00:00", "step": 306000, "own_max_cores": 3}
+{"memory_available": 29616603136, "disk_free": 5311582208, "other_idle_stage_cores": 14.407087075028548, "at_utc": "2026-12-03T15:26:36.772713+00:00", "step": 307000, "own_max_cores": 3}
+{"memory_available": 29616574464, "disk_free": 5311541248, "other_idle_stage_cores": 14.594207461475632, "at_utc": "2026-12-03T15:27:14.249062+00:00", "step": 308000, "own_max_cores": 3}
+{"memory_available": 29012426752, "disk_free": 5308628992, "other_idle_stage_cores": 14.622438687274416, "at_utc": "2026-12-03T15:27:51.758242+00:00", "step": 309000, "own_max_cores": 3}
+{"memory_available": 28961492992, "disk_free": 5306740736, "other_idle_stage_cores": 15.570442194722537, "at_utc": "2026-12-03T15:28:28.349458+00:00", "step": 310000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 29187321856, "disk_free": 5509177344, "other_idle_stage_cores": 14.815443584104715, "at_utc": "2026-12-03T15:28:45.350727+00:00", "step": 310000, "own_max_cores": 3}
+{"memory_available": 28844814336, "disk_free": 5863604224, "other_idle_stage_cores": 14.837678814301102, "at_utc": "2026-12-03T15:29:22.581389+00:00", "step": 311000, "own_max_cores": 3}
+{"memory_available": 28203614208, "disk_free": 5856006144, "other_idle_stage_cores": 14.69794036927676, "at_utc": "2026-12-03T15:29:59.701350+00:00", "step": 312000, "own_max_cores": 3}
+{"memory_available": 28160483328, "disk_free": 5839679488, "other_idle_stage_cores": 15.679582080191738, "at_utc": "2026-12-03T15:30:37.409723+00:00", "step": 313000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 28802486272, "disk_free": 5833805824, "other_idle_stage_cores": 17.440410678956418, "at_utc": "2026-12-03T15:30:54.410976+00:00", "step": 313000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30139121664, "disk_free": 5829918720, "other_idle_stage_cores": 14.07481178781783, "at_utc": "2026-12-03T15:31:11.412198+00:00", "step": 313000, "own_max_cores": 3}
+{"memory_available": 30143795200, "disk_free": 5829705728, "other_idle_stage_cores": 12.984577877157568, "at_utc": "2026-12-03T15:31:48.459625+00:00", "step": 314000, "own_max_cores": 3}
+{"memory_available": 30115508224, "disk_free": 5824745472, "other_idle_stage_cores": 14.098342420730585, "at_utc": "2026-12-03T15:32:25.003638+00:00", "step": 315000, "own_max_cores": 3}
+{"memory_available": 30078914560, "disk_free": 5816156160, "other_idle_stage_cores": 12.61040810005321, "at_utc": "2026-12-03T15:33:02.296548+00:00", "step": 316000, "own_max_cores": 3}
+{"memory_available": 30073036800, "disk_free": 5816492032, "other_idle_stage_cores": 13.864518943655593, "at_utc": "2026-12-03T15:33:38.970194+00:00", "step": 317000, "own_max_cores": 3}
+{"memory_available": 30078660608, "disk_free": 5813948416, "other_idle_stage_cores": 13.533779945926863, "at_utc": "2026-12-03T15:34:16.443075+00:00", "step": 318000, "own_max_cores": 3}
+{"memory_available": 30078976000, "disk_free": 5813686272, "other_idle_stage_cores": 13.982204040397187, "at_utc": "2026-12-03T15:34:53.446032+00:00", "step": 319000, "own_max_cores": 3}
+{"memory_available": 29727408128, "disk_free": 5799170048, "other_idle_stage_cores": 14.998848786981284, "at_utc": "2026-12-03T15:37:22.904822+00:00", "step": 320000, "own_max_cores": 3}
+{"memory_available": 29423906816, "disk_free": 5794189312, "other_idle_stage_cores": 14.096648726302636, "at_utc": "2026-12-03T15:37:59.218560+00:00", "step": 321000, "own_max_cores": 3}
+{"memory_available": 29905928192, "disk_free": 5648711680, "other_idle_stage_cores": 11.978695933479582, "at_utc": "2026-12-03T15:38:35.445599+00:00", "step": 322000, "own_max_cores": 3}
+{"memory_available": 29884686336, "disk_free": 5649252352, "other_idle_stage_cores": 11.591044937594754, "at_utc": "2026-12-03T15:39:12.049899+00:00", "step": 323000, "own_max_cores": 3}
+{"memory_available": 29912100864, "disk_free": 5641629696, "other_idle_stage_cores": 13.485159783111001, "at_utc": "2026-12-03T15:39:48.817276+00:00", "step": 324000, "own_max_cores": 3}
+{"memory_available": 29905301504, "disk_free": 5638955008, "other_idle_stage_cores": 14.47713376351182, "at_utc": "2026-12-03T15:40:25.588948+00:00", "step": 325000, "own_max_cores": 3}
+{"memory_available": 29907427328, "disk_free": 5638893568, "other_idle_stage_cores": 14.547725085140112, "at_utc": "2026-12-03T15:41:02.326350+00:00", "step": 326000, "own_max_cores": 3}
+{"memory_available": 29901840384, "disk_free": 5638213632, "other_idle_stage_cores": 13.469772484113435, "at_utc": "2026-12-03T15:41:39.554524+00:00", "step": 327000, "own_max_cores": 3}
+{"memory_available": 29868122112, "disk_free": 5638111232, "other_idle_stage_cores": 14.448542023384515, "at_utc": "2026-12-03T15:42:16.965887+00:00", "step": 328000, "own_max_cores": 3}
+{"memory_available": 29838368768, "disk_free": 5638152192, "other_idle_stage_cores": 14.429822075924344, "at_utc": "2026-12-03T15:42:55.460106+00:00", "step": 329000, "own_max_cores": 3}
+{"memory_available": 29827117056, "disk_free": 5635874816, "other_idle_stage_cores": 14.497498763594647, "at_utc": "2026-12-03T15:43:33.141366+00:00", "step": 330000, "own_max_cores": 3}
+{"memory_available": 29843660800, "disk_free": 5633585152, "other_idle_stage_cores": 13.590148596976334, "at_utc": "2026-12-03T15:44:10.897743+00:00", "step": 331000, "own_max_cores": 3}
+{"memory_available": 29843709952, "disk_free": 5633323008, "other_idle_stage_cores": 15.283881091957667, "at_utc": "2026-12-03T15:44:48.125545+00:00", "step": 332000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30222770176, "disk_free": 6469263360, "other_idle_stage_cores": 16.918338812379204, "at_utc": "2026-12-03T15:45:05.128453+00:00", "step": 332000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 31048605696, "disk_free": 7277174784, "other_idle_stage_cores": 16.217122809983515, "at_utc": "2026-12-03T15:45:22.129672+00:00", "step": 332000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30280757248, "disk_free": 7154593792, "other_idle_stage_cores": 15.24971018327821, "at_utc": "2026-12-03T15:45:39.130812+00:00", "step": 332000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30239997952, "disk_free": 7093374976, "other_idle_stage_cores": 13.456776056709346, "at_utc": "2026-12-03T15:45:56.132055+00:00", "step": 332000, "own_max_cores": 3}
+{"memory_available": 30126858240, "disk_free": 7085727744, "other_idle_stage_cores": 13.57263521112641, "at_utc": "2026-12-03T15:46:32.685388+00:00", "step": 333000, "own_max_cores": 3}
+{"memory_available": 30055657472, "disk_free": 7024525312, "other_idle_stage_cores": 13.612005244684752, "at_utc": "2026-12-03T15:47:09.196904+00:00", "step": 334000, "own_max_cores": 3}
+{"memory_available": 30885867520, "disk_free": 7180910592, "other_idle_stage_cores": 13.724250216322726, "at_utc": "2026-12-03T15:47:47.111399+00:00", "step": 335000, "own_max_cores": 3}
+{"memory_available": 30875238400, "disk_free": 7180935168, "other_idle_stage_cores": 13.083761819329233, "at_utc": "2026-12-03T15:48:24.595720+00:00", "step": 336000, "own_max_cores": 3}
+{"memory_available": 30822805504, "disk_free": 7181029376, "other_idle_stage_cores": 14.689011073399431, "at_utc": "2026-12-03T15:49:02.063222+00:00", "step": 337000, "own_max_cores": 3}
+{"memory_available": 30188802048, "disk_free": 7181258752, "other_idle_stage_cores": 14.68617310708778, "at_utc": "2026-12-03T15:49:39.476391+00:00", "step": 338000, "own_max_cores": 3}
+{"memory_available": 30156525568, "disk_free": 7173754880, "other_idle_stage_cores": 15.711787863326544, "at_utc": "2026-12-03T15:50:16.111969+00:00", "step": 339000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30178734080, "disk_free": 7173677056, "other_idle_stage_cores": 17.067320918195453, "at_utc": "2026-12-03T15:50:33.113274+00:00", "step": 339000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30813884416, "disk_free": 7168610304, "other_idle_stage_cores": 15.376861276144226, "at_utc": "2026-12-03T15:50:50.119026+00:00", "step": 339000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30806560768, "disk_free": 7168335872, "other_idle_stage_cores": 15.501274148447218, "at_utc": "2026-12-03T15:51:07.120298+00:00", "step": 339000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 30817636352, "disk_free": 7168331776, "other_idle_stage_cores": 14.658665066250549, "at_utc": "2026-12-03T15:51:24.121497+00:00", "step": 339000, "own_max_cores": 3}
+{"memory_available": 30671532032, "disk_free": 7153840128, "other_idle_stage_cores": 14.804545769396439, "at_utc": "2026-12-03T15:53:55.406069+00:00", "step": 340000, "own_max_cores": 3}
+{"memory_available": 30670659584, "disk_free": 7153840128, "other_idle_stage_cores": 14.397010525050563, "at_utc": "2026-12-03T15:54:32.582261+00:00", "step": 341000, "own_max_cores": 3}
+{"memory_available": 30628216832, "disk_free": 7153967104, "other_idle_stage_cores": 13.305294055377649, "at_utc": "2026-12-03T15:55:09.250006+00:00", "step": 342000, "own_max_cores": 3}
+{"memory_available": 30601052160, "disk_free": 7151382528, "other_idle_stage_cores": 12.957794826273439, "at_utc": "2026-12-03T15:55:45.960551+00:00", "step": 343000, "own_max_cores": 3}
+{"memory_available": 30575894528, "disk_free": 7148642304, "other_idle_stage_cores": 12.83184668804681, "at_utc": "2026-12-03T15:56:22.777015+00:00", "step": 344000, "own_max_cores": 3}
+{"memory_available": 30680330240, "disk_free": 7148072960, "other_idle_stage_cores": 13.089091950167852, "at_utc": "2026-12-03T15:57:00.024546+00:00", "step": 345000, "own_max_cores": 3}
+{"memory_available": 30616563712, "disk_free": 7145537536, "other_idle_stage_cores": 13.886842224513329, "at_utc": "2026-12-03T15:57:37.498834+00:00", "step": 346000, "own_max_cores": 3}
+{"memory_available": 32567078912, "disk_free": 9047642112, "other_idle_stage_cores": 13.599316778569543, "at_utc": "2026-12-03T15:58:14.191577+00:00", "step": 347000, "own_max_cores": 3}
+{"memory_available": 32568721408, "disk_free": 9047347200, "other_idle_stage_cores": 14.564390940409874, "at_utc": "2026-12-03T15:58:51.069471+00:00", "step": 348000, "own_max_cores": 3}
+{"memory_available": 32552714240, "disk_free": 9039527936, "other_idle_stage_cores": 12.114677562240724, "at_utc": "2026-12-03T15:59:28.147960+00:00", "step": 349000, "own_max_cores": 3}
+{"memory_available": 32522940416, "disk_free": 9037402112, "other_idle_stage_cores": 12.636470367386785, "at_utc": "2026-12-03T16:00:04.807979+00:00", "step": 350000, "own_max_cores": 3}
+{"memory_available": 32511315968, "disk_free": 9037312000, "other_idle_stage_cores": 12.449379654664947, "at_utc": "2026-12-03T16:00:42.091491+00:00", "step": 351000, "own_max_cores": 3}
+{"memory_available": 31816818688, "disk_free": 9032032256, "other_idle_stage_cores": 13.701922782128259, "at_utc": "2026-12-03T16:01:19.305660+00:00", "step": 352000, "own_max_cores": 3}
+{"memory_available": 32632176640, "disk_free": 9029505024, "other_idle_stage_cores": 14.22781234159559, "at_utc": "2026-12-03T16:01:56.441847+00:00", "step": 353000, "own_max_cores": 3}
+{"memory_available": 35209887744, "disk_free": 11605704704, "other_idle_stage_cores": 15.871120335909794, "at_utc": "2026-12-03T16:02:33.767885+00:00", "step": 354000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 35214536704, "disk_free": 11605725184, "other_idle_stage_cores": 16.422312644969146, "at_utc": "2026-12-03T16:02:50.769250+00:00", "step": 354000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 35366735872, "disk_free": 11605762048, "other_idle_stage_cores": 16.35325452538991, "at_utc": "2026-12-03T16:03:07.770523+00:00", "step": 354000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 34721988608, "disk_free": 11605630976, "other_idle_stage_cores": 16.25509465273876, "at_utc": "2026-12-03T16:03:24.771833+00:00", "step": 354000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 34718736384, "disk_free": 11605491712, "other_idle_stage_cores": 16.26371566111134, "at_utc": "2026-12-03T16:03:41.773150+00:00", "step": 354000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 34712698880, "disk_free": 11603099648, "other_idle_stage_cores": 16.509129714179632, "at_utc": "2026-12-03T16:03:58.774373+00:00", "step": 354000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 38760501248, "disk_free": 11593424896, "other_idle_stage_cores": 14.706617203850323, "at_utc": "2026-12-03T16:04:15.775532+00:00", "step": 354000, "own_max_cores": 3}
+{"memory_available": 38344601600, "disk_free": 11593392128, "other_idle_stage_cores": 16.336181974310108, "at_utc": "2026-12-03T16:04:53.532690+00:00", "step": 355000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 38983929856, "disk_free": 11593310208, "other_idle_stage_cores": 15.79426747886409, "at_utc": "2026-12-03T16:05:10.534333+00:00", "step": 355000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37958504448, "disk_free": 11586297856, "other_idle_stage_cores": 18.44916627641388, "at_utc": "2026-12-03T16:05:27.535773+00:00", "step": 355000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 40416169984, "disk_free": 11580174336, "other_idle_stage_cores": 14.744823431110401, "at_utc": "2026-12-03T16:05:44.536981+00:00", "step": 355000, "own_max_cores": 3}
+{"memory_available": 39208095744, "disk_free": 11575808000, "other_idle_stage_cores": 14.137692914029344, "at_utc": "2026-12-03T16:06:21.460360+00:00", "step": 356000, "own_max_cores": 3}
+{"memory_available": 41424982016, "disk_free": 11567321088, "other_idle_stage_cores": 14.585060701795387, "at_utc": "2026-12-03T16:06:58.581483+00:00", "step": 357000, "own_max_cores": 3}
+{"memory_available": 39572688896, "disk_free": 11559591936, "other_idle_stage_cores": 14.508118019023621, "at_utc": "2026-12-03T16:07:36.262154+00:00", "step": 358000, "own_max_cores": 3}
+{"memory_available": 39316905984, "disk_free": 11555110912, "other_idle_stage_cores": 14.604462820179656, "at_utc": "2026-12-03T16:08:14.337433+00:00", "step": 359000, "own_max_cores": 3}
+{"memory_available": 36348891136, "disk_free": 11348742144, "other_idle_stage_cores": 15.071650475507875, "at_utc": "2026-12-03T16:10:42.677784+00:00", "step": 360000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 36348264448, "disk_free": 11348897792, "other_idle_stage_cores": 15.10469397589597, "at_utc": "2026-12-03T16:10:59.679014+00:00", "step": 360000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 36239224832, "disk_free": 11251236864, "other_idle_stage_cores": 15.278385753134328, "at_utc": "2026-12-03T16:11:16.680484+00:00", "step": 360000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 36202942464, "disk_free": 11248099328, "other_idle_stage_cores": 14.423541201216889, "at_utc": "2026-12-03T16:11:33.681731+00:00", "step": 360000, "own_max_cores": 3}
+{"memory_available": 36083548160, "disk_free": 11152564224, "other_idle_stage_cores": 13.643434763224075, "at_utc": "2026-12-03T16:12:11.794776+00:00", "step": 361000, "own_max_cores": 3}
+{"memory_available": 36077092864, "disk_free": 11152375808, "other_idle_stage_cores": 14.05784727934833, "at_utc": "2026-12-03T16:12:49.605496+00:00", "step": 362000, "own_max_cores": 3}
+{"memory_available": 35003981824, "disk_free": 11149926400, "other_idle_stage_cores": 14.92388795659371, "at_utc": "2026-12-03T16:13:27.737567+00:00", "step": 363000, "own_max_cores": 3}
+{"memory_available": 34715676672, "disk_free": 11149901824, "other_idle_stage_cores": 12.883994062799431, "at_utc": "2026-12-03T16:14:05.936854+00:00", "step": 364000, "own_max_cores": 3}
+{"memory_available": 34654875648, "disk_free": 11149885440, "other_idle_stage_cores": 12.436744127746474, "at_utc": "2026-12-03T16:14:43.520454+00:00", "step": 365000, "own_max_cores": 3}
+{"memory_available": 34716430336, "disk_free": 11147165696, "other_idle_stage_cores": 12.986178040641692, "at_utc": "2026-12-03T16:15:20.307226+00:00", "step": 366000, "own_max_cores": 3}
+{"memory_available": 34990563328, "disk_free": 11478802432, "other_idle_stage_cores": 13.754360132570289, "at_utc": "2026-12-03T16:15:57.727086+00:00", "step": 367000, "own_max_cores": 3}
+{"memory_available": 34981736448, "disk_free": 11478798336, "other_idle_stage_cores": 13.478542903195006, "at_utc": "2026-12-03T16:16:34.417271+00:00", "step": 368000, "own_max_cores": 3}
+{"memory_available": 36304592896, "disk_free": 11478728704, "other_idle_stage_cores": 12.669067507641355, "at_utc": "2026-12-03T16:17:11.452409+00:00", "step": 369000, "own_max_cores": 3}
+{"memory_available": 36294246400, "disk_free": 11476221952, "other_idle_stage_cores": 12.184350196511373, "at_utc": "2026-12-03T16:17:48.848141+00:00", "step": 370000, "own_max_cores": 3}
+{"memory_available": 36281589760, "disk_free": 11476086784, "other_idle_stage_cores": 11.776562041497836, "at_utc": "2026-12-03T16:18:25.715070+00:00", "step": 371000, "own_max_cores": 3}
+{"memory_available": 36252602368, "disk_free": 11475963904, "other_idle_stage_cores": 14.347696944522642, "at_utc": "2026-12-03T16:19:02.614897+00:00", "step": 372000, "own_max_cores": 3}
+{"memory_available": 36254158848, "disk_free": 11470106624, "other_idle_stage_cores": 15.441642400475152, "at_utc": "2026-12-03T16:19:39.062513+00:00", "step": 373000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 35620126720, "disk_free": 11470102528, "other_idle_stage_cores": 15.184582162742357, "at_utc": "2026-12-03T16:19:56.063721+00:00", "step": 373000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 35617251328, "disk_free": 11467640832, "other_idle_stage_cores": 13.886854058330202, "at_utc": "2026-12-03T16:20:13.064908+00:00", "step": 373000, "own_max_cores": 3}
+{"memory_available": 37192253440, "disk_free": 11460071424, "other_idle_stage_cores": 15.796759978924486, "at_utc": "2026-12-03T16:20:50.242077+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37195857920, "disk_free": 11460067328, "other_idle_stage_cores": 16.548590461591775, "at_utc": "2026-12-03T16:21:07.243956+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37165875200, "disk_free": 11460030464, "other_idle_stage_cores": 18.431571304781283, "at_utc": "2026-12-03T16:21:24.245269+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37484560384, "disk_free": 11459735552, "other_idle_stage_cores": 15.579775758021064, "at_utc": "2026-12-03T16:21:41.246484+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 39682641920, "disk_free": 11410919424, "other_idle_stage_cores": 15.444917433421264, "at_utc": "2026-12-03T16:21:58.247719+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 38902906880, "disk_free": 11410853888, "other_idle_stage_cores": 17.34324526390555, "at_utc": "2026-12-03T16:22:15.248950+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 38615175168, "disk_free": 11405897728, "other_idle_stage_cores": 16.66516786687296, "at_utc": "2026-12-03T16:22:32.250091+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 38553243648, "disk_free": 11403436032, "other_idle_stage_cores": 16.35826817201627, "at_utc": "2026-12-03T16:22:49.251309+00:00", "step": 374000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 40274243584, "disk_free": 11400675328, "other_idle_stage_cores": 14.431690913940626, "at_utc": "2026-12-03T16:23:06.252475+00:00", "step": 374000, "own_max_cores": 3}
+{"memory_available": 40810127360, "disk_free": 11348656128, "other_idle_stage_cores": 13.351537113197875, "at_utc": "2026-12-03T16:23:43.115701+00:00", "step": 375000, "own_max_cores": 3}
+{"memory_available": 39779262464, "disk_free": 11342282752, "other_idle_stage_cores": 13.595693581056596, "at_utc": "2026-12-03T16:24:20.370798+00:00", "step": 376000, "own_max_cores": 3}
+{"memory_available": 39424741376, "disk_free": 11246403584, "other_idle_stage_cores": 11.802637650276633, "at_utc": "2026-12-03T16:24:56.353542+00:00", "step": 377000, "own_max_cores": 3}
+{"memory_available": 38124064768, "disk_free": 11244904448, "other_idle_stage_cores": 15.353856230472745, "at_utc": "2026-12-03T16:25:33.555316+00:00", "step": 378000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37689147392, "disk_free": 11244892160, "other_idle_stage_cores": 16.46689603677367, "at_utc": "2026-12-03T16:25:50.556531+00:00", "step": 378000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37939335168, "disk_free": 11244609536, "other_idle_stage_cores": 16.38140543876716, "at_utc": "2026-12-03T16:26:07.557687+00:00", "step": 378000, "own_max_cores": 3, "event": "resource_pause", "physics_advanced": false}
+{"memory_available": 37565931520, "disk_free": 11244470272, "other_idle_stage_cores": 14.553113178955435, "at_utc": "2026-12-03T16:26:24.558884+00:00", "step": 378000, "own_max_cores": 3}
+{"memory_available": 36774522880, "disk_free": 11149070336, "other_idle_stage_cores": 13.488345129644642, "at_utc": "2026-12-03T16:27:03.660356+00:00", "step": 379000, "own_max_cores": 3}
+{"memory_available": 35017871360, "disk_free": 10791481344, "other_idle_stage_cores": 13.619904752424324, "at_utc": "2026-12-03T16:29:34.295309+00:00", "step": 380000, "own_max_cores": 3}
+{"memory_available": 35195863040, "disk_free": 10990067712, "other_idle_stage_cores": 14.756075093439343, "at_utc": "2026-12-03T16:30:14.245773+00:00", "step": 381000, "own_max_cores": 3}
+{"memory_available": 35159670784, "disk_free": 10989924352, "other_idle_stage_cores": 14.288397538893154, "at_utc": "2026-12-03T16:30:51.901798+00:00", "step": 382000, "own_max_cores": 3}
+{"memory_available": 35820462080, "disk_free": 10987237376, "other_idle_stage_cores": 13.764297644062337, "at_utc": "2026-12-03T16:31:28.146368+00:00", "step": 383000, "own_max_cores": 3}
+{"memory_available": 35770527744, "disk_free": 10985742336, "other_idle_stage_cores": 13.63318564530635, "at_utc": "2026-12-03T16:32:04.650282+00:00", "step": 384000, "own_max_cores": 3}
+{"memory_available": 35770167296, "disk_free": 10982924288, "other_idle_stage_cores": 12.687016305085567, "at_utc": "2026-12-03T16:32:41.541024+00:00", "step": 385000, "own_max_cores": 3}
+{"memory_available": 35760697344, "disk_free": 10980675584, "other_idle_stage_cores": 12.506338217796658, "at_utc": "2026-12-03T16:33:17.973743+00:00", "step": 386000, "own_max_cores": 3}
+{"memory_available": 35757113344, "disk_free": 10977783808, "other_idle_stage_cores": 14.573742571827559, "at_utc": "2026-12-03T16:33:54.231800+00:00", "step": 387000, "own_max_cores": 3}
+{"memory_available": 35756257280, "disk_free": 10977980416, "other_idle_stage_cores": 14.53973116246331, "at_utc": "2026-12-03T16:34:30.724565+00:00", "step": 388000, "own_max_cores": 3}
+{"memory_available": 35756728320, "disk_free": 10977886208, "other_idle_stage_cores": 14.501658334826095, "at_utc": "2026-12-03T16:35:07.960191+00:00", "step": 389000, "own_max_cores": 3}
+{"memory_available": 35748503552, "disk_free": 10972819456, "other_idle_stage_cores": 12.909728882582456, "at_utc": "2026-12-03T16:35:45.713396+00:00", "step": 390000, "own_max_cores": 3}
+{"memory_available": 35734810624, "disk_free": 10970337280, "other_idle_stage_cores": 12.726649144614889, "at_utc": "2026-12-03T16:36:22.188466+00:00", "step": 391000, "own_max_cores": 3}
+{"memory_available": 35733504000, "disk_free": 10968031232, "other_idle_stage_cores": 14.582466360142066, "at_utc": "2026-12-03T16:36:58.770122+00:00", "step": 392000, "own_max_cores": 3}
+{"memory_available": 35733671936, "disk_free": 10967990272, "other_idle_stage_cores": 13.584086282018689, "at_utc": "2026-12-03T16:37:35.702566+00:00", "step": 393000, "own_max_cores": 3}
+{"memory_available": 35730259968, "disk_free": 10967781376, "other_idle_stage_cores": 5.832600853818702, "at_utc": "2026-12-03T16:38:12.676203+00:00", "step": 394000, "own_max_cores": 3}
+{"memory_available": 35091087360, "disk_free": 10967945216, "other_idle_stage_cores": 5.934227403211178, "at_utc": "2026-12-03T16:38:49.621335+00:00", "step": 395000, "own_max_cores": 3}
+{"memory_available": 35057356800, "disk_free": 10960596992, "other_idle_stage_cores": 5.932740292455761, "at_utc": "2026-12-03T16:39:27.134934+00:00", "step": 396000, "own_max_cores": 3}
+{"memory_available": 35055132672, "disk_free": 10958606336, "other_idle_stage_cores": 4.7777949173166325, "at_utc": "2026-12-03T16:40:04.293634+00:00", "step": 397000, "own_max_cores": 3}
+{"memory_available": 35724079104, "disk_free": 10958397440, "other_idle_stage_cores": 5.425979890646472, "at_utc": "2026-12-03T16:40:40.749969+00:00", "step": 398000, "own_max_cores": 3}
+{"memory_available": 35726757888, "disk_free": 10955939840, "other_idle_stage_cores": 4.9713498937348435, "at_utc": "2026-12-03T16:41:16.845188+00:00", "step": 399000, "own_max_cores": 3}
+{"memory_available": 35679416320, "disk_free": 10783330304, "other_idle_stage_cores": 5.870556379236471, "at_utc": "2026-12-03T16:45:22.839893+00:00", "step": 400000, "own_max_cores": 3}
+{"memory_available": 35503661056, "disk_free": 10780672000, "other_idle_stage_cores": 5.789536862502916, "at_utc": "2026-12-03T16:45:59.033410+00:00", "step": 401000, "own_max_cores": 3}
+{"memory_available": 35462504448, "disk_free": 10778099712, "other_idle_stage_cores": 5.819320249825091, "at_utc": "2026-12-03T16:46:35.983001+00:00", "step": 402000, "own_max_cores": 3}
+{"memory_available": 34776969216, "disk_free": 10778062848, "other_idle_stage_cores": 5.910936067305338, "at_utc": "2026-12-03T16:47:12.941504+00:00", "step": 403000, "own_max_cores": 3}
+{"memory_available": 34681061376, "disk_free": 10770554880, "other_idle_stage_cores": 5.91580559283356, "at_utc": "2026-12-03T16:47:49.334579+00:00", "step": 404000, "own_max_cores": 3}
+{"memory_available": 34673778688, "disk_free": 10770731008, "other_idle_stage_cores": 5.6576416912238825, "at_utc": "2026-12-03T16:48:26.382484+00:00", "step": 405000, "own_max_cores": 3}
+{"memory_available": 35390095360, "disk_free": 10767802368, "other_idle_stage_cores": 5.907408363270771, "at_utc": "2026-12-03T16:49:02.923546+00:00", "step": 406000, "own_max_cores": 3}
+{"memory_available": 35388592128, "disk_free": 10767671296, "other_idle_stage_cores": 5.845785025766732, "at_utc": "2026-12-03T16:49:39.855668+00:00", "step": 407000, "own_max_cores": 3}
+{"memory_available": 35391741952, "disk_free": 10767667200, "other_idle_stage_cores": 5.820425568927817, "at_utc": "2026-12-03T16:50:17.270082+00:00", "step": 408000, "own_max_cores": 3}
+{"memory_available": 35389542400, "disk_free": 10767835136, "other_idle_stage_cores": 5.824613823287764, "at_utc": "2026-12-03T16:50:53.596665+00:00", "step": 409000, "own_max_cores": 3}
+{"memory_available": 35378388992, "disk_free": 10763345920, "other_idle_stage_cores": 5.818952056142939, "at_utc": "2026-12-03T16:51:29.965129+00:00", "step": 410000, "own_max_cores": 3}
+{"memory_available": 35376111616, "disk_free": 10763345920, "other_idle_stage_cores": 5.8963473247305895, "at_utc": "2026-12-03T16:52:06.676047+00:00", "step": 411000, "own_max_cores": 3}
+{"memory_available": 34730692608, "disk_free": 10763345920, "other_idle_stage_cores": 5.935797296958107, "at_utc": "2026-12-03T16:52:43.283197+00:00", "step": 412000, "own_max_cores": 3}
+{"memory_available": 34704809984, "disk_free": 10755784704, "other_idle_stage_cores": 5.943407535916141, "at_utc": "2026-12-03T16:53:19.109345+00:00", "step": 413000, "own_max_cores": 3}
+{"memory_available": 34707005440, "disk_free": 10755993600, "other_idle_stage_cores": 5.961149521042096, "at_utc": "2026-12-03T16:53:56.214144+00:00", "step": 414000, "own_max_cores": 3}
+{"memory_available": 34695462912, "disk_free": 10749087744, "other_idle_stage_cores": 5.920745601104356, "at_utc": "2026-12-03T16:54:33.472531+00:00", "step": 415000, "own_max_cores": 3}
+{"memory_available": 34680020992, "disk_free": 10738466816, "other_idle_stage_cores": 5.945352663462637, "at_utc": "2026-12-03T16:55:10.163923+00:00", "step": 416000, "own_max_cores": 3}
+{"memory_available": 35350667264, "disk_free": 10731909120, "other_idle_stage_cores": 5.864329383099759, "at_utc": "2026-12-03T16:55:46.371855+00:00", "step": 417000, "own_max_cores": 3}
+{"memory_available": 35348647936, "disk_free": 10731753472, "other_idle_stage_cores": 5.8591457219907825, "at_utc": "2026-12-03T16:56:23.379940+00:00", "step": 418000, "own_max_cores": 3}
+{"memory_available": 35348344832, "disk_free": 10731749376, "other_idle_stage_cores": 5.874830462952993, "at_utc": "2026-12-03T16:57:00.492676+00:00", "step": 419000, "own_max_cores": 3}
+{"memory_available": 35339149312, "disk_free": 10718466048, "other_idle_stage_cores": 5.828441583722943, "at_utc": "2026-12-03T16:59:28.667642+00:00", "step": 420000, "own_max_cores": 3}
+{"memory_available": 34691047424, "disk_free": 10716205056, "other_idle_stage_cores": 5.885590780463723, "at_utc": "2026-12-03T17:00:05.170751+00:00", "step": 421000, "own_max_cores": 3}
+{"memory_available": 34690682880, "disk_free": 10716045312, "other_idle_stage_cores": 5.892125423765416, "at_utc": "2026-12-03T17:00:41.023355+00:00", "step": 422000, "own_max_cores": 3}
+{"memory_available": 34687197184, "disk_free": 10713665536, "other_idle_stage_cores": 5.927827652271914, "at_utc": "2026-12-03T17:01:17.180350+00:00", "step": 423000, "own_max_cores": 3}
+{"memory_available": 34650087424, "disk_free": 10703695872, "other_idle_stage_cores": 5.912540961196564, "at_utc": "2026-12-03T17:01:53.407586+00:00", "step": 424000, "own_max_cores": 3}
+{"memory_available": 34652815360, "disk_free": 10703695872, "other_idle_stage_cores": 5.922840695990369, "at_utc": "2026-12-03T17:02:29.433441+00:00", "step": 425000, "own_max_cores": 3}
+{"memory_available": 35316203520, "disk_free": 10703564800, "other_idle_stage_cores": 5.87607631872058, "at_utc": "2026-12-03T17:03:05.364007+00:00", "step": 426000, "own_max_cores": 3}
+{"memory_available": 35308339200, "disk_free": 10703532032, "other_idle_stage_cores": 5.844353603283043, "at_utc": "2026-12-03T17:03:41.532881+00:00", "step": 427000, "own_max_cores": 3}
+{"memory_available": 35300732928, "disk_free": 10700517376, "other_idle_stage_cores": 5.819698801177902, "at_utc": "2026-12-03T17:04:18.345077+00:00", "step": 428000, "own_max_cores": 3}
+{"memory_available": 35300278272, "disk_free": 10700414976, "other_idle_stage_cores": 5.8447078815800095, "at_utc": "2026-12-03T17:04:54.293309+00:00", "step": 429000, "own_max_cores": 3}
+{"memory_available": 35298095104, "disk_free": 10697986048, "other_idle_stage_cores": 5.831525873959988, "at_utc": "2026-12-03T17:05:30.119322+00:00", "step": 430000, "own_max_cores": 3}
+{"memory_available": 35298152448, "disk_free": 10697986048, "other_idle_stage_cores": 5.343491967167461, "at_utc": "2026-12-03T17:06:06.153791+00:00", "step": 431000, "own_max_cores": 3}
+{"memory_available": 35288428544, "disk_free": 10695106560, "other_idle_stage_cores": 4.585034115616204, "at_utc": "2026-12-03T17:06:42.780337+00:00", "step": 432000, "own_max_cores": 3}
+{"memory_available": 35293708288, "disk_free": 10695090176, "other_idle_stage_cores": 4.728940930813424, "at_utc": "2026-12-03T17:07:20.306744+00:00", "step": 433000, "own_max_cores": 3}
+{"memory_available": 34850684928, "disk_free": 10694955008, "other_idle_stage_cores": 5.879406664552397, "at_utc": "2026-12-03T17:07:57.573901+00:00", "step": 434000, "own_max_cores": 3}
+{"memory_available": 34630295552, "disk_free": 10694955008, "other_idle_stage_cores": 5.908616378573502, "at_utc": "2026-12-03T17:08:34.054948+00:00", "step": 435000, "own_max_cores": 3}
+{"memory_available": 34576130048, "disk_free": 10685063168, "other_idle_stage_cores": 5.9995350659495665, "at_utc": "2026-12-03T17:09:10.982998+00:00", "step": 436000, "own_max_cores": 3}
+{"memory_available": 34647756800, "disk_free": 10682372096, "other_idle_stage_cores": 5.058032452421392, "at_utc": "2026-12-03T17:09:46.793164+00:00", "step": 437000, "own_max_cores": 3}
+{"memory_available": 35313553408, "disk_free": 10682085376, "other_idle_stage_cores": 5.835204501376859, "at_utc": "2026-12-03T17:10:22.660992+00:00", "step": 438000, "own_max_cores": 3}
+{"memory_available": 35317751808, "disk_free": 10682085376, "other_idle_stage_cores": 4.909762755837002, "at_utc": "2026-12-03T17:10:58.946258+00:00", "step": 439000, "own_max_cores": 3}
+{"memory_available": 35302899712, "disk_free": 10671570944, "other_idle_stage_cores": 5.812241761568663, "at_utc": "2026-12-03T17:13:22.503985+00:00", "step": 440000, "own_max_cores": 3}
+{"memory_available": 35298766848, "disk_free": 10671570944, "other_idle_stage_cores": 5.796598770021957, "at_utc": "2026-12-03T17:13:58.728780+00:00", "step": 441000, "own_max_cores": 3}
+{"memory_available": 35281305600, "disk_free": 10671738880, "other_idle_stage_cores": 5.863794416081871, "at_utc": "2026-12-03T17:14:35.847042+00:00", "step": 442000, "own_max_cores": 3}
+{"memory_available": 34632011776, "disk_free": 10671874048, "other_idle_stage_cores": 5.980596763136356, "at_utc": "2026-12-03T17:15:12.845552+00:00", "step": 443000, "own_max_cores": 3}
+{"memory_available": 33982054400, "disk_free": 10668457984, "other_idle_stage_cores": 5.937740578718636, "at_utc": "2026-12-03T17:15:49.151290+00:00", "step": 444000, "own_max_cores": 3}
+{"memory_available": 34617561088, "disk_free": 10656055296, "other_idle_stage_cores": 5.948547252900467, "at_utc": "2026-12-03T17:16:25.804176+00:00", "step": 445000, "own_max_cores": 3}
+{"memory_available": 35290062848, "disk_free": 10655789056, "other_idle_stage_cores": 5.853195179026495, "at_utc": "2026-12-03T17:17:02.779489+00:00", "step": 446000, "own_max_cores": 3}
+{"memory_available": 35289419776, "disk_free": 10655858688, "other_idle_stage_cores": 5.295340121491928, "at_utc": "2026-12-03T17:17:40.323332+00:00", "step": 447000, "own_max_cores": 3}
+{"memory_available": 35289530368, "disk_free": 10655797248, "other_idle_stage_cores": 5.828789656914086, "at_utc": "2026-12-03T17:18:18.132399+00:00", "step": 448000, "own_max_cores": 3}
+{"memory_available": 35289554944, "disk_free": 10655797248, "other_idle_stage_cores": 5.828782156280347, "at_utc": "2026-12-03T17:18:55.044035+00:00", "step": 449000, "own_max_cores": 3}
+{"memory_available": 35283591168, "disk_free": 10650103808, "other_idle_stage_cores": 5.845165277988503, "at_utc": "2026-12-03T17:19:31.481347+00:00", "step": 450000, "own_max_cores": 3}
+{"memory_available": 35231268864, "disk_free": 10650103808, "other_idle_stage_cores": 5.846194225251615, "at_utc": "2026-12-03T17:20:07.299517+00:00", "step": 451000, "own_max_cores": 3}
+{"memory_available": 35226370048, "disk_free": 10650173440, "other_idle_stage_cores": 5.848997382122345, "at_utc": "2026-12-03T17:20:44.684048+00:00", "step": 452000, "own_max_cores": 3}
+{"memory_available": 35231596544, "disk_free": 10649997312, "other_idle_stage_cores": 5.861155539012189, "at_utc": "2026-12-03T17:21:22.412611+00:00", "step": 453000, "own_max_cores": 3}
+{"memory_available": 35213946880, "disk_free": 10650066944, "other_idle_stage_cores": 5.850877908210872, "at_utc": "2026-12-03T17:21:59.768296+00:00", "step": 454000, "own_max_cores": 3}
+{"memory_available": 34640060416, "disk_free": 10647482368, "other_idle_stage_cores": 5.947927071409242, "at_utc": "2026-12-03T17:22:36.714236+00:00", "step": 455000, "own_max_cores": 3}
+{"memory_available": 34607255552, "disk_free": 10637471744, "other_idle_stage_cores": 5.920559675809267, "at_utc": "2026-12-03T17:23:13.098316+00:00", "step": 456000, "own_max_cores": 3}
+{"memory_available": 34607448064, "disk_free": 10637471744, "other_idle_stage_cores": 5.911325371975203, "at_utc": "2026-12-03T17:23:49.362953+00:00", "step": 457000, "own_max_cores": 3}
+{"memory_available": 35271577600, "disk_free": 10637283328, "other_idle_stage_cores": 5.881434280989866, "at_utc": "2026-12-03T17:24:26.084659+00:00", "step": 458000, "own_max_cores": 3}
+{"memory_available": 35271467008, "disk_free": 10635288576, "other_idle_stage_cores": 5.862014711017072, "at_utc": "2026-12-03T17:25:03.532992+00:00", "step": 459000, "own_max_cores": 3}
+{"memory_available": 35212345344, "disk_free": 10627690496, "other_idle_stage_cores": 5.107341497366979, "at_utc": "2026-12-03T17:27:32.088773+00:00", "step": 460000, "own_max_cores": 3}
+{"memory_available": 35239727104, "disk_free": 10625286144, "other_idle_stage_cores": 5.278533496833952, "at_utc": "2026-12-03T17:28:08.841379+00:00", "step": 461000, "own_max_cores": 3}
+{"memory_available": 35233726464, "disk_free": 10625318912, "other_idle_stage_cores": 4.797242443474174, "at_utc": "2026-12-03T17:28:45.201635+00:00", "step": 462000, "own_max_cores": 3}
+{"memory_available": 34596069376, "disk_free": 10625286144, "other_idle_stage_cores": 4.87994658551611, "at_utc": "2026-12-03T17:29:21.705004+00:00", "step": 463000, "own_max_cores": 3}
+{"memory_available": 34581729280, "disk_free": 10622857216, "other_idle_stage_cores": 4.914924993155242, "at_utc": "2026-12-03T17:29:58.829995+00:00", "step": 464000, "own_max_cores": 3}
+{"memory_available": 34557108224, "disk_free": 10615595008, "other_idle_stage_cores": 4.5426099909838955, "at_utc": "2026-12-03T17:30:35.618840+00:00", "step": 465000, "own_max_cores": 3}
+{"memory_available": 33901826048, "disk_free": 10611134464, "other_idle_stage_cores": 4.308685005118994, "at_utc": "2026-12-03T17:31:11.312917+00:00", "step": 466000, "own_max_cores": 3}
+{"memory_available": 35978514432, "disk_free": 10460958720, "other_idle_stage_cores": 2.3709871926464476, "at_utc": "2026-12-03T17:31:47.493639+00:00", "step": 467000, "own_max_cores": 3}
+{"memory_available": 34900398080, "disk_free": 10450219008, "other_idle_stage_cores": 5.03521076168487, "at_utc": "2026-12-03T17:32:23.716297+00:00", "step": 468000, "own_max_cores": 3}
+{"memory_available": 35583598592, "disk_free": 10448523264, "other_idle_stage_cores": 4.034952274395415, "at_utc": "2026-12-03T17:33:00.694744+00:00", "step": 469000, "own_max_cores": 3}
+{"memory_available": 36216459264, "disk_free": 10444640256, "other_idle_stage_cores": 4.651264954509403, "at_utc": "2026-12-03T17:33:37.583961+00:00", "step": 470000, "own_max_cores": 3}
+{"memory_available": 36205035520, "disk_free": 10440265728, "other_idle_stage_cores": 4.871822835824447, "at_utc": "2026-12-03T17:34:14.293218+00:00", "step": 471000, "own_max_cores": 3}
+{"memory_available": 36204109824, "disk_free": 10436218880, "other_idle_stage_cores": 5.535070964583081, "at_utc": "2026-12-03T17:34:51.288125+00:00", "step": 472000, "own_max_cores": 3}
+{"memory_available": 36199264256, "disk_free": 10431967232, "other_idle_stage_cores": 5.1872617441867925, "at_utc": "2026-12-03T17:35:28.196626+00:00", "step": 473000, "own_max_cores": 3}
+{"memory_available": 35552079872, "disk_free": 10428493824, "other_idle_stage_cores": 5.910703954926583, "at_utc": "2026-12-03T17:36:04.558536+00:00", "step": 474000, "own_max_cores": 3}
+{"memory_available": 35545935872, "disk_free": 10424344576, "other_idle_stage_cores": 5.439706388202199, "at_utc": "2026-12-03T17:36:39.812558+00:00", "step": 475000, "own_max_cores": 3}
+{"memory_available": 34820313088, "disk_free": 10408132608, "other_idle_stage_cores": 5.740077700353357, "at_utc": "2026-12-03T17:37:15.767598+00:00", "step": 476000, "own_max_cores": 3}
+{"memory_available": 34721325056, "disk_free": 10408124416, "other_idle_stage_cores": 5.6456476381969285, "at_utc": "2026-12-03T17:37:51.713828+00:00", "step": 477000, "own_max_cores": 3}
+{"memory_available": 35388125184, "disk_free": 10403934208, "other_idle_stage_cores": 5.757341664390109, "at_utc": "2026-12-03T17:38:28.140927+00:00", "step": 478000, "own_max_cores": 3}
+{"memory_available": 35393421312, "disk_free": 10401431552, "other_idle_stage_cores": 5.758153275606859, "at_utc": "2026-12-03T17:39:04.055920+00:00", "step": 479000, "own_max_cores": 3}
+{"memory_available": 35370651648, "disk_free": 10384273408, "other_idle_stage_cores": 3.56699519409591, "at_utc": "2026-12-03T17:41:28.821352+00:00", "step": 480000, "own_max_cores": 3}
+{"memory_available": 35355013120, "disk_free": 10381873152, "other_idle_stage_cores": 4.004814142227931, "at_utc": "2026-12-03T17:42:05.478012+00:00", "step": 481000, "own_max_cores": 3}
+{"memory_available": 35350638592, "disk_free": 10380353536, "other_idle_stage_cores": 5.203026366461862, "at_utc": "2026-12-03T17:42:40.782734+00:00", "step": 482000, "own_max_cores": 3}
+{"memory_available": 35343532032, "disk_free": 10380349440, "other_idle_stage_cores": 4.340512994442586, "at_utc": "2026-12-03T17:43:17.495242+00:00", "step": 483000, "own_max_cores": 3}
+{"memory_available": 35336847360, "disk_free": 10374438912, "other_idle_stage_cores": 4.356192448853575, "at_utc": "2026-12-03T17:43:53.932579+00:00", "step": 484000, "own_max_cores": 3}
+{"memory_available": 35327807488, "disk_free": 10371977216, "other_idle_stage_cores": 4.675716343634388, "at_utc": "2026-12-03T17:44:30.471020+00:00", "step": 485000, "own_max_cores": 3}
+{"memory_available": 34677039104, "disk_free": 10367926272, "other_idle_stage_cores": 5.9098278508584325, "at_utc": "2026-12-03T17:45:06.810837+00:00", "step": 486000, "own_max_cores": 3}
+{"memory_available": 34667401216, "disk_free": 10356101120, "other_idle_stage_cores": 4.759453249963102, "at_utc": "2026-12-03T17:45:43.454502+00:00", "step": 487000, "own_max_cores": 3}
+{"memory_available": 34664497152, "disk_free": 10356092928, "other_idle_stage_cores": 4.324899617240499, "at_utc": "2026-12-03T17:46:20.220158+00:00", "step": 488000, "own_max_cores": 3}
+{"memory_available": 34665029632, "disk_free": 10348306432, "other_idle_stage_cores": 5.284734758195059, "at_utc": "2026-12-03T17:46:57.241094+00:00", "step": 489000, "own_max_cores": 3}
+{"memory_available": 34662084608, "disk_free": 10345746432, "other_idle_stage_cores": 4.915430564236473, "at_utc": "2026-12-03T17:47:33.079878+00:00", "step": 490000, "own_max_cores": 3}
+{"memory_available": 35303464960, "disk_free": 10344411136, "other_idle_stage_cores": 4.147418101461936, "at_utc": "2026-12-03T17:48:08.474048+00:00", "step": 491000, "own_max_cores": 3}
+{"memory_available": 35299319808, "disk_free": 10340536320, "other_idle_stage_cores": 3.912329505227141, "at_utc": "2026-12-03T17:48:45.041491+00:00", "step": 492000, "own_max_cores": 3}
+{"memory_available": 35295080448, "disk_free": 10336165888, "other_idle_stage_cores": 3.584179200265301, "at_utc": "2026-12-03T17:49:21.860424+00:00", "step": 493000, "own_max_cores": 3}
+{"memory_available": 35284881408, "disk_free": 10332684288, "other_idle_stage_cores": 5.438042883614207, "at_utc": "2026-12-03T17:49:57.649761+00:00", "step": 494000, "own_max_cores": 3}
+{"memory_available": 34635378688, "disk_free": 10329358336, "other_idle_stage_cores": 5.883435801840432, "at_utc": "2026-12-03T17:50:32.517835+00:00", "step": 495000, "own_max_cores": 3}
+{"memory_available": 34586480640, "disk_free": 10321907712, "other_idle_stage_cores": 5.850343144136008, "at_utc": "2026-12-03T17:51:08.363896+00:00", "step": 496000, "own_max_cores": 3}
+{"memory_available": 34576928768, "disk_free": 10317905920, "other_idle_stage_cores": 5.8418332564480595, "at_utc": "2026-12-03T17:51:44.137959+00:00", "step": 497000, "own_max_cores": 3}
+{"memory_available": 35244093440, "disk_free": 10317774848, "other_idle_stage_cores": 5.785504694092087, "at_utc": "2026-12-03T17:52:20.262178+00:00", "step": 498000, "own_max_cores": 3}
+{"memory_available": 35252461568, "disk_free": 10310946816, "other_idle_stage_cores": 5.754296332603509, "at_utc": "2026-12-03T17:52:57.063075+00:00", "step": 499000, "own_max_cores": 3}
+{"memory_available": 35203661824, "disk_free": 10270130176, "other_idle_stage_cores": 5.816703282737696, "at_utc": "2026-12-03T17:57:01.576713+00:00", "step": 500000, "own_max_cores": 3}
+{"memory_available": 35193319424, "disk_free": 10264936448, "other_idle_stage_cores": 5.789261270059586, "at_utc": "2026-12-03T17:57:38.546203+00:00", "step": 501000, "own_max_cores": 3}
+{"memory_available": 35185352704, "disk_free": 10262511616, "other_idle_stage_cores": 5.759399650763192, "at_utc": "2026-12-03T17:58:14.837447+00:00", "step": 502000, "own_max_cores": 3}
+{"memory_available": 34532777984, "disk_free": 10257391616, "other_idle_stage_cores": 5.881054128478728, "at_utc": "2026-12-03T17:58:51.309630+00:00", "step": 503000, "own_max_cores": 3}
+{"memory_available": 34540068864, "disk_free": 10249953280, "other_idle_stage_cores": 5.864317838779809, "at_utc": "2026-12-03T17:59:27.254497+00:00", "step": 504000, "own_max_cores": 3}
+{"memory_available": 34495049728, "disk_free": 10245853184, "other_idle_stage_cores": 5.890806261305285, "at_utc": "2026-12-03T18:00:02.680348+00:00", "step": 505000, "own_max_cores": 3}
+{"memory_available": 35166887936, "disk_free": 10245738496, "other_idle_stage_cores": 5.766811080352433, "at_utc": "2026-12-03T18:00:38.268745+00:00", "step": 506000, "own_max_cores": 3}
+{"memory_available": 35162841088, "disk_free": 10242154496, "other_idle_stage_cores": 5.7396163690669315, "at_utc": "2026-12-03T18:01:14.271194+00:00", "step": 507000, "own_max_cores": 3}
+{"memory_available": 35063746560, "disk_free": 10242048000, "other_idle_stage_cores": 5.727219179148351, "at_utc": "2026-12-03T18:01:49.909927+00:00", "step": 508000, "own_max_cores": 3}
+{"memory_available": 34404491264, "disk_free": 10234732544, "other_idle_stage_cores": 5.883909681144997, "at_utc": "2026-12-03T18:02:25.555918+00:00", "step": 509000, "own_max_cores": 3}
+{"memory_available": 34406375424, "disk_free": 10232459264, "other_idle_stage_cores": 5.833861259468705, "at_utc": "2026-12-03T18:03:00.837405+00:00", "step": 510000, "own_max_cores": 3}
+{"memory_available": 35031535616, "disk_free": 10231488512, "other_idle_stage_cores": 5.778345249681789, "at_utc": "2026-12-03T18:03:37.077832+00:00", "step": 511000, "own_max_cores": 3}
+{"memory_available": 34403880960, "disk_free": 10227916800, "other_idle_stage_cores": 5.5258266714581294, "at_utc": "2026-12-03T18:04:13.194047+00:00", "step": 512000, "own_max_cores": 3}
+{"memory_available": 34397949952, "disk_free": 10223603712, "other_idle_stage_cores": 5.93964887876566, "at_utc": "2026-12-03T18:04:48.841037+00:00", "step": 513000, "own_max_cores": 3}
+{"memory_available": 34360352768, "disk_free": 10212831232, "other_idle_stage_cores": 5.659761558374856, "at_utc": "2026-12-03T18:05:24.533522+00:00", "step": 514000, "own_max_cores": 3}
+{"memory_available": 34354597888, "disk_free": 10207019008, "other_idle_stage_cores": 5.743845221956937, "at_utc": "2026-12-03T18:05:59.785905+00:00", "step": 515000, "own_max_cores": 3}
+{"memory_available": 34374283264, "disk_free": 10193199104, "other_idle_stage_cores": 5.844015669012204, "at_utc": "2026-12-03T18:06:34.472842+00:00", "step": 516000, "own_max_cores": 3}
+{"memory_available": 34363949056, "disk_free": 10185580544, "other_idle_stage_cores": 5.825657314897503, "at_utc": "2026-12-03T18:07:10.939252+00:00", "step": 517000, "own_max_cores": 3}
+{"memory_available": 35036004352, "disk_free": 10177847296, "other_idle_stage_cores": 5.754138120660766, "at_utc": "2026-12-03T18:07:48.085469+00:00", "step": 518000, "own_max_cores": 3}
+{"memory_available": 34985226240, "disk_free": 10177585152, "other_idle_stage_cores": 5.763372323950237, "at_utc": "2026-12-03T18:08:25.019747+00:00", "step": 519000, "own_max_cores": 3}
+{"memory_available": 35027931136, "disk_free": 10160308224, "other_idle_stage_cores": 5.737271697369435, "at_utc": "2026-12-03T18:10:52.967570+00:00", "step": 520000, "own_max_cores": 3}
+{"memory_available": 35014959104, "disk_free": 10154782720, "other_idle_stage_cores": 5.763399568943016, "at_utc": "2026-12-03T18:11:29.361917+00:00", "step": 521000, "own_max_cores": 3}
+{"memory_available": 35013419008, "disk_free": 10154782720, "other_idle_stage_cores": 5.7687577379435115, "at_utc": "2026-12-03T18:12:06.522221+00:00", "step": 522000, "own_max_cores": 3}
+{"memory_available": 34365792256, "disk_free": 10149134336, "other_idle_stage_cores": 5.830592421760654, "at_utc": "2026-12-03T18:12:43.546278+00:00", "step": 523000, "own_max_cores": 3}
+{"memory_available": 34365673472, "disk_free": 10149134336, "other_idle_stage_cores": 5.894446812892718, "at_utc": "2026-12-03T18:13:19.579689+00:00", "step": 524000, "own_max_cores": 3}
+{"memory_available": 34328690688, "disk_free": 10134302720, "other_idle_stage_cores": 5.8830426236275555, "at_utc": "2026-12-03T18:13:55.841809+00:00", "step": 525000, "own_max_cores": 3}
+{"memory_available": 34996228096, "disk_free": 10134147072, "other_idle_stage_cores": 5.820516059954647, "at_utc": "2026-12-03T18:14:31.658582+00:00", "step": 526000, "own_max_cores": 3}
+{"memory_available": 34988707840, "disk_free": 10130030592, "other_idle_stage_cores": 5.759669630493799, "at_utc": "2026-12-03T18:15:07.754346+00:00", "step": 527000, "own_max_cores": 3}
+{"memory_available": 34976681984, "disk_free": 10130137088, "other_idle_stage_cores": 5.777072400919892, "at_utc": "2026-12-03T18:15:43.587285+00:00", "step": 528000, "own_max_cores": 3}
+{"memory_available": 34984112128, "disk_free": 10125860864, "other_idle_stage_cores": 5.797645659946817, "at_utc": "2026-12-03T18:16:20.500532+00:00", "step": 529000, "own_max_cores": 3}
+{"memory_available": 34981703680, "disk_free": 10123431936, "other_idle_stage_cores": 5.751217171021494, "at_utc": "2026-12-03T18:16:56.694435+00:00", "step": 530000, "own_max_cores": 3}
+{"memory_available": 34976935936, "disk_free": 10119892992, "other_idle_stage_cores": 5.769299132390833, "at_utc": "2026-12-03T18:17:33.129091+00:00", "step": 531000, "own_max_cores": 3}
+{"memory_available": 34975772672, "disk_free": 10119892992, "other_idle_stage_cores": 5.7650862688613245, "at_utc": "2026-12-03T18:18:09.216438+00:00", "step": 532000, "own_max_cores": 3}
+{"memory_available": 34324717568, "disk_free": 10113593344, "other_idle_stage_cores": 5.866024277106084, "at_utc": "2026-12-03T18:18:45.182518+00:00", "step": 533000, "own_max_cores": 3}
+{"memory_available": 34327621632, "disk_free": 10113593344, "other_idle_stage_cores": 5.902381258614824, "at_utc": "2026-12-03T18:19:21.561333+00:00", "step": 534000, "own_max_cores": 3}
+{"memory_available": 34317856768, "disk_free": 10111320064, "other_idle_stage_cores": 5.910765124729422, "at_utc": "2026-12-03T18:19:57.035642+00:00", "step": 535000, "own_max_cores": 3}
+{"memory_available": 34284212224, "disk_free": 10097586176, "other_idle_stage_cores": 5.944447668781624, "at_utc": "2026-12-03T18:20:32.002171+00:00", "step": 536000, "own_max_cores": 3}
+{"memory_available": 34283606016, "disk_free": 10094194688, "other_idle_stage_cores": 5.2468021634134265, "at_utc": "2026-12-03T18:21:06.900338+00:00", "step": 537000, "own_max_cores": 3}
+{"memory_available": 34949263360, "disk_free": 10090024960, "other_idle_stage_cores": 5.218653635012216, "at_utc": "2026-12-03T18:21:42.357155+00:00", "step": 538000, "own_max_cores": 3}
+{"memory_available": 34944163840, "disk_free": 10085601280, "other_idle_stage_cores": 5.771905894148768, "at_utc": "2026-12-03T18:22:18.841602+00:00", "step": 539000, "own_max_cores": 3}
+{"memory_available": 33796128768, "disk_free": 10069184512, "other_idle_stage_cores": 6.805665802491497, "at_utc": "2026-12-03T18:24:46.519245+00:00", "step": 540000, "own_max_cores": 3}
+{"memory_available": 33788260352, "disk_free": 10069155840, "other_idle_stage_cores": 6.883295472094382, "at_utc": "2026-12-03T18:25:22.555880+00:00", "step": 541000, "own_max_cores": 3}
+{"memory_available": 32976867328, "disk_free": 10062946304, "other_idle_stage_cores": 6.780732496621422, "at_utc": "2026-12-03T18:25:58.424414+00:00", "step": 542000, "own_max_cores": 3}
+{"memory_available": 32312729600, "disk_free": 10062934016, "other_idle_stage_cores": 6.272768193072979, "at_utc": "2026-12-03T18:26:34.488575+00:00", "step": 543000, "own_max_cores": 3}
+{"memory_available": 32300085248, "disk_free": 10059104256, "other_idle_stage_cores": 6.8774659474690685, "at_utc": "2026-12-03T18:27:11.150543+00:00", "step": 544000, "own_max_cores": 3}
+{"memory_available": 32258256896, "disk_free": 10049142784, "other_idle_stage_cores": 6.858243142229809, "at_utc": "2026-12-03T18:27:47.548482+00:00", "step": 545000, "own_max_cores": 3}
+{"memory_available": 32905297920, "disk_free": 10043441152, "other_idle_stage_cores": 6.781562798843918, "at_utc": "2026-12-03T18:28:23.312633+00:00", "step": 546000, "own_max_cores": 3}
+{"memory_available": 32891027456, "disk_free": 10043437056, "other_idle_stage_cores": 6.755063286050754, "at_utc": "2026-12-03T18:28:59.129548+00:00", "step": 547000, "own_max_cores": 3}
+{"memory_available": 32874119168, "disk_free": 10037768192, "other_idle_stage_cores": 6.7837777225035145, "at_utc": "2026-12-03T18:29:36.223312+00:00", "step": 548000, "own_max_cores": 3}
+{"memory_available": 32130359296, "disk_free": 9962110976, "other_idle_stage_cores": 7.072252759172249, "at_utc": "2026-12-03T18:30:11.029656+00:00", "step": 549000, "own_max_cores": 3}
+{"memory_available": 32122908672, "disk_free": 9954734080, "other_idle_stage_cores": 6.979697052057424, "at_utc": "2026-12-03T18:30:44.750246+00:00", "step": 550000, "own_max_cores": 3}
+{"memory_available": 32124702720, "disk_free": 9954914304, "other_idle_stage_cores": 6.966944680796399, "at_utc": "2026-12-03T18:31:19.770261+00:00", "step": 551000, "own_max_cores": 3}
+{"memory_available": 32775553024, "disk_free": 9944711168, "other_idle_stage_cores": 7.018766705981189, "at_utc": "2026-12-03T18:31:54.148816+00:00", "step": 552000, "own_max_cores": 3}
+{"memory_available": 32759111680, "disk_free": 9944711168, "other_idle_stage_cores": 7.02839195877644, "at_utc": "2026-12-03T18:32:29.133533+00:00", "step": 553000, "own_max_cores": 3}
+{"memory_available": 32739483648, "disk_free": 9939001344, "other_idle_stage_cores": 6.498703338318857, "at_utc": "2026-12-03T18:33:03.832232+00:00", "step": 554000, "own_max_cores": 3}
+{"memory_available": 32080248832, "disk_free": 9938870272, "other_idle_stage_cores": 6.995538443677306, "at_utc": "2026-12-03T18:33:37.821875+00:00", "step": 555000, "own_max_cores": 3}
+{"memory_available": 31267606528, "disk_free": 9775464448, "other_idle_stage_cores": 6.914782474776857, "at_utc": "2026-12-03T18:34:11.509411+00:00", "step": 556000, "own_max_cores": 3}
+{"memory_available": 31224602624, "disk_free": 9768026112, "other_idle_stage_cores": 7.043899380552303, "at_utc": "2026-12-03T18:34:44.496445+00:00", "step": 557000, "own_max_cores": 3}
+{"memory_available": 32525205504, "disk_free": 9767219200, "other_idle_stage_cores": 6.566991160559597, "at_utc": "2026-12-03T18:35:18.163582+00:00", "step": 558000, "own_max_cores": 3}
+{"memory_available": 32507936768, "disk_free": 9763659776, "other_idle_stage_cores": 7.032418409981657, "at_utc": "2026-12-03T18:35:51.186660+00:00", "step": 559000, "own_max_cores": 3}
+{"memory_available": 32037568512, "disk_free": 9691566080, "other_idle_stage_cores": 7.068826065177664, "at_utc": "2026-12-03T18:38:19.356661+00:00", "step": 560000, "own_max_cores": 3}
+{"memory_available": 32672722944, "disk_free": 9689227264, "other_idle_stage_cores": 7.10153492356946, "at_utc": "2026-12-03T18:38:54.075697+00:00", "step": 561000, "own_max_cores": 3}
+{"memory_available": 33306607616, "disk_free": 9685942272, "other_idle_stage_cores": 6.686910822773064, "at_utc": "2026-12-03T18:39:28.520141+00:00", "step": 562000, "own_max_cores": 3}
+{"memory_available": 32652226560, "disk_free": 9682014208, "other_idle_stage_cores": 6.609315087481124, "at_utc": "2026-12-03T18:40:02.316265+00:00", "step": 563000, "own_max_cores": 3}
+{"memory_available": 32638521344, "disk_free": 9677926400, "other_idle_stage_cores": 6.923480545290636, "at_utc": "2026-12-03T18:40:36.192535+00:00", "step": 564000, "own_max_cores": 3}
+{"memory_available": 32596393984, "disk_free": 9665056768, "other_idle_stage_cores": 6.485144678070001, "at_utc": "2026-12-03T18:41:10.350262+00:00", "step": 565000, "own_max_cores": 3}
+{"memory_available": 32584892416, "disk_free": 9661276160, "other_idle_stage_cores": 6.98222324820352, "at_utc": "2026-12-03T18:41:44.435587+00:00", "step": 566000, "own_max_cores": 3}
+{"memory_available": 32552394752, "disk_free": 9650339840, "other_idle_stage_cores": 6.431192728822244, "at_utc": "2026-12-03T18:42:18.515962+00:00", "step": 567000, "own_max_cores": 3}
+{"memory_available": 31878447104, "disk_free": 9637511168, "other_idle_stage_cores": 5.772287087039825, "at_utc": "2026-12-03T18:42:53.200281+00:00", "step": 568000, "own_max_cores": 3}
+{"memory_available": 32421158912, "disk_free": 9628004352, "other_idle_stage_cores": 6.710482036461467, "at_utc": "2026-12-03T18:43:28.167808+00:00", "step": 569000, "own_max_cores": 3}
+{"memory_available": 31742676992, "disk_free": 9607036928, "other_idle_stage_cores": 7.006605569937843, "at_utc": "2026-12-03T18:44:02.163362+00:00", "step": 570000, "own_max_cores": 3}
+{"memory_available": 31750111232, "disk_free": 9602850816, "other_idle_stage_cores": 7.073508097199016, "at_utc": "2026-12-03T18:44:36.308179+00:00", "step": 571000, "own_max_cores": 3}
+{"memory_available": 31746670592, "disk_free": 9602846720, "other_idle_stage_cores": 7.042212844852501, "at_utc": "2026-12-03T18:45:09.900253+00:00", "step": 572000, "own_max_cores": 3}
+{"memory_available": 31741272064, "disk_free": 9598586880, "other_idle_stage_cores": 7.0413311297648375, "at_utc": "2026-12-03T18:45:43.905825+00:00", "step": 573000, "own_max_cores": 3}
+{"memory_available": 32375152640, "disk_free": 9593704448, "other_idle_stage_cores": 7.025505044720611, "at_utc": "2026-12-03T18:46:18.180250+00:00", "step": 574000, "own_max_cores": 3}
+{"memory_available": 31720284160, "disk_free": 9588686848, "other_idle_stage_cores": 6.956836506333296, "at_utc": "2026-12-03T18:46:52.783794+00:00", "step": 575000, "own_max_cores": 3}
+{"memory_available": 31718572032, "disk_free": 9588330496, "other_idle_stage_cores": 6.805085725896971, "at_utc": "2026-12-03T18:47:27.232731+00:00", "step": 576000, "own_max_cores": 3}
+{"memory_available": 31668760576, "disk_free": 9574801408, "other_idle_stage_cores": 6.997097399599404, "at_utc": "2026-12-03T18:48:01.216949+00:00", "step": 577000, "own_max_cores": 3}
+{"memory_available": 31655682048, "disk_free": 9574793216, "other_idle_stage_cores": 6.987203606619841, "at_utc": "2026-12-03T18:48:35.029582+00:00", "step": 578000, "own_max_cores": 3}
+{"memory_available": 32301801472, "disk_free": 9566990336, "other_idle_stage_cores": 7.073003684990171, "at_utc": "2026-12-03T18:49:08.532781+00:00", "step": 579000, "own_max_cores": 3}
+{"memory_available": 31610462208, "disk_free": 9549950976, "other_idle_stage_cores": 7.103555391613878, "at_utc": "2026-12-03T18:51:41.211315+00:00", "step": 580000, "own_max_cores": 3}
+{"memory_available": 31599980544, "disk_free": 9550336000, "other_idle_stage_cores": 7.052848507618849, "at_utc": "2026-12-03T18:52:15.781097+00:00", "step": 581000, "own_max_cores": 3}
+{"memory_available": 30961946624, "disk_free": 9543380992, "other_idle_stage_cores": 7.1017338022396, "at_utc": "2026-12-03T18:52:50.674926+00:00", "step": 582000, "own_max_cores": 3}
+{"memory_available": 31595347968, "disk_free": 9540890624, "other_idle_stage_cores": 7.144544007027872, "at_utc": "2026-12-03T18:53:24.605676+00:00", "step": 583000, "own_max_cores": 3}
+{"memory_available": 32235212800, "disk_free": 9537732608, "other_idle_stage_cores": 7.138560639184295, "at_utc": "2026-12-03T18:53:58.282028+00:00", "step": 584000, "own_max_cores": 3}
+{"memory_available": 32228851712, "disk_free": 9531699200, "other_idle_stage_cores": 6.615486412533716, "at_utc": "2026-12-03T18:54:32.295875+00:00", "step": 585000, "own_max_cores": 3}
+{"memory_available": 31582588928, "disk_free": 9527787520, "other_idle_stage_cores": 6.88555719382717, "at_utc": "2026-12-03T18:55:06.707864+00:00", "step": 586000, "own_max_cores": 3}
+{"memory_available": 31574052864, "disk_free": 9524432896, "other_idle_stage_cores": 6.549442765075551, "at_utc": "2026-12-03T18:55:40.993309+00:00", "step": 587000, "own_max_cores": 3}
+{"memory_available": 31534321664, "disk_free": 9514094592, "other_idle_stage_cores": 6.453453891581225, "at_utc": "2026-12-03T18:56:14.118068+00:00", "step": 588000, "own_max_cores": 3}
+{"memory_available": 32179417088, "disk_free": 9509769216, "other_idle_stage_cores": 5.7700516033800415, "at_utc": "2026-12-03T18:56:47.096360+00:00", "step": 589000, "own_max_cores": 3}
+{"memory_available": 32114282496, "disk_free": 9507192832, "other_idle_stage_cores": 5.056749333530416, "at_utc": "2026-12-03T18:57:21.190345+00:00", "step": 590000, "own_max_cores": 3}
+{"memory_available": 32099704832, "disk_free": 9502617600, "other_idle_stage_cores": 4.859473657169036, "at_utc": "2026-12-03T18:57:55.455853+00:00", "step": 591000, "own_max_cores": 3}
+{"memory_available": 31448571904, "disk_free": 9502629888, "other_idle_stage_cores": 5.615680075977805, "at_utc": "2026-12-03T18:58:30.152928+00:00", "step": 592000, "own_max_cores": 3}
+{"memory_available": 31445671936, "disk_free": 9502629888, "other_idle_stage_cores": 4.102534319679381, "at_utc": "2026-12-03T18:59:04.130089+00:00", "step": 593000, "own_max_cores": 3}
+{"memory_available": 31435145216, "disk_free": 9498112000, "other_idle_stage_cores": 4.776500150737295, "at_utc": "2026-12-03T18:59:38.094042+00:00", "step": 594000, "own_max_cores": 3}
+{"memory_available": 31434043392, "disk_free": 9498091520, "other_idle_stage_cores": 6.643214890825845, "at_utc": "2026-12-03T19:00:12.166684+00:00", "step": 595000, "own_max_cores": 3}
+{"memory_available": 31498870784, "disk_free": 9490636800, "other_idle_stage_cores": 7.03793845682603, "at_utc": "2026-12-03T19:00:45.849141+00:00", "step": 596000, "own_max_cores": 3}
+{"memory_available": 31372730368, "disk_free": 9482989568, "other_idle_stage_cores": 6.493389343592695, "at_utc": "2026-12-03T19:01:20.220721+00:00", "step": 597000, "own_max_cores": 3}
+{"memory_available": 31349678080, "disk_free": 9478737920, "other_idle_stage_cores": 6.952252286175726, "at_utc": "2026-12-03T19:01:54.565401+00:00", "step": 598000, "own_max_cores": 3}
+{"memory_available": 32004976640, "disk_free": 9476120576, "other_idle_stage_cores": 7.0088599271529555, "at_utc": "2026-12-03T19:02:29.029110+00:00", "step": 599000, "own_max_cores": 3}
+{"memory_available": 31164891136, "disk_free": 9431252992, "other_idle_stage_cores": 6.997875677144949, "at_utc": "2026-12-03T19:06:32.602068+00:00", "step": 600000, "own_max_cores": 3}
+{"memory_available": 31158829056, "disk_free": 9431171072, "other_idle_stage_cores": 7.043859105027688, "at_utc": "2026-12-03T19:07:06.794784+00:00", "step": 601000, "own_max_cores": 3}
+{"memory_available": 31715516416, "disk_free": 9423314944, "other_idle_stage_cores": 7.059724762652113, "at_utc": "2026-12-03T19:07:41.011463+00:00", "step": 602000, "own_max_cores": 3}
+{"memory_available": 31035801600, "disk_free": 9420943360, "other_idle_stage_cores": 6.637382736901026, "at_utc": "2026-12-03T19:08:14.481617+00:00", "step": 603000, "own_max_cores": 3}
+{"memory_available": 30386810880, "disk_free": 9414123520, "other_idle_stage_cores": 7.0958477392449915, "at_utc": "2026-12-03T19:08:47.751340+00:00", "step": 604000, "own_max_cores": 3}
+{"memory_available": 30351695872, "disk_free": 9406722048, "other_idle_stage_cores": 7.0735074391061294, "at_utc": "2026-12-03T19:09:21.966838+00:00", "step": 605000, "own_max_cores": 3}
+{"memory_available": 30991654912, "disk_free": 9403904000, "other_idle_stage_cores": 7.056467157225643, "at_utc": "2026-12-03T19:09:55.173616+00:00", "step": 606000, "own_max_cores": 3}
+{"memory_available": 31649009664, "disk_free": 9400274944, "other_idle_stage_cores": 6.445783725977374, "at_utc": "2026-12-03T19:10:28.811204+00:00", "step": 607000, "own_max_cores": 3}
+{"memory_available": 31639437312, "disk_free": 9396457472, "other_idle_stage_cores": 6.619469526240966, "at_utc": "2026-12-03T19:11:03.104688+00:00", "step": 608000, "own_max_cores": 3}
+{"memory_available": 31630254080, "disk_free": 9393754112, "other_idle_stage_cores": 6.292906693530333, "at_utc": "2026-12-03T19:11:37.659955+00:00", "step": 609000, "own_max_cores": 3}
+{"memory_available": 31615963136, "disk_free": 9387646976, "other_idle_stage_cores": 6.813366172214975, "at_utc": "2026-12-03T19:12:12.373511+00:00", "step": 610000, "own_max_cores": 3}
+{"memory_available": 31058403328, "disk_free": 9384116224, "other_idle_stage_cores": 7.026971880628534, "at_utc": "2026-12-03T19:12:46.557499+00:00", "step": 611000, "own_max_cores": 3}
+{"memory_available": 31053389824, "disk_free": 9383927808, "other_idle_stage_cores": 7.063245879169116, "at_utc": "2026-12-03T19:13:20.083658+00:00", "step": 612000, "own_max_cores": 3}
+{"memory_available": 30405038080, "disk_free": 9379127296, "other_idle_stage_cores": 7.001120010512278, "at_utc": "2026-12-03T19:13:53.800051+00:00", "step": 613000, "own_max_cores": 3}
+{"memory_available": 30379909120, "disk_free": 9371836416, "other_idle_stage_cores": 7.011273225514025, "at_utc": "2026-12-03T19:14:27.965494+00:00", "step": 614000, "own_max_cores": 3}
+{"memory_available": 31018704896, "disk_free": 9364484096, "other_idle_stage_cores": 6.148836211611069, "at_utc": "2026-12-03T19:15:02.017587+00:00", "step": 615000, "own_max_cores": 3}
+{"memory_available": 31013183488, "disk_free": 9361141760, "other_idle_stage_cores": 7.011142995520976, "at_utc": "2026-12-03T19:15:35.177328+00:00", "step": 616000, "own_max_cores": 3}
+{"memory_available": 30998724608, "disk_free": 9351917568, "other_idle_stage_cores": 6.967904434304774, "at_utc": "2026-12-03T19:16:08.841755+00:00", "step": 617000, "own_max_cores": 3}
+{"memory_available": 30980866048, "disk_free": 9338908672, "other_idle_stage_cores": 6.979029329042083, "at_utc": "2026-12-03T19:16:43.956738+00:00", "step": 618000, "own_max_cores": 3}
+{"memory_available": 31652335616, "disk_free": 9336659968, "other_idle_stage_cores": 6.533049280567007, "at_utc": "2026-12-03T19:17:18.094369+00:00", "step": 619000, "own_max_cores": 3}
+{"memory_available": 30987984896, "disk_free": 9314922496, "other_idle_stage_cores": 6.980040306348427, "at_utc": "2026-12-03T19:19:58.590441+00:00", "step": 620000, "own_max_cores": 3}
+{"memory_available": 30950375424, "disk_free": 9315123200, "other_idle_stage_cores": 7.061336765008694, "at_utc": "2026-12-03T19:20:32.883505+00:00", "step": 621000, "own_max_cores": 3}
+{"memory_available": 30981238784, "disk_free": 9311199232, "other_idle_stage_cores": 7.100272958454025, "at_utc": "2026-12-03T19:21:07.004212+00:00", "step": 622000, "own_max_cores": 3}
+{"memory_available": 30980071424, "disk_free": 9308602368, "other_idle_stage_cores": 6.989972534174765, "at_utc": "2026-12-03T19:21:41.521939+00:00", "step": 623000, "own_max_cores": 3}
+{"memory_available": 30643437568, "disk_free": 9304633344, "other_idle_stage_cores": 7.401068113327297, "at_utc": "2026-12-03T19:22:15.962035+00:00", "step": 624000, "own_max_cores": 3}
+{"memory_available": 30566830080, "disk_free": 9291190272, "other_idle_stage_cores": 7.5907633128494885, "at_utc": "2026-12-03T19:22:50.677883+00:00", "step": 625000, "own_max_cores": 3}
+{"memory_available": 31232053248, "disk_free": 9283026944, "other_idle_stage_cores": 7.335418742163563, "at_utc": "2026-12-03T19:23:25.546540+00:00", "step": 626000, "own_max_cores": 3}
+{"memory_available": 31243083776, "disk_free": 9279352832, "other_idle_stage_cores": 7.08870714780549, "at_utc": "2026-12-03T19:24:00.384607+00:00", "step": 627000, "own_max_cores": 3}
+{"memory_available": 31245541376, "disk_free": 9276059648, "other_idle_stage_cores": 7.228006679913131, "at_utc": "2026-12-03T19:24:34.445013+00:00", "step": 628000, "own_max_cores": 3}
+{"memory_available": 30584463360, "disk_free": 9266405376, "other_idle_stage_cores": 8.342063059354134, "at_utc": "2026-12-03T19:25:07.933826+00:00", "step": 629000, "own_max_cores": 3}
+{"memory_available": 31216922624, "disk_free": 9260154880, "other_idle_stage_cores": 8.0751533997325, "at_utc": "2026-12-03T19:25:41.984640+00:00", "step": 630000, "own_max_cores": 3}
+{"memory_available": 31200051200, "disk_free": 9252524032, "other_idle_stage_cores": 6.898887943345086, "at_utc": "2026-12-03T19:26:15.898131+00:00", "step": 631000, "own_max_cores": 3}
+{"memory_available": 30880382976, "disk_free": 9249501184, "other_idle_stage_cores": 7.0052188681359855, "at_utc": "2026-12-03T19:26:49.621520+00:00", "step": 632000, "own_max_cores": 3}
+{"memory_available": 30875627520, "disk_free": 9245188096, "other_idle_stage_cores": 6.869572556515443, "at_utc": "2026-12-03T19:27:24.048751+00:00", "step": 633000, "own_max_cores": 3}
+{"memory_available": 30872260608, "disk_free": 9241751552, "other_idle_stage_cores": 6.817730529789951, "at_utc": "2026-12-03T19:27:57.988118+00:00", "step": 634000, "own_max_cores": 3}
+{"memory_available": 30867505152, "disk_free": 9235124224, "other_idle_stage_cores": 6.660447545409308, "at_utc": "2026-12-03T19:28:32.553515+00:00", "step": 635000, "own_max_cores": 3}
+{"memory_available": 30827540480, "disk_free": 9232568320, "other_idle_stage_cores": 7.016978866552791, "at_utc": "2026-12-03T19:29:07.419287+00:00", "step": 636000, "own_max_cores": 3}
+{"memory_available": 30801055744, "disk_free": 9221005312, "other_idle_stage_cores": 6.179605040174767, "at_utc": "2026-12-03T19:29:41.957855+00:00", "step": 637000, "own_max_cores": 3}
+{"memory_available": 30800109568, "disk_free": 9221001216, "other_idle_stage_cores": 5.474484232449301, "at_utc": "2026-12-03T19:30:16.733532+00:00", "step": 638000, "own_max_cores": 3}
+{"memory_available": 31460397056, "disk_free": 9220489216, "other_idle_stage_cores": 6.917103567416012, "at_utc": "2026-12-03T19:30:51.255944+00:00", "step": 639000, "own_max_cores": 3}
+{"memory_available": 31416410112, "disk_free": 9197785088, "other_idle_stage_cores": 7.03043517240467, "at_utc": "2026-12-03T19:33:24.750627+00:00", "step": 640000, "own_max_cores": 3}
+{"memory_available": 30751453184, "disk_free": 9197785088, "other_idle_stage_cores": 6.993257210153663, "at_utc": "2026-12-03T19:33:58.896163+00:00", "step": 641000, "own_max_cores": 3}
+{"memory_available": 30802804736, "disk_free": 9192792064, "other_idle_stage_cores": 7.035774631273932, "at_utc": "2026-12-03T19:34:32.930483+00:00", "step": 642000, "own_max_cores": 3}
+{"memory_available": 30156795904, "disk_free": 9192792064, "other_idle_stage_cores": 6.986803395700196, "at_utc": "2026-12-03T19:35:07.606235+00:00", "step": 643000, "own_max_cores": 3}
+{"memory_available": 31495876608, "disk_free": 9177374720, "other_idle_stage_cores": 6.989271264898593, "at_utc": "2026-12-03T19:35:42.567746+00:00", "step": 644000, "own_max_cores": 3}
+{"memory_available": 32109436928, "disk_free": 9175011328, "other_idle_stage_cores": 6.347637634844078, "at_utc": "2026-12-03T19:36:16.122159+00:00", "step": 645000, "own_max_cores": 3}
+{"memory_available": 32772079616, "disk_free": 9174953984, "other_idle_stage_cores": 7.052533981936837, "at_utc": "2026-12-03T19:36:49.523497+00:00", "step": 646000, "own_max_cores": 3}
+{"memory_available": 32781230080, "disk_free": 9169747968, "other_idle_stage_cores": 7.0345641600791025, "at_utc": "2026-12-03T19:37:23.074394+00:00", "step": 647000, "own_max_cores": 3}
+{"memory_available": 32748503040, "disk_free": 9169805312, "other_idle_stage_cores": 7.125377982975788, "at_utc": "2026-12-03T19:37:58.045356+00:00", "step": 648000, "own_max_cores": 3}
+{"memory_available": 31964487680, "disk_free": 9163124736, "other_idle_stage_cores": 6.99344600642358, "at_utc": "2026-12-03T19:38:33.011685+00:00", "step": 649000, "own_max_cores": 3}
+{"memory_available": 31951577088, "disk_free": 9160683520, "other_idle_stage_cores": 7.011418580980317, "at_utc": "2026-12-03T19:39:06.710124+00:00", "step": 650000, "own_max_cores": 3}
+{"memory_available": 31929139200, "disk_free": 9156796416, "other_idle_stage_cores": 7.1011373553559825, "at_utc": "2026-12-03T19:39:40.429266+00:00", "step": 651000, "own_max_cores": 3}
+{"memory_available": 31879421952, "disk_free": 9156739072, "other_idle_stage_cores": 6.515680918694692, "at_utc": "2026-12-03T19:40:15.552113+00:00", "step": 652000, "own_max_cores": 3}
+{"memory_available": 31051202560, "disk_free": 8995246080, "other_idle_stage_cores": 7.105337122223128, "at_utc": "2026-12-03T19:40:49.461223+00:00", "step": 653000, "own_max_cores": 3}
+{"memory_available": 31033573376, "disk_free": 8995176448, "other_idle_stage_cores": 7.082838613017407, "at_utc": "2026-12-03T19:41:23.591303+00:00", "step": 654000, "own_max_cores": 3}
+{"memory_available": 31018860544, "disk_free": 8991907840, "other_idle_stage_cores": 7.063377133848694, "at_utc": "2026-12-03T19:41:57.153366+00:00", "step": 655000, "own_max_cores": 3}
+{"memory_available": 30483542016, "disk_free": 8910180352, "other_idle_stage_cores": 6.574201118894152, "at_utc": "2026-12-03T19:42:31.669050+00:00", "step": 656000, "own_max_cores": 3}
+{"memory_available": 30247849984, "disk_free": 8898453504, "other_idle_stage_cores": 6.909376200916269, "at_utc": "2026-12-03T19:43:06.043934+00:00", "step": 657000, "own_max_cores": 3}
+{"memory_available": 30246440960, "disk_free": 8895397888, "other_idle_stage_cores": 6.495055020684081, "at_utc": "2026-12-03T19:43:39.498848+00:00", "step": 658000, "own_max_cores": 3}
+{"memory_available": 31543070720, "disk_free": 8886591488, "other_idle_stage_cores": 6.965017694224841, "at_utc": "2026-12-03T19:44:13.101655+00:00", "step": 659000, "own_max_cores": 3}
+{"memory_available": 32837840896, "disk_free": 8874029056, "other_idle_stage_cores": 5.137527522792828, "at_utc": "2026-12-03T19:46:41.101155+00:00", "step": 660000, "own_max_cores": 3}
+{"memory_available": 32816648192, "disk_free": 8874020864, "other_idle_stage_cores": 5.167477585353032, "at_utc": "2026-12-03T19:47:15.114079+00:00", "step": 661000, "own_max_cores": 3}
+{"memory_available": 32804847616, "disk_free": 8874074112, "other_idle_stage_cores": 4.608654910812512, "at_utc": "2026-12-03T19:47:50.027875+00:00", "step": 662000, "own_max_cores": 3}
+{"memory_available": 32142348288, "disk_free": 8871714816, "other_idle_stage_cores": 5.07304007700006, "at_utc": "2026-12-03T19:48:24.545446+00:00", "step": 663000, "own_max_cores": 3}
+{"memory_available": 31421751296, "disk_free": 8813031424, "other_idle_stage_cores": 5.086438789047059, "at_utc": "2026-12-03T19:48:58.374390+00:00", "step": 664000, "own_max_cores": 3}
+{"memory_available": 31402594304, "disk_free": 8810471424, "other_idle_stage_cores": 5.080652084039309, "at_utc": "2026-12-03T19:49:32.102118+00:00", "step": 665000, "own_max_cores": 3}
+{"memory_available": 31309078528, "disk_free": 8805933056, "other_idle_stage_cores": 6.071123445166764, "at_utc": "2026-12-03T19:50:05.754914+00:00", "step": 666000, "own_max_cores": 3}
+{"memory_available": 31381651456, "disk_free": 8796651520, "other_idle_stage_cores": 5.048941652211882, "at_utc": "2026-12-03T19:50:39.465691+00:00", "step": 667000, "own_max_cores": 3}
+{"memory_available": 32696020992, "disk_free": 8787709952, "other_idle_stage_cores": 5.156862590416152, "at_utc": "2026-12-03T19:51:13.094782+00:00", "step": 668000, "own_max_cores": 3}
+{"memory_available": 32688230400, "disk_free": 8787505152, "other_idle_stage_cores": 5.104103595779814, "at_utc": "2026-12-03T19:51:47.322193+00:00", "step": 669000, "own_max_cores": 3}
+{"memory_available": 32674742272, "disk_free": 8785268736, "other_idle_stage_cores": 5.134914487493241, "at_utc": "2026-12-03T19:52:21.495625+00:00", "step": 670000, "own_max_cores": 3}
+{"memory_available": 32672976896, "disk_free": 8785268736, "other_idle_stage_cores": 4.363470671570246, "at_utc": "2026-12-03T19:52:55.280942+00:00", "step": 671000, "own_max_cores": 3}
+{"memory_available": 32663793664, "disk_free": 8785264640, "other_idle_stage_cores": 3.774205751483531, "at_utc": "2026-12-03T19:53:28.825878+00:00", "step": 672000, "own_max_cores": 3}
+{"memory_available": 32659943424, "disk_free": 8785264640, "other_idle_stage_cores": 4.097282430089353, "at_utc": "2026-12-03T19:54:03.123947+00:00", "step": 673000, "own_max_cores": 3}
+{"memory_available": 32654688256, "disk_free": 8785264640, "other_idle_stage_cores": 5.152147436868674, "at_utc": "2026-12-03T19:54:38.017428+00:00", "step": 674000, "own_max_cores": 3}
+{"memory_available": 32002289664, "disk_free": 8785264640, "other_idle_stage_cores": 4.546528564421249, "at_utc": "2026-12-03T19:55:12.755040+00:00", "step": 675000, "own_max_cores": 3}
+{"memory_available": 31998955520, "disk_free": 8785448960, "other_idle_stage_cores": 5.098270446730234, "at_utc": "2026-12-03T19:55:46.476521+00:00", "step": 676000, "own_max_cores": 3}
+{"memory_available": 31295115264, "disk_free": 8762052608, "other_idle_stage_cores": 5.098345943791737, "at_utc": "2026-12-03T19:56:20.106918+00:00", "step": 677000, "own_max_cores": 3}
+{"memory_available": 31291969536, "disk_free": 8759623680, "other_idle_stage_cores": 5.056804353899542, "at_utc": "2026-12-03T19:56:55.240707+00:00", "step": 678000, "own_max_cores": 3}
+{"memory_available": 31959076864, "disk_free": 8759324672, "other_idle_stage_cores": 5.109113534456955, "at_utc": "2026-12-03T19:57:29.339332+00:00", "step": 679000, "own_max_cores": 3}
+{"memory_available": 32586268672, "disk_free": 8746606592, "other_idle_stage_cores": 5.125376158219178, "at_utc": "2026-12-03T20:00:05.659778+00:00", "step": 680000, "own_max_cores": 3}
+{"memory_available": 32571748352, "disk_free": 8746606592, "other_idle_stage_cores": 5.134775260793086, "at_utc": "2026-12-03T20:00:39.592706+00:00", "step": 681000, "own_max_cores": 3}
+{"memory_available": 32560259072, "disk_free": 8746606592, "other_idle_stage_cores": 4.607347999377114, "at_utc": "2026-12-03T20:01:13.806271+00:00", "step": 682000, "own_max_cores": 3}
+{"memory_available": 32538578944, "disk_free": 8746856448, "other_idle_stage_cores": 5.118997507954487, "at_utc": "2026-12-03T20:01:48.370872+00:00", "step": 683000, "own_max_cores": 3}
+{"memory_available": 32551194624, "disk_free": 8746889216, "other_idle_stage_cores": 5.113541965889403, "at_utc": "2026-12-03T20:02:22.495480+00:00", "step": 684000, "own_max_cores": 3}
+{"memory_available": 31259242496, "disk_free": 8744460288, "other_idle_stage_cores": 5.059441836206637, "at_utc": "2026-12-03T20:02:57.595930+00:00", "step": 685000, "own_max_cores": 3}
+{"memory_available": 31257030656, "disk_free": 8744501248, "other_idle_stage_cores": 5.098275991353342, "at_utc": "2026-12-03T20:03:31.417659+00:00", "step": 686000, "own_max_cores": 3}
+{"memory_available": 31224877056, "disk_free": 8736935936, "other_idle_stage_cores": 5.101835288127564, "at_utc": "2026-12-03T20:04:05.511401+00:00", "step": 687000, "own_max_cores": 3}
+{"memory_available": 31894192128, "disk_free": 8736747520, "other_idle_stage_cores": 5.185818918249987, "at_utc": "2026-12-03T20:04:40.377762+00:00", "step": 688000, "own_max_cores": 3}
+{"memory_available": 32536690688, "disk_free": 8734158848, "other_idle_stage_cores": 5.125630776599798, "at_utc": "2026-12-03T20:05:15.438824+00:00", "step": 689000, "own_max_cores": 3}
+{"memory_available": 32536539136, "disk_free": 8731787264, "other_idle_stage_cores": 5.122006385036477, "at_utc": "2026-12-03T20:05:49.554728+00:00", "step": 690000, "own_max_cores": 3}
+{"memory_available": 32533954560, "disk_free": 8731459584, "other_idle_stage_cores": 5.0808565287236735, "at_utc": "2026-12-03T20:06:24.653296+00:00", "step": 691000, "own_max_cores": 3}
+{"memory_available": 32522305536, "disk_free": 8731508736, "other_idle_stage_cores": 5.130233904950048, "at_utc": "2026-12-03T20:06:59.537140+00:00", "step": 692000, "own_max_cores": 3}
+{"memory_available": 32531214336, "disk_free": 8729325568, "other_idle_stage_cores": 5.108966871462978, "at_utc": "2026-12-03T20:07:33.494711+00:00", "step": 693000, "own_max_cores": 3}
+{"memory_available": 31017189376, "disk_free": 8728924160, "other_idle_stage_cores": 8.642280082462126, "at_utc": "2026-12-03T20:08:08.537405+00:00", "step": 694000, "own_max_cores": 3}
+{"memory_available": 29352685568, "disk_free": 8723902464, "other_idle_stage_cores": 8.54508319353135, "at_utc": "2026-12-03T20:08:43.929135+00:00", "step": 695000, "own_max_cores": 3}
+{"memory_available": 30626320384, "disk_free": 8722251776, "other_idle_stage_cores": 7.0711888261295694, "at_utc": "2026-12-03T20:09:18.185229+00:00", "step": 696000, "own_max_cores": 3}
+{"memory_available": 30578724864, "disk_free": 8707731456, "other_idle_stage_cores": 7.123768501967846, "at_utc": "2026-12-03T20:09:51.686446+00:00", "step": 697000, "own_max_cores": 3}
+{"memory_available": 29908787200, "disk_free": 8697184256, "other_idle_stage_cores": 7.122908100696963, "at_utc": "2026-12-03T20:10:25.090408+00:00", "step": 698000, "own_max_cores": 3}
+{"memory_available": 30550921216, "disk_free": 8690528256, "other_idle_stage_cores": 7.114401357427775, "at_utc": "2026-12-03T20:10:58.344360+00:00", "step": 699000, "own_max_cores": 3}
+{"memory_available": 28232900608, "disk_free": 8617013248, "other_idle_stage_cores": 7.3295953315295685, "at_utc": "2026-12-03T20:15:01.596478+00:00", "step": 700000, "own_max_cores": 3}
+{"memory_available": 28209352704, "disk_free": 8608481280, "other_idle_stage_cores": 7.3207799155372335, "at_utc": "2026-12-03T20:15:34.992131+00:00", "step": 701000, "own_max_cores": 3}
+{"memory_available": 27553300480, "disk_free": 8600514560, "other_idle_stage_cores": 7.282278676900989, "at_utc": "2026-12-03T20:16:08.852080+00:00", "step": 702000, "own_max_cores": 3}
+{"memory_available": 27518754816, "disk_free": 8588632064, "other_idle_stage_cores": 7.314256203053637, "at_utc": "2026-12-03T20:16:42.065975+00:00", "step": 703000, "own_max_cores": 3}
+{"memory_available": 27487318016, "disk_free": 8571539456, "other_idle_stage_cores": 7.293271235606371, "at_utc": "2026-12-03T20:17:14.560430+00:00", "step": 704000, "own_max_cores": 3}
+{"memory_available": 26903494656, "disk_free": 8567001088, "other_idle_stage_cores": 5.573366367522218, "at_utc": "2026-12-03T20:17:48.062679+00:00", "step": 705000, "own_max_cores": 3}
+{"memory_available": 27476684800, "disk_free": 8562442240, "other_idle_stage_cores": 6.589459830972697, "at_utc": "2026-12-03T20:18:22.716194+00:00", "step": 706000, "own_max_cores": 3}
+{"memory_available": 27459211264, "disk_free": 8553410560, "other_idle_stage_cores": 5.619511614487833, "at_utc": "2026-12-03T20:18:57.451707+00:00", "step": 707000, "own_max_cores": 3}
+{"memory_available": 26144096256, "disk_free": 8538480640, "other_idle_stage_cores": 7.524362163591287, "at_utc": "2026-12-03T20:19:31.556871+00:00", "step": 708000, "own_max_cores": 3}
+{"memory_available": 28077981696, "disk_free": 8534417408, "other_idle_stage_cores": 6.404764134682637, "at_utc": "2026-12-03T20:20:05.900744+00:00", "step": 709000, "own_max_cores": 3}
+{"memory_available": 28065329152, "disk_free": 8524582912, "other_idle_stage_cores": 5.616866149190664, "at_utc": "2026-12-03T20:20:39.349073+00:00", "step": 710000, "own_max_cores": 3}
+{"memory_available": 28059877376, "disk_free": 8517160960, "other_idle_stage_cores": 5.260145597330827, "at_utc": "2026-12-03T20:21:13.279400+00:00", "step": 711000, "own_max_cores": 3}
+{"memory_available": 28051259392, "disk_free": 8509276160, "other_idle_stage_cores": 6.108116088883678, "at_utc": "2026-12-03T20:21:47.734991+00:00", "step": 712000, "own_max_cores": 3}
+{"memory_available": 27393236992, "disk_free": 8503123968, "other_idle_stage_cores": 6.594688752951289, "at_utc": "2026-12-03T20:22:21.354120+00:00", "step": 713000, "own_max_cores": 3}
+{"memory_available": 27383320576, "disk_free": 8496893952, "other_idle_stage_cores": 6.977098967686572, "at_utc": "2026-12-03T20:22:54.519232+00:00", "step": 714000, "own_max_cores": 3}
+{"memory_available": 27362562048, "disk_free": 8478654464, "other_idle_stage_cores": 6.174366445209445, "at_utc": "2026-12-03T20:23:27.770970+00:00", "step": 715000, "own_max_cores": 3}
+{"memory_available": 27360464896, "disk_free": 8478654464, "other_idle_stage_cores": 5.391550620044036, "at_utc": "2026-12-03T20:24:00.843269+00:00", "step": 716000, "own_max_cores": 3}
+{"memory_available": 27330940928, "disk_free": 8464396288, "other_idle_stage_cores": 5.683477236322833, "at_utc": "2026-12-03T20:24:33.886976+00:00", "step": 717000, "own_max_cores": 3}
+{"memory_available": 26666262528, "disk_free": 8447791104, "other_idle_stage_cores": 6.622032607478333, "at_utc": "2026-12-03T20:25:06.858352+00:00", "step": 718000, "own_max_cores": 3}
+{"memory_available": 27334074368, "disk_free": 8434028544, "other_idle_stage_cores": 6.403666863752934, "at_utc": "2026-12-03T20:25:41.730269+00:00", "step": 719000, "own_max_cores": 3}
+{"memory_available": 27913969664, "disk_free": 8386641920, "other_idle_stage_cores": 7.3691890546639325, "at_utc": "2026-12-03T20:28:10.901866+00:00", "step": 720000, "own_max_cores": 3}
+{"memory_available": 27907100672, "disk_free": 8378175488, "other_idle_stage_cores": 7.360134340238754, "at_utc": "2026-12-03T20:28:45.564885+00:00", "step": 721000, "own_max_cores": 3}
+{"memory_available": 26588442624, "disk_free": 8365174784, "other_idle_stage_cores": 8.18659922814045, "at_utc": "2026-12-03T20:29:19.347410+00:00", "step": 722000, "own_max_cores": 3}
+{"memory_available": 25930612736, "disk_free": 8358014976, "other_idle_stage_cores": 9.058540136503034, "at_utc": "2026-12-03T20:29:52.538297+00:00", "step": 723000, "own_max_cores": 3}
+{"memory_available": 26533593088, "disk_free": 8348823552, "other_idle_stage_cores": 8.061123941574609, "at_utc": "2026-12-03T20:30:25.359770+00:00", "step": 724000, "own_max_cores": 3}
+{"memory_available": 27173412864, "disk_free": 8343404544, "other_idle_stage_cores": 6.661134296673894, "at_utc": "2026-12-03T20:30:58.314892+00:00", "step": 725000, "own_max_cores": 3}
+{"memory_available": 27831549952, "disk_free": 8333619200, "other_idle_stage_cores": 7.067965045405219, "at_utc": "2026-12-03T20:31:33.258535+00:00", "step": 726000, "own_max_cores": 3}
+{"memory_available": 27823677440, "disk_free": 8327020544, "other_idle_stage_cores": 7.078354736957899, "at_utc": "2026-12-03T20:32:07.746711+00:00", "step": 727000, "own_max_cores": 3}
+{"memory_available": 27164012544, "disk_free": 8319909888, "other_idle_stage_cores": 7.147521050155844, "at_utc": "2026-12-03T20:32:41.377575+00:00", "step": 728000, "own_max_cores": 3}
+{"memory_available": 27156692992, "disk_free": 8312983552, "other_idle_stage_cores": 7.306353906692343, "at_utc": "2026-12-03T20:33:15.042368+00:00", "step": 729000, "own_max_cores": 3}
+{"memory_available": 27150450688, "disk_free": 8302821376, "other_idle_stage_cores": 7.358618791053236, "at_utc": "2026-12-03T20:33:49.387985+00:00", "step": 730000, "own_max_cores": 3}
+{"memory_available": 27139051520, "disk_free": 8292917248, "other_idle_stage_cores": 7.173836854462189, "at_utc": "2026-12-03T20:34:24.348078+00:00", "step": 731000, "own_max_cores": 3}
+{"memory_available": 27777654784, "disk_free": 8286601216, "other_idle_stage_cores": 7.377502773368468, "at_utc": "2026-12-03T20:34:58.707437+00:00", "step": 732000, "own_max_cores": 3}
+{"memory_available": 27764699136, "disk_free": 8277286912, "other_idle_stage_cores": 7.325816007280568, "at_utc": "2026-12-03T20:35:33.213117+00:00", "step": 733000, "own_max_cores": 3}
+{"memory_available": 27750510592, "disk_free": 8267321344, "other_idle_stage_cores": 7.362666131241544, "at_utc": "2026-12-03T20:36:07.443019+00:00", "step": 734000, "own_max_cores": 3}
+{"memory_available": 27743166464, "disk_free": 8263225344, "other_idle_stage_cores": 7.2692159491862745, "at_utc": "2026-12-03T20:36:41.567600+00:00", "step": 735000, "own_max_cores": 3}
+{"memory_available": 27095793664, "disk_free": 8252375040, "other_idle_stage_cores": 7.358427626713674, "at_utc": "2026-12-03T20:37:15.279431+00:00", "step": 736000, "own_max_cores": 3}
+{"memory_available": 27076837376, "disk_free": 8243126272, "other_idle_stage_cores": 7.228687614786261, "at_utc": "2026-12-03T20:37:49.002779+00:00", "step": 737000, "own_max_cores": 3}
+{"memory_available": 27020607488, "disk_free": 8226582528, "other_idle_stage_cores": 7.340852759918286, "at_utc": "2026-12-03T20:38:22.111723+00:00", "step": 738000, "own_max_cores": 3}
+{"memory_available": 27029585920, "disk_free": 8221892608, "other_idle_stage_cores": 7.0039122490439425, "at_utc": "2026-12-03T20:38:54.990321+00:00", "step": 739000, "own_max_cores": 3}
+{"memory_available": 27008348160, "disk_free": 8182951936, "other_idle_stage_cores": 7.126542583750299, "at_utc": "2026-12-03T20:41:23.662738+00:00", "step": 740000, "own_max_cores": 3}
+{"memory_available": 26993082368, "disk_free": 8176218112, "other_idle_stage_cores": 7.089667635377352, "at_utc": "2026-12-03T20:41:58.100622+00:00", "step": 741000, "own_max_cores": 3}
+{"memory_available": 26338140160, "disk_free": 8168898560, "other_idle_stage_cores": 7.108167823281797, "at_utc": "2026-12-03T20:42:31.795349+00:00", "step": 742000, "own_max_cores": 3}
+{"memory_available": 26959261696, "disk_free": 8158806016, "other_idle_stage_cores": 6.5022789690974125, "at_utc": "2026-12-03T20:43:04.672661+00:00", "step": 743000, "own_max_cores": 3}
+{"memory_available": 26925166592, "disk_free": 8145133568, "other_idle_stage_cores": 7.172462519673034, "at_utc": "2026-12-03T20:43:37.443919+00:00", "step": 744000, "own_max_cores": 3}
+{"memory_available": 26921635840, "disk_free": 8137764864, "other_idle_stage_cores": 7.2279896636960705, "at_utc": "2026-12-03T20:44:10.746761+00:00", "step": 745000, "own_max_cores": 3}
+{"memory_available": 27579052032, "disk_free": 8131346432, "other_idle_stage_cores": 6.756904584468642, "at_utc": "2026-12-03T20:44:45.058969+00:00", "step": 746000, "own_max_cores": 3}
+{"memory_available": 27583578112, "disk_free": 8124194816, "other_idle_stage_cores": 7.363766094438018, "at_utc": "2026-12-03T20:45:19.269083+00:00", "step": 747000, "own_max_cores": 3}
+{"memory_available": 27572224000, "disk_free": 8112877568, "other_idle_stage_cores": 7.3527850694989505, "at_utc": "2026-12-03T20:45:52.299886+00:00", "step": 748000, "own_max_cores": 3}
+{"memory_available": 27570679808, "disk_free": 8102797312, "other_idle_stage_cores": 7.434419652531318, "at_utc": "2026-12-03T20:46:25.468626+00:00", "step": 749000, "own_max_cores": 3}
+{"memory_available": 27543556096, "disk_free": 8090529792, "other_idle_stage_cores": 6.864849652601391, "at_utc": "2026-12-03T20:46:59.203757+00:00", "step": 750000, "own_max_cores": 3}
+{"memory_available": 27537801216, "disk_free": 8085262336, "other_idle_stage_cores": 7.39631075425697, "at_utc": "2026-12-03T20:47:33.030990+00:00", "step": 751000, "own_max_cores": 3}
+{"memory_available": 26880495616, "disk_free": 8074813440, "other_idle_stage_cores": 7.411696874255919, "at_utc": "2026-12-03T20:48:07.231776+00:00", "step": 752000, "own_max_cores": 3}
+{"memory_available": 26868371456, "disk_free": 8064835584, "other_idle_stage_cores": 7.388895897644733, "at_utc": "2026-12-03T20:48:41.523682+00:00", "step": 753000, "own_max_cores": 3}
+{"memory_available": 26861694976, "disk_free": 8060030976, "other_idle_stage_cores": 6.747070233498241, "at_utc": "2026-12-03T20:49:14.910550+00:00", "step": 754000, "own_max_cores": 3}
+{"memory_available": 26864320512, "disk_free": 8051429376, "other_idle_stage_cores": 7.395574435766907, "at_utc": "2026-12-03T20:49:48.886916+00:00", "step": 755000, "own_max_cores": 3}
+{"memory_available": 28465238016, "disk_free": 7881748480, "other_idle_stage_cores": 7.226005176081889, "at_utc": "2026-12-03T20:50:22.019947+00:00", "step": 756000, "own_max_cores": 3}
+{"memory_available": 27675955200, "disk_free": 7721304064, "other_idle_stage_cores": 7.444304820375135, "at_utc": "2026-12-03T20:50:55.085090+00:00", "step": 757000, "own_max_cores": 3}
+{"memory_available": 28286763008, "disk_free": 7709835264, "other_idle_stage_cores": 6.136599121991236, "at_utc": "2026-12-03T20:51:28.404658+00:00", "step": 758000, "own_max_cores": 3}
+{"memory_available": 28920500224, "disk_free": 7702511616, "other_idle_stage_cores": 6.080335023426071, "at_utc": "2026-12-03T20:52:01.607306+00:00", "step": 759000, "own_max_cores": 3}
+{"memory_available": 31605129216, "disk_free": 7667884032, "other_idle_stage_cores": 4.734999400703759, "at_utc": "2026-12-03T20:54:26.354231+00:00", "step": 760000, "own_max_cores": 3}
+{"memory_available": 33667883008, "disk_free": 7665483776, "other_idle_stage_cores": 3.758563903211862, "at_utc": "2026-12-03T20:55:00.957854+00:00", "step": 761000, "own_max_cores": 3}
+{"memory_available": 33042513920, "disk_free": 7665774592, "other_idle_stage_cores": 2.583450392984517, "at_utc": "2026-12-03T20:55:33.877358+00:00", "step": 762000, "own_max_cores": 3}
+{"memory_available": 33040072704, "disk_free": 7665758208, "other_idle_stage_cores": 2.627607188885954, "at_utc": "2026-12-03T20:56:07.123483+00:00", "step": 763000, "own_max_cores": 3}
+{"memory_available": 33009459200, "disk_free": 7658139648, "other_idle_stage_cores": 2.497239321179112, "at_utc": "2026-12-03T20:56:40.203829+00:00", "step": 764000, "own_max_cores": 3}
+{"memory_available": 32586948608, "disk_free": 7657488384, "other_idle_stage_cores": 2.856418512763941, "at_utc": "2026-12-03T20:57:13.602457+00:00", "step": 765000, "own_max_cores": 3}
+{"memory_available": 31895146496, "disk_free": 7649386496, "other_idle_stage_cores": 4.432697023225602, "at_utc": "2026-12-03T20:57:46.978523+00:00", "step": 766000, "own_max_cores": 3}
+{"memory_available": 31881048064, "disk_free": 7642370048, "other_idle_stage_cores": 4.9599873632005265, "at_utc": "2026-12-03T20:58:20.566270+00:00", "step": 767000, "own_max_cores": 3}
+{"memory_available": 31869956096, "disk_free": 7634788352, "other_idle_stage_cores": 3.643924286674526, "at_utc": "2026-12-03T20:58:53.535833+00:00", "step": 768000, "own_max_cores": 3}
+{"memory_available": 32549949440, "disk_free": 7634083840, "other_idle_stage_cores": 5.113244050196344, "at_utc": "2026-12-03T20:59:27.916189+00:00", "step": 769000, "own_max_cores": 3}
+{"memory_available": 32189460480, "disk_free": 7629119488, "other_idle_stage_cores": 4.552389088583683, "at_utc": "2026-12-03T21:00:01.852252+00:00", "step": 770000, "own_max_cores": 3}
+{"memory_available": 31726301184, "disk_free": 7629373440, "other_idle_stage_cores": 4.486577213289011, "at_utc": "2026-12-03T21:00:34.754141+00:00", "step": 771000, "own_max_cores": 3}
+{"memory_available": 31715520512, "disk_free": 7629336576, "other_idle_stage_cores": 4.044155703858873, "at_utc": "2026-12-03T21:01:08.574947+00:00", "step": 772000, "own_max_cores": 3}
+{"memory_available": 31704784896, "disk_free": 7629328384, "other_idle_stage_cores": 3.079907119253522, "at_utc": "2026-12-03T21:01:42.418476+00:00", "step": 773000, "own_max_cores": 3}
+{"memory_available": 31693590528, "disk_free": 7629316096, "other_idle_stage_cores": 4.024622789790729, "at_utc": "2026-12-03T21:02:15.597649+00:00", "step": 774000, "own_max_cores": 3}
+{"memory_available": 31677444096, "disk_free": 7629176832, "other_idle_stage_cores": 4.901848411857986, "at_utc": "2026-12-03T21:02:48.696648+00:00", "step": 775000, "own_max_cores": 3}
+{"memory_available": 31344443392, "disk_free": 7629074432, "other_idle_stage_cores": 5.901933400928962, "at_utc": "2026-12-03T21:03:22.012487+00:00", "step": 776000, "own_max_cores": 3}
+{"memory_available": 30687522816, "disk_free": 7626166272, "other_idle_stage_cores": 5.58058645805293, "at_utc": "2026-12-03T21:03:55.400444+00:00", "step": 777000, "own_max_cores": 3}
+{"memory_available": 29946126336, "disk_free": 7545528320, "other_idle_stage_cores": 5.860924994192998, "at_utc": "2026-12-03T21:04:28.319772+00:00", "step": 778000, "own_max_cores": 3}
+{"memory_available": 29905027072, "disk_free": 7532240896, "other_idle_stage_cores": 6.05040942437367, "at_utc": "2026-12-03T21:05:00.656784+00:00", "step": 779000, "own_max_cores": 3}
+{"memory_available": 31520395264, "disk_free": 7515533312, "other_idle_stage_cores": 5.1391567270892455, "at_utc": "2026-12-03T21:07:35.717390+00:00", "step": 780000, "own_max_cores": 3}
+{"memory_available": 31501991936, "disk_free": 7515340800, "other_idle_stage_cores": 5.115240102332875, "at_utc": "2026-12-03T21:08:09.532275+00:00", "step": 781000, "own_max_cores": 3}
+{"memory_available": 31489773568, "disk_free": 7515332608, "other_idle_stage_cores": 5.119273529863447, "at_utc": "2026-12-03T21:08:43.914868+00:00", "step": 782000, "own_max_cores": 3}
+{"memory_available": 31476367360, "disk_free": 7510466560, "other_idle_stage_cores": 5.008250489354467, "at_utc": "2026-12-03T21:09:18.207480+00:00", "step": 783000, "own_max_cores": 3}
+{"memory_available": 30148374528, "disk_free": 7504257024, "other_idle_stage_cores": 9.130270767112531, "at_utc": "2026-12-03T21:09:52.531824+00:00", "step": 784000, "own_max_cores": 3}
+{"memory_available": 29482008576, "disk_free": 7488413696, "other_idle_stage_cores": 9.110191396421026, "at_utc": "2026-12-03T21:10:26.163002+00:00", "step": 785000, "own_max_cores": 3}
+{"memory_available": 28756541440, "disk_free": 7420817408, "other_idle_stage_cores": 9.072399317174915, "at_utc": "2026-12-03T21:11:00.334924+00:00", "step": 786000, "own_max_cores": 3}
+{"memory_available": 28701802496, "disk_free": 7389597696, "other_idle_stage_cores": 9.051884584280742, "at_utc": "2026-12-03T21:11:33.528355+00:00", "step": 787000, "own_max_cores": 3}
+{"memory_available": 28662190080, "disk_free": 7368802304, "other_idle_stage_cores": 9.098779425747843, "at_utc": "2026-12-03T21:12:06.981783+00:00", "step": 788000, "own_max_cores": 3}
+{"memory_available": 29302185984, "disk_free": 7354630144, "other_idle_stage_cores": 9.117180910376726, "at_utc": "2026-12-03T21:12:40.726506+00:00", "step": 789000, "own_max_cores": 3}
+{"memory_available": 29894475776, "disk_free": 7334752256, "other_idle_stage_cores": 9.083117154321197, "at_utc": "2026-12-03T21:13:14.254345+00:00", "step": 790000, "own_max_cores": 3}
+{"memory_available": 29862170624, "disk_free": 7319650304, "other_idle_stage_cores": 9.106457325406456, "at_utc": "2026-12-03T21:13:48.272570+00:00", "step": 791000, "own_max_cores": 3}
+{"memory_available": 29839568896, "disk_free": 7304724480, "other_idle_stage_cores": 9.142869291445031, "at_utc": "2026-12-03T21:14:22.758983+00:00", "step": 792000, "own_max_cores": 3}
+{"memory_available": 30156791808, "disk_free": 7291088896, "other_idle_stage_cores": 8.052388733244165, "at_utc": "2026-12-03T21:14:57.266698+00:00", "step": 793000, "own_max_cores": 3}
+{"memory_available": 30485630976, "disk_free": 7281274880, "other_idle_stage_cores": 7.166203590581538, "at_utc": "2026-12-03T21:15:31.781638+00:00", "step": 794000, "own_max_cores": 3}
+{"memory_available": 30821355520, "disk_free": 7278616576, "other_idle_stage_cores": 6.165568231199931, "at_utc": "2026-12-03T21:16:05.625631+00:00", "step": 795000, "own_max_cores": 3}
+{"memory_available": 31163428864, "disk_free": 7275892736, "other_idle_stage_cores": 5.092329272909551, "at_utc": "2026-12-03T21:16:38.368042+00:00", "step": 796000, "own_max_cores": 3}
+{"memory_available": 30518378496, "disk_free": 7275995136, "other_idle_stage_cores": 5.012859038936544, "at_utc": "2026-12-03T21:17:12.168560+00:00", "step": 797000, "own_max_cores": 3}
+{"memory_available": 30517911552, "disk_free": 7275995136, "other_idle_stage_cores": 5.1026432602779215, "at_utc": "2026-12-03T21:17:46.051164+00:00", "step": 798000, "own_max_cores": 3}
+{"memory_available": 29825122304, "disk_free": 7249330176, "other_idle_stage_cores": 5.07469601485527, "at_utc": "2026-12-03T21:18:20.194391+00:00", "step": 799000, "own_max_cores": 3}
+{"memory_available": 31073665024, "disk_free": 7218298880, "other_idle_stage_cores": 4.291371757645308, "at_utc": "2026-12-03T21:22:18.049830+00:00", "step": 800000, "own_max_cores": 3}
+{"memory_available": 28844888064, "disk_free": 7217426432, "other_idle_stage_cores": 8.424837500135283, "at_utc": "2026-12-03T21:22:52.191321+00:00", "step": 801000, "own_max_cores": 3}
+{"memory_available": 28357365760, "disk_free": 7217917952, "other_idle_stage_cores": 9.072003826272345, "at_utc": "2026-12-03T21:23:26.216586+00:00", "step": 802000, "own_max_cores": 3}
+{"memory_available": 28095348736, "disk_free": 7217651712, "other_idle_stage_cores": 7.051592575426947, "at_utc": "2026-12-03T21:23:59.963622+00:00", "step": 803000, "own_max_cores": 3}
+{"memory_available": 26752815104, "disk_free": 7207702528, "other_idle_stage_cores": 9.05560621713354, "at_utc": "2026-12-03T21:24:33.991778+00:00", "step": 804000, "own_max_cores": 3}
+{"memory_available": 25955053568, "disk_free": 7201886208, "other_idle_stage_cores": 7.231968932057022, "at_utc": "2026-12-03T21:25:08.342966+00:00", "step": 805000, "own_max_cores": 3}

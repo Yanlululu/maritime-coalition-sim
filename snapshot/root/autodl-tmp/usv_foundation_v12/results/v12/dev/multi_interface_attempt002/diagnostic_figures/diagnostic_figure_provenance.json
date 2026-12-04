@@ -1,0 +1,335 @@
+{
+  "schema": "usv-v12-diagnostic-figures-v1",
+  "identity": "attempt001 early fusion41@30k | uncalibrated | dev | not formal eval",
+  "formal_evaluation": false,
+  "simulation_executed": false,
+  "smoothing": false,
+  "downsampling": false,
+  "pdf_fonttype": 42,
+  "png_dpi": 300,
+  "matplotlib_version": "3.11.0",
+  "numpy_version": "1.26.4",
+  "script_sha256": "ae23ec07f15500ee556263e44aa4a69fd56414f5219d3215c27533a85bb7cbfd",
+  "checkpoint_sha256": "cc52005844c7aa0d5c22d092940d461da9fa9730cac68098cb608d6acfd94d12",
+  "dev_manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+  "diagnostic_protocol_sha256": "bbdc7278d837ebd5996aba4d91bf69abd224df863e388383681502de04bcd669",
+  "figures": [
+    {
+      "scene_id": "dev-9_4-29150000",
+      "method": "Fixed3Parallel",
+      "reason": "inter_collision",
+      "terminal_time_s": 5.9,
+      "frames": 31,
+      "constraint_violations": 0,
+      "deadlines_s": {
+        "0": 153.5391488262451,
+        "3": 203.5919131333813
+      },
+      "task_events": [
+        {
+          "kind": "task_started",
+          "members": [
+            7,
+            8,
+            4
+          ],
+          "target_id": 0,
+          "time": 0.0
+        },
+        {
+          "kind": "task_started",
+          "members": [
+            5,
+            2,
+            1
+          ],
+          "target_id": 3,
+          "time": 0.0
+        }
+      ],
+      "selected_target_ids": [
+        0,
+        3
+      ],
+      "selected_vessel_ids": [
+        4,
+        5
+      ],
+      "terminal_separation_m": 4.984924463199084,
+      "inputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150000.json",
+          "sha256": "b67117c0d44e28dbecec49f61766d323864192ce09a8c1687a96a05806222fc0"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150000.npz",
+          "sha256": "417b2cd7a844763e76cff5f65c8d3cb61c674395d416f06322340382f010f70a"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150000.events.jsonl",
+          "sha256": "8a3c997e62cf40a86d052b5e5be9ea962978908dec85efaab0db78ce0e9ff7b1"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev/9_4/000.json",
+          "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_01_fixed_crossing_29150000.pdf",
+          "sha256": "04f0ac293383d193017769df236b59529066fb32c52b9cb311df0fe40a202619",
+          "bytes": 84348
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_01_fixed_crossing_29150000.png",
+          "sha256": "68c5292f5857450349af4a9dc0cc87c54a5001d07562b8992e91d1b3a51636e4",
+          "bytes": 480708
+        }
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150000",
+      "method": "GenericALNS",
+      "reason": "target_collision",
+      "terminal_time_s": 23.75,
+      "frames": 120,
+      "constraint_violations": 0,
+      "deadlines_s": {
+        "0": 153.5391488262451
+      },
+      "task_events": [
+        {
+          "kind": "task_started",
+          "members": [
+            0,
+            3,
+            6,
+            4,
+            1,
+            7
+          ],
+          "target_id": 1,
+          "time": 0.0
+        }
+      ],
+      "selected_target_ids": [
+        0
+      ],
+      "selected_vessel_ids": [
+        8
+      ],
+      "terminal_separation_m": 4.9992861097079615,
+      "usv8_idle_at_every_frame": true,
+      "inputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.json",
+          "sha256": "d4f013a16d52be21dcf4e514d74b3a0bde5a36c2d930b83308a77ab5bea405ae"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.npz",
+          "sha256": "211041801b310318a9721a37cd135b426ed1a2f2b08fd01b93ff094a77c53b8b"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/GenericALNS/seed-41/dev-9_4-29150000.events.jsonl",
+          "sha256": "50d3ffe9177df211bb856b950c4ba0b74cda0c118576d2a961e5c2df2a93ef7e"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev/9_4/000.json",
+          "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_02_alns_idle_target_29150000.pdf",
+          "sha256": "b6ee8324b99c2dd6ef8f4326acb62bcc9d563862bf17a22bc8454a77f52be92c",
+          "bytes": 87788
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_02_alns_idle_target_29150000.png",
+          "sha256": "d917bf191e7c39bbb4ef69c606f71bf7c47b971ad36bee3aca2bedfdc70bfe52",
+          "bytes": 480171
+        }
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150001",
+      "method": "Fixed3Parallel",
+      "reason": "timeout",
+      "terminal_time_s": 217.70790993519012,
+      "frames": 1091,
+      "constraint_violations": 0,
+      "deadlines_s": {
+        "2": 217.70790993519012
+      },
+      "task_events": [
+        {
+          "kind": "task_started",
+          "members": [
+            8,
+            5,
+            7
+          ],
+          "target_id": 2,
+          "time": 0.0
+        }
+      ],
+      "selected_target_ids": [
+        2
+      ],
+      "selected_vessel_ids": [
+        5,
+        7,
+        8
+      ],
+      "terminal_ranges_m": [
+        18.301294445822577,
+        15.118676816899894,
+        18.0112474627541
+      ],
+      "max_hold_s": 0.0,
+      "minimum_gap_when_three_valid_degrees": 210.60713081919423,
+      "inputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150001.json",
+          "sha256": "f32ebb67d62c961378daec63a21caa782dab9a80b6e03b46bf1a9ea214676064"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150001.npz",
+          "sha256": "626854baa40347377f82ec63e4028bbb0a84b8a7f6d65eb5be9f005e1140914b"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/9_4/Fixed3Parallel/seed-41/dev-9_4-29150001.events.jsonl",
+          "sha256": "d401a58ae98b732391acfca7cd37664899df341c1bfea3ec129acc0665465611"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev/9_4/001.json",
+          "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_03_fixed_high_gap_29150001.pdf",
+          "sha256": "6b26485b5110ada415ec23709739861a71e1752e064e5864a42ef1e4b0b03614",
+          "bytes": 172465
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_03_fixed_high_gap_29150001.png",
+          "sha256": "3da33d62a68118abf9146347646d8ff5d8ee740249069301f31bf507ec54586f",
+          "bytes": 607284
+        }
+      ]
+    },
+    {
+      "scene_id": "dev-6_3-29140003",
+      "method": "GenericALNS",
+      "reason": "timeout",
+      "terminal_time_s": 162.41573675388906,
+      "frames": 814,
+      "constraint_violations": 0,
+      "deadlines_s": {
+        "1": 162.41573675388906
+      },
+      "task_events": [
+        {
+          "kind": "task_started",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "target_id": 2,
+          "time": 0.0
+        },
+        {
+          "kind": "task_started",
+          "members": [
+            5,
+            0,
+            1,
+            2,
+            4
+          ],
+          "target_id": 0,
+          "time": 65.5
+        },
+        {
+          "kind": "task_reinforced",
+          "members": [
+            3
+          ],
+          "target_id": 0,
+          "time": 72.10000000000001
+        },
+        {
+          "kind": "task_started",
+          "members": [
+            3,
+            4,
+            1,
+            2,
+            0,
+            5
+          ],
+          "target_id": 1,
+          "time": 88.7
+        }
+      ],
+      "selected_target_ids": [
+        1
+      ],
+      "selected_vessel_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "terminal_ranges_m": [
+        285.37556374932,
+        269.374385448307,
+        254.06857569007113,
+        251.38070997821663,
+        270.2217697752199,
+        280.08496329707293
+      ],
+      "dispatch_time_s": 88.7,
+      "dispatch_max_range_m": 154.65734217739157,
+      "terminal_max_range_m": 285.37556374932,
+      "maximum_valid_count": 0,
+      "inputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/6_3/GenericALNS/seed-41/dev-6_3-29140003.json",
+          "sha256": "513582c62ec9aff164e4abd8fa81ae3d7b549bb04880747de0715a0c86a82be5"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/6_3/GenericALNS/seed-41/dev-6_3-29140003.npz",
+          "sha256": "15c3654ee57f45fe204d83a99e81c9d4d64ae543e819ab2bfd25067e1f14cc5a"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/episodes/6_3/GenericALNS/seed-41/dev-6_3-29140003.events.jsonl",
+          "sha256": "676168cf9dc41d33f6cd2536fb923a7755f61d71181b417919b514aeefd2eaae"
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev/6_3/003.json",
+          "sha256": "b922bbd963ffa5f9e2e08285d027460723ffbf4c1ca6d1385ddf44b906c351d3"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_04_alns_late_dispatch_29140003.pdf",
+          "sha256": "2e489fff68633df70d6067ace1a66aacdfeda8fcc827ae0763e90ab7b05a1cce",
+          "bytes": 262940
+        },
+        {
+          "path": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/multi_interface_attempt002/diagnostic_figures/fig_v12_04_alns_late_dispatch_29140003.png",
+          "sha256": "cffb1d9168d40a52119fbb6dacbf8e83df56e7ea6533f250d50894f688c60ef9",
+          "bytes": 664678
+        }
+      ]
+    }
+  ]
+}

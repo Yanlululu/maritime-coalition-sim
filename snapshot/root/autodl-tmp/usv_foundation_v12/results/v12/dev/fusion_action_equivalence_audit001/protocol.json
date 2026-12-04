@@ -1,0 +1,19 @@
+{
+  "at_utc": "2026-12-03T18:47:14.175249+00:00",
+  "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/dev/target_near_reward_pair002/parent.pt",
+  "source_sha256": "b5c9ccfe1d9c8fc575822def5f270673247e6f62a33528430fc035a91686c88c",
+  "harness_sha256": "0fe2e9a203c130b4f7da661e7a3983b76f94b3ea73d5683db7621a633d73deee",
+  "sample_seed": 126041,
+  "sampled_vessel_rows": 1024,
+  "theta_grid": [
+    0.15,
+    0.3,
+    0.5,
+    0.7,
+    0.85
+  ],
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "invariance": "For fixed observed state/Boids action b, equal e=(1-theta)*b+theta*a gives identical first physical commands. The SAC Q excludes the current-action entropy term, so its expected physical continuation value should be invariant to such feasible aliases. This audits learned approximation, not a change to execution or architecture.",
+  "limitations": "Training Replay states and a single frozen400k critic. Counterfactual latent aliases can be off the observed latent-action distribution; a discrepancy alone does not establish actor exploitation or a causal reason for rollout failure."
+}

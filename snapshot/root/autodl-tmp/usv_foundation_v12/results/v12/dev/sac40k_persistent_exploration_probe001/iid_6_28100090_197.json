@@ -1,0 +1,24 @@
+{
+  "arm": "iid",
+  "noise_seed": 197,
+  "scene_id": "train-6_1-28100090",
+  "scene_sha256": "b01c4dbd51f0b144b7e6feb401dc88b9e3747ac5e3443431e1cd1cd767636df8",
+  "reason": "timeout",
+  "safe_success": false,
+  "elapsed_s": 76.89572799893807,
+  "World_steps": 385,
+  "any_hold": false,
+  "max_hold_s": 0.0,
+  "valid3_control_sample_seconds": 0.0,
+  "positive_hold_control_sample_seconds": 0.0,
+  "return": -11.077102093542635,
+  "hold_resets": [
+    0
+  ],
+  "terminal_collision": null,
+  "trajectory": "iid_6_28100090_197.npz",
+  "checkpoint_sha256": "0305bc3bc8b883377bddb59fb5a5472abd5b101bf4895f2c7aaa1ef25663bdf4",
+  "formal_evaluation": false,
+  "controller_training_seed": 41,
+  "observation_schema": "marine-physical-sac-v1"
+}

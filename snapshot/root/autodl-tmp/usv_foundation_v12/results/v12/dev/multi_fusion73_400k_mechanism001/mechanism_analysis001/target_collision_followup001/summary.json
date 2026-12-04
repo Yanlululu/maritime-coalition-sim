@@ -1,0 +1,763 @@
+{
+  "schema": "v12-target-collision-observability-followup-v1",
+  "created_at_utc": "2026-12-02T21:26:09.581665+00:00",
+  "rows": [
+    {
+      "scene_id": "dev-6_3-29140001",
+      "group": "6_3",
+      "method": "NearestDistance",
+      "vessel": 2,
+      "collided_target": 1,
+      "collision_time_s": 166.70000000000002,
+      "ego_assignment": 0,
+      "ego_status": "APPROACHING",
+      "target_category": "pending_target",
+      "target_active_members_at_collision": [],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 165.44999999999789,
+        "distance_m": 7.997804348454921,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -1.3637676459474999,
+          1.680466473461011
+        ],
+        "target_ground_velocity_mps": [
+          0.7090173590115378,
+          0.36159666025127296
+        ],
+        "relative_velocity_mps": [
+          2.0727850049590377,
+          -1.318869813209738
+        ],
+        "radial_closing_mps": 2.44033584406008,
+        "boat_motion_toward_target_mps": 1.9597187338686237,
+        "target_motion_toward_boat_mps": 0.4806171101914564
+      },
+      "recorded_8m_entry_to_collision_s": 1.2500000000021316,
+      "collision_snapshot": {
+        "time_s": 166.70000000000002,
+        "distance_m": 4.974682195333851,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.8737407134579935,
+          0.783462533145699
+        ],
+        "target_ground_velocity_mps": [
+          0.7001429958093582,
+          0.3784937852906801
+        ],
+        "relative_velocity_mps": [
+          1.5738837092673519,
+          -0.4049687478550189
+        ],
+        "radial_closing_mps": 1.6244319842351158,
+        "boat_motion_toward_target_mps": 1.0570195657433252,
+        "target_motion_toward_boat_mps": 0.5674124184917906
+      },
+      "prior_assigned_ring_frames": 0,
+      "last_recorded_time_in_assigned_ring_s": null,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 3,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.974682195333851,
+      "measured_last_interval_relative_velocity_mps": [
+        1.5999741686119717,
+        -0.5685507112549681
+      ]
+    },
+    {
+      "scene_id": "dev-6_3-29140001",
+      "group": "6_3",
+      "method": "NoReinforcement",
+      "vessel": 2,
+      "collided_target": 1,
+      "collision_time_s": 166.70000000000002,
+      "ego_assignment": 0,
+      "ego_status": "APPROACHING",
+      "target_category": "pending_target",
+      "target_active_members_at_collision": [],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 165.44999999999789,
+        "distance_m": 7.997804348454921,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -1.3637676459474999,
+          1.680466473461011
+        ],
+        "target_ground_velocity_mps": [
+          0.7090173590115378,
+          0.36159666025127296
+        ],
+        "relative_velocity_mps": [
+          2.0727850049590377,
+          -1.318869813209738
+        ],
+        "radial_closing_mps": 2.44033584406008,
+        "boat_motion_toward_target_mps": 1.9597187338686237,
+        "target_motion_toward_boat_mps": 0.4806171101914564
+      },
+      "recorded_8m_entry_to_collision_s": 1.2500000000021316,
+      "collision_snapshot": {
+        "time_s": 166.70000000000002,
+        "distance_m": 4.974682195333851,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.8737407134579935,
+          0.783462533145699
+        ],
+        "target_ground_velocity_mps": [
+          0.7001429958093582,
+          0.3784937852906801
+        ],
+        "relative_velocity_mps": [
+          1.5738837092673519,
+          -0.4049687478550189
+        ],
+        "radial_closing_mps": 1.6244319842351158,
+        "boat_motion_toward_target_mps": 1.0570195657433252,
+        "target_motion_toward_boat_mps": 0.5674124184917906
+      },
+      "prior_assigned_ring_frames": 0,
+      "last_recorded_time_in_assigned_ring_s": null,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 3,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.974682195333851,
+      "measured_last_interval_relative_velocity_mps": [
+        1.5999741686119717,
+        -0.5685507112549681
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150000",
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "vessel": 2,
+      "collided_target": 0,
+      "collision_time_s": 24.3,
+      "ego_assignment": 3,
+      "ego_status": "APPROACHING",
+      "target_category": "other_active_target",
+      "target_active_members_at_collision": [
+        4,
+        7,
+        8
+      ],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 23.399999999999945,
+        "distance_m": 7.450629690035615,
+        "own_assignment": 3,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          1.2670771923029278,
+          0.252775481722205
+        ],
+        "target_ground_velocity_mps": [
+          -1.7496591373802028,
+          -1.2871279423625626
+        ],
+        "relative_velocity_mps": [
+          -3.0167363296831304,
+          -1.5399034240847675
+        ],
+        "radial_closing_mps": 3.1568959221739865,
+        "boat_motion_toward_target_mps": 1.286133821883083,
+        "target_motion_toward_boat_mps": 1.8707621002909038
+      },
+      "recorded_8m_entry_to_collision_s": 0.9000000000000554,
+      "collision_snapshot": {
+        "time_s": 24.3,
+        "distance_m": 4.943719522058763,
+        "own_assignment": 3,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          0.2646992460311492,
+          -0.5252460532436835
+        ],
+        "target_ground_velocity_mps": [
+          -1.7496591373802028,
+          -1.2871279423625626
+        ],
+        "relative_velocity_mps": [
+          -2.014358383411352,
+          -0.7618818891188791
+        ],
+        "radial_closing_mps": 1.9210479080185259,
+        "boat_motion_toward_target_mps": 0.31949497361716855,
+        "target_motion_toward_boat_mps": 1.6015529344013573
+      },
+      "prior_assigned_ring_frames": 0,
+      "last_recorded_time_in_assigned_ring_s": null,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 3,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.943719522058763,
+      "measured_last_interval_relative_velocity_mps": [
+        -2.1486775271033047,
+        -0.9070761961005536
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150001",
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "vessel": 3,
+      "collided_target": 0,
+      "collision_time_s": 37.050000000000004,
+      "ego_assignment": 0,
+      "ego_status": "APPROACHING",
+      "target_category": "own_assigned_target",
+      "target_active_members_at_collision": [
+        0,
+        1,
+        3
+      ],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 33.99999999999994,
+        "distance_m": 7.772491868053427,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          1.1032257938455772,
+          -0.5325878435138566
+        ],
+        "target_ground_velocity_mps": [
+          0.39432293514042205,
+          0.4896108947090016
+        ],
+        "relative_velocity_mps": [
+          -0.7089028587051551,
+          1.0221987382228581
+        ],
+        "radial_closing_mps": 1.1425968579213919,
+        "boat_motion_toward_target_mps": 1.2178898548869586,
+        "target_motion_toward_boat_mps": -0.07529299696556657
+      },
+      "recorded_8m_entry_to_collision_s": 3.050000000000061,
+      "collision_snapshot": {
+        "time_s": 37.050000000000004,
+        "distance_m": 4.997838888649147,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          0.5954577955510935,
+          -0.04068852559684767
+        ],
+        "target_ground_velocity_mps": [
+          0.4489679972781483,
+          0.44004220572071856
+        ],
+        "relative_velocity_mps": [
+          -0.14648979827294517,
+          0.4807307313175662
+        ],
+        "radial_closing_mps": 0.2025131727236863,
+        "boat_motion_toward_target_mps": 0.5960779782660169,
+        "target_motion_toward_boat_mps": -0.39356480554233064
+      },
+      "prior_assigned_ring_frames": 45,
+      "last_recorded_time_in_assigned_ring_s": 28.399999999999928,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 4,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.997838888649147,
+      "measured_last_interval_relative_velocity_mps": [
+        -0.1765379183382323,
+        0.6011934671807405
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150002",
+      "group": "9_4",
+      "method": "Fixed3Parallel",
+      "vessel": 2,
+      "collided_target": 0,
+      "collision_time_s": 27.85,
+      "ego_assignment": 1,
+      "ego_status": "APPROACHING",
+      "target_category": "other_active_target",
+      "target_active_members_at_collision": [
+        0,
+        1,
+        3
+      ],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 26.599999999999934,
+        "distance_m": 7.550189588015305,
+        "own_assignment": 1,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -1.326686856339553,
+          -1.3797879012192336
+        ],
+        "target_ground_velocity_mps": [
+          1.2539243477442488,
+          -0.40612497518472523
+        ],
+        "relative_velocity_mps": [
+          2.5806112040838016,
+          0.9736629260345083
+        ],
+        "radial_closing_mps": 2.454781635881958,
+        "boat_motion_toward_target_mps": 1.9133177861636705,
+        "target_motion_toward_boat_mps": 0.5414638497182874
+      },
+      "recorded_8m_entry_to_collision_s": 1.2500000000000675,
+      "collision_snapshot": {
+        "time_s": 27.85,
+        "distance_m": 4.981644086114119,
+        "own_assignment": 1,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.7399947968448949,
+          -0.15928874299153287
+        ],
+        "target_ground_velocity_mps": [
+          1.2461681385411068,
+          -0.42933522545864555
+        ],
+        "relative_velocity_mps": [
+          1.9861629353860017,
+          -0.2700464824671127
+        ],
+        "radial_closing_mps": 0.6328788117373716,
+        "boat_motion_toward_target_mps": 0.46909734316549684,
+        "target_motion_toward_boat_mps": 0.1637814685718747
+      },
+      "prior_assigned_ring_frames": 0,
+      "last_recorded_time_in_assigned_ring_s": null,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 4,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.981644086114119,
+      "measured_last_interval_relative_velocity_mps": [
+        2.0035811943601463,
+        -0.13241447576315046
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150002",
+      "group": "9_4",
+      "method": "GenericALNS",
+      "vessel": 0,
+      "collided_target": 3,
+      "collision_time_s": 81.65,
+      "ego_assignment": 3,
+      "ego_status": "APPROACHING",
+      "target_category": "own_assigned_target",
+      "target_active_members_at_collision": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 77.25,
+        "distance_m": 7.974333529566629,
+        "own_assignment": 3,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.46410352616747497,
+          -1.2940060678059364
+        ],
+        "target_ground_velocity_mps": [
+          0.3292177928730562,
+          -1.2562808106592602
+        ],
+        "relative_velocity_mps": [
+          0.7933213190405312,
+          0.03772525714667618
+        ],
+        "radial_closing_mps": 0.524054405048171,
+        "boat_motion_toward_target_mps": -0.6082210432943769,
+        "target_motion_toward_boat_mps": 1.132275448342548
+      },
+      "recorded_8m_entry_to_collision_s": 4.400000000000006,
+      "collision_snapshot": {
+        "time_s": 81.65,
+        "distance_m": 4.993764164577607,
+        "own_assignment": 3,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.7265370022000628,
+          -0.9806777981334721
+        ],
+        "target_ground_velocity_mps": [
+          0.3292177928730562,
+          -1.2562808106592602
+        ],
+        "relative_velocity_mps": [
+          1.055754795073119,
+          -0.2756030125257881
+        ],
+        "radial_closing_mps": 0.7334430961903213,
+        "boat_motion_toward_target_mps": -0.5323755449290712,
+        "target_motion_toward_boat_mps": 1.2658186411193926
+      },
+      "prior_assigned_ring_frames": 30,
+      "last_recorded_time_in_assigned_ring_s": 70.05,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 2,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.993764164577607,
+      "measured_last_interval_relative_velocity_mps": [
+        0.8765439599428024,
+        -0.4478527256114554
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150003",
+      "group": "9_4",
+      "method": "GenericALNS",
+      "vessel": 6,
+      "collided_target": 2,
+      "collision_time_s": 33.9,
+      "ego_assignment": -1,
+      "ego_status": "IDLE",
+      "target_category": "pending_target",
+      "target_active_members_at_collision": [],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 30.19999999999992,
+        "distance_m": 7.952725606776186,
+        "own_assignment": -1,
+        "status": "IDLE",
+        "boat_ground_velocity_mps": [
+          0.14613705466559732,
+          0.10079545635863195
+        ],
+        "target_ground_velocity_mps": [
+          0.30531915488278416,
+          -1.3091355247397347
+        ],
+        "relative_velocity_mps": [
+          0.15918210021718684,
+          -1.4099309810983667
+        ],
+        "radial_closing_mps": 1.4159850094224087,
+        "boat_motion_toward_target_mps": 0.07358489230324515,
+        "target_motion_toward_boat_mps": 1.3424001171191635
+      },
+      "recorded_8m_entry_to_collision_s": 3.7000000000000774,
+      "collision_snapshot": {
+        "time_s": 33.9,
+        "distance_m": 4.997011883257442,
+        "own_assignment": -1,
+        "status": "IDLE",
+        "boat_ground_velocity_mps": [
+          1.0110465739625063,
+          -0.7920102571600336
+        ],
+        "target_ground_velocity_mps": [
+          0.30531915488278416,
+          -1.3091355247397347
+        ],
+        "relative_velocity_mps": [
+          -0.7057274190797221,
+          -0.5171252675797011
+        ],
+        "radial_closing_mps": 0.08050037243479125,
+        "boat_motion_toward_target_mps": -1.1992364411673142,
+        "target_motion_toward_boat_mps": 1.2797368136021054
+      },
+      "prior_assigned_ring_frames": 0,
+      "last_recorded_time_in_assigned_ring_s": null,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 4,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.997011883257442,
+      "measured_last_interval_relative_velocity_mps": [
+        -0.6687503969439146,
+        -0.5363526219199672
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150001",
+      "group": "9_4",
+      "method": "NearestDistance",
+      "vessel": 3,
+      "collided_target": 3,
+      "collision_time_s": 86.2,
+      "ego_assignment": 1,
+      "ego_status": "APPROACHING",
+      "target_category": "pending_target",
+      "target_active_members_at_collision": [],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 84.10000000000001,
+        "distance_m": 7.767278783364897,
+        "own_assignment": 1,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.480688037964089,
+          1.6056381943367077
+        ],
+        "target_ground_velocity_mps": [
+          0.6550676566633902,
+          0.2506058836546621
+        ],
+        "relative_velocity_mps": [
+          1.1357556946274792,
+          -1.3550323106820457
+        ],
+        "radial_closing_mps": 1.6244908177089645,
+        "boat_motion_toward_target_mps": 1.1526139598871352,
+        "target_motion_toward_boat_mps": 0.4718768578218293
+      },
+      "recorded_8m_entry_to_collision_s": 2.0999999999999943,
+      "collision_snapshot": {
+        "time_s": 86.2,
+        "distance_m": 4.98618279818858,
+        "own_assignment": 1,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.24659954711190785,
+          0.32564433237930374
+        ],
+        "target_ground_velocity_mps": [
+          0.6467105183230624,
+          0.27144511271915595
+        ],
+        "relative_velocity_mps": [
+          0.8933100654349702,
+          -0.05419921966014779
+        ],
+        "radial_closing_mps": 0.8878526306148352,
+        "boat_motion_toward_target_mps": 0.3027445417030926,
+        "target_motion_toward_boat_mps": 0.5851080889117426
+      },
+      "prior_assigned_ring_frames": 0,
+      "last_recorded_time_in_assigned_ring_s": null,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 3,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.98618279818858,
+      "measured_last_interval_relative_velocity_mps": [
+        0.8891243160958034,
+        -0.2682838109488525
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150000",
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "vessel": 0,
+      "collided_target": 1,
+      "collision_time_s": 26.450000000000003,
+      "ego_assignment": 1,
+      "ego_status": "APPROACHING",
+      "target_category": "own_assigned_target",
+      "target_active_members_at_collision": [
+        0,
+        1,
+        3,
+        4,
+        6
+      ],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 23.799999999999944,
+        "distance_m": 7.82153899945541,
+        "own_assignment": 1,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          0.28552075112879033,
+          0.7364664639189279
+        ],
+        "target_ground_velocity_mps": [
+          0.18796620570615608,
+          -0.7526799398699301
+        ],
+        "relative_velocity_mps": [
+          -0.09755454542263425,
+          -1.489146403788858
+        ],
+        "radial_closing_mps": 1.3172044741379771,
+        "boat_motion_toward_target_mps": 0.7764121618243667,
+        "target_motion_toward_boat_mps": 0.5407923123136105
+      },
+      "recorded_8m_entry_to_collision_s": 2.650000000000059,
+      "collision_snapshot": {
+        "time_s": 26.450000000000003,
+        "distance_m": 4.989895623431331,
+        "own_assignment": 1,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.4592208215466716,
+          0.1829738787304409
+        ],
+        "target_ground_velocity_mps": [
+          0.1103297604473627,
+          -0.7679099754071425
+        ],
+        "relative_velocity_mps": [
+          0.5695505819940343,
+          -0.9508838541375834
+        ],
+        "radial_closing_mps": 0.17240476258525622,
+        "boat_motion_toward_target_mps": -0.23516799014036877,
+        "target_motion_toward_boat_mps": 0.407572752725625
+      },
+      "prior_assigned_ring_frames": 22,
+      "last_recorded_time_in_assigned_ring_s": 20.399999999999956,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 4,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.989895623431331,
+      "measured_last_interval_relative_velocity_mps": [
+        0.5238272537554381,
+        -0.96679219795472
+      ]
+    },
+    {
+      "scene_id": "dev-9_4-29150001",
+      "group": "9_4",
+      "method": "NoReinforcement",
+      "vessel": 3,
+      "collided_target": 0,
+      "collision_time_s": 31.35,
+      "ego_assignment": 0,
+      "ego_status": "APPROACHING",
+      "target_category": "own_assigned_target",
+      "target_active_members_at_collision": [
+        0,
+        1,
+        3,
+        6
+      ],
+      "target_confirmed": false,
+      "identity_resolution": "unique_matching_terminal_endpoint_pair",
+      "last_recorded_entry_below_8m": {
+        "time_s": 26.599999999999934,
+        "distance_m": 7.906018646973557,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.08034737428597691,
+          0.051923873042844876
+        ],
+        "target_ground_velocity_mps": [
+          0.24081692064676483,
+          0.5807035527062981
+        ],
+        "relative_velocity_mps": [
+          0.32116429493274173,
+          0.5287796796634533
+        ],
+        "radial_closing_mps": 0.5768521612712838,
+        "boat_motion_toward_target_mps": -0.0370505252643612,
+        "target_motion_toward_boat_mps": 0.613902686535645
+      },
+      "recorded_8m_entry_to_collision_s": 4.7500000000000675,
+      "collision_snapshot": {
+        "time_s": 31.35,
+        "distance_m": 4.993654318573348,
+        "own_assignment": 0,
+        "status": "APPROACHING",
+        "boat_ground_velocity_mps": [
+          -0.7919511981210141,
+          0.46923274797759
+        ],
+        "target_ground_velocity_mps": [
+          0.3424065047505013,
+          0.5272259391381
+        ],
+        "relative_velocity_mps": [
+          1.1343577028715153,
+          0.057993191160509994
+        ],
+        "radial_closing_mps": 0.10192320426369883,
+        "boat_motion_toward_target_mps": -0.4381799008076538,
+        "target_motion_toward_boat_mps": 0.5401031050713526
+      },
+      "prior_assigned_ring_frames": 30,
+      "last_recorded_time_in_assigned_ring_s": 19.59999999999996,
+      "max_recorded_target_hold_s": 0.0,
+      "ego_safety_action_changes_last_10s": 3,
+      "control_actions_last_10s": 51,
+      "last_10s_distance_min_m": 4.993654318573348,
+      "measured_last_interval_relative_velocity_mps": [
+        0.9839987151041114,
+        0.14707866209009357
+      ]
+    }
+  ],
+  "categories": {
+    "pending_target": 4,
+    "other_active_target": 2,
+    "own_assigned_target": 4
+  },
+  "ego_statuses": {
+    "APPROACHING": 9,
+    "IDLE": 1
+  },
+  "actual_training": {
+    "config_policy_mode": "fusion",
+    "config_seed": 73,
+    "library_evidence": {
+      "train": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/train",
+        "manifest_sha256": "cf9c1810a7dedf05323b9773b116eb0a5fb1c96b4091af9165f1813dfe5bbb98",
+        "frozen_at_utc": "2026-12-02T13:21:18.545335+00:00",
+        "split": "train",
+        "available_single_scenes": 400
+      },
+      "dev": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/dev",
+        "manifest_sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55",
+        "frozen_at_utc": "2026-12-02T13:21:20.317549+00:00",
+        "split": "dev",
+        "available_single_scenes": 400
+      },
+      "eval_manifest_only": {
+        "path": "/root/autodl-tmp/usv_foundation_v12/data/benchmarks_v12/eval/manifest.json",
+        "sha256": "d3765bf3a27833f977f3c6e5b74ad5af7b4a1625877ceaebf206294a9da39bdf",
+        "frozen_at_utc": "2026-12-02T13:21:21.655924+00:00"
+      },
+      "validation_selection": "interleaved size groups, first declared N scene indices",
+      "validated_at_utc": "2026-12-02T14:09:00.027388+00:00"
+    },
+    "observed_episode_rows": 1833,
+    "observed_group_counts": {
+      "5_1": 454,
+      "3_1": 465,
+      "6_1": 456,
+      "4_1": 458
+    },
+    "all_recorded_training_n_targets_one": true,
+    "source_loader_groups": [
+      "3_1",
+      "4_1",
+      "5_1",
+      "6_1"
+    ],
+    "statement": "Frozen loader restricts training to four single-target groups, corroborated by actual training episode rows; multi-target evaluation is a distribution shift."
+  },
+  "limitations": [
+    "Unique stored terminal endpoint candidates are not the missing physics-substep last_collision witness.",
+    "8m crossing time is sampled at control cadence, not an interpolated exact threshold crossing.",
+    "Own-target prior ring entry is descriptive; collision causation cannot be isolated from these mixed-policy-seed historical comparisons.",
+    "The minimum-distance observation and 8m Boids threshold are source facts, not a proven sole cause of these failures."
+  ]
+}

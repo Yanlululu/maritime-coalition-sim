@@ -1,0 +1,11 @@
+{
+  "purpose": "Closed-loop scheduling integration diagnostic only",
+  "split": "dev",
+  "main_acceptance_eligible": false,
+  "checkpoint_origin": "aborted attempt001, 30000 RL steps",
+  "checkpoint_sha256": "cc52005844c7aa0d5c22d092940d461da9fa9730cac68098cb608d6acfd94d12",
+  "source_core_is_corrected_attempt002": true,
+  "scenario_parameters_changed": false,
+  "planning_estimator": "uncalibrated placeholder; no performance conclusion",
+  "unix_time": 1796220638.595316
+}

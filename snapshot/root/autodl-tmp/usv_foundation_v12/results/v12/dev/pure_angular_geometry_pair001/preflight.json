@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "World_steps": 8,
+  "private_functional_optimizer_updates": 2,
+  "identical_initial_neural_parameters": true,
+  "physical_snapshots_bit_identical": true,
+  "original67_inputs_bit_identical": true,
+  "Boids_calls": 0,
+  "BC_updates": 0,
+  "source_sha256": {
+    "masked_geometry": "3d0351392580d2195dd3f4042ec57993704f90afd38273f29e4530ff2c2292a3",
+    "observed_geometry": "18ec1c9ce2afce54e557af4eab4f30a8616b3fd7b59a08f3bd708b7d85902cb3"
+  }
+}

@@ -1,0 +1,27 @@
+--- reference/control/sac.py
++++ critic_initialization_pilot001/code/control/sac.py
+@@ -73,11 +73,11 @@
+         raise ValueError("Policy action uses an incompatible observation schema")
+     return np.asarray(joint)[:, :2].copy() if spec.policy_mode == "sac" else fuse_actions(packed[:, EGO_DIM:BOIDS_END], joint)
+ 
+ 
+-def _initialize(module: nn.Module) -> None:
++def _initialize(module: nn.Module, *, gain: float = 0.1) -> None:
+     if isinstance(module, nn.Linear):
+-        nn.init.orthogonal_(module.weight, gain=0.1)
++        nn.init.orthogonal_(module.weight, gain=gain)
+         nn.init.zeros_(module.bias)
+ 
+ 
+ class MeanObservationEmbedding(nn.Module):
+@@ -242,9 +242,9 @@
+         self.joint_action = nn.Linear(2 if self.spec.policy_mode == "sac" else 3, WIDTH // 4)
+         self.hidden1 = nn.Linear(WIDTH * 3 // 2, WIDTH)
+         self.hidden2 = nn.Linear(WIDTH, WIDTH)
+         self.value = nn.Linear(WIDTH, 1)
+-        self.apply(_initialize)
++        self.apply(lambda module: _initialize(module, gain=1.0))
+ 
+     def forward(self, state: torch.Tensor, joint: torch.Tensor) -> torch.Tensor:
+         joint_features = F.leaky_relu(self.joint_action(joint[:, :self.joint_action.in_features]))
+         hidden = F.leaky_relu(self.hidden1(torch.cat((self.observation(state), joint_features), dim=1)))

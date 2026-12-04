@@ -1,0 +1,21 @@
+{
+  "before": {
+    "RESEARCH_PLAN.md": "c0fec2c85deea5422df7f89f12f25caed3c24118c04a753f49c270b74a891b8f",
+    "FOUNDATION_REPORT.md": "34d410b5dfc9ec1d929a878f21f8491ffd561b56d53bed273cf001828f05494a",
+    "acceptance_gates.json": "f1f6b165961f58f27f2eb8b2c1b2a369f0adbd17e4a1e3e5754823f8f0e77942",
+    "baselines/archived_v11_release/FOUNDATION_REPORT.md": "756884252f7dac5a61fd143e30fe0eba1555244b4d4751639174482faa223e2e",
+    "baselines/archived_v11_release/acceptance_gates.json": "9c09219a80d07f4677cf28fe1f62d0c00fa4366fa9df64e8ad52fbfa89bc5336"
+  },
+  "after": {
+    "RESEARCH_PLAN.md": "2b5e20ddba07cf33d9f30612d7ad7a1b24f32d87989783c3565f723850f29a56",
+    "FOUNDATION_REPORT.md": "86da2034330d40cc2de707d279066bfdf239f5afba24dc74ee89f7c6aefdb1d5",
+    "acceptance_gates.json": "84dd407193c934086e8a61e5e4db5018028ebbf9da763ffd8b2a57968127af60",
+    "baselines/archived_v11_release/FOUNDATION_REPORT.md": "756884252f7dac5a61fd143e30fe0eba1555244b4d4751639174482faa223e2e",
+    "baselines/archived_v11_release/acceptance_gates.json": "9c09219a80d07f4677cf28fe1f62d0c00fa4366fa9df64e8ad52fbfa89bc5336"
+  },
+  "source_code_changed": false,
+  "models_changed": false,
+  "formal_evaluation_count": 0,
+  "release_allowed": false,
+  "historical_archive_preserved": true
+}

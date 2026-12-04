@@ -1,0 +1,16 @@
+{
+  "cases_passed": 7,
+  "scope": "pure dispatch_target branches",
+  "cases": [
+    "full slots",
+    "pending and free slot",
+    "insufficient memory",
+    "memory stop",
+    "failed job",
+    "no active group",
+    "no pending job"
+  ],
+  "new_guard_sha256": "a9fd3c80fd58f1788f499121cc152de7b0854c1510ad57483157c9f3a1d20c47",
+  "world_steps": 0,
+  "optimizer_updates": 0
+}

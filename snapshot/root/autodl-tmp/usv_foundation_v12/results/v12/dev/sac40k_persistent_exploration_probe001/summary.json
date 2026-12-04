@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "episodes": 144,
+  "total_World_steps": 46979,
+  "optimizer_updates": 0,
+  "checkpoint_unchanged": true,
+  "arms": {
+    "iid": {
+      "episodes": 72,
+      "safe_successes": 0,
+      "collisions": 10,
+      "any_hold_episodes": 0,
+      "valid3_control_sample_seconds": 0.0,
+      "positive_hold_control_sample_seconds": 0.0,
+      "terminal_counts": {
+        "target_collision": 10,
+        "timeout": 62
+      }
+    },
+    "persistent_4s": {
+      "episodes": 72,
+      "safe_successes": 0,
+      "collisions": 10,
+      "any_hold_episodes": 0,
+      "valid3_control_sample_seconds": 0.0,
+      "positive_hold_control_sample_seconds": 0.0,
+      "terminal_counts": {
+        "timeout": 62,
+        "target_collision": 10
+      }
+    }
+  },
+  "checks": {
+    "additional_safe": false,
+    "additional_any_hold": false,
+    "collisions_within_tolerance": true
+  },
+  "diagnostic_screen_met": false,
+  "wall_seconds": 183.22999359108508,
+  "formal_evaluation": false,
+  "independent_policy_seeds": 1,
+  "limitations": [
+    "Three exploration seeds are not three independently trained controllers.",
+    "Both behaviors use a single40k policy on its24stage0training scenes; this is a mechanism probe, not generalization evidence.",
+    "Reusing standardized noise changes temporal dependence, not the stored Actor or deterministic evaluation policy.",
+    "Valid/hold durations use control-endpoint sampling; physical confirmation and collision remain integration-level World decisions."
+  ]
+}

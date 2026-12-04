@@ -1,0 +1,28 @@
+{
+  "version": "legacy",
+  "method": "Boids",
+  "checkpoint_step": 20000,
+  "validation_index": 0,
+  "scene_seed": 19101000,
+  "n_usv": 3,
+  "difficulty": "low",
+  "target_mode": "linear",
+  "terminal_reason": "safe_success",
+  "elapsed_s": 40.300000000000004,
+  "wall_s": 0.590269710868597,
+  "hold_resets": [
+    0
+  ],
+  "safety_interventions": 0,
+  "rejections": 0,
+  "calls": 202,
+  "prediction_calls": null,
+  "predicted_candidates": null,
+  "infeasible_predictions": null,
+  "mean_filter_ms": 0.43789940047087056,
+  "max_filter_ms": 0.49807317554950714,
+  "minimum_separation_m": 14.52544603598417,
+  "reference": null,
+  "safety_source_sha256": "68ba942d9b251f9295234acf1f2fbc20e39eb2f7d034f378c0175ee86b07845d",
+  "scenario_source_sha256": "ea5e737bd60e81c33bff45d2d325d0384cd919301159b04fa8e244e70e808bc4"
+}

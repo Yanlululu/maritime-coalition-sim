@@ -1,0 +1,239 @@
+{
+  "schema": "usv-read-only-pure-td-audit-v1",
+  "at_utc": "2026-12-03T13:46:16.137905+00:00",
+  "harness_sha256": "8bd8567549a9bee78fb0cd5a11c21daae436b4cb30c3261c29fc4c002bdd9432",
+  "source_files": {
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_41/lower.pt": "fc2f8e789c1ea34f05ee5b393dbe64ce3349eaa7ad4ae5a1b487de43308e865a",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_73/lower.pt": "d18f18e5e507dbfa07dd8dce7061d53db7d2bd07b7ea09563eb5b4275a261321",
+    "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt002/sac_seed_109/lower.pt": "ceecbb5a9853df0636b06a2f6cf67ce97c3ffd06d64c9119c27439e00d87ef47"
+  },
+  "admission": {
+    "memory_available": 29838585856,
+    "disk_free": 5936599040,
+    "other_idle_stage_cores": 15.252629202890025,
+    "stage": "before_read_only_inference",
+    "at_utc": "2026-12-03T13:46:05.213121+00:00"
+  },
+  "records": [
+    {
+      "seed": 41,
+      "step": 600000,
+      "RL_updates": 298001,
+      "sampled_rows": 8794,
+      "all_terminal_rows_included": 635,
+      "alpha": 0.004569698590785265,
+      "strata": [
+        {
+          "stratum": "nonterminal",
+          "n": 8159,
+          "Q_mean": -10.317021369934082,
+          "reward_mean": -0.002009641844779253,
+          "Bellman_target_mean": -10.112845420837402,
+          "signed_TD_error_mean": -0.20417694747447968,
+          "TD_RMSE": 0.3890361785888672,
+          "absolute_TD_error_median": 0.18245553970336914,
+          "twin_Q_disagreement_mean": 0.24678637087345123
+        },
+        {
+          "stratum": "terminal_collision_reward",
+          "n": 202,
+          "Q_mean": -27.11875343322754,
+          "reward_mean": -50.04603958129883,
+          "Bellman_target_mean": -50.04603958129883,
+          "signed_TD_error_mean": 22.927284240722656,
+          "TD_RMSE": 26.761489868164062,
+          "absolute_TD_error_median": 28.067678451538086,
+          "twin_Q_disagreement_mean": 1.5822659730911255
+        },
+        {
+          "stratum": "terminal_timeout_reward",
+          "n": 433,
+          "Q_mean": -8.931862831115723,
+          "reward_mean": -8.011187553405762,
+          "Bellman_target_mean": -8.011187553405762,
+          "signed_TD_error_mean": -0.9206748604774475,
+          "TD_RMSE": 1.9676072597503662,
+          "absolute_TD_error_median": 1.1777215003967285,
+          "twin_Q_disagreement_mean": 0.43578022718429565
+        },
+        {
+          "stratum": "terminal_positive_reward",
+          "n": 0
+        },
+        {
+          "stratum": "nonterminal_member_in_annulus",
+          "n": 1439,
+          "Q_mean": -10.814970970153809,
+          "reward_mean": -0.009583531878888607,
+          "Bellman_target_mean": -10.6062650680542,
+          "signed_TD_error_mean": -0.20870469510555267,
+          "TD_RMSE": 0.4429852366447449,
+          "absolute_TD_error_median": 0.2003774642944336,
+          "twin_Q_disagreement_mean": 0.26713132858276367
+        },
+        {
+          "stratum": "nonterminal_positive_team_hold",
+          "n": 16,
+          "Q_mean": -10.57376480102539,
+          "reward_mean": -0.10574012994766235,
+          "Bellman_target_mean": -10.559218406677246,
+          "signed_TD_error_mean": -0.014546133577823639,
+          "TD_RMSE": 1.5005671977996826,
+          "absolute_TD_error_median": 0.5093955397605896,
+          "twin_Q_disagreement_mean": 0.34079110622406006
+        }
+      ]
+    },
+    {
+      "seed": 73,
+      "step": 600000,
+      "RL_updates": 298001,
+      "sampled_rows": 8872,
+      "all_terminal_rows_included": 707,
+      "alpha": 0.00647067790850997,
+      "strata": [
+        {
+          "stratum": "nonterminal",
+          "n": 8165,
+          "Q_mean": -13.736080169677734,
+          "reward_mean": 0.0016660193214192986,
+          "Bellman_target_mean": -13.510455131530762,
+          "signed_TD_error_mean": -0.2256249040365219,
+          "TD_RMSE": 0.46160465478897095,
+          "absolute_TD_error_median": 0.20963430404663086,
+          "twin_Q_disagreement_mean": 0.33609530329704285
+        },
+        {
+          "stratum": "terminal_collision_reward",
+          "n": 314,
+          "Q_mean": -33.42292022705078,
+          "reward_mean": -50.01525115966797,
+          "Bellman_target_mean": -50.01525115966797,
+          "signed_TD_error_mean": 16.592330932617188,
+          "TD_RMSE": 21.569303512573242,
+          "absolute_TD_error_median": 18.962722778320312,
+          "twin_Q_disagreement_mean": 2.31681227684021
+        },
+        {
+          "stratum": "terminal_timeout_reward",
+          "n": 393,
+          "Q_mean": -9.470376968383789,
+          "reward_mean": -8.002128601074219,
+          "Bellman_target_mean": -8.002128601074219,
+          "signed_TD_error_mean": -1.4682483673095703,
+          "TD_RMSE": 2.345616340637207,
+          "absolute_TD_error_median": 1.3485937118530273,
+          "twin_Q_disagreement_mean": 0.5069423317909241
+        },
+        {
+          "stratum": "terminal_positive_reward",
+          "n": 0
+        },
+        {
+          "stratum": "nonterminal_member_in_annulus",
+          "n": 1137,
+          "Q_mean": -13.707859992980957,
+          "reward_mean": -0.014931169338524342,
+          "Bellman_target_mean": -13.472524642944336,
+          "signed_TD_error_mean": -0.2353353500366211,
+          "TD_RMSE": 0.4649471938610077,
+          "absolute_TD_error_median": 0.22307491302490234,
+          "twin_Q_disagreement_mean": 0.30963513255119324
+        },
+        {
+          "stratum": "nonterminal_positive_team_hold",
+          "n": 13,
+          "Q_mean": -11.574234008789062,
+          "reward_mean": 0.11327719688415527,
+          "Bellman_target_mean": -10.999521255493164,
+          "signed_TD_error_mean": -0.5747118592262268,
+          "TD_RMSE": 0.7012316584587097,
+          "absolute_TD_error_median": 0.4641728401184082,
+          "twin_Q_disagreement_mean": 0.4047894775867462
+        }
+      ]
+    },
+    {
+      "seed": 109,
+      "step": 600000,
+      "RL_updates": 298001,
+      "sampled_rows": 8794,
+      "all_terminal_rows_included": 633,
+      "alpha": 0.006015488877892494,
+      "strata": [
+        {
+          "stratum": "nonterminal",
+          "n": 8161,
+          "Q_mean": -12.336695671081543,
+          "reward_mean": 0.0009831733768805861,
+          "Bellman_target_mean": -12.226571083068848,
+          "signed_TD_error_mean": -0.11012598127126694,
+          "TD_RMSE": 0.39568713307380676,
+          "absolute_TD_error_median": 0.13948917388916016,
+          "twin_Q_disagreement_mean": 0.2753134071826935
+        },
+        {
+          "stratum": "terminal_collision_reward",
+          "n": 174,
+          "Q_mean": -29.950057983398438,
+          "reward_mean": -50.041160583496094,
+          "Bellman_target_mean": -50.041160583496094,
+          "signed_TD_error_mean": 20.09110450744629,
+          "TD_RMSE": 24.550979614257812,
+          "absolute_TD_error_median": 23.495235443115234,
+          "twin_Q_disagreement_mean": 1.3636448383331299
+        },
+        {
+          "stratum": "terminal_timeout_reward",
+          "n": 447,
+          "Q_mean": -8.825284004211426,
+          "reward_mean": -7.9849114418029785,
+          "Bellman_target_mean": -7.9849114418029785,
+          "signed_TD_error_mean": -0.8403725624084473,
+          "TD_RMSE": 2.341284990310669,
+          "absolute_TD_error_median": 1.0752687454223633,
+          "twin_Q_disagreement_mean": 0.4173206090927124
+        },
+        {
+          "stratum": "terminal_positive_reward",
+          "n": 12,
+          "Q_mean": 9.461028099060059,
+          "reward_mean": 12.032902717590332,
+          "Bellman_target_mean": 12.032902717590332,
+          "signed_TD_error_mean": -2.5718746185302734,
+          "TD_RMSE": 5.208141803741455,
+          "absolute_TD_error_median": 5.028005599975586,
+          "twin_Q_disagreement_mean": 0.5924620032310486
+        },
+        {
+          "stratum": "nonterminal_member_in_annulus",
+          "n": 1474,
+          "Q_mean": -12.147271156311035,
+          "reward_mean": -0.021844955161213875,
+          "Bellman_target_mean": -12.025313377380371,
+          "signed_TD_error_mean": -0.12195754051208496,
+          "TD_RMSE": 0.4523097276687622,
+          "absolute_TD_error_median": 0.12533330917358398,
+          "twin_Q_disagreement_mean": 0.26427385210990906
+        },
+        {
+          "stratum": "nonterminal_positive_team_hold",
+          "n": 90,
+          "Q_mean": -9.442340850830078,
+          "reward_mean": 0.00490976870059967,
+          "Bellman_target_mean": -8.572795867919922,
+          "signed_TD_error_mean": -0.8695446252822876,
+          "TD_RMSE": 1.5076179504394531,
+          "absolute_TD_error_median": 0.9311192035675049,
+          "twin_Q_disagreement_mean": 0.45188549160957336
+        }
+      ]
+    }
+  ],
+  "World_steps": 0,
+  "optimizer_updates": 0,
+  "Boids_calls": 0,
+  "sampling": "8192 uniform Replay vessel rows union all terminal rows, separately per seed. Terminal strata are deliberately oversampled; no pooled population estimate.",
+  "target": "Original soft one-step Bellman target using four fresh successor-action samples; terminal targets equal actual reward exactly.",
+  "limitations": "Correlated replay rows are not independent missions. A self-bootstrapped residual is not an unbiased Monte Carlo value error. Reward-based terminal strata are descriptive, not new episode labels. This audit changes no learner, reward, environment or registration."
+}

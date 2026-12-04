@@ -1,0 +1,192 @@
+{
+  "inputs": [
+    {
+      "input": "analysis",
+      "path": "episodes_400k.json",
+      "bytes": 71488,
+      "sha256": "790bb8ef60676492ab2a8852837dfd8a460dacd8186236d81af477f8b45aa337"
+    },
+    {
+      "input": "main",
+      "path": "config.json",
+      "bytes": 4804,
+      "sha256": "344f3d5f25b14daff941eff63c14a2af8dcac5eee91e2f3167c710d991c83e46"
+    },
+    {
+      "input": "main",
+      "path": "train.jsonl",
+      "bytes": 2149940,
+      "sha256": "07d3319c6f56264a13052e5926ba1ee8b095c842e3cef8db46e2a01d6b67f83b"
+    },
+    {
+      "input": "dev",
+      "path": "manifest.json",
+      "bytes": 96895,
+      "sha256": "d371e270e3c482cf8d5e5678cf82b2f317c175832058d9da2bda298233fccd55"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140001.json",
+      "bytes": 2882,
+      "sha256": "6b254c596dd2437c4ec559486c75bcc819b80893f2bce1611e013c52ac361f7b"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NearestDistance/seed-73/dev-6_3-29140001.npz",
+      "bytes": 515055,
+      "sha256": "476264f4628c5dea98ffa6fa7a03c1d7d56f9c5b75b779755eb50f2ae563e352"
+    },
+    {
+      "input": "dev",
+      "path": "6_3/001.json",
+      "bytes": 2868,
+      "sha256": "721f9c2015485a0c345247c90cfc1026162056808caf4e22c3c5f94b664df688"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140001.json",
+      "bytes": 2881,
+      "sha256": "87d02716dc659e9d90319917c9cc1df94c7f530a55f13bd35c770975b20c5d79"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/6_3/NoReinforcement/seed-73/dev-6_3-29140001.npz",
+      "bytes": 515055,
+      "sha256": "476264f4628c5dea98ffa6fa7a03c1d7d56f9c5b75b779755eb50f2ae563e352"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150000.json",
+      "bytes": 2808,
+      "sha256": "43e27f78ccf89a3235b7970a329442001df985530ca768d3476d489e55ed9958"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150000.npz",
+      "bytes": 116526,
+      "sha256": "7e8adc96f247b1d23bbf888c8916435d0812321271c5b0073353e35ddafe8e5a"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/000.json",
+      "bytes": 3629,
+      "sha256": "07fec3c7254320e16f7aea27524527ace81dba7e4b43eae58e9b6a044963c6e6"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150001.json",
+      "bytes": 2839,
+      "sha256": "eff3f1910a81e135d980e9bc62d698b7d1f9004c5027cda54faf654918b04f8d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150001.npz",
+      "bytes": 178015,
+      "sha256": "72d2b6f80e021313bc6403be3c49e7416fe11b7a2c78f318b52c48df5b1cb372"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/001.json",
+      "bytes": 3686,
+      "sha256": "ccf991cc4326adcbc07f7165a0076c101d1868cca2507032c76354359a38d3c4"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150002.json",
+      "bytes": 2804,
+      "sha256": "a3aacdede09ce234cf8abf59a1098b767435a6b742318f0313452410d069db52"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/Fixed3Parallel/seed-73/dev-9_4-29150002.npz",
+      "bytes": 130521,
+      "sha256": "2a72fef1edb8d5da3543ecd35a47458237ceac92ec394e5a5419f5cbf3ba3df2"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/002.json",
+      "bytes": 3659,
+      "sha256": "8d49a21d2e05e1387ee6ccd0f81e8e00fa6ae4db948df4bafaf4dbf9f70b3e6e"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150002.json",
+      "bytes": 3017,
+      "sha256": "61f637387d53336464217d7a2a176b410814f7a9738b3ac41123054060d03bda"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150002.npz",
+      "bytes": 368259,
+      "sha256": "3c47d154253a05ae7e64cfe0bd250c5db0df3567c4fae19f3d02f2642a9a5f7c"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150003.json",
+      "bytes": 2832,
+      "sha256": "873acc1163de72e4c319adc35982c46e043723750c52c4987f8bf50a5378706d"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/GenericALNS/seed-73/dev-9_4-29150003.npz",
+      "bytes": 157332,
+      "sha256": "6d5564b5287502543732c5800a83562e8d88da245cbfacf81f66a71037d9b282"
+    },
+    {
+      "input": "dev",
+      "path": "9_4/003.json",
+      "bytes": 3590,
+      "sha256": "12beaadba6bb42ddfb66d728fcfdd32567162285d691045d335d1e7eeba4ce1f"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150001.json",
+      "bytes": 2946,
+      "sha256": "cf03d2b5d5b85ed671f66030accb430e6f596d777cafcbad333cf1e7bf9508bd"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NearestDistance/seed-73/dev-9_4-29150001.npz",
+      "bytes": 392617,
+      "sha256": "aae6994c6e30a99e59c954288d68ac6f40a1cf38eaa451be0aaecbed2f554af7"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150000.json",
+      "bytes": 2779,
+      "sha256": "36d99425831cfa3eac6a38b6cf6a343e2225e428156d92c9d7eabbc8e8c3d144"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150000.npz",
+      "bytes": 126657,
+      "sha256": "40f456a44cbb6ab9523421da586c57e7859ac6dd0bf155f92e31eaea3b056a70"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150001.json",
+      "bytes": 2722,
+      "sha256": "2ce098e821bd859c7e962a165928d1db214eca44cf833f2ab1f234766c94a28a"
+    },
+    {
+      "input": "400k",
+      "path": "episodes/9_4/NoReinforcement/seed-73/dev-9_4-29150001.npz",
+      "bytes": 148238,
+      "sha256": "84724d1e03e6fb4d1f9e403a476780bb0a7e3d60f1a85b383c169aa754af53c3"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "analysis.py",
+      "sha256": "c7a4743f98e039e250e01b5dc300d6dd5be19097a49798bc8d55a652d802fe91",
+      "bytes": 6654
+    },
+    {
+      "path": "summary.json",
+      "sha256": "a009082385f6dcd7b91539d8d54e94756aad7a0ec5a42822a7105d74084b4e10",
+      "bytes": 25380
+    }
+  ],
+  "no_new_simulation": true,
+  "no_eval_access": true
+}

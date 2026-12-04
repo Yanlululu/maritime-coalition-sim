@@ -1,0 +1,16 @@
+{
+  "at_utc": "2026-12-03T17:32:09.110718+00:00",
+  "pid": 315746,
+  "cpus": [
+    196,
+    203
+  ],
+  "admission": {
+    "memory_available": 35991396352,
+    "disk_free": 10456477696,
+    "other_idle_stage_cores": 5.818974157385911,
+    "stage": "before_new_pair",
+    "at_utc": "2026-12-03T17:32:09.110674+00:00"
+  },
+  "dependency_comparison_sha256": "c97f23e2dc2a04f44b79f49a70b5cf762705080fc906e68218266f7030db0bb8"
+}

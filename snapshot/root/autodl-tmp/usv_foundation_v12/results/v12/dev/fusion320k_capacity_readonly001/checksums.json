@@ -1,0 +1,10 @@
+{
+  "capacity.csv": "936b1af346aae61699c55728e5f203725aacc068b133527dff749dc2bd10d0c1",
+  "capacity.md": "daab07c4c6aac3e6166c2471e6e69e3b6d2ceba9a8b29de8ef3db495802f2c52",
+  "inputs/fusion_seed_41_step_310000.config.json": "e806bd9be2c849102ccc373a079f196e3813677759a6378070088879922272de",
+  "inputs/fusion_seed_41_step_310000.validation.jsonl": "b1e6f5a0c691446f496295988592a8482bc160875da54559c156ffbd7a37c06c",
+  "inputs/fusion_seed_73_step_320000.config.json": "344f3d5f25b14daff941eff63c14a2af8dcac5eee91e2f3167c710d991c83e46",
+  "inputs/fusion_seed_73_step_320000.validation.jsonl": "a47b34c3142d6b330c70c975e173afe2a07c5a352b9bf624db6d2a1e58c85121",
+  "summarize_fixed_fusion_capacity.py": "796c0b0175b3581488ed2a2480e7c825518d6dd1e79b94d87661611ae802f209",
+  "summary.json": "6890cd7213ff2f21c799e89ebc82feccde7750fcd5046f41173405f077f9f034"
+}

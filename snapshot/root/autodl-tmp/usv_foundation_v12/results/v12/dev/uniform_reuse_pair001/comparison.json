@@ -1,0 +1,37 @@
+{
+  "at_utc": "2026-12-03T16:44:22.201928+00:00",
+  "points": [
+    {
+      "local_step": 10000,
+      "control_safe": 0,
+      "control_collisions": 28,
+      "higher_reuse_safe": 0,
+      "higher_reuse_collisions": 45,
+      "distinct_safe_scenes": 0,
+      "screen_passed": false
+    },
+    {
+      "local_step": 20000,
+      "control_safe": 0,
+      "control_collisions": 32,
+      "higher_reuse_safe": 0,
+      "higher_reuse_collisions": 53,
+      "distinct_safe_scenes": 0,
+      "screen_passed": false
+    },
+    {
+      "local_step": 30000,
+      "control_safe": 2,
+      "control_collisions": 20,
+      "higher_reuse_safe": 0,
+      "higher_reuse_collisions": 39,
+      "distinct_safe_scenes": 0,
+      "screen_passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "protocol_sha256": "112869901ca9632f02efae21bb080b9c1d21b3ab4f1e1286d23660fec473a3db",
+  "formal_release_eligible": false,
+  "automatic_adoption": false,
+  "convergence_claim": false
+}

@@ -1,0 +1,61 @@
+{
+  "at_utc": "2026-12-03T18:29:46.294928+00:00",
+  "changes": [
+    {
+      "seed": 41,
+      "pid": 180726,
+      "before": [
+        198,
+        201
+      ],
+      "after": [
+        198,
+        201,
+        205
+      ],
+      "native_threads_updated": 8
+    },
+    {
+      "seed": 73,
+      "pid": 190574,
+      "before": [
+        195,
+        200
+      ],
+      "after": [
+        195,
+        200,
+        204
+      ],
+      "native_threads_updated": 8
+    },
+    {
+      "seed": 109,
+      "pid": 204363,
+      "before": [
+        194,
+        202
+      ],
+      "after": [
+        194,
+        202,
+        207
+      ],
+      "native_threads_updated": 8
+    }
+  ],
+  "measured_total_quota_cores": [
+    8.683807489878957,
+    8.661956470909093,
+    8.686124175069057
+  ],
+  "available_RAM_bytes": 32860311552,
+  "reason": "Other-project measured CPU use decreased; restore the original registered three-core affinities while retaining the existing reserve-of-three runtime guard and18-core target.",
+  "previous_amendment_sha256": "1ebf3dd676ee8035c04962e10510f0081fd7d6c23c5685ace7d56f4e3a73a482",
+  "original_protocol_sha256": "8dfc8f1cc772cdbdb0e3c428c3cc468856133b52ba031aeecc1728dc624f55f0",
+  "scientific_settings_changed": false,
+  "learner_threads_changed": false,
+  "training_state_restarted": false,
+  "source_or_protocol_rewritten": false,
+  "other_research_touched": false
+}

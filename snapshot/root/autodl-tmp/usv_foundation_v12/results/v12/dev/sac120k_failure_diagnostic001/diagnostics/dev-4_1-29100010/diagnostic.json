@@ -1,0 +1,688 @@
+{
+  "scene_id": "dev-4_1-29100010",
+  "difficulty": "medium",
+  "mode": "linear",
+  "validation_original_index": 41,
+  "validation_match": {
+    "reason": true,
+    "elapsed_s": true,
+    "control_calls": true,
+    "confirmed": true,
+    "safety_interventions": true,
+    "scene_sha256": true,
+    "checkpoint_sha256": true
+  },
+  "recorded_evidence_audits": "PASS",
+  "idle_override_steps": 0,
+  "pure_sac_theta_one": true,
+  "reason": "target_collision",
+  "termination_time_s": 27.3,
+  "confirmed": 0,
+  "completion_times": [
+    null
+  ],
+  "terminal_closest_vessel_id": 3,
+  "terminal_ranges_m": [
+    26.635508827487673,
+    27.634865356290454,
+    17.245506196273375,
+    4.992918098830428
+  ],
+  "minimum_global_separation_m": 4.992918098830428,
+  "window_s": [
+    17.3,
+    27.3
+  ],
+  "sampled_interval_count": 51,
+  "boundary_sample_note": "CSV includes the preceding stored control state when its interval overlaps the window; no state interpolation or smoothing.",
+  "snapshots": [
+    {
+      "time_s": 17.399999999999967,
+      "vessel_id": 3,
+      "distance_m": 12.119099170440833,
+      "closest_vessel_id": 2,
+      "relative_radial_velocity_mps": -0.44871021259478516,
+      "vessel_radial_velocity_mps": 0.8620685264297036,
+      "target_radial_velocity_mps": 1.3107787390244887,
+      "body_u_v_r": [
+        1.0296815268098969,
+        0.2517095305197351,
+        -0.08558174628692945
+      ],
+      "heading_deg": -119.48739338224023,
+      "heading_error_to_target_deg": -131.4622548238737,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 17.399999999999967,
+      "raw_action": [
+        -0.20009854435920715,
+        -0.12116066366434097
+      ],
+      "applied_action": [
+        -0.20009854435920715,
+        -0.12116066366434097
+      ],
+      "raw_thrust_N": [
+        99.92609173059464,
+        159.12950225174427
+      ],
+      "applied_thrust_N": [
+        99.92609173059464,
+        159.12950225174427
+      ],
+      "raw_surge_force_N": 259.0555939823389,
+      "applied_surge_force_N": 259.0555939823389,
+      "raw_body_du_mps2": -0.030436479390162224,
+      "applied_body_du_mps2": -0.030436479390162224
+    },
+    {
+      "time_s": 22.39999999999995,
+      "vessel_id": 3,
+      "distance_m": 9.795242699775683,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -0.5848017990093894,
+      "vessel_radial_velocity_mps": 0.37534512653167784,
+      "target_radial_velocity_mps": 0.9601469255410673,
+      "body_u_v_r": [
+        0.31535500587404985,
+        0.22958225391891396,
+        -0.16760918500059904
+      ],
+      "heading_deg": -150.65509414210922,
+      "heading_error_to_target_deg": -129.49829321762306,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 22.39999999999995,
+      "raw_action": [
+        -0.5449540615081787,
+        -0.29087820649147034
+      ],
+      "applied_action": [
+        -0.5449540615081787,
+        -0.29087820649147034
+      ],
+      "raw_thrust_N": [
+        -158.71554613113403,
+        31.841345131397247
+      ],
+      "applied_thrust_N": [
+        -158.71554613113403,
+        31.841345131397247
+      ],
+      "raw_surge_force_N": -126.87420099973679,
+      "applied_surge_force_N": -126.87420099973679,
+      "raw_body_du_mps2": -0.49662909561735524,
+      "applied_body_du_mps2": -0.49662909561735524
+    },
+    {
+      "time_s": 25.399999999999938,
+      "vessel_id": 3,
+      "distance_m": 6.943949717528628,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.1976080219714493,
+      "vessel_radial_velocity_mps": -0.4618078804965826,
+      "target_radial_velocity_mps": 0.7358001414748667,
+      "body_u_v_r": [
+        -1.0377808144857494,
+        -0.04488600755704235,
+        -0.025324242743517227
+      ],
+      "heading_deg": -178.3095694874399,
+      "heading_error_to_target_deg": -113.94105386740404,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 25.399999999999938,
+      "raw_action": [
+        -0.40872085094451904,
+        -0.653629720211029
+      ],
+      "applied_action": [
+        -0.40872085094451904,
+        -0.653629720211029
+      ],
+      "raw_thrust_N": [
+        -56.54063820838928,
+        -240.2222901582718
+      ],
+      "applied_thrust_N": [
+        -56.54063820838928,
+        -240.2222901582718
+      ],
+      "raw_surge_force_N": -296.7629283666611,
+      "applied_surge_force_N": -296.7629283666611,
+      "raw_body_du_mps2": -0.08153108531688306,
+      "applied_body_du_mps2": -0.08153108531688306
+    },
+    {
+      "time_s": 26.399999999999935,
+      "vessel_id": 3,
+      "distance_m": 5.7499212684137095,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.177282296728924,
+      "vessel_radial_velocity_mps": -0.4857508380931399,
+      "target_radial_velocity_mps": 0.6915314586357841,
+      "body_u_v_r": [
+        -1.0268472235108261,
+        0.011049752469728561,
+        0.11745835179723747
+      ],
+      "heading_deg": -175.53256846865656,
+      "heading_error_to_target_deg": -118.90046760513353,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 26.399999999999935,
+      "raw_action": [
+        -0.31747034192085266,
+        -0.6182324290275574
+      ],
+      "applied_action": [
+        -0.31747034192085266,
+        -0.6182324290275574
+      ],
+      "raw_thrust_N": [
+        11.897243559360504,
+        -213.67432177066803
+      ],
+      "applied_thrust_N": [
+        11.897243559360504,
+        -213.67432177066803
+      ],
+      "raw_surge_force_N": -201.77707821130753,
+      "applied_surge_force_N": -201.77707821130753,
+      "raw_body_du_mps2": 0.15681337234132542,
+      "applied_body_du_mps2": 0.15681337234132542
+    },
+    {
+      "time_s": 26.799999999999933,
+      "vessel_id": 3,
+      "distance_m": 5.29165690125377,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.0556551924705615,
+      "vessel_radial_velocity_mps": -0.39411614381053794,
+      "target_radial_velocity_mps": 0.6615390486600237,
+      "body_u_v_r": [
+        -0.8038090321172469,
+        0.0572233686231713,
+        0.15604864226327617
+      ],
+      "heading_deg": -172.4370277749826,
+      "heading_error_to_target_deg": -123.44703992854892,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 26.799999999999933,
+      "raw_action": [
+        -0.25988221168518066,
+        -0.6570882797241211
+      ],
+      "applied_action": [
+        0.623727431368647,
+        0.22652136332970652
+      ],
+      "raw_thrust_N": [
+        55.0883412361145,
+        -242.81620979309082
+      ],
+      "applied_thrust_N": [
+        717.7955735264852,
+        419.8910224972799
+      ],
+      "raw_surge_force_N": -187.72786855697632,
+      "applied_surge_force_N": 1137.686596023765,
+      "raw_body_du_mps2": -0.01804939404345028,
+      "applied_body_du_mps2": 3.469883407484817
+    },
+    {
+      "time_s": 27.199999999999932,
+      "vessel_id": 3,
+      "distance_m": 5.011570891172256,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -0.2317510483764207,
+      "vessel_radial_velocity_mps": 0.3357117639648889,
+      "target_radial_velocity_mps": 0.5674628123413096,
+      "body_u_v_r": [
+        0.42771673491696455,
+        0.06438071847309886,
+        0.18944137420374246
+      ],
+      "heading_deg": -168.41642385147136,
+      "heading_error_to_target_deg": -131.8961366169499,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 27.199999999999932,
+      "raw_action": [
+        -0.7429686784744263,
+        -0.7258760929107666
+      ],
+      "applied_action": [
+        0.025162561193245336,
+        0.042255146756905004
+      ],
+      "raw_thrust_N": [
+        -307.2265088558197,
+        -294.40706968307495
+      ],
+      "applied_thrust_N": [
+        268.871920894934,
+        281.6913600676788
+      ],
+      "raw_surge_force_N": -601.6335785388947,
+      "applied_surge_force_N": 550.5632809626128,
+      "raw_body_du_mps2": -1.7551788003102322,
+      "applied_body_du_mps2": 1.2769181983779452
+    },
+    {
+      "time_s": 27.3,
+      "vessel_id": 3,
+      "distance_m": 4.992918098830428,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -0.09779364168323568,
+      "vessel_radial_velocity_mps": 0.43083826228515776,
+      "target_radial_velocity_mps": 0.5286319039683934,
+      "body_u_v_r": [
+        0.5533369629894196,
+        0.054606741970505884,
+        0.17329902814536313
+      ],
+      "heading_deg": -167.35467642321947,
+      "heading_error_to_target_deg": -134.73928397291948,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 27.199999999999932,
+      "raw_action": [
+        -0.7429686784744263,
+        -0.7258760929107666
+      ],
+      "applied_action": [
+        0.025162561193245336,
+        0.042255146756905004
+      ],
+      "raw_thrust_N": [
+        -307.2265088558197,
+        -294.40706968307495
+      ],
+      "applied_thrust_N": [
+        268.871920894934,
+        281.6913600676788
+      ],
+      "raw_surge_force_N": -601.6335785388947,
+      "applied_surge_force_N": 550.5632809626128,
+      "raw_body_du_mps2": -1.7551788003102322,
+      "applied_body_du_mps2": 1.2769181983779452
+    }
+  ],
+  "threshold_observations": {
+    "13.0": {
+      "time_s": 17.199999999999967,
+      "vessel_id": 3,
+      "distance_m": 12.208680948138719,
+      "closest_vessel_id": 2,
+      "relative_radial_velocity_mps": -0.45040414053762046,
+      "vessel_radial_velocity_mps": 0.86628863655531,
+      "target_radial_velocity_mps": 1.3166927770929304,
+      "body_u_v_r": [
+        1.034800303339062,
+        0.25204633558443484,
+        -0.08748100639355703
+      ],
+      "heading_deg": -118.49336993269911,
+      "heading_error_to_target_deg": -131.53188111473827,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 17.199999999999967,
+      "raw_action": [
+        -0.1976054608821869,
+        -0.11933907866477966
+      ],
+      "applied_action": [
+        -0.1976054608821869,
+        -0.11933907866477966
+      ],
+      "raw_thrust_N": [
+        101.79590433835983,
+        160.49569100141525
+      ],
+      "applied_thrust_N": [
+        101.79590433835983,
+        160.49569100141525
+      ],
+      "raw_surge_force_N": 262.2915953397751,
+      "applied_surge_force_N": 262.2915953397751,
+      "raw_body_du_mps2": -0.027973400001624033,
+      "applied_body_du_mps2": -0.027973400001624033
+    },
+    "10.0": {
+      "time_s": 22.19999999999995,
+      "vessel_id": 3,
+      "distance_m": 9.90741567776552,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -0.5507483971039925,
+      "vessel_radial_velocity_mps": 0.4307966996821736,
+      "target_radial_velocity_mps": 0.9815450967861661,
+      "body_u_v_r": [
+        0.39516659188210795,
+        0.2339832058337226,
+        -0.15990746205337156
+      ],
+      "heading_deg": -148.788270208925,
+      "heading_error_to_target_deg": -130.0852881949232,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 22.19999999999995,
+      "raw_action": [
+        -0.5137472152709961,
+        -0.2596219480037689
+      ],
+      "applied_action": [
+        -0.5137472152709961,
+        -0.2596219480037689
+      ],
+      "raw_thrust_N": [
+        -135.31041145324707,
+        55.28353899717331
+      ],
+      "applied_thrust_N": [
+        -135.31041145324707,
+        55.28353899717331
+      ],
+      "raw_surge_force_N": -80.02687245607376,
+      "applied_surge_force_N": -80.02687245607376,
+      "raw_body_du_mps2": -0.4156139241800935,
+      "applied_body_du_mps2": -0.4156139241800935
+    },
+    "8.0": {
+      "time_s": 24.59999999999994,
+      "vessel_id": 3,
+      "distance_m": 7.881024725520243,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.134874026721437,
+      "vessel_radial_velocity_mps": -0.3633925406791242,
+      "target_radial_velocity_mps": 0.7714814860423127,
+      "body_u_v_r": [
+        -0.8509006351806776,
+        0.015930875965069216,
+        -0.1496162218475894
+      ],
+      "heading_deg": -174.1074893705553,
+      "heading_error_to_target_deg": -116.3446567679295,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 24.59999999999994,
+      "raw_action": [
+        -0.5135909914970398,
+        -0.5860571265220642
+      ],
+      "applied_action": [
+        -0.5135909914970398,
+        -0.5860571265220642
+      ],
+      "raw_thrust_N": [
+        -135.19324362277985,
+        -189.54284489154816
+      ],
+      "applied_thrust_N": [
+        -135.19324362277985,
+        -189.54284489154816
+      ],
+      "raw_surge_force_N": -324.736088514328,
+      "applied_surge_force_N": -324.736088514328,
+      "raw_body_du_mps2": -0.3473543377438806,
+      "applied_body_du_mps2": -0.3473543377438806
+    },
+    "6.0": {
+      "time_s": 26.199999999999935,
+      "vessel_id": 3,
+      "distance_m": 5.9866297273867595,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.1880324599765733,
+      "vessel_radial_velocity_mps": -0.48578055657038377,
+      "target_radial_velocity_mps": 0.7022519034061895,
+      "body_u_v_r": [
+        -1.0462316123175512,
+        -0.00947679352790734,
+        0.09469744700318004
+      ],
+      "heading_deg": -176.71889788818285,
+      "heading_error_to_target_deg": -117.19025999126798,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 26.199999999999935,
+      "raw_action": [
+        -0.3394826650619507,
+        -0.6322414875030518
+      ],
+      "applied_action": [
+        -0.3394826650619507,
+        -0.6322414875030518
+      ],
+      "raw_thrust_N": [
+        -4.611998796463013,
+        -224.18111562728882
+      ],
+      "applied_thrust_N": [
+        -4.611998796463013,
+        -224.18111562728882
+      ],
+      "raw_surge_force_N": -228.79311442375183,
+      "applied_surge_force_N": -228.79311442375183,
+      "raw_body_du_mps2": 0.10437148299669236,
+      "applied_body_du_mps2": 0.10437148299669236
+    }
+  },
+  "selected_vessel_window": {
+    "mean_sampled_boat_radial_mps": 0.26236569515899244,
+    "mean_sampled_target_radial_mps": 0.983240691389479,
+    "mean_sampled_relative_radial_mps": -0.7208749962304862,
+    "raw_thrust_opposes_body_surge_s": 1.500000000000064,
+    "raw_instantaneous_surge_deceleration_sample_duration_s": 7.000000000000011,
+    "raw_positive_surge_force_s": 4.49999999999995,
+    "target_heading_change_deg": 0.0,
+    "target_heading_span_deg": 0.0
+  },
+  "selected_vessel_safety_interventions": [
+    {
+      "time_s": 26.599999999999934,
+      "vessel_id": 3,
+      "distance_m": 5.515753311136552,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.161684020962602,
+      "vessel_radial_velocity_mps": -0.4827461518845396,
+      "target_radial_velocity_mps": 0.6789378690780623,
+      "body_u_v_r": [
+        -0.9976634608458992,
+        0.034207584493004664,
+        0.13768283677170035
+      ],
+      "heading_deg": -174.09659432598374,
+      "heading_error_to_target_deg": -120.94828189991577,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 26.599999999999934,
+      "raw_action": [
+        -0.2925374507904053,
+        -0.6044387221336365
+      ],
+      "applied_action": [
+        -0.080281158796988,
+        -0.3921824301402192
+      ],
+      "raw_thrust_N": [
+        30.596911907196045,
+        -203.32904160022736
+      ],
+      "applied_thrust_N": [
+        189.789130902259,
+        -44.13682260516441
+      ],
+      "raw_surge_force_N": -172.7321296930313,
+      "applied_surge_force_N": 145.65230829709458,
+      "raw_body_du_mps2": 0.20583682228013936,
+      "applied_body_du_mps2": 1.0436906064646811
+    },
+    {
+      "time_s": 26.799999999999933,
+      "vessel_id": 3,
+      "distance_m": 5.29165690125377,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -1.0556551924705615,
+      "vessel_radial_velocity_mps": -0.39411614381053794,
+      "target_radial_velocity_mps": 0.6615390486600237,
+      "body_u_v_r": [
+        -0.8038090321172469,
+        0.0572233686231713,
+        0.15604864226327617
+      ],
+      "heading_deg": -172.4370277749826,
+      "heading_error_to_target_deg": -123.44703992854892,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 26.799999999999933,
+      "raw_action": [
+        -0.25988221168518066,
+        -0.6570882797241211
+      ],
+      "applied_action": [
+        0.623727431368647,
+        0.22652136332970652
+      ],
+      "raw_thrust_N": [
+        55.0883412361145,
+        -242.81620979309082
+      ],
+      "applied_thrust_N": [
+        717.7955735264852,
+        419.8910224972799
+      ],
+      "raw_surge_force_N": -187.72786855697632,
+      "applied_surge_force_N": 1137.686596023765,
+      "raw_body_du_mps2": -0.01804939404345028,
+      "applied_body_du_mps2": 3.469883407484817
+    },
+    {
+      "time_s": 26.999999999999932,
+      "vessel_id": 3,
+      "distance_m": 5.110651782666557,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -0.6583053599314235,
+      "vessel_radial_velocity_mps": -0.030327928034647726,
+      "target_radial_velocity_mps": 0.6279774318967758,
+      "body_u_v_r": [
+        -0.14716482162071767,
+        0.0708303749546187,
+        0.18179001417664647
+      ],
+      "heading_deg": -170.53387079278778,
+      "heading_error_to_target_deg": -126.9501498147691,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 26.999999999999932,
+      "raw_action": [
+        -0.4575493633747101,
+        -0.7437703609466553
+      ],
+      "applied_action": [
+        0.5413491223470973,
+        0.2551281247751521
+      ],
+      "raw_thrust_N": [
+        -93.16202253103256,
+        -307.82777070999146
+      ],
+      "applied_thrust_N": [
+        656.011841760323,
+        441.34609358136413
+      ],
+      "raw_surge_force_N": -400.989793241024,
+      "applied_surge_force_N": 1097.3579353416872,
+      "raw_body_du_mps2": -0.9944057537465754,
+      "applied_body_du_mps2": 2.9486145846289804
+    },
+    {
+      "time_s": 27.199999999999932,
+      "vessel_id": 3,
+      "distance_m": 5.011570891172256,
+      "closest_vessel_id": 3,
+      "relative_radial_velocity_mps": -0.2317510483764207,
+      "vessel_radial_velocity_mps": 0.3357117639648889,
+      "target_radial_velocity_mps": 0.5674628123413096,
+      "body_u_v_r": [
+        0.42771673491696455,
+        0.06438071847309886,
+        0.18944137420374246
+      ],
+      "heading_deg": -168.41642385147136,
+      "heading_error_to_target_deg": -131.8961366169499,
+      "target_velocity": [
+        0.7843335839124793,
+        -1.1158879151443692
+      ],
+      "target_heading_deg": -54.89744227433,
+      "command_from_time_s": 27.199999999999932,
+      "raw_action": [
+        -0.7429686784744263,
+        -0.7258760929107666
+      ],
+      "applied_action": [
+        0.025162561193245336,
+        0.042255146756905004
+      ],
+      "raw_thrust_N": [
+        -307.2265088558197,
+        -294.40706968307495
+      ],
+      "applied_thrust_N": [
+        268.871920894934,
+        281.6913600676788
+      ],
+      "raw_surge_force_N": -601.6335785388947,
+      "applied_surge_force_N": 550.5632809626128,
+      "raw_body_du_mps2": -1.7551788003102322,
+      "applied_body_du_mps2": 1.2769181983779452
+    }
+  ],
+  "trajectory": "episodes/4_1/SAC/seed-41/dev-4_1-29100010.npz",
+  "last10s_csv": "diagnostics/dev-4_1-29100010/last10s.csv",
+  "checkpoint_sha256": "a9526129fb042fefdae6f24cb2bf24f489fe992fc6b4c7e621dfc51bd6650559",
+  "scene_sha256": "33154de53c1e968dc0d58ee3a3a6ee0ebf1b5af019e987ddbbff5bdc543a57d7"
+}

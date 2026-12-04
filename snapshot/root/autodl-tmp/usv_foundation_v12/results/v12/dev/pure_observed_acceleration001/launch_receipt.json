@@ -1,0 +1,13 @@
+{
+  "at_utc": "2026-12-03T20:57:29.902375+00:00",
+  "pid": 332194,
+  "pgid": 332194,
+  "cpus": [
+    193
+  ],
+  "GPU": 0,
+  "protocol_sha256": "e345c0e728719d33b9892c0389243afe8e83a6cd1d743838d69ef378ec21bc7c",
+  "control_reused": true,
+  "from_scratch": true,
+  "BC_updates": 0
+}

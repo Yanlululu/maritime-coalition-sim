@@ -1,0 +1,231 @@
+{
+  "schema": "usv-pure-initial-action-exposure-v1",
+  "at_utc": "2026-12-03T11:37:34.344181+00:00",
+  "cases": [
+    {
+      "relative": "data/benchmarks_v12/train/3_1/000.json",
+      "sha256": "7d9546af9d1389f21356bf75cb4c3f11cc50f4af8bd08665113ad1b9c18b051f",
+      "difficulty": "low",
+      "n_usv": 3,
+      "geometry": "nonuniform"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/3_1/003.json",
+      "sha256": "0d2d20a8d13638050babdfc63b2da8ca47a2f9c3faf69005a0006b4bf3fedbaa",
+      "difficulty": "low",
+      "n_usv": 3,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/3_1/001.json",
+      "sha256": "6a853ebe4190659e48aaac25063e3a03593c4a023509f86a4da57cede8e622e4",
+      "difficulty": "medium",
+      "n_usv": 3,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/3_1/004.json",
+      "sha256": "1012df5779f689d7e5fedac22936ad29ee8ef167df3c3d8d790028a3d9bad4c7",
+      "difficulty": "medium",
+      "n_usv": 3,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/3_1/002.json",
+      "sha256": "b1777bf4b88c885c2d49e5e62fe4efdf284dbd2e539e4a025a4592cf3dd914dd",
+      "difficulty": "high",
+      "n_usv": 3,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/3_1/005.json",
+      "sha256": "3d64085ea334a4ce174abc5360d1726ab22fa1f7d47df551dc53e246c4063665",
+      "difficulty": "high",
+      "n_usv": 3,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/4_1/000.json",
+      "sha256": "c49a1e36b04b60ca89c1d612a95030fad85a3f24d06fc312d62ae4263ec70c90",
+      "difficulty": "low",
+      "n_usv": 4,
+      "geometry": "nonuniform"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/4_1/003.json",
+      "sha256": "81053172db462f4fedc654272990cfb66576c8707d1b99e2d03f33da55fe73fd",
+      "difficulty": "low",
+      "n_usv": 4,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/4_1/001.json",
+      "sha256": "03deefc6a4b3b5c1362e1025522b4a837ea8c4993f28de9da5f90017616f97b0",
+      "difficulty": "medium",
+      "n_usv": 4,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/4_1/004.json",
+      "sha256": "0e1429dadd7812ecd3781edd66197a84685613a2cd6f8cb8c1779db2be9ca84e",
+      "difficulty": "medium",
+      "n_usv": 4,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/4_1/002.json",
+      "sha256": "db75206bb25869f34ed1d8023346be9441554754b0329367f00758d50253d5d7",
+      "difficulty": "high",
+      "n_usv": 4,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/4_1/005.json",
+      "sha256": "45372b22875f1fc832667a2c039b229410d80669931b78865395736525382ec7",
+      "difficulty": "high",
+      "n_usv": 4,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/5_1/000.json",
+      "sha256": "6207927dff2eff44a5cc9f2881d39c961da7ff63667273ccf073074c1d25a399",
+      "difficulty": "low",
+      "n_usv": 5,
+      "geometry": "nonuniform"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/5_1/003.json",
+      "sha256": "9c6625c552f7be2a8958ec2a4fb807b5f80d23b925f75cf70f6e90788d951dc7",
+      "difficulty": "low",
+      "n_usv": 5,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/5_1/001.json",
+      "sha256": "21d70acb9ca491dfa04f75778eceb1a3aca4cccf94be49cddbccf621e279fcb0",
+      "difficulty": "medium",
+      "n_usv": 5,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/5_1/004.json",
+      "sha256": "622c8c4e0909dc0e68ddd554c3bb40cf9238add53367e4bb53ee2fdb11afb267",
+      "difficulty": "medium",
+      "n_usv": 5,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/5_1/002.json",
+      "sha256": "fa44ad6af3911f73c6d2a63715c819b8af4d08dfe2e653b5edcdba88c91066d5",
+      "difficulty": "high",
+      "n_usv": 5,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/5_1/005.json",
+      "sha256": "d6fe2d6c3c7975364f7ac9598c2d5eed74515feff9480e93b78af8803d22f79c",
+      "difficulty": "high",
+      "n_usv": 5,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/6_1/000.json",
+      "sha256": "8228398043b570bf21fe7dcffc5a7cfd136d7df8b678e00b608225a8c11ab9cd",
+      "difficulty": "low",
+      "n_usv": 6,
+      "geometry": "nonuniform"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/6_1/003.json",
+      "sha256": "a3566f8ec36c286ad61c2469a3d196b3e75cdba7292ac5956dae2795837c2082",
+      "difficulty": "low",
+      "n_usv": 6,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/6_1/001.json",
+      "sha256": "4734f730ea7914f9e13d03d8fd6c67b6565d457b8b6e48e1100a0d9c9149c3b4",
+      "difficulty": "medium",
+      "n_usv": 6,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/6_1/004.json",
+      "sha256": "ea3fd536d92f721b3b2d09dd4dd2995c7c06738a0827a4b5c761573faa987782",
+      "difficulty": "medium",
+      "n_usv": 6,
+      "geometry": "opposing_crossing"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/6_1/002.json",
+      "sha256": "1b976bab4f0ad62e55368cc6e5753d78021a3150f27d857c378ee78a3b6c46b0",
+      "difficulty": "high",
+      "n_usv": 6,
+      "geometry": "same_side"
+    },
+    {
+      "relative": "data/benchmarks_v12/train/6_1/005.json",
+      "sha256": "cd28a6237155cf7d641c0aceba0e38c27d7fd926f626bb5e96b4dabd825b9f56",
+      "difficulty": "high",
+      "n_usv": 6,
+      "geometry": "opposing_crossing"
+    }
+  ],
+  "source_sha256": {
+    "env/__init__.py": "ab476e602e23a3f40bced7a1befd454063715d4bdc805af4eb41b8446fcf2a2a",
+    "env/dynamics.py": "2387622cf26f9b0014dffc35ea6bea6d156edfcc07a99cb925f80b340542a6b0",
+    "env/geometry.py": "8381014d9f1fe7f27b755633f643be8bddec9155ebf2108e56b989ada54c01dc",
+    "env/safety.py": "25fcb1968b39d5ad55ea2a4ff85a36a1c711e8d71494c1a16e58f410abf900b1",
+    "env/scenarios.py": "663c50352e3a1fd2a86e23bf832c8cee75e7c6fead253e5a28cf21d1c2bb99b3",
+    "env/targets.py": "72c0b20f839f0e199f258266af5f4b4e38c7bdbeda30fb67c01ecda89da76f25",
+    "env/world.py": "4d4319696647ae13bdd515015d5773606d81c2ce6c5c33c79a9ada9421ed2b65",
+    "control/__init__.py": "20e610cb9e982230edb01c56a2ba6899989ea46e93e82f1ec390299781a6b42e",
+    "control/collectors.py": "f5437f8c347ba0cb67f6d96a3d1bc8c5c158dfe96a7582c2331963b19642b957",
+    "control/constants.py": "632d251756983799fc2088cf0facf9dd3d11e00a2fe98024a1c7f340a8cf1a29",
+    "control/controller.py": "82d55fd54196ea5e702b99a5274b2773e5d0982d949dc4c4ecc4e3525e674330",
+    "control/features.py": "2f7cc040dca2397c1fd0e00c23b1d01a0eaa44ae7e96b8152159ff91afb2b7ba",
+    "control/guidance.py": "b0f6a45fbb995fdf4e888ff51617b52db1c67b202fdddd3ba5989e6b8e5af1d9",
+    "control/interfaces.py": "d7a7c4c5e6603ffcb934cdc449908d026c3c97af1e2a32f1536d4d58ede42244",
+    "control/matching.py": "7499bbc0ce72eeeb603c62f221c3cbc62cc901569ecae151a08c2fad09837dc3",
+    "control/mission_collectors.py": "1d05a527a729dfd40fdb61ea6936a952438edcbf702d5c28e01719b0bdac9ef6",
+    "control/observations.py": "16aefa26befebfecfe332665db7ae493e33b261d8b4eda612091c010145a964a",
+    "control/rollout.py": "b8b4de2f95d21fe89612e6980ca019498ee76a59acf8e632e90b799b8b985023",
+    "control/sac.py": "73858ea31fb6f1927d72b04cca37d600978d75150fa7c09cdbca2d96158d6e07",
+    "control/train.py": "36ec4bb23b926be41830b0df20f2a658e502dfd0d29c7941722db85794806bef",
+    "control/validation.py": "73aa1e84cd2a75a895f3f42f8ad3a61ff180cc4dadd19e827193b9141cef403c",
+    "scheduling/__init__.py": "7a0a9999ce047eb6353b9f4a9299c002fa013599afe02c9e1755e0d71a5651e9",
+    "scheduling/alns.py": "e7e91446b5a0f3fcdcf3526985e6cff7b2d87088400c85e4481c7e6c9aceb836",
+    "scheduling/attention_baselines.py": "d0c9f6e0850a9c75a530a13e56e1bd3762d87ba0722a2ba413f6324d50f02651",
+    "scheduling/attention_smoke.py": "739452bbfc907cbb59de06a9d4fa7467da8dd2332d25a1e032525c9243e9c64e",
+    "scheduling/base.py": "ee057880d3360e1618fe644f80a5bca0a2f1b806e82a23174f7e6ebbbe1c9f95",
+    "scheduling/baselines.py": "d582ef44b28c1dd72f21ab369d519b5ff67f72be81b28524570ae0fbd9c7d6d3",
+    "scheduling/calibration.py": "7b719f68b53ae2d632cee7ca18ffcb9ab95382869ba70911e184fc420031edab",
+    "scheduling/engine.py": "e37e52959e63cbcea43d7df2874a85b1064980488ea2baac1133f8b4e7198cf6",
+    "scheduling/execution.py": "9df33c7c4b1be56a55838f0cc9f7502891c1216e29eb2c58a71370bc30c6cb11",
+    "scheduling/model_core.py": "3f85261b310b95d9c27fecf8363002d957db396bbcb7d92268c000237bb64236"
+  },
+  "harness_sha256": "6e6bc349fa09d87c7e655f4acea64131db43b86e80ef7050209983c7c06edd52",
+  "policy_seed": 41,
+  "noise_seed_base": 197000,
+  "arms": {
+    "zero_N": -0.3333333333333333,
+    "positive_250N": 0.0,
+    "positive_400N": 0.2
+  },
+  "L_agi_values": [
+    0.4,
+    1.0
+  ],
+  "episodes": 144,
+  "RL_updates": 0,
+  "BC_updates": 0,
+  "changed_variable": "Only initial two Decision-mean biases, atan h of the declared normalized thrust",
+  "common_random_numbers": "Same initialized network except mean bias; identical per-case Torch seed in each arm",
+  "frozen_physics": "Original train JSON, natural deadline, safety and reward; .4 is original early training curriculum, 1 is full difficulty",
+  "hypothesis": "A zero-force initial mean may reduce annular visitation after the uniformly random warmup ends",
+  "screen": "An alternative must raise pooled member-in-annulus time by at least25percent and improve at least3of4 fleet sizes, while adding at most2 collision episodes against zero_N at each L_agi; exposure screen only, no convergence claim",
+  "selection": "Any passing alternative supports a separately registered RL experiment only; no main-policy adoption",
+  "formal_evaluation": false,
+  "no_test_scene_reads": true,
+  "no_teacher_or_rule_features": true
+}

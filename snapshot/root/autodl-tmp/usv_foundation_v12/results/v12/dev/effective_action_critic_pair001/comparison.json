@@ -1,0 +1,240 @@
+{
+  "at_utc": "2026-12-03T20:55:01.383718+00:00",
+  "points": [
+    {
+      "local_step": 20000,
+      "control": {
+        "local_step": 20000,
+        "new_RL_updates": 10000,
+        "single": {
+          "episodes": 100,
+          "successes": 67,
+          "collisions": 0,
+          "timeouts": 33
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 9,
+          "confirmed_targets": 19,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 23,
+            "target_collision": 7,
+            "intra_collision": 2
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 20000,
+        "new_RL_updates": 10000,
+        "single": {
+          "episodes": 100,
+          "successes": 64,
+          "collisions": 3,
+          "timeouts": 33
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 14,
+          "confirmed_targets": 11,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 18,
+            "target_collision": 14
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": true,
+        "single_collision_limit": false,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": false,
+        "zero_constraints": true
+      },
+      "passed": false
+    },
+    {
+      "local_step": 40000,
+      "control": {
+        "local_step": 40000,
+        "new_RL_updates": 20000,
+        "single": {
+          "episodes": 100,
+          "successes": 59,
+          "collisions": 1,
+          "timeouts": 40
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 15,
+          "confirmed_targets": 9,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 17,
+            "target_collision": 14,
+            "intra_collision": 1
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 40000,
+        "new_RL_updates": 20000,
+        "single": {
+          "episodes": 100,
+          "successes": 62,
+          "collisions": 1,
+          "timeouts": 37
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 14,
+          "confirmed_targets": 14,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "target_collision": 12,
+            "timeout": 18,
+            "intra_collision": 2
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": true,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": true,
+        "zero_constraints": true
+      },
+      "passed": false
+    },
+    {
+      "local_step": 60000,
+      "control": {
+        "local_step": 60000,
+        "new_RL_updates": 30000,
+        "single": {
+          "episodes": 100,
+          "successes": 63,
+          "collisions": 6,
+          "timeouts": 31
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 10,
+          "confirmed_targets": 14,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 22,
+            "intra_collision": 2,
+            "inter_collision": 2,
+            "target_collision": 6
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 60000,
+        "new_RL_updates": 30000,
+        "single": {
+          "episodes": 100,
+          "successes": 52,
+          "collisions": 1,
+          "timeouts": 47
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 15,
+          "confirmed_targets": 5,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 17,
+            "target_collision": 11,
+            "inter_collision": 2,
+            "intra_collision": 2
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": false,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": false,
+        "zero_constraints": true
+      },
+      "passed": false
+    },
+    {
+      "local_step": 80000,
+      "control": {
+        "local_step": 80000,
+        "new_RL_updates": 40000,
+        "single": {
+          "episodes": 100,
+          "successes": 68,
+          "collisions": 5,
+          "timeouts": 27
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 12,
+          "confirmed_targets": 19,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 20,
+            "target_collision": 11,
+            "intra_collision": 1
+          }
+        }
+      },
+      "candidate": {
+        "local_step": 80000,
+        "new_RL_updates": 40000,
+        "single": {
+          "episodes": 100,
+          "successes": 62,
+          "collisions": 1,
+          "timeouts": 37
+        },
+        "multi": {
+          "episodes": 32,
+          "safe_successes": 0,
+          "collisions": 15,
+          "confirmed_targets": 10,
+          "constraint_violations": 0,
+          "terminal_counts": {
+            "timeout": 17,
+            "target_collision": 9,
+            "inter_collision": 3,
+            "intra_collision": 3
+          }
+        }
+      },
+      "conditions": {
+        "single_safe_retained": false,
+        "single_collision_limit": true,
+        "multi_safe_absolute": false,
+        "multi_safe_improved": false,
+        "multi_collision_reduced": false,
+        "multi_confirmations_retained": false,
+        "zero_constraints": true
+      },
+      "passed": false
+    }
+  ],
+  "diagnostic_screen_met": false,
+  "protocol_sha256": "97d8dca83f0e43c0bd9188dbb5c6767e274008609b4c343d451d34cc3a5fb26a",
+  "formal_release_eligible": false,
+  "automatic_adoption": false,
+  "convergence_claim": false
+}

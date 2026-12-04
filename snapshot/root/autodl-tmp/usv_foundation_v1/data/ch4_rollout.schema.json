@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usv-ch4-rollout-v1",
+  "type": "object",
+  "required": ["schema", "run_fingerprint", "state_id", "snapshot", "state_hash_before", "state_hash_after", "m", "pi", "lambdas", "J", "feasible", "components", "horizon_H_s", "future_elapsed_s", "physics_steps", "future_reason"],
+  "properties": {
+    "schema": {"const": "usv-ch4-rollout-v1"},
+    "state_hash_before": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "state_hash_after": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "m": {"type": "integer", "minimum": 3, "maximum": 6},
+    "pi": {"type": "array", "minItems": 3, "maxItems": 6, "uniqueItems": true, "items": {"type": "integer", "minimum": 0, "maximum": 5}},
+    "lambdas": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "number", "minimum": 0, "maximum": 1}},
+    "J": {"type": "number", "minimum": 0},
+    "feasible": {"type": "boolean"},
+    "horizon_H_s": {"type": "number", "exclusiveMinimum": 0},
+    "future_elapsed_s": {"type": "number", "minimum": 0},
+    "physics_steps": {"type": "integer", "minimum": 1}
+  }
+}

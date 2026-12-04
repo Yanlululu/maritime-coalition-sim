@@ -1,0 +1,16 @@
+{
+  "at_utc": "2026-12-03T20:08:01.159724+00:00",
+  "pid": 329398,
+  "pgid": 329398,
+  "admission": {
+    "at_utc": "2026-12-03T20:08:01.159274+00:00",
+    "arm": "masked_effective_action",
+    "stage": "pair_launch",
+    "idle_stage_total_cores": 7.139911463806176,
+    "available_RAM_bytes": 32512020480,
+    "free_disk_bytes": 8729583616,
+    "GPU_utilization": 10,
+    "GPU_free_MiB": 8590
+  },
+  "protocol_sha256": "97d8dca83f0e43c0bd9188dbb5c6767e274008609b4c343d451d34cc3a5fb26a"
+}

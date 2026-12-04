@@ -1,0 +1,6 @@
+{
+  "error": "ConstraintViolation: INCOMPLETE_PLAN: The future plan must cover every remaining unstarted target.",
+  "stage": "initial apply_decision before observation comparisons",
+  "World_step_calls": 0,
+  "resolution": "Only diagnostic harness was given pending_order and complete pending_coalitions; main code unchanged."
+}

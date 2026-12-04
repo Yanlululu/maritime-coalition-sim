@@ -1,0 +1,433 @@
+{
+  "schema": "usv-common-development-milestones-v1",
+  "at_utc": "2026-12-03T15:33:18.565367+00:00",
+  "protocol_sha256": "8dfc8f1cc772cdbdb0e3c428c3cc468856133b52ba031aeecc1728dc624f55f0",
+  "records": [
+    {
+      "step": 100000,
+      "policies": {
+        "validation": {
+          "totals": {
+            "episodes": 300,
+            "safe_successes": 183,
+            "collisions": 14,
+            "timeouts": 103
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 100,
+              "safe_successes": 67,
+              "collisions": 4,
+              "timeouts": 29,
+              "source_row_sha256": "cbad908d418ddd07ae060e28139125c666ae6cf3c2a0df6ffc22ca0408c0b77c",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 100,
+              "safe_successes": 52,
+              "collisions": 6,
+              "timeouts": 42,
+              "source_row_sha256": "d61f900562c0a265209d1da0099ee278c2979075e595e4bb5513cd11c8e47734",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 100,
+              "safe_successes": 64,
+              "collisions": 4,
+              "timeouts": 32,
+              "source_row_sha256": "0a150658ac060e6c334c27578dc2db29180db1ce362367d3df7025a32781df4c",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/validation.jsonl"
+            }
+          ]
+        },
+        "averaged_validation": {
+          "totals": {
+            "episodes": 300,
+            "safe_successes": 198,
+            "collisions": 10,
+            "timeouts": 92
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 100,
+              "safe_successes": 69,
+              "collisions": 4,
+              "timeouts": 27,
+              "source_row_sha256": "a2c5eeba95583156c7f43e85cc7b27eb6e3b91f15950808b208512ab2e5e8da4",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/averaged_validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 100,
+              "safe_successes": 57,
+              "collisions": 5,
+              "timeouts": 38,
+              "source_row_sha256": "54fdff4a795a5536a07734f109efac1e28a321a051e56b4fbcebefd82939ed2d",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/averaged_validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 100,
+              "safe_successes": 72,
+              "collisions": 1,
+              "timeouts": 27,
+              "source_row_sha256": "0fc4a6b499253426ece44a3eb9e7e3f11e6eecbafb943fb5a99a062478dae936",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/averaged_validation.jsonl"
+            }
+          ]
+        },
+        "multi_validation": {
+          "totals": {
+            "episodes": 96,
+            "safe_successes": 0,
+            "collisions": 35,
+            "confirmed_targets": 62,
+            "constraint_violations": 0,
+            "reinforcements": 21,
+            "timeouts": 61
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 13,
+              "confirmed_targets": 28,
+              "constraint_violations": 0,
+              "reinforcements": 7,
+              "terminal_counts": {
+                "timeout": 19,
+                "intra_collision": 1,
+                "target_collision": 11,
+                "inter_collision": 1
+              },
+              "source_row_sha256": "37dc9731bb8d11f248e227dc4ff6d947be1b1f271f09f477229782b88b2e1bef",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 14,
+              "confirmed_targets": 14,
+              "constraint_violations": 0,
+              "reinforcements": 8,
+              "terminal_counts": {
+                "timeout": 18,
+                "intra_collision": 1,
+                "target_collision": 12,
+                "inter_collision": 1
+              },
+              "source_row_sha256": "2339e6dbb5953dd9fb67dcf77bc4ef11c0cd041b739bbf76b628fc0b01caa668",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/multi_validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 8,
+              "confirmed_targets": 20,
+              "constraint_violations": 0,
+              "reinforcements": 6,
+              "terminal_counts": {
+                "timeout": 24,
+                "target_collision": 8
+              },
+              "source_row_sha256": "74e11810a10474ab68650a86d1fe3d294c4e5828fb9ddcba1124cda09d164576",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/multi_validation.jsonl"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 200000,
+      "policies": {
+        "validation": {
+          "totals": {
+            "episodes": 300,
+            "safe_successes": 175,
+            "collisions": 17,
+            "timeouts": 108
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 100,
+              "safe_successes": 68,
+              "collisions": 5,
+              "timeouts": 27,
+              "source_row_sha256": "2d6c2e3cfe91adf12c8477a8f9664cb1a9c86280ad88fd9d4028daf5e5fb13de",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 100,
+              "safe_successes": 54,
+              "collisions": 5,
+              "timeouts": 41,
+              "source_row_sha256": "7237ae2d95a875c10f10be9d3ead722527daf9eefed43b7987b1e1ea13b9f1be",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 100,
+              "safe_successes": 53,
+              "collisions": 7,
+              "timeouts": 40,
+              "source_row_sha256": "00f455dc6f6032a6e01822624ce6b0a7c720bf6c220bb94679336701295b911e",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/validation.jsonl"
+            }
+          ]
+        },
+        "averaged_validation": {
+          "totals": {
+            "episodes": 300,
+            "safe_successes": 180,
+            "collisions": 14,
+            "timeouts": 106
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 100,
+              "safe_successes": 66,
+              "collisions": 3,
+              "timeouts": 31,
+              "source_row_sha256": "08fbad136c3326bed65bd23a2c0d1fd7f6638445e8f966f919bc4db57d349897",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/averaged_validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 100,
+              "safe_successes": 56,
+              "collisions": 8,
+              "timeouts": 36,
+              "source_row_sha256": "a24719d6354916ee51db7cecc7867c22f3ed5e0628f8b28513a5ed17453a774d",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/averaged_validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 100,
+              "safe_successes": 58,
+              "collisions": 3,
+              "timeouts": 39,
+              "source_row_sha256": "a21674157903f6d30abab972b7c54985f9ba30f11b7a0cee0268c013439e3ebd",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/averaged_validation.jsonl"
+            }
+          ]
+        },
+        "multi_validation": {
+          "totals": {
+            "episodes": 96,
+            "safe_successes": 0,
+            "collisions": 38,
+            "confirmed_targets": 53,
+            "constraint_violations": 0,
+            "reinforcements": 22,
+            "timeouts": 58
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 8,
+              "confirmed_targets": 34,
+              "constraint_violations": 0,
+              "reinforcements": 9,
+              "terminal_counts": {
+                "timeout": 24,
+                "target_collision": 8
+              },
+              "source_row_sha256": "8c53ff7a96aae800ac09315dae45d202d6e64681bbfca94cc235646092fc19f3",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 12,
+              "confirmed_targets": 9,
+              "constraint_violations": 0,
+              "reinforcements": 8,
+              "terminal_counts": {
+                "timeout": 20,
+                "target_collision": 11,
+                "inter_collision": 1
+              },
+              "source_row_sha256": "e1f7544d9ca757d1879e8ecf4698084bdac15d3a64004184b1b145f5f75b1698",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/multi_validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 18,
+              "confirmed_targets": 10,
+              "constraint_violations": 0,
+              "reinforcements": 5,
+              "terminal_counts": {
+                "timeout": 14,
+                "target_collision": 14,
+                "intra_collision": 2,
+                "inter_collision": 2
+              },
+              "source_row_sha256": "214f798e5105379616cad597c527bb0f69b9ab9c6b1b78ccfc4205911f9b6e7a",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/multi_validation.jsonl"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": 300000,
+      "policies": {
+        "validation": {
+          "totals": {
+            "episodes": 300,
+            "safe_successes": 185,
+            "collisions": 18,
+            "timeouts": 97
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 100,
+              "safe_successes": 71,
+              "collisions": 4,
+              "timeouts": 25,
+              "source_row_sha256": "b727b49dd1e6870d4450f6b6e0c7817e31849ddc7cdf990b52fa5e4cbdfb469e",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 100,
+              "safe_successes": 54,
+              "collisions": 2,
+              "timeouts": 44,
+              "source_row_sha256": "6cf0ec2870a27e0cc1e63f28a02039443295c4bcb747a86f8c8953a470fd1b77",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 100,
+              "safe_successes": 60,
+              "collisions": 12,
+              "timeouts": 28,
+              "source_row_sha256": "8d8608348175e25f555d00f1c6aff81f4d6b01b200b9faa573b00e6e69a42b9f",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/validation.jsonl"
+            }
+          ]
+        },
+        "averaged_validation": {
+          "totals": {
+            "episodes": 300,
+            "safe_successes": 218,
+            "collisions": 14,
+            "timeouts": 68
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 100,
+              "safe_successes": 81,
+              "collisions": 3,
+              "timeouts": 16,
+              "source_row_sha256": "2e7f8d6771806253fb97671291bb0d1ab3a6b8a6047e47fca3eae6365cb18acc",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/averaged_validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 100,
+              "safe_successes": 67,
+              "collisions": 5,
+              "timeouts": 28,
+              "source_row_sha256": "8e2726946ba31578348b34b8ec6888916b65f07985087be859ceea9613d33e94",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/averaged_validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 100,
+              "safe_successes": 70,
+              "collisions": 6,
+              "timeouts": 24,
+              "source_row_sha256": "85807700224cfcc11a6a01dd6891d7f038a6699fe4a7c5156aa36cf839440319",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/averaged_validation.jsonl"
+            }
+          ]
+        },
+        "multi_validation": {
+          "totals": {
+            "episodes": 96,
+            "safe_successes": 0,
+            "collisions": 35,
+            "confirmed_targets": 55,
+            "constraint_violations": 0,
+            "reinforcements": 25,
+            "timeouts": 61
+          },
+          "seeds": [
+            {
+              "seed": 41,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 12,
+              "confirmed_targets": 17,
+              "constraint_violations": 0,
+              "reinforcements": 7,
+              "terminal_counts": {
+                "timeout": 20,
+                "target_collision": 9,
+                "inter_collision": 3
+              },
+              "source_row_sha256": "a07b770b63acd11d5f573f7aa9d3198225cfc96992d8a3d28de448ebd8348871",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_41/multi_validation.jsonl"
+            },
+            {
+              "seed": 73,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 9,
+              "confirmed_targets": 23,
+              "constraint_violations": 0,
+              "reinforcements": 9,
+              "terminal_counts": {
+                "timeout": 23,
+                "target_collision": 9
+              },
+              "source_row_sha256": "7f4ba5b0cd439d5097a9374a7a4caceca073885485ecf417b2b3ef2c7b9c5b6d",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_73/multi_validation.jsonl"
+            },
+            {
+              "seed": 109,
+              "episodes": 32,
+              "safe_successes": 0,
+              "collisions": 14,
+              "confirmed_targets": 15,
+              "constraint_violations": 0,
+              "reinforcements": 9,
+              "terminal_counts": {
+                "timeout": 18,
+                "target_collision": 13,
+                "inter_collision": 1
+              },
+              "source_row_sha256": "6d2742742aeb86c4ed7f9ad8a3e3cd667bf034e7aa049591ef6d3c69c73b71c9",
+              "source": "/root/autodl-tmp/usv_foundation_v12/results/v12/main_training_attempt003/fusion_seed_109/multi_validation.jsonl"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "formal_single_episodes": 0,
+  "formal_multi_episodes": 0,
+  "convergence_claim": false,
+  "supersedes_summary_sha256": "65875e128b551de9b612ee8545d246b37857cf490a9ad7cf7ceec0440d2e613c",
+  "correction": "Remove unused multi-only fields that were incorrectly defaulted to0 in single-target aggregates; actual episode counts and all measured outcomes are unchanged.",
+  "interpretation": "Same registered dev populations and common training steps; correlated repeated development measurements, no new physical episodes or independent confirmatory test. Later raw and averaged deterioration remains in the unmodified full logs."
+}

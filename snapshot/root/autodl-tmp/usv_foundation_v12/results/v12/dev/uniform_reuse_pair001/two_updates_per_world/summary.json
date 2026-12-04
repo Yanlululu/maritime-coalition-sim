@@ -1,0 +1,6 @@
+{
+  "World_steps": 30000,
+  "RL_updates": 60000,
+  "BC_updates": 0,
+  "full_checkpoint_sha256": "670a6d51e5ad24e2dcb3ddbdfd8bde8ca576f257faa9a86f8bda7c1076fcd611"
+}

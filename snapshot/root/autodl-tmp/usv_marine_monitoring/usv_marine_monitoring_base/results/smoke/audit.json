@@ -1,0 +1,19 @@
+{
+  "episodes": 8,
+  "recorded_policy_steps": 615,
+  "physics_substeps": 2439,
+  "scheduling_events": 31,
+  "rings_verified_at_confirmation": 9,
+  "episodes_with_parallel_coalitions": 3,
+  "immediate_reassignments": 15,
+  "reinforcement_events": 3,
+  "max_pose_change_during_dispatch": 0.0,
+  "paired_common_clock_frames": 74,
+  "max_paired_target_path_divergence_m": 0.9121473111524492,
+  "monitor_fixtures": {
+    "wraparound_gap_deg": 300,
+    "hold_after_interior_break_s": 0.007770099238465767,
+    "analytic_suffix_s": 0.007770099238465691,
+    "cross_coalition_swept_collision": true
+  }
+}

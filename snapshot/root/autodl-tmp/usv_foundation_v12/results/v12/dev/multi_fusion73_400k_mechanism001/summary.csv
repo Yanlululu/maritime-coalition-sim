@@ -1,0 +1,9 @@
+mode,group,method,seed_count,episodes,constraint_violations,safe_completion_rate_across_seeds_mean,safe_completion_rate_across_seeds_std,collision_rate_across_seeds_mean,collision_rate_across_seeds_std,success_time_mean_s_across_seeds_mean,success_time_mean_s_across_seeds_std,success_time_median_s_across_seeds_mean,success_time_median_s_across_seeds_std,inference_mean_ms_across_seeds_mean,inference_mean_ms_across_seeds_std,pooled_success_time_mean_s,pooled_success_time_median_s,pooled_success_time_std_s
+multi,6_3,Fixed3Parallel,1,4,0,0.0,0.0,0.0,0.0,,,,,2.094288157545491,0.0,,,
+multi,6_3,GenericALNS,1,4,0,0.0,0.0,0.25,0.0,,,,,1.9687841142706217,0.0,,,
+multi,6_3,NearestDistance,1,4,0,0.0,0.0,0.5,0.0,,,,,1.8806684501765762,0.0,,,
+multi,6_3,NoReinforcement,1,4,0,0.0,0.0,0.25,0.0,,,,,1.8958978587522686,0.0,,,
+multi,9_4,Fixed3Parallel,1,4,0,0.0,0.0,0.75,0.0,,,,,2.363385258698384,0.0,,,
+multi,9_4,GenericALNS,1,4,0,0.0,0.0,0.75,0.0,,,,,2.4272896029197186,0.0,,,
+multi,9_4,NearestDistance,1,4,0,0.0,0.0,0.5,0.0,,,,,2.613248289241225,0.0,,,
+multi,9_4,NoReinforcement,1,4,0,0.0,0.0,0.5,0.0,,,,,2.670699215829231,0.0,,,
