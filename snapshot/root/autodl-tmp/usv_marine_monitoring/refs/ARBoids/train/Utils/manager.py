@@ -3,21 +3,8 @@ import pandas as pd
 import yaml
 import time
 import torch
-import random
-import numpy as np
 from datetime import datetime
-from utils.config import _namespace_to_dict
-
-def set_seed(seed: int):
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed(seed)
-        torch.cuda.manual_seed_all(seed)
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.benchmark = False
-    print(f"[INFO] Random seed set to {seed}")
+from Utils.config import _namespace_to_dict
 
 class ExperimentManager:
     def __init__(
@@ -60,8 +47,7 @@ class ExperimentManager:
     
         # CSV/pandas path
         self.config_path = os.path.join(self.exp_dir, "config.yaml")
-        suffix = str(repeat_idx) if repeat_idx is not None else ''
-        self.csv_path = os.path.join(self.exp_dir, 'metrics' + suffix + '.csv')
+        self.csv_path = os.path.join(self.exp_dir, 'metrics' + str(repeat_idx) + '.csv')
         self.git_hash = None
 
         # write files
