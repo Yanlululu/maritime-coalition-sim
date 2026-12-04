@@ -1,0 +1,41 @@
+{
+  "schema": "autodl-source-delta-preservation-v1",
+  "captured_baseline_heads": {
+    "arboids": {
+      "commit": "c9e40ddb06ac8d1aa3fe02a95f121e8d40586e9b",
+      "local_branch": "refs/heads/codex/autodl-source-preservation-20261204-arboids",
+      "remote_branch": "refs/heads/codex/autodl-source-preservation-20261204"
+    },
+    "usv": {
+      "commit": "57a17e48827131f8c99faed07ab3bc9e933b4676",
+      "local_branch": "refs/heads/codex/autodl-source-preservation-20261204-usv",
+      "remote_branch": "refs/heads/codex/autodl-source-preservation-20261204"
+    }
+  },
+  "capture_sha256": "6bbc142013532101491b1b65f2167bbd10dd44c89aad00b52f1db6f160d1d817",
+  "source_delta_entries": 0,
+  "fresh_cleanup_source_paths": 0,
+  "credential_review_count": 0,
+  "worker_counts": {
+    "archives_hashed": 57,
+    "archive_bytes_hashed": 293371403,
+    "unchanged_archives_skipped": 53,
+    "excluded_roots": 850,
+    "source_files_hashed": 109041,
+    "source_bytes_hashed": 3424510255,
+    "unchanged_sources": 105997,
+    "unselected_files": 41207,
+    "unchanged_links": 163498,
+    "new_blob_bytes": 4261824,
+    "new_blobs": 444,
+    "changed_source_entries": 3044,
+    "reused_blob_entries": 2600,
+    "error": 3,
+    "archives_expanded": 1
+  },
+  "worker_completed_at_epoch": 1796393764.1435575,
+  "original_error_count": 3,
+  "source_error_resolution": "Three explicitly reviewed invalid third-party pip wheel fragments; original bytes still require verified archival before cleanup.",
+  "unchanged_research_sources": "Fresh-hashed on server against the verified prior source baseline; no retransmission.",
+  "missing_or_deleted_tree_paths": "None removed; all historical parent tree paths preserved except explicit same-path source updates, whose prior bytes remain in Git history."
+}
