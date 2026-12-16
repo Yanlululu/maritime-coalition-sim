@@ -1,3 +1,0 @@
-n_usv,n_targets,seed,attention_reason,nearest_reason,attention_confirmed,nearest_confirmed,attention_minus_nearest_s
-6,3,90401,collision,timeout,0,2,
-9,4,90401,collision,collision,0,3,

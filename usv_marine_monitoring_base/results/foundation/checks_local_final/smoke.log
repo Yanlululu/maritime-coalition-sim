@@ -1,5 +1,0 @@
-{"completed_states": 1, "total_states": 1, "labels": 2}
-{"out": "results\\foundation\\checks_local_final\\smoke\\ch4", "states": 1, "labels": 2}
-{"completed_states": 1, "total_states": 1, "labels": 4}
-{"out": "results\\foundation\\checks_local_final\\smoke\\ch5", "states": 1, "labels": 4}
-SMOKE PASS {"status": "PASS", "scope": "functional smoke, not convergence or benchmark evidence", "single_reason": "safe_success", "single_time": 21.199999999999953, "multi_reason": "safe_success", "multi_time": 248.95000000000002, "schedule_calls": 23, "labels": {"ch4": 2, "ch5": 4}, "exact_snapshot_repeated_rollout": true, "checkpoint_sha256": "fd9c5f1ba56760b04f77adc6fb617787cadc2783741f8e7a57afd8a1638b6a9f"}
