@@ -7,7 +7,7 @@ _controller = None
 _settings = None
 
 
-def _initialize(weights, settings):
+def _initialize(weights, actor_config, settings):
     global _controller, _settings
     import torch
     from .sac import LowerPolicy
@@ -15,8 +15,7 @@ def _initialize(weights, settings):
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     _settings = dict(settings, device='cpu')
-    actor = LowerPolicy(theta_noise=settings['theta_noise'])
-    actor.policy_mode = settings.get('policy_mode', 'fusion')
+    actor = LowerPolicy(**actor_config)
     actor.load_state_dict(weights)
     actor.eval()
     baseline = 'SAC' if settings.get('policy_mode') == 'sac' else 'ARBoids'
@@ -25,14 +24,13 @@ def _initialize(weights, settings):
 
 def _episode(job):
     import numpy as np
-    from .train import _factory, _episode_record
+    from .train import _factory, _episode_record, record_policy_weights
     index, step = job
     slot = _factory(_settings, np.random.default_rng(0), index, step, validation=True)
     world = slot['world']
     while not world.done:
         details = _controller.action_details(world)
-        slot['theta_sum'] = slot.get('theta_sum', 0.) + float(details['theta'].sum())
-        slot['theta_count'] = slot.get('theta_count', 0) + details['theta'].size
+        record_policy_weights(slot, details['theta'])
         reward = world.step(details['action'])
         slot['return'] += float(np.mean(reward))
         slot['steps'] += 1
@@ -48,7 +46,7 @@ def parallel_records(actor, settings, step):
             os.environ[key] = '1'
         with ProcessPoolExecutor(max_workers=int(settings['validation_workers']),
                                  mp_context=mp.get_context('spawn'), initializer=_initialize,
-                                 initargs=(weights, settings)) as pool:
+                                 initargs=(weights, actor.distribution_config(), settings)) as pool:
             return list(pool.map(_episode, [(i, step) for i in range(settings['validation_episodes'])]))
     finally:
         for key, value in previous.items():

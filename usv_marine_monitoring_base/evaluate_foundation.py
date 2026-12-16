@@ -38,19 +38,33 @@ def _worker_init():
 class _TimedController:
     def __init__(self, controller, decision_only=False):
         self.controller = controller
+        self.execution_policy = controller.execution_policy
         self.decision_only = bool(decision_only)
         self.latencies = []
         self.fusion_weights = []
         self.fusion_weight_frames = []
+        self.fusion_active_frames = []
+        self.idle_override_frames = []
+        self.policy_action_frames = []
         self.coalition_history = []
 
     def act(self, world):
         started = perf_counter()
         details = self.controller.action_details(world)
-        result = details['decision'] if self.decision_only else details['action']
+        active = np.asarray(world.assignments) >= 0
+        result = np.asarray(details['action']).copy()
+        policy_action = np.asarray(details['policy_action']).copy()
+        if self.decision_only:
+            # An explicitly labelled endpoint ablation changes only the
+            # assigned policy; common IDLE navigation is identical for all.
+            result[active] = details['decision'][active]
+            policy_action[active] = details['decision'][active]
+        self.idle_override_frames.append(np.asarray(details['idle_override'], dtype=bool).copy())
+        self.policy_action_frames.append(policy_action)
         weights = np.ones_like(details['theta']) if self.decision_only else details['theta']
         weights = np.asarray(weights).ravel()
         self.fusion_weight_frames.append(weights.copy())
+        self.fusion_active_frames.append((np.asarray(world.assignments) >= 0).copy())
         self.fusion_weights.extend(weights[np.asarray(world.assignments) >= 0].tolist())
         self.coalition_history.append((float(world.time), [len(ids) for ids in world._crews if len(ids)]))
         self.latencies.append(perf_counter() - started)
@@ -87,15 +101,23 @@ def _frame(world):
             "target_pos": np.asarray(world.target_pos).copy(), "target_vel": np.asarray(world.target_vel).copy(),
             "target_heading": np.asarray(world.target_heading).copy(), "assignments": assignment.copy(),
             "hold": np.asarray(world.hold).copy(), "gaps": np.asarray(world.gaps).copy(),
+            "hold_reset_counts": np.asarray(world.hold_resets).copy(),
             "valid_counts": np.asarray(valid_counts).copy(), "confirmed": np.asarray(world.confirmed).copy(),
             "raw_action": np.asarray(world.last_raw_action).copy(), "applied_action": np.asarray(world.last_action).copy(),
             "thrust": np.asarray(world.last_thrust).copy(), "status": np.asarray(world.status).copy(),
             "status_since": np.asarray(world.status_since).copy(), "release_time": np.asarray(world.release_time).copy()}
 
 
+def _terminal_evidence(world):
+    """Copy World-owned physical evidence; never infer it from control frames."""
+    return {"terminal_collision": json_value(copy.deepcopy(world.last_collision)),
+            "hold_reset_counts": json_value(np.asarray(world.hold_resets).copy())}
+
+
 def _run_episode(job):
     from env.world import World
     from control.controller import FusionController
+    from scheduling.execution import ensure_fleet_execution_controller
     from scheduling import Fixed3Parallel, GenericALNS, NearestDistance, NoReinforcement, run_mission
 
     out = Path(job["out"])
@@ -112,8 +134,9 @@ def _run_episode(job):
     construction_baseline = "ARBoids" if endpoint else control_baseline
     key = (job["checkpoint"], construction_baseline, job["trained_seed"], job["device"])
     if key not in _CONTROLLERS:
-        controller = FusionController(checkpoint=job["checkpoint"], baseline=construction_baseline,
-                                      device=job["device"], seed=job["trained_seed"])
+        controller = ensure_fleet_execution_controller(FusionController(
+            checkpoint=job["checkpoint"], baseline=construction_baseline,
+            device=job["device"], seed=job["trained_seed"]))
         _CONTROLLERS[key] = (controller, copy.deepcopy(controller.save_state()))
     controller, initial_controller_state = _CONTROLLERS[key]
     controller.restore_state(copy.deepcopy(initial_controller_state))
@@ -169,8 +192,11 @@ def _run_episode(job):
     trajectory = str(stem) + ".npz"
     events_path = str(stem) + ".events.jsonl"
     arrays = {key: np.asarray([frame[key] for frame in frames]) for key in frames[0]}
+    terminal_evidence = _terminal_evidence(world)
     atomic_npz(out / trajectory, **arrays, completion_times=completed,
-               fusion_weights=np.asarray(timed.fusion_weight_frames),
+               terminal_collision=np.asarray(canonical_json(terminal_evidence["terminal_collision"]).decode("utf-8").strip()),
+               fusion_weights=np.asarray(timed.fusion_weight_frames), fusion_active=np.asarray(timed.fusion_active_frames),
+               idle_override=np.asarray(timed.idle_override_frames), policy_action=np.asarray(timed.policy_action_frames),
                r_min=world.r_min, r_max=world.r_max, r_safe=world.r_safe,
                phi_gap_max=world.phi_gap_max, T_hold=world.T_hold)
     event_file = out / events_path
@@ -179,6 +205,10 @@ def _run_episode(job):
     os.replace(temporary, event_file)
     latencies = np.asarray(timed.latencies)
     reinforced = [event for event in events if event["kind"] == "task_reinforced"]
+    weight_frames = np.asarray(timed.fusion_weight_frames, dtype=np.float64)
+    active_frames = np.asarray(timed.fusion_active_frames, dtype=bool)
+    temporal_std = [float(weight_frames[active_frames[:, i], i].std())
+                    for i in range(world.n_usv) if int(active_frames[:, i].sum()) >= 2]
     sizes = {str(m): 0.0 for m in range(3, 7)}
     for k, (start, counts) in enumerate(timed.coalition_history):
         end = timed.coalition_history[k + 1][0] if k + 1 < len(timed.coalition_history) else float(world.time)
@@ -187,7 +217,7 @@ def _run_episode(job):
     size_total = sum(sizes.values())
     operator_history = [row for event in events if event["kind"] == "schedule"
                         for row in event["decision"].get("metadata", {}).get("alns_operator_history", [])]
-    record = {"schema": "usv-foundation-evaluation-v1", "complete": True,
+    record = {"schema": "usv-foundation-evaluation-v1", "foundation_version": "v1.2-foundation", "complete": True,
               "run_fingerprint": job["fingerprint"], "scene_id": job["scene"]["id"],
               "scene_sha256": job["scene_sha256"], "scene_seed": job["scene"]["seed"],
               "difficulty": job["scene"]["design"]["difficulty"], "group": job["group"],
@@ -200,10 +230,13 @@ def _run_episode(job):
                                   "trained_adaptive_fusion")),
               "trained_seed": job["trained_seed"], "checkpoint_sha256": job["checkpoint_sha256"],
               "reason": reason, "safe_success": reason == "safe_success",
+              **terminal_evidence,
               "elapsed_s": float(world.time), "makespan_s": float(world.time) if reason == "safe_success" else None,
               "confirmed_count": int(confirmed.sum()), "n_targets": int(world.n_targets), "n_usv": int(world.n_usv),
               "completion_times": [_finite_time(t) for t in completed], "confirmation_checks": confirmation_records,
               "physics_steps": int(world.physics_steps), "control_calls": len(latencies),
+              "execution_policy": timed.execution_policy,
+              "idle_override_vessel_steps": int(np.asarray(timed.idle_override_frames).sum()),
               "inference_mean_ms": float(latencies.mean() * 1000) if len(latencies) else 0.0,
               "inference_median_ms": float(np.median(latencies) * 1000) if len(latencies) else 0.0,
               "inference_p95_ms": float(np.quantile(latencies, 0.95) * 1000) if len(latencies) else 0.0,
@@ -216,8 +249,14 @@ def _run_episode(job):
               "fusion_weight_std": float(np.std(timed.fusion_weights)) if timed.fusion_weights else None,
               "fusion_weight_samples": len(timed.fusion_weights),
               "fusion_weight_scope": "assigned_vessels_only",
+              "fusion_weight_temporal_std_mean": float(np.mean(temporal_std)) if temporal_std else None,
+              "fusion_weight_temporal_std_by_member": temporal_std,
               "reinforcement_count": len(reinforced),
               "reinforced_member_count": sum(len(event["members"]) for event in reinforced),
+              "wait_for_crew_count": sum(event["kind"] == "wait_for_crew_finished" and event.get("actual_wait") is True for event in events),
+              "wait_for_crew_started_count": sum(event["kind"] == "wait_for_crew_started" for event in events),
+              "wait_for_crew_finished_count": sum(event["kind"] == "wait_for_crew_finished" for event in events),
+              "wait_for_crew_seconds": sum(float(event["duration_s"]) for event in events if event["kind"] == "wait_for_crew_finished" and event.get("actual_wait") is True),
               "coalition_size_seconds": sizes,
               "mean_active_coalition_size": sum(int(m) * duration for m, duration in sizes.items()) / size_total if size_total else None,
               "alns_operator_iterations": len(operator_history),
@@ -297,7 +336,7 @@ def _write_csv(path, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("single", "multi"))
-    parser.add_argument("--dataset", type=Path, default=ROOT / "data/benchmarks_v11/eval")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "data/benchmarks_v12/eval")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--checkpoint", action="append", default=[], metavar="[METHOD:]SEED=PATH",
                         help="shared fusion checkpoint or method override, e.g. SAC:17=weights/sac17.pt")
@@ -401,7 +440,7 @@ def main():
         bins = document.get("parameters", {}).get("bins", {})
         required_bins = {f"{m}:{tier}" for m in range(3, 7) for tier in ("low", "medium", "high")}
         if document.get("artifact_version") != 2 or document.get("method") != "size_motion_beta_shrinkage" or set(bins) != required_bins or any(cell.get("n", 0) < 1 for cell in bins.values()):
-            parser.error("v1.1 needs measured size-by-maneuver calibration in all 12 cells; legacy global Platt is not sufficient")
+            parser.error("v1.2 needs measured size-by-maneuver calibration in all 12 cells; legacy global Platt is not sufficient")
         controller_hash = method_info.get(args.controller_baseline, {}).get(seed, {}).get("sha256")
         if args.mode == "multi" and learned and controller_hash not in provenance.get("checkpoint_sha256", []):
             parser.error(f"seed {seed}: controller was not represented in the supplied development calibration")
@@ -424,7 +463,9 @@ def main():
     if not scenes:
         parser.error("no scenes were selected")
     args.out.mkdir(parents=True, exist_ok=True)
+    from scheduling.execution import EXECUTION_POLICY_VERSION
     identity = {"mode": args.mode, "methods": methods, "trained_seeds": seeds,
+                "execution_policy": EXECUTION_POLICY_VERSION,
                 "checkpoints": info, "method_checkpoints": method_info,
                 "dataset_manifest_sha256": file_sha256(args.dataset / "manifest.json"),
                 "selected_scene_sha256": [entry["sha256"] for entry, _ in scenes],

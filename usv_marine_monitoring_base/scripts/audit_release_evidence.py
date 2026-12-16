@@ -22,7 +22,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from data.records import canonical_json, file_sha256, validate_efficacy_record
+from data.records import TERMINAL_REASONS, canonical_json, file_sha256, validate_efficacy_record, validate_execution_policy
 
 SECTION_NAMES = ("fusion", "provenance", "trajectories", "reinforcement", "ch5")
 SCHEMA = "usv-release-evidence-audit-v1"
@@ -119,7 +119,7 @@ def check_physical_arrays(arrays, *, evaluation=False):
                 "raw_action", "applied_action", "thrust"}
     if evaluation:
         required |= {"target_heading", "valid_counts", "confirmed", "status_since", "release_time",
-                     "completion_times", "fusion_weights", "r_min", "r_max", "r_safe", "phi_gap_max", "T_hold"}
+                     "completion_times", "fusion_weights", "idle_override", "policy_action", "r_min", "r_max", "r_safe", "phi_gap_max", "T_hold"}
     require(required <= set(arrays), "trajectory is missing required arrays: " + ", ".join(sorted(required - set(arrays))))
     times = arrays["time"]
     require(times.ndim == 1 and len(times) > 0, "invalid trajectory time axis")
@@ -135,7 +135,7 @@ def check_physical_arrays(arrays, *, evaluation=False):
     if evaluation:
         shapes.update(target_heading=(frames, t), valid_counts=(frames, t), confirmed=(frames, t),
                       status_since=(frames, n), release_time=(frames, n), completion_times=(t,),
-                      fusion_weights=(frames - 1, n))
+                      fusion_weights=(frames - 1, n), idle_override=(frames - 1, n), policy_action=(frames - 1, n, 2))
     for name, shape in shapes.items():
         require(arrays[name].shape == shape, "trajectory shape mismatch: " + name)
     for name, values in arrays.items():
@@ -144,6 +144,8 @@ def check_physical_arrays(arrays, *, evaluation=False):
                     "invalid member lifecycle state")
         elif name == "completion_times":
             require(values.dtype.kind in "fiu" and not np.isinf(values).any(), "invalid completion-time sentinel")
+        elif name == "terminal_collision":
+            require(values.shape == () and values.dtype.kind in "US", "terminal collision must be a scalar JSON string without pickle")
         else:
             require(values.dtype.kind in "fbiu" and np.isfinite(values).all(), "nonfinite or nonnumeric trajectory array: " + name)
     require(np.all(np.diff(times) > 0) and times[0] >= 0, "physical time must increase strictly")
@@ -174,7 +176,95 @@ def integration_steps(times, dt_sim):
     return int(np.sum(np.ceil((times[1:] - 1.e-9) / dt_sim) - np.floor((times[:-1] + 1.e-9) / dt_sim)))
 
 
-def audit_trajectory(record, arrays):
+def audit_terminal_evidence(record, arrays, *, required=False):
+    """Check direct World counters, with explicit legacy absence and no substep reconstruction."""
+    names = ("terminal_collision", "hold_reset_counts")
+    missing = [f"{source}.{name}" for source, value in (("record", record), ("npz", arrays))
+               for name in names if name not in value]
+    require(not required or not missing, "missing direct physical evidence: " + ", ".join(missing))
+    reason = record["reason"]
+    require(reason in TERMINAL_REASONS, "unknown physical terminal reason")
+    times, hold, confirmed = arrays["time"], arrays["hold"], arrays["confirmed"]
+    frames, targets = hold.shape
+    n = arrays["state"].shape[1]
+    # World.hold_resets counts advance_hold geometry interruptions. Its
+    # collision branch clears outstanding holds without incrementing it.
+    visible = (hold[:-1] > TOL) & (hold[1:] <= TOL) & ~confirmed[:-1]
+    excluded = []
+    if reason.endswith("collision") and len(visible):
+        excluded = np.flatnonzero(visible[-1] & ~confirmed[-1]).tolist()
+        visible[-1, ~confirmed[-1]] = False
+    result = {"complete": not missing, "missing": missing, "full_substep_trajectory": False,
+              "visible_zero_reset_lower_bound": visible.sum(axis=0).tolist(),
+              "collision_clear_excluded_targets": excluded,
+              "counter_semantics": "World.hold_resets: geometric interruptions counted inside advance_hold; terminal collision clearing is separate"}
+    counts = None
+    if "hold_reset_counts" in arrays:
+        counts = arrays["hold_reset_counts"]
+        require(counts.shape == (frames, targets) and counts.dtype.kind in "iu", "invalid physical hold-reset counter shape/type")
+        require(np.all(counts >= 0) and int(counts.max(initial=0)) <= np.iinfo(np.int64).max,
+                "physical hold-reset counts outside nonnegative int64 range")
+        counts = counts.astype(np.int64)
+        require(np.all(counts[0] == 0) and np.all(counts[1:] >= counts[:-1]), "hold-reset counters must start at zero and never decrease")
+        increments = np.diff(counts, axis=0)
+        require(np.all(increments >= visible), "physical hold-reset counts are below visible zero-reset lower bound")
+        require(not np.any(increments[confirmed[:-1]]), "completed targets cannot gain new geometric hold resets")
+    if "hold_reset_counts" in record:
+        final = record["hold_reset_counts"]
+        require(isinstance(final, list) and len(final) == targets and
+                all(integer(value) and value <= np.iinfo(np.int64).max for value in final),
+                "invalid per-target terminal hold-reset counts")
+        require(all(value >= lower for value, lower in zip(final, result["visible_zero_reset_lower_bound"])),
+                "terminal hold-reset counts are below visible zero-reset lower bound")
+        if counts is not None:
+            require(np.array_equal(final, counts[-1]), "JSON and NPZ terminal hold-reset counts disagree")
+    collision_present = "terminal_collision" in record or "terminal_collision" in arrays
+    collision = record.get("terminal_collision")
+    if "terminal_collision" in arrays:
+        encoded = arrays["terminal_collision"]
+        require(encoded.shape == () and encoded.dtype.kind in "US", "terminal collision must be scalar JSON")
+        raw = encoded.item()
+        if isinstance(raw, bytes):raw = raw.decode("utf-8")
+        stored = json.loads(raw)
+        if "terminal_collision" in record:
+            require(canonical_json(stored) == canonical_json(collision), "JSON and NPZ terminal collision disagree")
+        collision = stored
+    if collision_present:
+        if not reason.endswith("collision"):
+            require(collision is None, "noncollision terminal must carry null collision evidence")
+            require(finite_number(record["minimum_separation"]) and
+                    record["minimum_separation"] + TOL >= float(arrays["r_safe"]),
+                    "noncollision terminal reports a physical safety-distance violation")
+        else:
+            require(isinstance(collision, dict) and
+                    {"time", "reason", "first", "second", "distance", "simultaneous_count"} <= set(collision),
+                    "collision terminal lacks the World collision record")
+            require(collision["reason"] == reason and finite_number(collision["time"]) and
+                    close(collision["time"], times[-1]) and collision["time"] > times[0],
+                    "collision category or physical substep timestamp disagrees with terminal")
+            first, second = collision["first"], collision["second"]
+            require(integer(first) and first < n and integer(second), "invalid terminal collision IDs")
+            if reason == "target_collision":
+                require(second < targets and not confirmed[-1, second], "collision target is absent or already externally removed")
+                endpoint = float(np.linalg.norm(arrays["state"][-1, first, :2] - arrays["target_pos"][-1, second]))
+            else:
+                require(first < second < n, "boat collision requires distinct ordered vessel IDs")
+                assignment = arrays["assignments"][-1]
+                intra = assignment[first] >= 0 and assignment[first] == assignment[second]
+                require(intra == (reason == "intra_collision"), "collision category disagrees with physical terminal coalitions")
+                endpoint = float(np.linalg.norm(arrays["state"][-1, first, :2] - arrays["state"][-1, second, :2]))
+            distance = collision["distance"]
+            require(finite_number(distance) and 0 <= distance < float(arrays["r_safe"]) and distance <= endpoint + TOL,
+                    "collision distance is outside safety bound or exceeds its physical endpoint distance")
+            require(finite_number(record["minimum_separation"]) and close(distance, record["minimum_separation"]),
+                    "terminal swept collision distance disagrees with global minimum separation")
+            maximum_pairs = n * (n - 1) // 2 + n * int((~confirmed[-1]).sum())
+            require(integer(collision["simultaneous_count"], 1) and collision["simultaneous_count"] <= maximum_pairs,
+                    "invalid simultaneous collision-pair count")
+    return result
+
+
+def audit_trajectory(record, arrays, *, require_physical_evidence=False):
     frames, n, t = check_physical_arrays(arrays, evaluation=True)
     times = arrays["time"]
     require(frames >= 2 and close(times[0], 0.), "evaluation must contain actual physical evolution from t=0")
@@ -200,6 +290,7 @@ def audit_trajectory(record, arrays):
             require(value is None and np.isnan(completion), "unconfirmed target must retain null/NaN completion-time sentinel")
     require((finite_number(record["makespan_s"]) and close(record["makespan_s"], times[-1])) if confirmed.all()
             else record["makespan_s"] is None, "censored failure cannot be reported as a successful makespan")
+    audit_terminal_evidence(record, arrays, required=require_physical_evidence)
     return frames - 1
 
 
@@ -268,6 +359,11 @@ def audit_events(record, arrays, events):
     require(record["reinforcement_count"] == len(reinforcements) and record["reinforced_member_count"] == sum(len(e["members"]) for e in reinforcements),
             "reinforcement totals do not match real dispatch events")
     require(record["schedule_calls"] == schedules and record["constraint_violations"] == 0, "schedule receipt count or constraint status mismatch")
+    actual_waits = [e for e in events if e['kind'] == 'wait_for_crew_finished' and e.get('actual_wait') is True]
+    started = [e for e in events if e['kind'] == 'wait_for_crew_started']
+    for event in actual_waits:
+        require(event['duration_s'] > 0 and any(e['target_id'] == event['target_id'] and close(e['time'] + event['duration_s'], event['time']) for e in started), 'actual wait lacks a matching physical-time start')
+    require(record.get('wait_for_crew_count') == len(actual_waits) and close(record.get('wait_for_crew_seconds'), sum(e['duration_s'] for e in actual_waits)), 'actual wait count/duration differs from logged physical events')
     sizes = {str(m): 0.0 for m in range(3, 7)}
     for target in range(n_targets):
         counts = np.sum(post_dispatch == target, axis=1)
@@ -285,14 +381,38 @@ def audit_events(record, arrays, events):
     return post_dispatch, len(reinforcements)
 
 
+def audit_idle_execution(record, arrays, post_dispatch):
+    """IDLE owns unassigned hulls; the active Actor action is never overwritten."""
+    validate_execution_policy(record)
+    mask, policy = arrays['idle_override'], arrays['policy_action']
+    active=arrays['fusion_active']
+    require(active.dtype.kind == 'b' and active.shape == post_dispatch.shape and np.array_equal(active,post_dispatch>=0),
+            'Action-time active mask differs from event-reconstructed assignments')
+    expected_idle=~active
+    require(mask.dtype.kind == 'b' and mask.shape == post_dispatch.shape and np.array_equal(mask,expected_idle),
+            'Common IDLE override mask must select every and only action-time idle vessel')
+    require(policy.shape == (*post_dispatch.shape, 2) and np.isfinite(policy).all() and np.all(np.abs(policy)<=1.+TOL),
+            'Missing, nonfinite or out-of-bounds pre-IDLE policy actions')
+    submitted=arrays['raw_action'][1:]
+    require(submitted.shape == policy.shape and np.array_equal(submitted[~mask],policy[~mask]),
+            'Common IDLE layer changed an active coalition policy action')
+    require(integer(record.get('idle_override_vessel_steps')) and record['idle_override_vessel_steps']==int(mask.sum()),
+            'IDLE execution ownership count differs from the raw control-frame mask')
+    return int(mask.sum())
+
+
 def audit_fusion(record, arrays, post_dispatch):
     require(post_dispatch is not None, "missing validated action-time assignment reconstruction")
+    audit_idle_execution(record,arrays,post_dispatch)
     weights = arrays["fusion_weights"]
     require(np.isfinite(weights).all() and np.all((weights >= 0) & (weights <= 1)), "nonfinite or out-of-range raw fusion weight")
     # The producer extends a Python list via ndarray.tolist(), then reduces
     # in float64. NPZ stores the original float32 actor output; mirror the
     # producer's accumulation precision rather than relaxing agreement bounds.
     active = weights[post_dispatch >= 0].astype(np.float64)
+    require('fusion_active' in arrays and np.array_equal(arrays['fusion_active'], post_dispatch >= 0), 'recorded active fusion mask disagrees with actual dispatch')
+    temporal = [float(np.std(weights[post_dispatch[:, i] >= 0, i].astype(np.float64))) for i in range(weights.shape[1]) if np.sum(post_dispatch[:, i] >= 0) >= 2]
+    require(record.get('fusion_weight_temporal_std_by_member') == temporal and (close(record.get('fusion_weight_temporal_std_mean'), float(np.mean(temporal)), tolerance=1e-10) if temporal else record.get('fusion_weight_temporal_std_mean') is None), 'temporal lambda variation does not match raw active-member actions')
     require(record.get("fusion_weight_scope") == "assigned_vessels_only" and record.get("fusion_weight_samples") == len(active), "fusion sample count/scope differs from actual assigned vessels")
     for field, function in (("mean", np.mean), ("std", np.std), ("min", np.min), ("max", np.max)):
         value = record.get("fusion_weight_" + field)
@@ -319,20 +439,38 @@ def training_registry(directories, reader, part):
         root, label = Path(directory), f"training_{index}"
         def inspect():
             provenance = reader.json(root, "provenance.json", label)
-            require(provenance.get("foundation_version") == "v1.1-foundation" and provenance.get("run_role") == "main", "pilot or missing main-training provenance")
+            require(provenance.get("foundation_version") == "v1.2-foundation" and provenance.get("run_role") == "main", "pilot or missing main-training provenance")
             role, seed = provenance.get("mode"), provenance.get("seed")
             require(role in {"fusion", "sac"} and integer(seed), "invalid main training role/seed")
             require((role, seed) not in registry, "duplicate supplied main training role/seed")
-            path = reader.path(root, "stable_best.pt")
+            selected_relative = 'stable_best.pt'
+            config_record = reader.json(root, 'config.json', label)
+            if config_record.get('observer_protocol'):
+                from scripts.averaged_policy_evidence import verify_final_average
+                selected = verify_final_average(root)
+                selected_relative = Path(selected['path']).relative_to(root.resolve()).as_posix()
+                for filename, expected in selected['evidence_files'].items():
+                    evidence_path = Path(filename)
+                    evidence_root = root.resolve() if evidence_path.is_relative_to(root.resolve()) else root.resolve().parent
+                    evidence_label = label if evidence_root == root.resolve() else label+'_observer_protocol'
+                    relative = evidence_path.relative_to(evidence_root).as_posix()
+                    reader.bytes(evidence_root, relative, evidence_label)
+                    require(reader.files[evidence_label, relative]['sha256'] == expected, 'derived-policy evidence changed during audit')
+            path = reader.path(root, selected_relative)
             digest = file_sha256(path)
             saved = read_checkpoint(path)
             config = saved.get("config", {})
+            from scripts.full_foundation import validate_main_origin
+            summary = reader.json(root,'summary.json',label)
+            validate_main_origin(root,saved,provenance,summary)
+            if role == 'sac':
+                require(summary.get('bc_updates') == 0 and summary.get('bc_env_steps') == 0 and config.get('bc_steps', 0) == 0, 'pure SAC has behavior-cloning or missing zero-BC evidence')
             require(config.get("policy_mode") == role and config.get("seed") == seed and config.get("baseline") == ("ARBoids" if role == "fusion" else "SAC"), "selected checkpoint is not the declared independently trained role/seed")
             require(saved.get("checkpoint_kind") == "inference_only" and integer(saved.get("training", {}).get("updates"), 1), "selected main policy lacks actual training updates")
             require(digest not in seen, "independent roles/seeds share one identical checkpoint")
             seen.add(digest)
             registry[role, seed] = digest
-            reader.files[label, "stable_best.pt"] = {"input": label, "path": "stable_best.pt", "bytes": path.stat().st_size, "sha256": digest}
+            reader.files[label, selected_relative] = {"input": label, "path": selected_relative, "bytes": path.stat().st_size, "sha256": digest}
             count(part, "main_checkpoints")
         checked(part, label, inspect)
     fusion_seeds = {seed for role, seed in registry if role == "fusion"}
@@ -344,6 +482,7 @@ def training_registry(directories, reader, part):
 
 def audit_episode_provenance(record, manifest, registry):
     definition = manifest["definition"]
+    validate_execution_policy(record,definition)
     require(record.get("schema") == "usv-foundation-evaluation-v1" and record.get("complete") is True and record.get("run_fingerprint") == manifest["fingerprint"], "record is not complete or belongs to a different evaluation")
     require(record["mode"] == definition["mode"] and record["method"] in definition["methods"] and record["trained_seed"] in definition["trained_seeds"], "record role/seed/method is absent from evaluation definition")
     baseline = record["controller_baseline"]
@@ -397,6 +536,14 @@ def audit_ch5_record(record, root, reader, label):
     previous = set(np.flatnonzero(before == target).tolist())
     current = set(np.flatnonzero(after == target).tolist())
     added = current - previous
+    dispatch_events=reader.jsonl(root,record['events'],label)
+    require(reader.files[label,record['events']]['sha256']==record['events_sha256'], 'Ch5 actual event log hash mismatch')
+    require(len(dispatch_events)==int(bool(added)), 'Ch5 event count differs from actual membership addition')
+    if added:
+        event=dispatch_events[0]
+        require(event['kind']=='task_reinforced' and close(event['time'],start) and set(event['members'])==added and
+                set(event['members_before'])==previous and set(event['members_after'])==current,
+                'Ch5 reinforcement event differs from actual warmup/future membership')
     require(previous <= current and len(previous) >= 3 and len(current) <= 6, "Ch5 reinforcement withdrew existing members or violated cardinality")
     require(set(record["member_ids_before"]) == previous and set(record["members"]) == current and set(record["added_member_ids"]) == added and
             record["members_before"] == len(previous) and record["members_after"] == len(current), "Ch5 membership labels disagree with the warmup-to-future assignment difference")
@@ -432,8 +579,9 @@ def audit_ch5_record(record, root, reader, label):
     require(record["target_spec"] == spec and record["difficulty"] == spec["difficulty"] and
             close(record["task_features"]["remaining_deadline_s"], max(0., spec["deadline"] - start)), "Ch5 task/difficulty/deadline features differ from actual scene")
     final_time = float(future["time"][-1])
-    horizon_stop = min(start + record["future_horizon_s"], config["horizon"])
-    require(final_time <= horizon_stop + TOL, "label future overran its registered physical observation window")
+    require(close(record['future_horizon_s'],spec['deadline']-start) and close(record['source_deadline_s'],spec['deadline']) and config['horizon']>=spec['deadline']-TOL,
+            'Ch5 natural task deadline was replaced by an artificial label window')
+    require(final_time <= spec['deadline'] + TOL, 'Ch5 overran its natural physical deadline')
     status = record["label_status"]
     if record["target_confirmed"]:
         require(close(record["actual_confirmation_time_s"], final_time) and close(record["remaining_confirmation_time_s"], final_time - start) and
@@ -442,11 +590,48 @@ def audit_ch5_record(record, root, reader, label):
         require(record["actual_confirmation_time_s"] is None and record["remaining_confirmation_time_s"] is None, "unconfirmed Ch5 time must be null, not an imputed successful duration")
     if status == "deadline_failure":
         require(final_time >= spec["deadline"] - TOL, "deadline failure is actually an earlier label-window censor")
-    elif status == "episode_horizon_censored":
-        require(final_time >= config["horizon"] - TOL and final_time < spec["deadline"] - TOL, "episode censor mislabels a physical deadline failure")
-    elif status == "label_horizon_censored":
-        require(close(final_time, start + record["future_horizon_s"]) and final_time < min(spec["deadline"], config["horizon"]) - TOL, "label-window censor does not occur at its declared observation boundary")
     return bool(record["midtask_reinforcement"]), status
+
+
+def accumulate_target_speed_ranges(rows, record, arrays):
+    """Describe already-validated control frames, without adding acceptance gates."""
+    group = record.get("group")
+    group = group if isinstance(group, str) and group else "missing"
+    speed = np.linalg.norm(arrays["target_vel"], axis=-1)
+    unconfirmed = ~arrays["confirmed"]
+    labels = record.get("target_difficulties")
+    labels_available = (isinstance(labels, list) and len(labels) == speed.shape[1]
+                        and all(isinstance(value, str) and value in {"low", "medium", "high"}
+                                for value in labels))
+    for subset in ("all", "high"):
+        row = rows.setdefault((group, subset), {
+            "group": group, "subset": subset, "contributing_episodes": 0,
+            "unconfirmed_target_control_frames": 0, "speed_min_mps": None, "speed_max_mps": None,
+            "missing_or_invalid_target_difficulties_episodes": 0,
+        })
+        if subset == "high" and not labels_available:
+            row["missing_or_invalid_target_difficulties_episodes"] += 1
+            continue
+        mask = unconfirmed if subset == "all" else unconfirmed & (np.asarray(labels) == "high")[None, :]
+        values = speed[mask]
+        if not values.size:
+            continue
+        row["contributing_episodes"] += 1
+        row["unconfirmed_target_control_frames"] += int(values.size)
+        minimum, maximum = float(values.min()), float(values.max())
+        row["speed_min_mps"] = minimum if row["speed_min_mps"] is None else min(row["speed_min_mps"], minimum)
+        row["speed_max_mps"] = maximum if row["speed_max_mps"] is None else max(row["speed_max_mps"], maximum)
+
+
+def target_speed_observations(rows):
+    return {
+        "source": "raw NPZ target_vel and confirmed, after physical trajectory validation",
+        "pooling": "group x subset(all/high), pooling supplied methods and training seeds",
+        "frame_definition": "saved control-state frames including t=0; count one target-frame only while confirmed is false",
+        "high_definition": "explicit per-target target_difficulties == high; missing or invalid label lists excluded from high without inference",
+        "interpretation": "recorded speed range, not continuous-time extrema; correlated frames are not independent tasks; descriptive only, not an acceptance gate",
+        "rows": sorted(rows.values(), key=lambda row: (row["group"], row["subset"])),
+    }
 
 
 def audit_release_evidence(evaluation_dirs, training_dirs, ch5_dir):
@@ -455,6 +640,7 @@ def audit_release_evidence(evaluation_dirs, training_dirs, ch5_dir):
     reader = EvidenceReader()
     registry = training_registry(training_dirs, reader, parts["provenance"])
     modes = set()
+    target_speed_rows = {}
     for index, directory in enumerate(evaluation_dirs):
         root, label = Path(directory), f"evaluation_{index}"
         manifest = checked(parts["provenance"], label, lambda: reader.json(root, "evaluation_manifest.json", label))
@@ -477,13 +663,17 @@ def audit_release_evidence(evaluation_dirs, training_dirs, ch5_dir):
                 error(parts["fusion"], context, "missing readable raw physical weights and actions")
                 error(parts["reinforcement"], context, "missing readable raw assignment history")
                 continue
-            physical = checked(parts["trajectories"], context, lambda: audit_trajectory(record, arrays))
+            physical = checked(parts["trajectories"], context, lambda: audit_trajectory(record, arrays, require_physical_evidence=True))
             count(parts["trajectories"], "episode_npz_files")
             if physical is None:
                 error(parts["fusion"], context, "invalid physical trajectory prevents weight reconciliation")
                 error(parts["reinforcement"], context, "invalid physical trajectory prevents event reconciliation")
                 continue
             count(parts["trajectories"], "physical_control_intervals", physical)
+            count(parts["trajectories"], "direct_physical_evidence_episodes")
+            count(parts["trajectories"], "direct_geometric_hold_resets", sum(record["hold_reset_counts"]))
+            count(parts["trajectories"], "direct_terminal_collisions", int(record["terminal_collision"] is not None))
+            accumulate_target_speed_ranges(target_speed_rows, record, arrays)
             events = checked(parts["reinforcement"], context, lambda: reader.jsonl(root, record["events"], label))
             reconstruction = checked(parts["reinforcement"], context, lambda: audit_events(record, arrays, events)) if events is not None else None
             if reconstruction is None:
@@ -497,6 +687,7 @@ def audit_release_evidence(evaluation_dirs, training_dirs, ch5_dir):
                 count(parts["fusion"], "audited_episodes")
                 count(parts["fusion"], "actual_active_weight_samples", stats[0])
                 count(parts["fusion"], "actual_filtered_vessel_actions", stats[1])
+                count(parts["fusion"], "common_idle_vessel_actions", record['idle_override_vessel_steps'])
     if modes != {"single", "multi"}:
         error(parts["provenance"], "evaluation_modes", "both actual single- and multi-target evidence are required")
     for name, key in (("fusion", "audited_episodes"), ("trajectories", "episode_npz_files"), ("reinforcement", "episode_event_logs")):
@@ -521,6 +712,7 @@ def audit_release_evidence(evaluation_dirs, training_dirs, ch5_dir):
                 context = "ch5/" + str(row.get("state_id", "missing"))
                 count(ch5, "rows")
                 def inspect_row():
+                    validate_execution_policy(row,definition)
                     require(row.get("run_fingerprint") == expected_hash, "Ch5 row belongs to a different collection definition")
                     require(row.get("baseline") == "ARBoids" and row.get("checkpoint_sha256") in fusion_hashes and row["checkpoint_sha256"] == definition["checkpoint_sha256"], "Ch5 was not generated by a frozen main fusion controller")
                     return audit_ch5_record(row, root, reader, label)
@@ -536,6 +728,13 @@ def audit_release_evidence(evaluation_dirs, training_dirs, ch5_dir):
             "inspected_files": len(receipts), "inspected_files_sha256": hashlib.sha256(canonical_json(receipts)).hexdigest(),
             "scope": "read-only recorded-evidence reconciliation; not a fresh simulation or a statistical performance gate",
             "completion_time_sentinels": "NaN only for unconfirmed NPZ completion_times; null for unconfirmed JSON times",
+            "physical_terminal_evidence": {"required_for_release": True,
+                "source": "World.last_collision and World.hold_resets copied directly by evaluator",
+                "trajectory_sampling": "control frames; not all physics substeps",
+                "collision_time": "right endpoint of the physical integration substep detecting the swept collision, not interpolated first contact",
+                "hold_reset_counts": "geometric hold interruptions; terminal collision hold clearing is separate",
+                "full_substep_trajectory": False},
+            "observed_target_speeds": target_speed_observations(target_speed_rows),
             "auditor_sha256": file_sha256(Path(__file__))}
 
 

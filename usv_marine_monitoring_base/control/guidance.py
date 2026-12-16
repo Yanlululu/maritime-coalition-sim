@@ -36,7 +36,8 @@ def fields(world):
     yaw = np.asarray(world.state[:, 2], dtype=np.float64)
     velocity = np.asarray(world.boat_velocities(), dtype=np.float64)
     n = len(pos)
-    active = np.asarray(world.assignments) >= 0
+    assigned = np.asarray(world.assignments)
+    active = (assigned >= 0) & ~np.asarray(world.confirmed)[np.maximum(assigned, 0)]
     config = world.config
     radius = float(world.radius)
     r_safe = float(getattr(world, "r_safe", config.get("r_safe", 5.0)))
@@ -51,6 +52,7 @@ def fields(world):
 
     relative = pos[:, None, :] - np.asarray(world.target_pos)[None, :, :]
     target_distances = np.linalg.norm(relative, axis=2)
+    target_distances[:, np.asarray(world.confirmed, dtype=bool)] = np.inf
     outward = relative / np.maximum(target_distances[..., None], 1e-9)
     target_margin = r_safe + float(config.get("boids_target_margin", 3.0))
     target_strength = np.maximum(target_margin - target_distances, 0.0)**2
@@ -67,7 +69,7 @@ def fields(world):
     crew_sizes = np.zeros(n)
     for j, members in enumerate(world._crews):
         ids = np.asarray(members, dtype=int)
-        if not len(ids):
+        if not len(ids) or world.confirmed[j]:
             continue
         rel = relative[ids, j]
         distance = target_distances[ids, j]

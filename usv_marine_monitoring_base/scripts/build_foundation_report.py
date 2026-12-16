@@ -74,10 +74,10 @@ def apply_release_audit(gates, audit):
     """Strengthen existing decisions; an audit can never erase a failed gate."""
     sections = audit.get("sections", {})
     dependencies = {
-        "fusion": ("fusion_weight_non_collapse",),
+        "fusion": ("fusion_weight_non_collapse", "single_target_goldilocks_zone"),
         "provenance": ("evaluation_provenance", "empirical_training_plateau", "shared_multi_controller"),
         "trajectories": ("evaluation_records", "physical_holding_duration"),
-        "reinforcement": ("multi_target_3seed_and_reinforcement_activity",),
+        "reinforcement": ("multi_target_goldilocks_and_separation",),
         "ch5": ("ch5_schema_and_real_labels", "data_volume_and_informativeness"),
     }
     audit_statuses = []
@@ -161,14 +161,39 @@ def load_evaluations(directories, inputs):
     return records, errors, manifests
 
 
+def load_high_subset_library(dataset, inputs):
+    """Read actual frozen target tiers; never infer a high-case count."""
+    from data.scenarios import benchmark_scenes
+    result = {group: {} for group in SINGLE_GROUPS}
+    try:
+        for entry, scene in benchmark_scenes(dataset, list(SINGLE_GROUPS)):
+            group = f"{scene['n_usv']}_{scene['n_targets']}"
+            tier = scene['targets'][0]['difficulty']
+            if scene['n_targets'] != 1 or scene['design']['difficulty'] != tier:
+                raise ValueError('Frozen single-target difficulty disagrees with its actual target')
+            if scene['seed'] in result[group]:
+                raise ValueError('Duplicate frozen paired target seed within a scale')
+            result[group][scene['seed']] = dict(target_tier=tier, sha256=entry['sha256'])
+            inputs.add((Path(dataset)/entry['path']).resolve())
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        result['__errors__'] = [str(exc)]
+    return result
+
+
 def inspect_evaluations(records, manifests, expected, dataset_digest, load_errors, inputs):
     errors, category_errors, hold_errors, provenance_errors, duplicates = list(load_errors), [], [], [], []
+    from data.records import implementation_fingerprint
+    implementation = implementation_fingerprint(ROOT)
+    for manifest in manifests:
+        if manifest.get('definition',{}).get('implementation') != implementation:
+            provenance_errors.append('Evaluation source implementation differs from the packaged source: '+manifest.get('root','unknown'))
     confirmations = 0
     seen = set()
     checkpoints = {}
     checked_checkpoint_files = {}
     for record in records:
         label = record.get("_path", "episode")
+        if record.get('foundation_version') != 'v1.2-foundation': provenance_errors.append(label+': non-v1.2 episode')
         reason = record.get("reason")
         if reason not in REASONS:
             category_errors.append(f"{label}: unknown terminal reason {reason!r}")
@@ -209,6 +234,11 @@ def inspect_evaluations(records, manifests, expected, dataset_digest, load_error
             provenance_errors.append(f"{label}: scene is absent from the selected frozen group")
         manifest = record["_manifest"]
         definition = manifest.get("definition", {})
+        from data.records import validate_execution_policy
+        try:
+            validate_execution_policy(record,definition)
+        except ValueError as exc:
+            provenance_errors.append(f'{label}: {exc}')
         if record.get("run_fingerprint") != manifest.get("fingerprint"):
             provenance_errors.append(f"{label}: evaluation fingerprint mismatch")
         if dataset_digest and definition.get("dataset_manifest_sha256") != dataset_digest:
@@ -327,7 +357,10 @@ def summarize_cells(cells):
                      "single_target_completion_rate": sum(r['confirmed_count'] for r in episodes) / sum(r['n_targets'] for r in episodes),
                      "reinforcement_count": sum(r.get("reinforcement_count", 0) for r in episodes),
                      "reinforced_member_count": sum(r.get("reinforced_member_count", 0) for r in episodes),
+                     "common_idle_vessel_steps": sum(r.get('idle_override_vessel_steps',0) for r in episodes),
                      "mean_active_coalition_size": statistics(r.get("mean_active_coalition_size") for r in episodes),
+                     "wait_for_crew_count": sum(r.get("wait_for_crew_count", 0) for r in episodes),
+                     "wait_for_crew_seconds": sum(r.get("wait_for_crew_seconds", 0.) for r in episodes),
                      "coalition_size_seconds": {str(m): sum(r.get("coalition_size_seconds", {}).get(str(m), 0.) for r in episodes) for m in range(3, 7)},
                      "success_makespan_s": statistics(r.get("makespan_s") for r in episodes),
                      "inference_ms": statistics(r.get("inference_mean_ms") for r in episodes),
@@ -348,26 +381,6 @@ def summarize_cells(cells):
     return rows, pooled
 
 
-def performance_gates(per_seed, complete):
-    result = {}
-    for method, mandatory in (("ARBoids", True), ("ArrivalCost+Fusion", False)):
-        rows = [r for r in per_seed if r["mode"] == "single" and r["method"] == method]
-        failures = []
-        for row in rows:
-            small = row["group"] in {"3_1", "4_1"}
-            success_min = {"3_1": .80, "4_1": .85, "5_1": .88, "6_1": .88}[row["group"]]
-            collision_max = .03 if small else .05
-            if row["safe_completion_rate"] + 1e-12 < success_min or row["collision_rate"] > collision_max + 1e-12:
-                failures.append({"group": row["group"], "seed": row["seed"], "success": row["safe_completion_rate"], "collision": row["collision_rate"], "required_success": success_min, "maximum_collision": collision_max})
-        status = "FAIL" if failures else "PASS" if complete["single_complete_grid"]["status"] == "PASS" else "MISSING"
-        result[f"single_{method}_per_seed_performance"] = gate(status, "Every seed separately: size 3/4/5/6 success >= .80/.85/.88/.88, collision <= .03/.03/.05/.05 (v1.1 thresholds).", mandatory=mandatory, failures=failures, evaluated_cells=len(rows))
-    rows = [r for r in per_seed if r["mode"] == "multi" and r["method"] in {"NearestDistance", "GenericALNS"}]
-    failures = [{"group": r["group"], "method": r["method"], "seed": r["seed"], "collision_rate": r["collision_rate"]} for r in rows if r["collision_rate"] > 0.05 + 1e-12]
-    status = "FAIL" if failures else "PASS" if complete["multi_complete_grid"]["status"] == "PASS" else "MISSING"
-    result["multi_primary_collision_rates"] = gate(status, "NearestDistance and GenericALNS collision <= .05 in both scales, for every reported controller seed.", failures=failures)
-    return result
-
-
 def load_training(directories, inputs):
     runs = []
     for directory in dict.fromkeys(Path(x).resolve() for x in directories):
@@ -379,7 +392,7 @@ def load_training(directories, inputs):
         if initial_path.is_file():
             initial = read_json(initial_path)
             if initial.get("event") != "initial_validation" or initial.get("step") != 0:
-                raise ValueError("Initial validation must identify the actual post-imitation, pre-SAC step-zero measurement")
+                raise ValueError("Initial validation must identify the actual declared initialization, pre-RL step-zero measurement")
             if not any(row.get("event") == "initial_validation" for row in validation):
                 validation = [initial, *validation]
         if not config:
@@ -389,35 +402,122 @@ def load_training(directories, inputs):
                 inputs.add((directory / name).resolve())
         runtime = [{key: value for key, value in row.items() if key not in {"settings"}} for row in log if row.get("event") in {"start", "resume"}]
         compact_validation = [{key: value for key, value in row.items() if key != "records"} for row in validation]
-        runs.append({"root": str(directory), "seed": config.get("seed"), "baseline": config.get("baseline", "ARBoids"), "config": config, "summary": summary, "runtime_metadata": runtime, "development_history": compact_validation, "log": log, "validation": validation})
+        selection_path = directory / 'selection.json'
+        selection = read_json(selection_path) if selection_path.is_file() else None
+        selected_step = (selection or {}).get('validation', {}).get('step')
+        selection_identity = {}
+        if type(selected_step) is int and selected_step >= 0:
+            source_checkpoint = directory/'checkpoints'/f'validation_{selected_step:09d}.pt'
+            selected_checkpoint = directory/'stable_best.pt'
+            for checkpoint in (source_checkpoint, selected_checkpoint):
+                if checkpoint.is_file(): inputs.add(checkpoint.resolve())
+            selection_identity = dict(step=selected_step,
+                validation_checkpoint_sha256=sha256(source_checkpoint) if source_checkpoint.is_file() else None,
+                stable_checkpoint_sha256=sha256(selected_checkpoint) if selected_checkpoint.is_file() else None)
+        derived_rows, derived_evidence, derived_error = [], None, None
+        if config.get('observer_protocol'):
+            derived_rows = read_jsonl(directory/'averaged_validation.jsonl')
+            for name in ('averaged_validation.jsonl','averaged_policy_summary.json','random_initial_validation.json'):
+                if (directory/name).is_file(): inputs.add((directory/name).resolve())
+            from scripts.averaged_policy_evidence import verify_final_average
+            try:
+                derived_evidence = verify_final_average(directory)
+                inputs.update(Path(p).resolve() for p in derived_evidence['evidence_files'])
+            except (ValueError, KeyError, FileNotFoundError) as exc:
+                derived_error = {'status':'MISSING' if isinstance(exc, FileNotFoundError) else 'FAIL', 'error':str(exc)}
+        selected_path = (Path(derived_evidence['path']) if derived_evidence else None) if config.get('observer_protocol') else directory/'stable_best.pt'
+        runs.append({"root": str(directory), "seed": config.get("seed"), "baseline": config.get("baseline", "ARBoids"), "config": config, "summary": summary, "selection": selection,
+                     "selected_policy_path":str(selected_path) if selected_path and selected_path.is_file() else None,
+                     "derived_policy_evidence":derived_evidence, "derived_policy_error":derived_error,
+                     "derived_development_history":[{k:v for k,v in row.items() if k != 'records'} for row in derived_rows],
+                     "random_initial_validation":read_json(directory/'random_initial_validation.json') if (directory/'random_initial_validation.json').is_file() else None,
+                     "selection_checkpoint_identity": selection_identity, "runtime_metadata": runtime, "development_history": compact_validation, "log": log, "validation": validation})
     return runs
 
 
 def measured_plateau(run):
-    # Do not import the training module: report generation needs no GPU/torch.
-    points = {row.get("step"): row for row in run["validation"] if row.get("event") == "validation" and row.get("final_curriculum") is True and finite(row.get("step"))}
-    rows = [points[k] for k in sorted(points) if k is not None]
+    # Independently reproduce the declared control.train.empirical_plateau
+    # receipt and stable-window selection, without importing/running a learner.
+    config, summary = run['config'], run['summary']
+    if config.get('observer_protocol'):
+        error = run.get('derived_policy_error')
+        if error:
+            return gate(error['status'], 'The fixed final parameter-mean policy is not yet eligible.', seed=run['seed'], error=error['error'])
+        verified = run.get('derived_policy_evidence')
+        if not verified:
+            return gate('MISSING', 'No verified final-average physical evidence.', seed=run['seed'])
+        return gate('PASS', 'Fixed final Actor mean: exact tensor provenance and independent physical plateau verified; raw training remains separately reported.',
+                    seed=run['seed'], policy_kind=verified['kind'], empirical_plateau=verified['empirical_plateau'],
+                    raw_actor_empirical_plateau=verified['raw_actor_empirical_plateau'], mathematical_convergence_claim=False)
+    required = ('plateau_window','plateau_min_steps','plateau_min_updates','plateau_success_threshold',
+                'plateau_max_collision_rate','plateau_success_span','plateau_return_rtol','plateau_time_rtol')
+    if any(not finite(config.get(key)) for key in required):
+        return gate('MISSING','Original registered plateau settings are incomplete.',seed=run['seed'])
+    if config['plateau_window'] != 5 or any(type(config[key]) is not int or config[key] < 0 for key in ('plateau_min_steps','plateau_min_updates')):
+        return gate('FAIL','Require the registered five-point window and nonnegative integer RL minima.',seed=run['seed'])
+    all_rows = [r for r in run['validation'] if r.get('event') == 'validation']
+    compact = [{key:value for key,value in row.items() if key not in {'records','empirical_plateau'}} for row in all_rows]
+    rows = [r for r in all_rows if r.get('final_curriculum') is True]
     if len(rows) < 5:
-        return gate("MISSING", "Five distinct final-curriculum validation points are required.", seed=run["seed"], eligible_points=len(rows))
-    recent = rows[-5:]
-    if any(not all(finite(row.get(key)) for key in ("episodes", "collisions", "safe_completion_rate", "mean_return", "success_mean_completion_s")) or row["episodes"] <= 0 for row in recent):
-        return gate("MISSING", "The five-point window lacks measured returns, successful times or complete validation rates.", seed=run["seed"])
-    if any(len(row.get("records", [])) != row["episodes"] for row in recent):
-        return gate("FAIL", "Validation aggregate counts do not match per-episode evidence.", seed=run["seed"])
-    config = run["config"]
-    success = np.array([row["safe_completion_rate"] for row in recent])
-    collision = np.array([row["collisions"] / row["episodes"] for row in recent])
-    returns = np.array([row["mean_return"] for row in recent])
-    times = np.array([row["success_mean_completion_s"] for row in recent])
-    return_span = float(np.ptp(returns) / max(1.0, abs(float(returns.mean()))))
-    time_span = float(np.ptp(times) / max(1.0, float(times.mean())))
-    checks = {"success_floor": bool(success.min() >= config.get("plateau_success_threshold", 0.8)),
-              "collision_ceiling": bool(collision.max() <= config.get("plateau_max_collision_rate", 0.05)),
-              "success_stability": bool(np.ptp(success) <= config.get("plateau_success_span", 0.05)),
-              "return_stability": return_span <= config.get("plateau_return_rtol", 0.05),
-              "time_stability": time_span <= config.get("plateau_time_rtol", 0.08),
-              "actual_SAC_updates": run["summary"].get("SAC_updates", 0) > 0}
-    return gate("PASS" if all(checks.values()) else "FAIL", "Observed five-point empirical plateau; not proof of convergence or optimality.", seed=run["seed"], steps=[row["step"] for row in recent], checks=checks, success_span=float(np.ptp(success)), return_relative_span=return_span, time_relative_span=time_span, stopping_reason=run["summary"].get("stopping_reason"))
+        return gate('MISSING','Five actual final-curriculum validation points are required.',seed=run['seed'],eligible_points=len(rows))
+    if (any(type(r.get('step')) is not int or type(r.get('SAC_updates')) is not int or r['step']<0 or r['SAC_updates']<0 for r in all_rows) or
+        any(b['step']<=a['step'] or b['SAC_updates']<a['SAC_updates'] for a,b in zip(all_rows,all_rows[1:]))):
+        return gate('FAIL','Actual validation steps/updates are missing, duplicated or nonmonotone.',seed=run['seed'])
+    if any(not all(finite(r.get(key)) for key in ('episodes','collisions','safe_completion_rate','mean_return')) or r['episodes']<=0 or
+           (r.get('success_mean_completion_s') is not None and not finite(r['success_mean_completion_s'])) or len(r.get('records',[]))!=r['episodes'] for r in rows):
+        return gate('FAIL','Validation aggregates, per-episode counts or finite measurements are incomplete.',seed=run['seed'])
+
+    def receipt(eligible):
+        window=eligible[-5:]
+        success=np.asarray([r['safe_completion_rate'] for r in window])
+        collision=np.asarray([r['collisions']/r['episodes'] for r in window])
+        returns=np.asarray([r['mean_return'] for r in window])
+        times=[r['success_mean_completion_s'] for r in window]
+        return_span=float(np.ptp(returns)/max(1.,abs(float(returns.mean()))))
+        time_span=None if any(t is None for t in times) else float(np.ptp(times)/max(1.,float(np.mean(times))))
+        checks={'success_floor':bool(success.min()>=config['plateau_success_threshold']),
+                'collision_ceiling':bool(collision.max()<=config['plateau_max_collision_rate']),
+                'success_stability':bool(np.ptp(success)<=config['plateau_success_span']),
+                'return_stability':bool(return_span<=config['plateau_return_rtol']),
+                'completion_time_stability':bool(time_span is not None and time_span<=config['plateau_time_rtol']),
+                'minimum_rl_steps':window[-1]['step']>=config['plateau_min_steps'],
+                'minimum_rl_updates':window[-1]['SAC_updates']>=config['plateau_min_updates']}
+        met=all(checks.values())
+        return dict(met=met,status='empirical_plateau' if met else 'not_stable',window=5,eligible_points=len(eligible),
+                    mathematical_convergence_claim=False,checks=checks,first_step=window[0]['step'],last_step=window[-1]['step'],
+                    minimum_success_rate=float(success.min()),maximum_collision_rate=float(collision.max()),
+                    success_rate_span=float(np.ptp(success)),return_relative_span=return_span,completion_time_relative_span=time_span)
+
+    def rank(row):
+        time=row['success_mean_completion_s']
+        return row['safe_completion_rate'], -row['collisions']/row['episodes'], -time if time is not None else -math.inf
+
+    expected_selection=None
+    for end in range(5,len(rows)+1):
+        window_receipt=receipt(rows[:end])
+        if window_receipt['met']:
+            winner=max(rows[end-5:end],key=rank)
+            winner={key:value for key,value in winner.items() if key not in {'records','empirical_plateau'}}
+            if expected_selection is None or rank(winner)>rank(expected_selection['validation']):
+                expected_selection=dict(checkpoint='stable_best.pt',validation=winner,plateau_window=window_receipt,
+                                        criterion='success, fewer collisions, shorter successful time')
+    observed=receipt(rows)
+    last=all_rows[-1]
+    identity=run.get('selection_checkpoint_identity',{})
+    consistency={'summary_matches_last_validation':summary.get('step')==last['step'] and summary.get('SAC_updates')==last['SAC_updates'],
+                 'summary_validation_history_matches':summary.get('validation_history')==compact,
+                 'summary_plateau_matches':summary.get('empirical_plateau')==observed,
+                 'last_validation_plateau_matches':last.get('empirical_plateau')==observed,
+                 'actual_SAC_updates':last['SAC_updates']>0,
+                 'summary_and_selection_match_replayed_choice':expected_selection is not None and summary.get('stable_selection')==expected_selection and run.get('selection')==expected_selection,
+                 'selected_checkpoint_name':summary.get('selected_checkpoint')=='stable_best.pt',
+                 'selected_snapshot_matches_validation':expected_selection is not None and identity.get('step')==expected_selection['validation']['step'] and
+                    bool(identity.get('stable_checkpoint_sha256')) and identity.get('stable_checkpoint_sha256')==identity.get('validation_checkpoint_sha256')}
+    checks={**observed['checks'],**consistency}
+    return gate('PASS' if all(checks.values()) else 'FAIL','Independently verified five-point plateau, registered RL minima, full validation history and exact stable-window checkpoint choice; not a convergence proof.',
+                seed=run['seed'],steps=[r['step'] for r in rows[-5:]],updates=[r['SAC_updates'] for r in rows[-5:]],checks=checks,
+                registered_minimum_steps=config['plateau_min_steps'],registered_minimum_updates=config['plateau_min_updates'],
+                reconstructed_plateau=observed,reconstructed_selection=expected_selection,stopping_reason=summary.get('stopping_reason'))
 
 
 def training_gate(runs, required_seeds, records):
@@ -432,7 +532,16 @@ def training_gate(runs, required_seeds, records):
     return gate(status, "Three independent fusion seeds, and any claimed independent SAC seeds, need real updates and five final-curriculum validation points demonstrating the declared plateau.", role_seed=identities, missing_role_seed=missing, duplicate_seed_logs=duplicate, per_seed=evidence)
 
 
-def check_dataset_schema(directory, kind, inputs):
+def validate_formal_data_controller(record, accepted_checkpoint_sha256):
+    """Smoke's rule-only labels cannot stand in for main trained-policy data."""
+    from data.records import validate_execution_policy
+    validate_execution_policy(record)
+    if (record.get('baseline') != 'ARBoids' or not record.get('checkpoint_sha256') or
+        record['checkpoint_sha256'] not in accepted_checkpoint_sha256):
+        raise ValueError('Formal data require a frozen main ARBoids checkpoint, not Boids, a pilot or an old controller')
+
+
+def check_dataset_schema(directory, kind, inputs, accepted_checkpoint_sha256=()):
     if directory is None:
         return gate("MISSING", f"No {kind} real-rollout dataset was supplied.")
     directory = Path(directory).resolve()
@@ -449,6 +558,39 @@ def check_dataset_schema(directory, kind, inputs):
     validator = jsonschema.Draft202012Validator(read_json(schema_path))
     inputs.update((path, schema_path.resolve()))
     errors, count = [], 0
+    from data.records import implementation_fingerprint
+    collection_manifest=directory/'manifest.json'
+    collection_definition=read_json(collection_manifest).get('definition',{}) if collection_manifest.is_file() else {}
+    if collection_definition.get('implementation') != implementation_fingerprint(ROOT):
+        errors.append('Collection implementation does not match current packaged source')
+    from data.records import validate_execution_policy
+    try:
+        validate_execution_policy(collection_definition)
+    except ValueError as exc:
+        errors.append(str(exc))
+    design_by_state = {}
+    if kind == 'ch5':
+        try:
+            from data.acquisition import select_natural_design
+            from data.scenarios import benchmark_scenes
+            from data.records import canonical_json
+            collection = read_json(directory/'manifest.json')['definition']
+            source_root = Path(collection['scenario_dataset'])
+            source_manifest = source_root/'manifest.json'
+            if collection.get('split')!='train' or read_json(source_manifest).get('split')!='train': raise ValueError('Final Ch5 requires the declared frozen train source population')
+            if sha256(source_manifest)!=collection['source_dataset_manifest_sha256']: raise ValueError('Natural source library identity changed')
+            sources=list(benchmark_scenes(source_root,['6_1']))
+            proposal=dict(zip(('low','medium','high'),collection['tier_proposal'])) if collection.get('tier_proposal') else None
+            selected=select_natural_design(sources,states=collection['states'],seed=collection['design_seed'],tier_proposal=proposal)
+            declared=[{key:item[key] for key in ('source_scene_sha256','sampling_design')} for item in selected]
+            if hashlib.sha256(canonical_json(declared)).hexdigest()!=collection['acquisition_design_sha256'] or read_json(directory/'acquisition_design.json')!=declared:
+                raise ValueError('Predeclared outcome-blind population/proposal design differs from recorded design')
+            design_by_state={f'state-{index:06d}':item for index,item in enumerate(selected)}
+            inputs.add(source_manifest.resolve())
+            for entry,_ in sources: inputs.add((source_root/entry['path']).resolve())
+        except (KeyError,ValueError,TypeError,OSError) as exc:
+            errors.append('Natural population audit: '+str(exc))
+    audited_ch4_states = set()
     with path.open(encoding="utf-8-sig") as stream:
         for line_number, line in enumerate(stream, 1):
             if not line.strip():
@@ -458,12 +600,25 @@ def check_dataset_schema(directory, kind, inputs):
                 row = json.loads(line)
                 validator.validate(row)
                 validate(row)
+                validate_execution_policy(row,collection_definition)
+                validate_formal_data_controller(row, accepted_checkpoint_sha256)
                 snapshot = resolve_record_path(directory, row["snapshot"])
                 if not snapshot.is_file():
                     raise ValueError("referenced exact starting snapshot is missing")
+                inputs.add(snapshot.resolve())
+                if kind == "ch4":
+                    if row['state_hash_before'] not in audited_ch4_states:
+                        audit_ch4_snapshot(directory, row)
+                        audited_ch4_states.add(row['state_hash_before'])
                 if kind == "ch5":
-                    for name in ("trajectory", "warmup_trajectory"):
+                    from data.acquisition import unchanged_natural_scene
+                    expected_item=design_by_state[row['state_id']]
+                    if row['sampling_design']!=expected_item['sampling_design'] or row['source_scene_sha256']!=expected_item['source_scene_sha256']:
+                        raise ValueError('Labeled future differs from its preregistered source/context/probability')
+                    unchanged_natural_scene(expected_item['source_scene'],read_json(snapshot)['scene'])
+                    for name in ("trajectory", "warmup_trajectory", "events"):
                         trajectory = resolve_record_path(directory, row[name])
+                        inputs.add(trajectory.resolve())
                         if not trajectory.is_file() or sha256(trajectory) != row[name + "_sha256"]:
                             raise ValueError(f"missing or damaged real Ch5 {name}")
                     if row["midtask_reinforcement"]:
@@ -477,18 +632,30 @@ def check_dataset_schema(directory, kind, inputs):
     accounting = {}
     summary_path = directory / "collection_summary.json"
     if summary_path.is_file():
-        inputs.add(summary_path)
+        inputs.update(path.resolve() for path in directory.rglob("*") if path.is_file())
         summary = read_json(summary_path)
+        integrity = None
+        try:
+            from data.collecting import collection_integrity
+            integrity, _ = collection_integrity(directory, require_complete=True, verify_aggregate=True)
+        except (KeyError, TypeError, ValueError, OSError) as exc:
+            errors.append("Prospective collection completeness: " + str(exc))
         if summary.get("labels") != count or summary.get("dataset_sha256") != sha256(path):
             errors.append("Collection label count or dataset SHA256 disagrees with measured JSONL")
         attempts = summary.get("samples", [])
         unavailable = [marker for marker in attempts if marker.get("status") != "collected"]
         accounting = {"completed_attempts": len(attempts), "unavailable_attempts": len(unavailable),
-                      "unavailable_terminal_outcomes": {}, "sampling_protocol": None}
+                      "unavailable_terminal_outcomes": {}, "sampling_protocol": None,
+                      "prospective_integrity": integrity}
         if summary.get("states") != len(attempts) or summary.get("skipped_states") != len(unavailable):
             errors.append("Collection attempt/unavailable accounting does not match its retained markers")
         for marker in unavailable:
             details = marker.get("details", {})
+            if kind == "ch5":
+                expected = design_by_state.get(Path(marker.get("records", "")).stem)
+                if (expected is None or details.get("sampling_design") != expected["sampling_design"] or
+                        details.get("source_scene_sha256") != expected["source_scene_sha256"]):
+                    errors.append("Unavailable Ch5 attempt differs from its preregistered source/context")
             reason = details.get("observed_terminal_reason", details.get("terminal_reason", "missing"))
             accounting["unavailable_terminal_outcomes"][reason] = accounting["unavailable_terminal_outcomes"].get(reason, 0) + 1
             field = "trajectory" if kind == "ch5" else "terminal_snapshot"
@@ -502,16 +669,16 @@ def check_dataset_schema(directory, kind, inputs):
             inputs.add(manifest_path.resolve())
             definition = read_json(manifest_path).get("definition", {})
             accounting["sampling_protocol"] = definition.get("sampling_protocol", "natural" if kind == "ch5" else "legacy")
-            if kind == "ch5" and str(accounting["sampling_protocol"]).startswith("pressure-"):
+            if kind == "ch5":
                 audit = summary.get("sampling_audit", {})
                 accounting["sampling_audit"] = audit
                 if (audit.get("all_completed_attempts_accounted_for") is not True or
                         audit.get("all_requested_attempts_completed") is not True or
                         audit.get("labeled_attempts") != count or audit.get("unavailable_attempts") != len(unavailable)):
-                    errors.append("Pressure protocol must account for every requested attempt without hiding unavailable landmarks")
+                    errors.append("Natural protocol must account for every requested attempt without hiding unavailable landmarks")
                 ledger = resolve_record_path(directory, audit.get("unavailable_ledger", "__missing_unavailable_ledger__"))
                 if not ledger.is_file() or sha256(ledger) != audit.get("unavailable_ledger_sha256") or len(read_jsonl(ledger)) != len(unavailable):
-                    errors.append("Pressure protocol unavailable ledger is absent or damaged")
+                    errors.append("Natural protocol unavailable ledger is absent or damaged")
                 else:
                     inputs.add(ledger.resolve())
     else:
@@ -524,6 +691,9 @@ def external_checks(path, inputs):
     if path and Path(path).is_file():
         inputs.add(Path(path).resolve())
     supplied = document.get("checks", [])
+    from scripts.check_foundation import tested_source_hashes
+    current_source = document.get('source_unchanged_during_checks') is True and document.get('tested_source_sha256') == tested_source_hashes()
+    inputs.update((ROOT/name).resolve() for name in tested_source_hashes())
     if isinstance(supplied, dict):
         supplied = [{"name": key, **value} for key, value in supplied.items()]
     result = {}
@@ -533,6 +703,7 @@ def external_checks(path, inputs):
             result[name] = gate("MISSING", "No executed check record supplied; the report generator does not run this check.")
             continue
         errors, missing = [], []
+        if not current_source: errors.append('Checks are not bound to the unchanged current tested source')
         for row in rows:
             if row.get("executed") is False or row.get("exit_code") is None or not row.get("command"):
                 missing.append("Missing command/exit status or explicitly not executed")
@@ -546,6 +717,17 @@ def external_checks(path, inputs):
                 inputs.add(log.resolve())
                 if row.get("log_sha256") and sha256(log) != row["log_sha256"]:
                     errors.append(f"Log hash mismatch: {log}")
+                if name == 'pytest':
+                    from scripts.check_foundation import junit_counts
+                    junit=resolve_record_path(Path(path).parent,row.get('junit','__missing__'))
+                    if not junit.is_file() or sha256(junit)!=row.get('junit_sha256'): errors.append('Missing/damaged actual JUnit')
+                    else:
+                        inputs.add(junit.resolve()); counts=junit_counts(junit)
+                        if counts != row.get('test_counts') or not counts['lean_gate_passed']: errors.append('Require 40–60 collected/passed tests and zero skips')
+                if name == 'smoke':
+                    smoke=resolve_record_path(Path(path).parent,row.get('smoke_json','__missing__'))
+                    if not smoke.is_file() or sha256(smoke)!=row.get('smoke_sha256') or read_json(smoke).get('status')!='PASS': errors.append('Missing/damaged actual smoke result')
+                    else: inputs.add(smoke.resolve())
                 if name == "pytest" and not re.search(r"\b[1-9][0-9]* passed\b", log.read_text(encoding="utf-8", errors="replace")):
                     missing.append(f"No positive pytest pass count in {log}")
         status = "FAIL" if errors else "MISSING" if missing else "PASS"
@@ -584,12 +766,25 @@ def plot_training(runs, output):
             for key, label, color in (("safe_completion_rate", "Safe completion", "#0072B2"), ("collisions", "Collision", "#D55E00")):
                 points = [(r["step"], r[key] / r["episodes"] if key == "collisions" else r[key]) for r in validation if finite(r.get(key)) and r.get("episodes", 0) > 0]
                 if points:
-                    axes[0, 1].plot(*zip(*points), marker="o", ms=3, label=label, color=color)
+                    axes[0, 1].plot(*zip(*points), marker="o", ms=3, label='Raw: '+label, color=color)
+                derived = [(r['step'], r[key]/r['episodes'] if key == 'collisions' else r[key])
+                           for r in run.get('derived_development_history', []) if finite(r.get(key)) and r.get('episodes', 0)>0]
+                if derived:
+                    axes[0, 1].plot(*zip(*derived), '--', marker='s', ms=2, label='Parameter mean: '+label, color=color)
+            random_initial = run.get('random_initial_validation')
+            if random_initial:
+                axes[0, 1].scatter([0], [random_initial['safe_completion_rate']], marker='D', s=28,
+                                  color='black', label='Random, before BC')
             points = [(r["step"], r["success_mean_completion_s"]) for r in validation if finite(r.get("success_mean_completion_s"))]
             if points:
                 axes[1, 0].plot(*zip(*points), "o-", ms=3, color="#009E73", label="Successful validation episodes only")
                 axes[1, 0].set_ylim(0, max(t for _, t in points) * 1.1)
                 axes[1, 0].ticklabel_format(axis="y", style="plain", useOffset=False)
+            derived_times = [(r['step'],r['success_mean_completion_s']) for r in run.get('derived_development_history', [])
+                             if finite(r.get('success_mean_completion_s'))]
+            if derived_times:
+                axes[1, 0].plot(*zip(*derived_times), '--', color='#CC79A7', label='Parameter mean, actual successes')
+                axes[1, 0].set_ylim(0, max(t for _,t in points+derived_times)*1.1)
             for key, label in (("critic_loss", "Critic loss"), ("actor_loss", "Actor loss")):
                 points = [(r["step"], r[key]) for r in run["log"] if r.get("event") == "progress" and finite(r.get(key))]
                 if points:
@@ -611,7 +806,8 @@ def plot_training(runs, output):
                     ax.text(0.5, 0.5, "No recorded values", ha="center", transform=ax.transAxes)
             axes[0, 1].set_ylim(-0.02, 1.02)
             axes[2, 0].set_ylim(-0.02, 1.02)
-            fig.suptitle(f"{run['baseline']} training seed {run['seed']} | measured logs; budget is not convergence\nStep 0: after recorded imitation initialization, before SAC updates")
+            initial_phase = next((row.get('initialization_phase', 'unspecified') for row in validation if row.get('event') == 'initial_validation'), 'missing initial receipt')
+            fig.suptitle(f"{run['baseline']} training seed {run['seed']} | measured logs; budget is not convergence\nStep 0: {initial_phase}; subsequent points after RL")
             pdf.savefig(fig)
             fig.savefig(output/'png'/f"training_{run['baseline']}_{run['seed']}.png", dpi=300)
             plt.close(fig)
@@ -689,12 +885,15 @@ def parameter_rows(dataset=None):
     rows.extend({"parameter": name, "value": value, "source": "env.dynamics"} for name, value in (
         ("M diagonal", MASS.tolist()), ("linear drag", LINEAR_DRAG.tolist()), ("quadratic drag", QUADRATIC_DRAG.tolist()),
         ("half beam (m)", HALF_BEAM), ("individual thrust bounds (N)", [TAU_MIN, TAU_MAX])))
+    full_thrust_speed = (-LINEAR_DRAG[0] + np.sqrt(LINEAR_DRAG[0] ** 2 + 8 * QUADRATIC_DRAG[0] * TAU_MAX)) / (2 * QUADRATIC_DRAG[0])
+    rows.append({"parameter": "full-thrust surge equilibrium (m/s)", "value": float(full_thrust_speed),
+                 "source": "env.dynamics: zero sway/yaw/current; two equal maximum thrusts, not a policy speed command"})
     rows.extend({"parameter": name, "value": value, "source": "control.constants"} for name, value in (
         ("ego features", EGO_DIM), ("neighbor features", NEIGHBOR_DIM), ("Boids features", BOIDS_FEATURES),
         ("maximum same-coalition neighbors", MAX_NEIGHBORS), ("policy/critic hidden width", WIDTH)))
-    rows.extend({"parameter": name, "value": value, "source": "env.safety fixed velocity-projection constants"} for name, value in (
-        ("velocity probe (s)", "4 × 0.1 = 0.4"), ("half-space projection passes", 3),
-        ("nearby projection radius (m)", 24.0), ("USV / target separation gains (1/s)", [.55, .6])))
+    rows.extend([{"parameter": "role frame", "value": "target motion front; clockwise k; member-to-role permutation", "source": "control.observations.ROLE_FRAME"},
+                 {"parameter": "pure SAC observation", "value": "physical67; no Boids force/action/teacher", "source": "control.features"},
+                 {"parameter": "safety prediction model", "value": "current observable states; constant-velocity targets; <=0.5s single reactive projection", "source": "env.safety; audited at runtime"}])
     # Read numerical fallback values from the executed source instead of
     # repeating an obsolete fixed safety horizon in a prose template.
     safety_source = ast.parse((ROOT / "env/safety.py").read_text(encoding="utf-8"))
@@ -706,6 +905,18 @@ def parameter_rows(dataset=None):
             except (ValueError, TypeError):
                 pass
     rows.extend({"parameter": key, "value": value, "source": "env.safety config fallback read from source"} for key, value in sorted(safety_defaults.items()))
+    # Expose rule-controller settings separately from the vessel's physical limits.
+    guidance_source = ast.parse((ROOT / "control/guidance.py").read_text(encoding="utf-8"))
+    guidance_defaults = {}
+    for node in ast.walk(guidance_source):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "get" and len(node.args) >= 2 and isinstance(node.args[0], ast.Constant) and str(node.args[0].value).startswith("boids_"):
+            try:
+                value = ast.literal_eval(node.args[1])
+            except (ValueError, TypeError):
+                value = ast.unparse(node.args[1])
+            guidance_defaults[node.args[0].value] = value
+    rows.extend({"parameter": key, "value": value, "source": "control.guidance config fallback read from source"}
+                for key, value in sorted(guidance_defaults.items()))
     if dataset is not None:
         scenes = [read_json(p) for p in sorted(Path(dataset).glob('*/*.json'))]
         targets = [target for scene in scenes for target in scene['targets']]
@@ -719,6 +930,12 @@ def parameter_rows(dataset=None):
             rows.append({'parameter': 'frozen target modes', 'value': sorted({t['mode'] for t in targets}),
                          'source': 'actual supplied frozen JSONs'})
         if scenes:
+            for key, default in sorted(guidance_defaults.items()):
+                if finite(default):
+                    values = [scene['config'].get(key, default) for scene in scenes]
+                    if all(finite(value) for value in values):
+                        rows.append({'parameter': 'effective frozen controller '+key, 'value': [min(values), max(values)],
+                                     'source': 'supplied scene override or control.guidance numeric fallback'})
             for key in sorted({key for scene in scenes for key in scene['config']}):
                 values = [scene['config'][key] for scene in scenes if key in scene['config']]
                 if all(finite(v) for v in values):
@@ -740,171 +957,140 @@ def fmt(value, digits=3):
     return "—" if value is None else f"{value:.{digits}f}" if isinstance(value, (int, float)) else str(value)
 
 
+def high_capability_table(value):
+    high = value.get('high_tier', {})
+    audit = high.get('paired_subset_audit', {})
+    lines = ["高机动 ARBoids 自身3→5能力梯度（保留4、6艘边际结果）：", "",
+             f"判定：{value.get('status','MISSING')}。冻结共同案例数：{audit.get('frozen_case_count','缺失')}；其中实际高机动独立案例数：{audit.get('independent_high_case_count','缺失')}；训练种子：{high.get('seeds',[])}。配对子集身份校验：{'PASS' if high.get('passed') else 'FAIL'}。", "",
+             "每个种子先计算成功条件完成时间，再对三个种子等权取均值与样本标准差；任一种子没有成功时间时，跨种子时间不可估计，不能删去该种子后通过时间门禁。", "",
+             "|规模|种子|高机动n|安全完成数|碰撞数|安全率|碰撞率|成功时间n|成功时间均值/中位数/SD(s)|",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+    for row in high.get('per_seed', []):
+        lines.append(f"|{row['group']}|{row['seed']}|{row['n']}|{row['safe']}|{row['collisions']}|{fmt(row['safe_rate'])}|{fmt(row['collision_rate'])}|{row['success_time_n']}|{fmt(row['success_time_mean_s'])}/{fmt(row['success_time_median_s'])}/{fmt(row['success_time_std_s'])}|")
+    lines += ["", "|规模|独立高机动案例|三种子总回合|安全率均值±SD|碰撞率均值±SD|种子成功时间均值±SD(s)|", "|---|---:|---:|---:|---:|---:|"]
+    for size, row in sorted(high.get('equal_seed_by_size',{}).items(), key=lambda item:int(item[0])):
+        safe, collision, duration = row['safe_rate'], row['collision_rate'], row['success_time_s']
+        lines.append(f"|{size}/1|{row['independent_high_cases']}|{row['n']}|{fmt(safe['mean'])} ± {fmt(safe['std'])}|{fmt(collision['mean'])} ± {fmt(collision['std'])}|{fmt(duration['mean'])} ± {fmt(duration['std'])}|")
+    if high.get('errors'):
+        lines += ["", "身份/数据错误：" + "; ".join(high['errors'])]
+    lines += ["", "完整配对子集scene_seed清单及每单元核账见report.json；按成功回合数加权的pooled_episode_appendix仅作附录，不参与能力梯度判定。", ""]
+    return lines
+
+
+def observed_target_speed_table(observations):
+    lines = ["### 目标实际观测航速", "",
+             "此表来自通过物理轨迹核账的原始NPZ target_vel，按组与all/high子集合并所提供的方法和训练种子。它与上表的目标cap/cruise参数分别披露。", "",
+             "|组|目标子集|贡献回合数|未确认目标控制状态帧数|记录最小航速 m/s|记录最大航速 m/s|缺失/无效难度标签回合数|",
+             "|---|---|---:|---:|---:|---:|---:|"]
+    for row in observations.get("rows", []):
+        lines.append(f"|{row['group']}|{row['subset']}|{row['contributing_episodes']}|{row['unconfirmed_target_control_frames']}|{fmt(row['speed_min_mps'], 6)}|{fmt(row['speed_max_mps'], 6)}|{row['missing_or_invalid_target_difficulties_episodes'] if row['subset'] == 'high' else '—'}|")
+    if not observations.get("rows"):
+        lines += ["", "尚无通过物理轨迹核账的目标航速记录；不以配置参数填补实测值。"]
+    lines += ["", "帧计数包含t=0和每次控制返回的状态记录；每个尚未确认目标在该帧计一次，确认帧及后续帧全部排除。仅至少有一条合格目标帧的回合贡献该子集。high仅采用JSON中逐目标target_difficulties的实际high标志，标签列表缺失或无效的回合不计入high，也不据场景编号推断。", "",
+              "这是离散控制状态记录的航速范围，并非连续时间极值，也非全体任务速度分布；帧具有相关性，不能当成独立任务。此描述表不改变任何门禁判定。", ""]
+    return lines
+
+
 def markdown_report(result, output):
-    gates = result["gates"]
-    lines = ["# v1.1-foundation 实测报告", "", f"生成时间：{result['generated_at_utc']}。总门禁：**{result['overall_status']}**。", "",
-             "本报告只汇总提供的真实记录。MISSING 表示证据不足或未执行，FAIL 表示已提供证据不满足要求；二者均不能用于发布通过。", "",
-             "## 验收门禁", "", "| 门禁 | 状态 | 必需 | 证据说明 |", "|---|---|---|---|"]
-    lines.extend(f"| {name} | {item['status']} | {'是' if item['mandatory'] else '附加比较'} | {item['details']} |" for name, item in gates.items())
-    lines += ["", "完整错误、缺失单元和校验依据见 [acceptance_gates.json](acceptance_gates.json)。", "", "## 单种子评估", "",
-              "| 规模 | 方法 | seed | n | 安全完成率 | 碰撞率 | 超时 | 成功完工均值 ± SD (s) |", "|---|---|---:|---:|---:|---:|---:|---:|"]
-    for row in result["per_seed"]:
-        times = row["success_makespan_s"]
-        lines.append(f"| {row['group']} | {row['method']} | {row['seed']} | {row['episodes']} | {fmt(row['safe_completion_rate'])} | {fmt(row['collision_rate'])} | {row['timeout']} | {fmt(times['mean'])} ± {fmt(times['std'])} |")
-    if not result["per_seed"]:
-        lines.append("| — | 未提供完整实测 episode | — | — | — | — | — | — |")
-    lines += ['', '## 互斥终态与实际耗时分解', '',
-              '| 规模/方法/seed | 安全完成% | 队内碰撞% | 跨联盟及空闲艇碰撞% | 艇-目标碰撞% | 超时% | 单目标完成% | 成功时间中位数(s) | 推理均值(ms) | 调度均值(ms) |',
-              '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
-    for row in result['per_seed']:
-        values=[100*row[key]/row['episodes'] for key in REASONS]
-        lines.append(f"| {row['group']}/{row['method']}/{row['seed']} | " + ' | '.join(fmt(x,2) for x in values) +
-                     f" | {fmt(100*row['single_target_completion_rate'],2)} | {fmt(row['success_makespan_s']['median'])} | {fmt(row['inference_ms']['mean'])} | {fmt(row['schedule_latency_ms']['mean'])} |")
-    lines += ["", "## 跨种子汇总", "", "| 规模 | 方法 | seed数 | 完成率均值 ± SD | 碰撞率均值 ± SD | 成功平均时间跨种子均值 ± SD(s) | pooled成功时间中位数(s) | pooled完成率 | pooled碰撞率 |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for row in result["pooled"]:
-        success, collision = row["success_across_seeds"], row["collision_across_seeds"]
-        times = row['successful_mean_time_across_seeds']
-        lines.append(f"| {row['group']} | {row['method']} | {row['seed_count']} | {fmt(success['mean'])} ± {fmt(success['std'])} | {fmt(collision['mean'])} ± {fmt(collision['std'])} | {fmt(times['mean'])} ± {fmt(times['std'])} | {fmt(row['pooled_success_time_s']['median'])} | {fmt(row['pooled_success_rate'])} | {fmt(row['pooled_collision_rate'])} |")
-    lines += ["", "## 实际增援与联盟规模", "", "| 规模/调度/seed | 增援事件 | 增援艇数 | 活跃联盟规模均值 | 3/4/5/6 艇联盟累计时间(s) |", "|---|---:|---:|---:|---|"]
-    for row in result["per_seed"]:
-        if row["mode"] == "multi":
-            sizes = "/".join(fmt(row["coalition_size_seconds"][str(m)], 1) for m in range(3, 7))
-            lines.append(f"| {row['group']}/{row['method']}/{row['seed']} | {row['reinforcement_count']} | {row['reinforced_member_count']} | {fmt(row['mean_active_coalition_size']['mean'])} | {sizes} |")
-    overlaps = result.get("coincident_multi_methods", [])
-    if overlaps:
-        lines += ["", "逐场景、逐种子终态与物理结束时间完全重合的调度对照：" +
-                  json.dumps(overlaps, ensure_ascii=False) +
-                  "。这些行如实保留，但不能算作两个不同执行行为的证据；NoReinforcement 与 Fixed3Parallel 在采用相同三艇初始分配、且都不增援时可产生这一结果。没有人为扰动结果来制造区分。"]
-    lines += ["", "ARBoids 自适应融合是主性能门禁，必须每个训练种子分别通过。ArrivalCost+Fusion 的结果独立列出，不用于替换较差的主方法。成功时长只对 safe_success 统计；碰撞和超时保留为单独终态，不填入成功完工时长。", "",
-              "Boids 在不同 trained_seed 下的重复运行是同一确定性规则复跑，不代表三个独立训练。SAC 的角色按实测 controller_role 与训练配置判断：independently_trained_pure_sac 表示另行训练的纯策略；shared_actor_lambda_one_ablation 表示共享 actor 的 λ=1 端点消融。端点消融不能声称进行了独立 SAC 训练或公平独立最优比较。", "",
-              "这里的纯 SAC 指融合前动作完全由独立学习策略输出（λ=1）。它保留相同 MOE 观测中的 Boids 引导特征，使用单列统计的规则模仿初始化，并与其他方法共用动力学安全筛选；本实验不是去除全部规则信息、预热和安全模块的消融。", "",
-              "本次输入的 SAC 角色计数：" + json.dumps(result["interpretation"]["SAC_controller_roles"], ensure_ascii=False), "",
-              "## 训练及收敛证据", "",
-              "训练预算耗尽、更新次数增加和一轮高完成率均不能证明收敛。本报告检查五个不同 step 的最终课程验证点，报告成功率、碰撞率、回报和成功完工时间的有限样本稳定性；即使 PASS 也只是经验平台期。训练模仿阶段与真正 SAC 更新分开统计。", "",
-              "step=0 是 Decision 模仿预热后、SAC 更新前的实际验证，不是随机初始化策略。完整曲线保留早期 RL 性能下降与随后恢复，不宣称单调上升。每轮复用同一开发验证场景池，验证机动倍率始终为 L_agi=1；final_curriculum 指训练所处课程阶段，不代表更换验证难度。重复五轮验证也不构成五倍的独立测试样本。", "",
-              "| 训练角色 | seed | RL 环境控制步 | SAC updates | BC 环境步 | BC updates | 所选权重 | 所选 step | 终止原因 | 五点平台期 |", "|---|---|---:|---:|---:|---:|---|---:|---|---|"]
-    plateau_by_seed = {(item.get("baseline"), item.get("seed")): item["status"] for item in gates["empirical_training_plateau"].get("per_seed", [])}
-    for run in result["training"]:
-        summary = run['summary']
-        selected_step = (summary.get('stable_selection') or {}).get('validation', {}).get('step', '未记录')
-        lines.append(f"| {run['baseline']} | {run['seed']} | {summary.get('step', '—')} | {summary.get('SAC_updates', '—')} | {summary.get('imitation_env_steps', '—')} | {summary.get('imitation_updates', '—')} | {summary.get('selected_checkpoint', '未记录')} | {selected_step} | {summary.get('stopping_reason', '未记录')} | {plateau_by_seed.get((run['baseline'], run['seed']), 'MISSING')} |")
-    lines += ['', '权重从已满足平台期的最近五个开发点中按安全成功率、碰撞数和成功时间选择。表中 SAC updates 是整次训练实际更新数，所选较早 checkpoint 的更新数和 SHA256 另见评测 manifest；不能将最终训练预算全部归于较早所选权重。', '',
-              'v1.1 的验证快照及 stable_best.pt 使用 checkpoint_kind=inference_only，保存 actor 与种子、步数、分布定义等复现元数据，供控制和评测加载，不含用于续训的完整 Critic/优化器/replay。lower.pt 保留完整 actor、twin Critic、target Critic、优化器、熵温度、replay 和 RNG；融合训练保留 Decision 与 Adapter 两套温度状态，纯 SAC 旁路 Adapter。恢复训练必须使用完整训练快照；进行中的物理回合会重启，不能把续训描述为整条环境轨迹逐位接续。', '',
-              '| 开发验证角色/seed | step | 安全完成/回合 | 碰撞 | 成功平均时间(s) | 平均回报 |',
-              '|---|---:|---:|---:|---:|---:|']
-    for run in result['training']:
-        for row in run.get('development_history', []):
-            lines.append(f"| {run['baseline']}/{run['seed']} | {row['step']} | {row.get('successes', '—')}/{row.get('episodes', '—')} | {row.get('collisions', '—')} | {fmt(row.get('success_mean_completion_s'))} | {fmt(row.get('mean_return'))} |")
-    lines += ['', '## 控制器行为核验', '',
-              '| 方法 | episode数 | episode平均学习权重的均值 | 学习权重最大值 | 每回合安全干预均值 | 每回合真实预测候选均值 | 每回合风险触发均值 |',
-              '|---|---:|---:|---:|---:|---:|---:|']
-    for row in result.get('controller_diagnostics', []):
-        lines.append(f"| {row['method']} | {row['episodes']} | {row['fusion_weight_episode_mean']} | {row['fusion_weight_max']} | {fmt(row['safety_interventions_episode_mean'])} | {fmt(row.get('safety_predicted_candidates_episode_mean'))} | {fmt(row.get('safety_risk_activations_episode_mean'))} |")
-    lines += ['', '| ARBoids 训练seed | episode平均λ的均值 | 回合内λ标准差均值 | 实际安全干预总数 |', '|---|---:|---:|---:|']
-    for seed, values in sorted(gates.get('fusion_weight_non_collapse', {}).get('per_seed', {}).items()):
-        lines.append(f"| {seed} | {fmt(values['episode_mean_lambda'])} | {fmt(values['within_episode_lambda_std'])} | {values['interventions']} |")
-    lines += ['', 'v1.1 在保留 MOE、Decision、动作条件 Adapter 均值层及联合动作 twin-Q 主干的基础上，将融合权重改为条件 squashed-Gaussian 分布，并把 Decision 与 Adapter 的概率密度/Jacobian 和独立熵温度纳入 SAC。测试时将条件高斯潜变量均值经有界变换得到 λ(s)，其可行范围仍为 [0,1]，没有将输出夹到验收区间 [0.15,0.85]，也没有固定常数代替学习权重。旧权重格式的 deterministic/noise 兼容分支不用于本版正式训练。', '',
-              '相同成功率或完成时间不能证明 SAC/Adapter 提供增益；是否优于 Boids 由保留的配对实测和反退化门禁判断。纯 SAC 表示安全滤波前的任务控制动作来自独立训练策略，所有方法共享同一动力学安全筛选器。图中的训练λ来自实际 replay-state 采样，表中评测λ来自活跃成员闭环执行，两者统计口径分开。', '']
-    quality = gates.get("data_volume_and_informativeness", {})
-    cost_quality, efficacy_quality = quality.get("ch4", {}), quality.get("ch5", {})
-    lines += ["## 数据实测信息量", "", "| 指标 | 实测值 |", "|---|---:|",
-              f"| Ch4 实际样本 / 独立起始快照 | {cost_quality.get('count', 0)} / {cost_quality.get('states', 0)} |",
-              f"| Ch4 组内成本差异达标比例 | {fmt(cost_quality.get('informative_state_fraction'))} |",
-              f"| Ch4 不可行或高安全成本样本 | {cost_quality.get('infeasible_or_high_safety_cost_count', 0)} |",
-              f"| Ch5 实际任务级样本 | {efficacy_quality.get('count', 0)} |",
-              f"| Ch5 真实中途增援比例 | {fmt(efficacy_quality.get('midtask_reinforcement_fraction'))} |",
-              f"| Ch5 失败或删失总比例 | {fmt(efficacy_quality.get('failure_or_censoring_fraction'))} |",
-              f"| Ch5 观测到的碰撞或任务时限失败 | {efficacy_quality.get('observed_failure_count', 0)} |",
-              f"| Ch5 窗口截断右删失样本 | {efficacy_quality.get('right_censored_count', 0)} |", "",
-              f"Ch4 取样不可用尝试：{gates.get('ch4_schema_and_real_labels', {}).get('collection_accounting', {}).get('unavailable_attempts', '未提供')}；Ch5 取样不可用尝试：{gates.get('ch5_schema_and_real_labels', {}).get('collection_accounting', {}).get('unavailable_attempts', '未提供')}。这类轨迹的真实终局/时间及原始证据单独保留，不冒充可从非终止快照重新执行的标签。", "",
-              "label_horizon_censored 表示预先设置的观测窗口结束时仍未确认，不等同于任务最终失败；deadline_failure 与 observed_collision 才是实际观测到的任务失败。各类原始标签保留，组合比例仅用于用户指定的信息量门禁。", ""]
-    if result["figures"].get("training_curves"):
-        lines += ["", "[训练与验证曲线 PDF](training_curves.pdf)"]
-    if result["figures"].get("trajectories"):
-        lines += ["", "[代表轨迹、保持时间与覆盖诊断 PDF](representative_trajectories.pdf)。选择规则为每个规模/方法的成功时长中位数，再按场景 seed 选择失败案例；页数上限及所选 episode 在 JSON 中记录，不作为总体性能证据。"]
-    lines += ["", "## 物理模型与参数", "",
-              f"采用 [Fossen 官方 Marine Craft Model]({FOSSEN_URL}) 的平面动力学结构：Mν̇+C(ν)ν+D(ν)ν=Bτ，地固匀速海流进入运动学。C 为反对称形式，阻尼耗散，双推进器输入限幅。这里是三自由度任务模型。", "",
-              "相对归档 ARBoids WAM-V 源码，保留艇体参数与双推进器接口，但修正了源代码的速度旋转/随机艏摇累积语义，采用标准 C(ν) 与水相对体速度。不能宣称新动力学与归档源码逐位等价；历史 source_check 对旧 marine 实现的核验不能替代本版本证据。显式 Euler 子步只近似连续系统，扫掠监测对应每个线性积分段。", "",
-              "下表区分源码默认值、场景显式值及物理生效范围；安全预测配置默认值直接读取源码，目标与场景范围直接读取冻结 JSON，实际训练配置由日志和 SHA256 追溯。", "",
-              "目标速度单位 m/s、转率 rad/s、加速度 m/s²、时间 s、角度 rad。实际倍率为 L_agi × target.agility，作用于目标速度/转率/加速度及适用模式的机动频率；bearing_amplitude 按模式作用于正弦幅度或方位规避切向增益。真实轨迹敏感性见 no_dead_scenario_parameters 门禁，元数据与物理参数分开列明。", "",
-              "| 参数 | 数值或范围 | 来源 |", "|---|---|---|"]
-    lines.extend(f"| {r['parameter']} | {r['value']} | {r['source']} |" for r in result["parameters"])
-    lines += ["", "## 模块映射与保留边界", "", "| 功能 | 当前入口 | 边界 |", "|---|---|---|",
-              "| 统一物理时钟与 FSM | env/world.py | 只有 World.step 推进物理；分配与释放不传送艇体。 |",
-              "| 三自由度模型与扫掠覆盖 | env/dynamics.py; env/geometry.py | 连续保持必须满足有效数量、环带和最大角隙；失败立即清零。 |",
-              "| 全局安全 | env/safety.py | 全局速度投影结合转向/制动时间风险；批量候选执行真实 3-DoF 推力预测及同一目标/APF运动，再对替代动作检查所有艇/目标。经验性有限视野筛选，不是零碰撞定理。 |",
-              "| 原低层结构 | control/sac.py | 保留 MOE、Gaussian Decision、Adapter、联合动作 twin-Q、SAC；观测/奖励按新任务重写。 |",
-              "| ARBoids Mean Observation Embedding | control/sac.py:MeanObservationEmbedding | ego、Boids、邻居均值三分支；邻居掩码支持 3–6 艇。 |",
-              "| ARBoids Decision / Adapter / Critic | control/sac.py | v2条件高斯融合分布、独立Decision/Adapter熵温度、联合动作双Q；保留512宽主干，不再采用v1独立加噪后裁剪的权重训练语义。 |",
-              "| ARBoids Boids / curriculum | control/guidance.py; control/train.py | 分离、对齐、聚合、参考方位与目标速度前馈；目标机动倍率课程。 |",
-              "| 融合、匹配与物理 rollout | control/controller.py; control/matching.py; control/rollout.py | 真实积分比较配置；未实现 Transformer/CEM 创新。 |",
-              "| 事件调度与四基线 | scheduling/engine.py; scheduling/baselines.py; scheduling/alns.py | 启动/释放/周期/风险事件；GenericALNS 使用随机/最差/相关破坏、贪心/Regret-2 修复、轮盘赌历史评分和退火接受。实际算子及权重更新日志纳入门禁。 |",
-              "| 解析调度估计 | scheduling/model_core.py; scheduling/calibration.py | 三个控制器种子的dev实测标定12个规模×机动档位，Beta收缩概率与实测剩余时长估计仅用于规划；所有格子的真实样本量及校准SHA可追溯，绝不推进物理时钟。 |",
-              "| HeteroMRTA Attention / REINFORCE / CFM 历史适配 | baselines/archived_rl_scheduler/legacy_marine/attention.py; scheduler.py; upper_train.py; upper.pt | 只读参考归档；不再训练、不再适配 CFM。原始完整源码另保留于 refs/HeteroMRTA。 |",
-              "", "## 数据 Schema 与重放", "",
-              "Ch4 `usv-ch4-rollout-v1` 保存原状态、候选 π/λ、真实有限视野 rollout J、分项成本、可行性及前后状态身份。Ch5 `usv-ch5-efficacy-v1` 保存任务阶段、成员变化、真实未来确认/剩余时长或删失结果。两者均需要 JSON Schema 与语义校验，不能用解析效能填标签。快照包含六维艇状态、目标状态、时钟、FSM、保持计时、配置、RNG 和安全滤波状态。", "",
-              "Ch4 同时保留 Top-K 与未筛选的随机方位匹配以覆盖高安全代价配置；fixed-early-times-v2 使用预先指定的 0/3/6/9/12 秒取样，不将过早终局回退为 C-dt 状态。同状态成本标准差仍按预先声明的 1e-3 相对阈值检验，H20与代价定义不变。Ch5 pressure-v1 在独立 train/development 数据中预注册绝对时限 30/60/120/180 秒和固定 H180，50%请求early、50%请求holding，每完整192设计块预定37.5%中途增援；实际阶段与增援比例按真实轨迹统计。holding等待到首次阈值或 min(30秒,时限/2)，哪项先到就取当前实际状态；过早终局保留unavailable原始轨迹，不回退C-dt，也不删正负标签来满足比例。", "",
-              "pressure-v1 是任务时限分层数据设计，其样本频率不是自然任务风险概率。源场景SHA、配置后SHA、时限/阶段/增援arm/设计概率、observed_failure/right_censored/unavailable均可追溯。自然分布解析调度标定保持原dev任务时限和H180，显式拒绝pressure样本。样本量、组内信息量及失败/删失比例仍从实际JSONL自动计算，任何未满足项保持FAIL。", "",
-              "pressure-v2 保留四个绝对时限、H180、阶段规则和物理，仅预注册边界加密槽序列 [30,30,30,60,120,180]：30秒层权重1/2，其他各1/6。每allocation block有288个分配槽、仍只有192个独特因子格；30秒格设计概率1/96，其他格1/288，单个分配槽概率1/288。规模/机动/阶段/arm继续平衡，正式数据使用新train种子；开发集的两份pressure-v1失败试验完整保留，不删除正负样本，也不将输入层加密后的频率解释为自然失败概率。实际使用协议和全部未完成取样核账见schema门禁的collection_accounting。", "",
-              "评估 episode 为 `usv-foundation-evaluation-v1`；配套 NPZ 保存 time/state/target_pos/target_vel/assignments/hold/gaps/valid_counts/confirmed。`confirmation_checks` 区分 started_at、actual_completion_time 和 hold_required；τ 表示连续保持要求，不能改称预计到达时间。", "",
-              "## 已知边界与后续研究", "",
-              "v1.0 的简单场景保留为历史回归。v1.1 的 train/dev/eval 单独记录场景身份和冻结 SHA；参数审计自动核验分离性与冻结早于评测的时序，不能仅凭这些文件证明实验者从未使用后续 eval 反馈。实验决策过程以研究计划与运行日志为准。目标 APF 依赖艇的位置，同一初始场景下不同策略的内生目标轨迹可不同。", "",
-              "当前基准初始安全，包含非均匀分布、同侧接近与航迹交叉以及不同机动能力/时限，不预设每个场景都可安全完成；没有海浪随机载荷或传感误差。目标完成时由外部接管、停留在完成位置并继续作为障碍。持续条件按每个 dt_sim 线性积分段检测，确认时间量化到积分边界，延迟不超过 dt_sim。预测筛选在有限时域内保持候选推力，实际执行仍按反馈滚动更新；该经验机制不构成真实海试安全保证。", "",
-              "若配置模仿初始化，其真实物理采样和更新在日志中单独计数；进入 SAC 后没有教师损失。曲线的 step 0 是模仿初始化后、SAC 更新前的真实测量，不是未训练随机策略；平台期与学习提升门禁仍只使用后续真实 validation 记录。图表保留全部提供的早期和后期记录，不删除表现差的阶段。权重选择仅依据开发验证，冻结评测使用预先选定的同一主权重，不逐场替换 checkpoint。", "",
-              "未实现后续两个创新方向：Transformer/CEM 配置学习，以及 Set Transformer 效能模型/三类自定义 ALNS 算子。当前规则和通用 ALNS 是工程基线。经验平台期、有限批次高成功率和安全滤波均不构成最优性或全局安全证明。", "",
-              "## 复现与校验", "", "实际输入路径、命令、日志摘要及 SHA256 见下列文件。生成器不会补跑或臆测任何检查。", "",
-              "- [完整机器可读报告](report.json)", "- [门禁 JSON](acceptance_gates.json)", "- [SHA256 清单](checksums.json)", "- [SHA256 文本](checksums.sha256)", "",
-              "```bash", result["command"], "```", ""]
-    (output / "FOUNDATION_REPORT.md").write_text("\n".join(lines), encoding="utf-8")
+    selected_fusion = next((run.get('selected_policy_path') for run in result.get('training', [])
+                            if run.get('baseline') == 'ARBoids' and run.get('selected_policy_path')), None)
+    smoke_command = ('python -X utf8 scripts/check_foundation.py --out RESULTS/checks --checkpoint "'+selected_fusion+
+                     '" --sadcher-source-root EXTERNAL_SADCHER') if selected_fusion else 'python -X utf8 scripts/check_foundation.py --out RESULTS/checks --sadcher-source-root EXTERNAL_SADCHER'
+    lines = ["# v1.2-foundation 实测报告", "", f"生成时间：{result['generated_at_utc']}。总门禁：**{result['overall_status']}**。", "",
+      "本报告只汇总所列实物证据；FAIL/MISSING 不代表发布完成。任务完成时间、Makespan与任务时钟均来自三自由度双推进器闭环物理积分；控制调用和调度耗时另按实际墙钟计量。规划估计从不替代物理时钟。", "",
+      "## 七组封板门禁", "", "|门禁|实测判定|", "|---|---|"]
+    for name, row in result['gates'].items(): lines.append(f"|{name}|{row['status']}|")
+    lines += ["", "逐项证据、每种子失败单元和置信区间见 report.json 的 detailed_checks；acceptance_gates.json 仅含七组必需门禁。", "",
+      "## 架构及研究边界", "", "|来源/模块|本版实现与限制|", "|---|---|",
+      "|ARBoids|共享 MOE、Decision、动作条件 Gaussian Adapter、twin Critic；λ(s)真实采样训练，无强制验收区间裁剪|",
+      "|纯 SAC|独立随机初始化、零行为克隆、纯物理几何观测，无 Boids 动作/特征/隐式教师|",
+      "|共同 IDLE 执行层|fleet-idle-relative-velocity-v1：未经训练的反应式待命规则，所有正式基线与Ch4/Ch5共用；仅当前IDLE艇移交执行权，活跃联盟Actor动作与λ保持原样|",
+      "|安全筛选|短于或等于0.5秒的可观测状态/CV紧急投影；不调用目标运动参数或模型，不枚举长期候选轨迹|",
+      "|HeteroMRTA/SADCHER|实际上游 Attention 网络包装器、共享硬约束、物理 smoke；untrained_smoke 不作训练性能宣称，SADCHER 源码不随包再分发|",
+      "|事件调度|真实确认释放、可等待完整未来初始联盟、实际空闲艇增援、三破坏/二修复通用自适应 ALNS；未实现后续三类定制创新算子|",
+      "|状态及角色|确认目标退出物理障碍；艇状态不重置。role0在目标运动前方，顺时针排列；π和λ均保留成员顺序及逆角色映射|", "",
+      "## 单目标与多目标完整实测", "", "均值±标准差先按独立训练种子汇总；纯 Boids 的重复评测不是三个独立训练。成功时间只统计安全完成，失败不被解释为快速完成。", "",
+      "|组|方法|回合|安全率（种子均值±SD）|碰撞率（种子均值±SD）|成功时间秒（均值±SD）|", "|---|---|---:|---:|---:|---:|"]
+    for r in result['pooled']:
+        a,b,c=r['success_across_seeds'],r['collision_across_seeds'],r['successful_mean_time_across_seeds']
+        lines.append(f"|{r['group']}|{r['method']}|{r['episodes']}|{fmt(a['mean'])} ± {fmt(a['std'])}|{fmt(b['mean'])} ± {fmt(b['std'])}|{fmt(c['mean'])} ± {fmt(c['std'])}|")
+    lines += ["", "|组|方法|种子|成功|队内撞|跨联盟撞|艇目标撞|超时|成功时间均值/中位/SD|控制调用ms|调度ms|真实增援|等待次数/秒|共同IDLE艇控制帧数|", "|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---|---:|"]
+    for r in result['per_seed']:
+        t=r['success_makespan_s']
+        lines.append(f"|{r['group']}|{r['method']}|{r['seed']}|{r['safe_success']}|{r['intra_collision']}|{r['inter_collision']}|{r['target_collision']}|{r['timeout']}|{fmt(t['mean'])}/{fmt(t['median'])}/{fmt(t['std'])}|{fmt(r['inference_ms']['mean'])}|{fmt(r['schedule_latency_ms']['mean'])}|{r.get('reinforcement_count',0)}|{r.get('wait_for_crew_count',0)}/{fmt(r.get('wait_for_crew_seconds',0))}|{r.get('common_idle_vessel_steps',0)}|")
+    lines += ["", "计时口径：控制调用ms来自_TimedController.act的实测墙钟，包含action_details、配置/特征/控制计算、共同IDLE层与本次调用内的数据记录，不含随后World.step中的安全筛选和物理积分；它不是单独神经网络forward耗时。每回合先取控制调用均值，再在该种子单元内等权平均。调度ms只计scheduler.schedule调用，不含随后的硬约束校验。共享远端服务器的并行评测及其他研究负载会影响墙钟结果，这些读数不应解释为独占硬件性能基准。", ""]
+    lines += ["", "共同IDLE层不是RL训练结果，也不用于宣称SAC学会待命。idle_override记录执行权移交，即使动作数值恰好未变也计一帧；policy_action保留移交前低层动作，raw_action是提交给统一安全筛选器的系统动作。实物审计核对掩码只含当前IDLE艇，并要求所有活跃联盟动作在该层前后逐位一致。", ""]
+    lines += ["", "## 预注册比较与能力梯度", "",
+      "主统计单位为100个独立 target scene_seed：每规模先平均三训练种子，再平均四个配对规模；对该100个单位进行固定种子的4000次配对 bootstrap。ARBoids 必须分别优于 Boids 和独立纯 SAC：安全率差下95%界>0，或安全率点差≥0且碰撞不更差且双方均成功的配对完成时间改进下95%界>0。逐规模CI仅报告，不任选显著规模代替主检验。", "",
+      "```json", json.dumps(result['detailed_checks'].get('single_target_goldilocks_zone',{}).get('primary_comparisons',[]), ensure_ascii=False, indent=2), "```", "",
+    ]
+    lines += high_capability_table(result['detailed_checks'].get('arboids_own_capability_gradient',{}))
+    lines += ["## 参数与数据 Schema", "", "|参数|实际值|来源|", "|---|---|---|"]
+    for r in result['parameters']: lines.append(f"|{r['parameter']}|{r['value']}|{r['source']}|")
+    lines += ["", "规则速度设定与物理极限分别报告：boids_max_speed限制Boids分量的期望速度，并非Fossen艇体的满推力平衡航速。纯SAC直接输出推力，不使用这项规则速度限制；ARBoids和ArrivalCost+Fusion只在Boids分量中使用它，融合后仍执行共同推进器边界。方法差异可能同时来自速度使用、方位处理与避碰，不能仅凭总完成率归因于联盟配置学习。该报告披露不改变控制器参数、训练或冻结场景。", ""]
+    lines += observed_target_speed_table(result.get("observed_target_speeds", {}))
+    lines += ["", "Ch4：usv-ch4-rollout-v1 + foundation_version=v1.2，保存精确物理快照、π/λ成员及角色映射、代价分项、附近仍活跃外部联盟和安全可行标签。采集前声明全部state ID，各状态在首个未来rollout前保存不可覆盖的完整候选计划；缺组、缺候选或尚未完成的分片不得通过。每个同状态配置组必须有真实代价变化；25%以上记录的主/外部联盟最近艇距≤40米。分母包含全部已计划并完成的候选记录，失败配置不得删除。其他联盟继续真实闭环滚动。", "",
+      "Ch5：usv-ch5-efficacy-v1 + natural-landmarks-v12。参考总体是冻结train的100个6/1案例×4个最终规模×每规模10个预定义观测/增援上下文，共4000个尝试；并非现实任务发生频率。源任务时限不变，任务一直运行到安全确认、真实碰撞或自然时限失败，窗口删失必须为0。取样前已终止的场景计unavailable，不倒退、不补抽、不按标签过滤。", "",
+      "默认完整总体P=Q、sampling_weight=1；可选预注册分层按真实分配概率保存 P(stratum)、Q(stratum)、P(case|stratum)、joint probabilities，sampling_weight=P/Q。所有风险标签条件于观测landmark确实可达；无法观测的尝试单独核账，不能将其静默当成功或失败标签。自然实验权重用于解析估计器标定，不宣称已恢复现实部署先验。", "",
+      "Ch5的12–45%门槛仍仅检查raw失败标签数/全部标签数；另列参考条件风险sum(weight×failure)/sum(weight)，归一化分母仅含可观测landmark的标签。weight=1也不代表部署风险。多个landmark是同一源案例的相关上下文，不是独立任务；摘要另列唯一源案例数。", "",
+      "```json", json.dumps(result['detailed_checks'].get('data_volume_and_informativeness',{}),ensure_ascii=False,indent=2), "```", "",
+      "## 图件、证据与复现", "", "[训练曲线](training_curves.pdf)；[代表轨迹](representative_trajectories.pdf)。step0 的初始化阶段按实际initial_validation.initialization_phase标明；纯SAC为随机初始化，融合BC与后续RL分开披露。曲线及轨迹仅来自保存的真实日志。", "",
+      "精确命令与环境路径见 report.json.command、pipeline_manifest.json、pipeline_events.jsonl。训练恢复使用完整lower.pt；选定推理策略路径与SHA见main_checkpoint_manifest.json。固定最终参数平均有独立的真实开发测量与平台判定，保留五份源Actor及全部原始SAC曲线；不改写原始训练平台、不平滑结果、不择优挑选中途窗口。所有证据由checksums.json/SHA256SUMS绑定；仅七组门禁全PASS后打包。", "",
+      "```sh", smoke_command, "python -X utf8 scripts/full_foundation.py --skip-training --training-root TRAIN --out RESULTS --sadcher-source-root EXTERNAL_SADCHER", "python -X utf8 scripts/package_foundation.py --evidence-root RESULTS --training-root TRAIN --out ASSETS", "```", "",
+      "已知边界：不把有限样本平台期称为理论收敛；安全投影无全局无碰撞证明；目标对艇的反应使不同策略的目标实际轨迹可不同。规划器对释放后的名义位置采用目标CV中心近似，未精确预测整队未来位置、航向或速度；实际再派发始终读取真实物理状态。最终holdout仅有封存配置，不生成、不读取任务结果。若任一难度带、数据分布或性能排序未满足则明确FAIL，不反调冻结题库。"]
+    lines += ["", "证据访问限制：RESEARCH_PLAN记录过一次查找历史80k摘要时错误设置负glob的内容搜索，该工具遍历了benchmark JSON并仅返回匹配文件路径，包含eval/9_4/020.json与052.json；没有展示或解析场景字段，没有运行或取得正式eval策略结果，也没有据此调参或选择权重。课程pilot在此次扫描前已登记并启动。因此不声称任何工具从未读过eval文件；准确边界是未用正式eval策略结果或场景值训练、标定或选择权重。report.json保留untouched_test_claim=false；final_holdout仍未生成场景。", ""]
+    (output/'FOUNDATION_REPORT.md').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
 
-def scenario_parameter_gate(audit_path, dev_dataset, eval_dataset, inputs):
-    errors = []
-    audit = read_json(audit_path) if audit_path and Path(audit_path).is_file() else {}
-    if audit_path and Path(audit_path).is_file():
-        inputs.add(Path(audit_path).resolve())
-    motion = {row.get("parameter"): row for row in audit.get("motion_tests", [])}
-    if not audit.get("motion_tests") or any(row.get("pass") is not True for row in audit.get("motion_tests", [])):
-        errors.append("Every applicable parameter/mode sensitivity test must pass")
-    for key in ("agility", "bearing_amplitude", "mode"):
-        value = motion.get(key, {}).get("trajectory_delta_norm")
-        if not finite(value) or value <= 1e-8:
-            errors.append(f"No measured motion sensitivity for {key}")
-    if not audit.get("parameter_consumers") or audit.get("unused_physical_fields") != []:
-        errors.append("All physical parameters need an explicit consumed-field audit")
-    if audit.get("unknown_fields_rejected") is not True:
-        errors.append("Unknown physical fields must be rejected rather than silently unused")
-    manifests = {}
-    for split, folder in (("dev", dev_dataset), ("eval", eval_dataset)):
-        manifest = Path(folder) / "manifest.json" if folder else None
-        if manifest is None or not manifest.is_file():
-            errors.append(f"Missing independent {split} manifest")
-        else:
-            inputs.add(manifest.resolve())
-            manifests[split] = read_json(manifest)
-    overlap = []
-    if len(manifests) == 2:
-        identities = {}
-        for split, manifest in manifests.items():
-            rows = [row for group in manifest.get("groups", []) for row in group.get("scenes", [])]
-            identities[split] = {row["sha256"] for row in rows}
-            if not rows:
-                errors.append(f"Empty {split} scene manifest")
-        overlap = sorted(identities["dev"] & identities["eval"])
-        if overlap:
-            errors.append("Dev/eval scene contents overlap")
-    if audit.get("dev_eval_disjoint") is not True or audit.get("eval_frozen_before_evaluation") is not True:
-        errors.append("Missing verified seed separation and before-evaluation freeze provenance")
-    return gate("FAIL" if errors else "PASS", "Measured target-parameter sensitivities, consumed-field contract, rejected unknown fields and independently frozen dev/eval scenes.",
-                errors=errors, audit=audit, overlap=overlap)
+def audit_ch4_snapshot(directory, row):
+    from data.records import decode_snapshot, snapshot_hash
+    from data.acquisition import active_external_snapshot
+    from env.world import World
+    item=read_json(directory/row['snapshot'])
+    state=decode_snapshot(item['snapshot'])
+    if snapshot_hash(state) != row['state_hash_before']: raise ValueError('Ch4 snapshot identity mismatch')
+    world=World(item['scene']); world.restore_state(state)
+    observed=active_external_snapshot(world,row['target_id'])
+    if observed != row['external_context']: raise ValueError('Nearby active external coalition disagrees with exact physical snapshot')
+
+
+def credential_scan_inputs(paths):
+    from scripts.package_foundation import SECRET_PATTERNS, TEXT_SUFFIXES
+    violations=[]
+    for path in paths:
+        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
+            with path.open('rb') as stream:
+                previous=b''
+                for block in iter(lambda:stream.read(1<<20),b''):
+                    value=previous+block
+                    if any(pattern.search(value) for pattern in SECRET_PATTERNS):
+                        violations.append(str(path)); break
+                    previous=value[-2048:]
+    return {'passed':not violations,'files_checked':len(paths),'violating_paths':violations,'matched_secrets_never_printed':True}
+
+
+def scenario_parameter_gate(audit_path, train_dataset, dev_dataset, eval_dataset, inputs):
+    if not audit_path or not Path(audit_path).is_file(): return gate('MISSING','Executed three-split parameter audit missing')
+    path=Path(audit_path).resolve(); inputs.add(path); audit=read_json(path)
+    errors=[]
+    for split,directory in [('train',train_dataset),('dev',dev_dataset),('eval',eval_dataset)]:
+        manifest=Path(directory)/'manifest.json'
+        if not manifest.is_file() or audit.get(split+'_dataset',{}).get('manifest_sha256') != sha256(manifest): errors.append(split+' manifest mismatch')
+        else: inputs.add(manifest.resolve())
+    for name,relative in [('targets.py','env/targets.py'),('scenarios.py','env/scenarios.py'),('audit_scenario_parameters.py','scripts/audit_scenario_parameters.py')]:
+        if audit.get('source_sha256',{}).get(name)!=sha256(ROOT/relative): errors.append('Scenario audit source changed: '+relative)
+    if audit.get('pass') is not True: errors.append('actual parameter/split/chronology audit did not pass')
+    return gate('FAIL' if errors else 'PASS','Actual parameter perturbation, all three frozen splits and freeze-before-training chronology.', errors=errors,audit=audit)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evaluation", type=Path, action="append", default=[], help="Measured evaluation output directory; repeat for independent runs")
     parser.add_argument("--training", type=Path, action="append", default=[], help="Training directory with config/train/validation/summary; repeat per seed")
-    parser.add_argument("--dataset", type=Path, default=ROOT / "data/benchmarks_v11/eval")
-    parser.add_argument("--dev-dataset", type=Path, default=ROOT / "data/benchmarks_v11/dev")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "data/benchmarks_v12/eval")
+    parser.add_argument("--dev-dataset", type=Path, default=ROOT / "data/benchmarks_v12/dev")
+    parser.add_argument("--train-dataset", type=Path, default=ROOT / "data/benchmarks_v12/train")
+    parser.add_argument("--interface-audit", type=Path, required=True)
     parser.add_argument("--scenario-audit", type=Path, help="Executed target sensitivity/field-consumer audit evidence")
     parser.add_argument("--ch4", type=Path)
     parser.add_argument("--ch5", type=Path)
@@ -925,18 +1111,21 @@ def main(argv=None):
     gates, cells = inspect_evaluations(records, manifests, expected, dataset_digest, errors, inputs)
     gates["frozen_dataset_manifest"] = gate("FAIL" if dataset_errors and dataset_digest else "MISSING" if dataset_errors else "PASS", "All six groups have 100 frozen scene identities.", errors=dataset_errors, sha256=dataset_digest)
     per_seed, pooled = summarize_cells(cells)
-    gates.update(performance_gates(per_seed, gates))
     runs = load_training(args.training, inputs)
     required_seeds = gates["single_complete_grid"].get("seeds", [])
     gates["empirical_training_plateau"] = training_gate(runs, required_seeds, records)
-    gates["ch4_schema_and_real_labels"] = check_dataset_schema(args.ch4, "ch4", inputs)
-    gates["ch5_schema_and_real_labels"] = check_dataset_schema(args.ch5, "ch5", inputs)
+    main_fusion_hashes = {sha256(Path(run['selected_policy_path'])) for run in runs
+                          if run['baseline']=='ARBoids' and run['config'].get('experiment_role')=='main'
+                          and run.get('selected_policy_path')}
+    gates["ch4_schema_and_real_labels"] = check_dataset_schema(args.ch4, "ch4", inputs, main_fusion_hashes)
+    gates["ch5_schema_and_real_labels"] = check_dataset_schema(args.ch5, "ch5", inputs, main_fusion_hashes)
     gates.update(external_checks(args.checks, inputs))
-    gates["no_dead_scenario_parameters"] = scenario_parameter_gate(args.scenario_audit, args.dev_dataset, args.dataset, inputs)
-    from data.foundation_gates import anti_degeneracy_gates
+    gates["no_dead_scenario_parameters"] = scenario_parameter_gate(args.scenario_audit, args.train_dataset, args.dev_dataset, args.dataset, inputs)
+    from data.foundation_gates import anti_degeneracy_gates, grouped_acceptance
     ch4_rows = read_jsonl(Path(args.ch4) / "dataset.jsonl") if args.ch4 else []
     ch5_rows = read_jsonl(Path(args.ch5) / "dataset.jsonl") if args.ch5 else []
-    gates.update(anti_degeneracy_gates(records, per_seed, runs, gates, ch4_rows, ch5_rows))
+    frozen_cases = load_high_subset_library(args.dataset, inputs)
+    gates.update(anti_degeneracy_gates(records, per_seed, runs, gates, ch4_rows, ch5_rows, frozen_cases=frozen_cases))
     from scripts.audit_release_evidence import audit_release_evidence
     release_audit = audit_release_evidence(args.evaluation, args.training, args.ch5)
     audit_output = output / "release_evidence_audit.json"
@@ -952,6 +1141,20 @@ def main(argv=None):
         except Exception as exc:
             figure_errors.append(f"Figure generation failed: {type(exc).__name__}: {exc}")
     gates["measured_report_figures"] = gate("FAIL" if figure_errors else "PASS" if training_pdf and trajectory_pdf else "MISSING", "Training curves and representative trajectories must come from supplied measured logs.", errors=figure_errors, training_curves=bool(training_pdf), trajectories=bool(trajectory_pdf), skipped=args.skip_figures)
+    interface_audit = read_json(args.interface_audit) if args.interface_audit.is_file() else {}
+    if args.interface_audit.is_file(): inputs.add(args.interface_audit.resolve())
+    if not args.checks or not Path(args.checks).is_file() or interface_audit.get('actual_checks_sha256') != sha256(args.checks):
+        interface_audit = {**interface_audit, 'passed':False, 'error':'interface audit check receipt mismatch'}
+    for folder in ('env','control','scheduling','data','scripts','tests'):
+        inputs.update(path.resolve() for path in (ROOT/folder).rglob('*.py'))
+    if args.hash_all_evidence:
+        for record in records:
+            for field in ('trajectory','events'):
+                inputs.add(resolve_record_path(record['_root'],record[field]).resolve())
+    credential_scan=credential_scan_inputs(inputs)
+    write_json(output/'credential_scan.json',credential_scan); inputs.add((output/'credential_scan.json').resolve())
+    detailed_checks = gates
+    gates=grouped_acceptance(detailed_checks,interface_audit,release_ready=bool(args.hash_all_evidence and credential_scan['passed']))
     mandatory_statuses = [value["status"] for value in gates.values() if value["mandatory"]]
     overall = "FAIL" if "FAIL" in mandatory_statuses else "MISSING" if "MISSING" in mandatory_statuses else "PASS"
     diagnostics = []
@@ -966,11 +1169,12 @@ def main(argv=None):
                                 safety_interventions_episode_mean=float(np.mean(interventions)) if interventions else None,
                                 **{key + "_episode_mean": statistics(r.get(key) for r in measured)["mean"] for key in
                                    ("safety_filter_calls", "safety_rejections", "safety_prediction_calls", "safety_predicted_candidates", "safety_risk_activations", "safety_infeasible_predictions")}))
-    result = {"schema": "usv-foundation-report-v1", "foundation_version": "v1.1-foundation", "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-              "overall_status": overall, "gates": gates, "per_seed": per_seed, "pooled": pooled,
+    result = {"schema": "usv-foundation-report-v1", "foundation_version": "v1.2-foundation", "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "overall_status": overall, "gates": gates, "detailed_checks": detailed_checks, "credential_scan": credential_scan, "interface_audit": interface_audit, "per_seed": per_seed, "pooled": pooled,
               "coincident_multi_methods": coincident_multi_methods(records),
               "evaluation_manifests": manifests, "training": [{k: v for k, v in run.items() if k not in {"log", "validation"}} for run in runs],
               "controller_diagnostics": diagnostics,
+              "observed_target_speeds": release_audit["observed_target_speeds"],
               "parameters": parameter_rows(args.dataset), "figures": {"training_curves": str(training_pdf) if training_pdf else None, "trajectories": str(trajectory_pdf) if trajectory_pdf else None, "selection": selections},
               "command": "python -X utf8 scripts/build_foundation_report.py " + " ".join(str(x) for x in (argv if argv is not None else sys.argv[1:])),
               "interpretation": {"main_control_method": "ARBoids", "performance_gate_each_seed": True, "boids_repeats_are_independent_training": False, "SAC_controller_roles": {role: sum(r.get("controller_role", "unspecified") == role for r in records if r.get("method") == "SAC") for role in sorted({r.get("controller_role", "unspecified") for r in records if r.get("method") == "SAC"})}, "untouched_test_claim": False, "mathematical_convergence_claim": False, "safety_theorem_claim": False, "planning_estimates_are_physical_labels": False}}

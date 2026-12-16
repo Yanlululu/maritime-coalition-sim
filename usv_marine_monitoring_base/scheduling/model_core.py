@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from copy import deepcopy
+from functools import total_ordering
 from math import fsum, hypot, isfinite
 from typing import Any, Mapping, Sequence
 
@@ -16,6 +18,7 @@ from .base import ScheduleDecision
 
 MIN_COALITION = 3
 MAX_COALITION = 6
+EPSILON_P = 0.01  # Preregistered reliability tolerance, not a tunable ranking knob.
 
 
 @dataclass(frozen=True)
@@ -259,15 +262,61 @@ class AnalyticEfficacyEstimator(BaseEfficacyEstimator):
         return (type(self).__module__, type(self).__qualname__, 2)
 
 
-@dataclass(frozen=True, order=True)
+def compare_objectives(left, right, epsilon_p=EPSILON_P):
+    """Pairwise epsilon reliability comparison, then estimated makespan.
+
+    This is a tolerance comparison, not a claim of a strict weak ordering of
+    arbitrary triples. SA compares each candidate to its fixed current plan;
+    finite candidate sets use rank_objective_candidates instead.
+    The preregistered epsilon cannot be changed through scenario configuration.
+    """
+    if epsilon_p != EPSILON_P:
+        raise ValueError("v1.2 fixes epsilon_p at 0.01.")
+    difference = left.shortfall - right.shortfall
+    if abs(difference) > epsilon_p + 1e-12:
+        return -1 if difference < 0 else 1
+    if left.makespan != right.makespan:
+        return -1 if left.makespan < right.makespan else 1
+    return (difference > 0) - (difference < 0)
+
+
+def rank_objective_candidates(candidates, *, objective=lambda item: item, tie_break=lambda item: ()):
+    """Order a finite candidate set using one fixed minimum-risk reference.
+
+    Pairwise epsilon preference is non-transitive, so it must not be passed to
+    sorted/min as a global ordering. Here the set's minimum shortfall is fixed;
+    candidates at most epsilon above it rank by makespan, then exact shortfall.
+    Candidates outside that band follow in exact risk/time order. This is an
+    explicitly different *set selection* rule, not a pairwise equivalence claim.
+    A canonical tie_break makes the result independent of enumeration order.
+    """
+    candidates = list(candidates)
+    if not candidates:
+        return []
+    reference = min(objective(item).shortfall for item in candidates)
+    def key(item):
+        value = objective(item)
+        if value.shortfall <= reference + EPSILON_P + 1e-12:
+            return (0, value.makespan, value.shortfall, tie_break(item))
+        return (1, value.shortfall, value.makespan, tie_break(item))
+    return sorted(candidates, key=key)
+
+
+@total_ordering
+@dataclass(frozen=True)
 class LexicographicObjective:
-    """Risk shortfall has absolute priority over estimated makespan."""
+    """Risk differences exceeding epsilon_p precede estimated makespan."""
 
     shortfall: float
     makespan: float
 
     def as_tuple(self) -> tuple[float, float]:
         return self.shortfall, self.makespan
+
+    def __lt__(self, other):
+        if not isinstance(other, LexicographicObjective):
+            return NotImplemented
+        return compare_objectives(self, other) < 0
 
 
 def lexicographic_objective(probabilities: Sequence[float], makespan: float, p_min: float) -> LexicographicObjective:
@@ -286,6 +335,8 @@ class TaskTiming:
     arrival_times: Mapping[int, float]
     is_active: bool
     diagnostics: Mapping[str, Any] = field(default_factory=dict)
+    planned_start: float | None = None
+    nominal_state: Mapping[str, Any] = field(default_factory=dict, repr=False)
 
 
 @dataclass
@@ -333,6 +384,36 @@ def projected_target_position(state: Mapping[str, Any], target: Mapping[str, Any
     return float(xy[0]) + dt * float(velocity[0]), float(xy[1]) + dt * float(velocity[1])
 
 
+class NominalStatePredictor:
+    """Pure current-observable constant-velocity planning view.
+
+    No World, target motion model, RNG state, rollout or future observations are
+    consulted. Prior decoded release poses are estimates supplied by the plan.
+    Only this detached nominal dict receives a future timestamp.
+    """
+
+    def predict(self, state, when, *, positions=None, position_times=None):
+        now = float(state.get("time", 0.0))
+        when = max(now, float(when))
+        view = deepcopy(dict(state))
+        view["time"] = when
+        for target in view.get("targets", []):
+            target["position"] = list(projected_target_position(state, target, when))
+            deadline = target.get("deadline")
+            if deadline is not None:
+                target["remaining_deadline_s"] = max(0.0, float(deadline) - when)
+        for usv in view.get("usvs", []):
+            uid = int(usv["id"])
+            position = (positions or {}).get(uid, usv.get("position", [0.0, 0.0]))
+            origin = (position_times or {}).get(uid, now)
+            velocity = usv.get("velocity", [0.0, 0.0])
+            delta = max(0.0, when - float(origin))
+            usv["position"] = [float(position[k]) + delta * float(velocity[k]) for k in range(2)]
+        view["nominal_state"] = {"source_time": now, "planned_start": when,
+                                 "prediction": "current_observable_constant_velocity", "physical_time_advanced": False}
+        return view
+
+
 def estimated_travel_time(state, usv, target, position, dispatch_time) -> float:
     target_xy = projected_target_position(state, target, dispatch_time)
     distance = max(0.0, hypot(position[0] - target_xy[0], position[1] - target_xy[1]) - float(target.get("radius", 0.0)))
@@ -375,6 +456,8 @@ def decode_plan(
     estimator, immediate decision, and exact prefix of the future plan.
     """
     d = _decision(decision)
+    if float(global_state.get("config", {}).get("epsilon_p", EPSILON_P)) != EPSILON_P:
+        raise ValueError("v1.2 fixes epsilon_p at 0.01.")
     validate_decision(global_state, d, require_complete_plan=require_complete_plan)
     estimator = estimator or AnalyticEfficacyEstimator()
     usvs, targets = state_maps(global_state)
@@ -413,15 +496,21 @@ def decode_plan(
         nonlocal recomputed
         target = targets[tid]
         dispatch = now if is_active else max(release[int(i)] for i in members)
+        nominal = NominalStatePredictor().predict(
+            global_state, dispatch,
+            positions=None if is_active else {int(i): positions[int(i)] for i in members},
+            position_times=None if is_active else {int(i): release[int(i)] for i in members})
+        nominal_usvs, nominal_targets = state_maps(nominal)
+        nominal_targets[tid]["planned_start"] = dispatch
         effective = set(int(i) for i in target.get("effective", [])) if is_active else set()
         arrivals = {
             int(uid): dispatch if int(uid) in effective else dispatch + estimated_travel_time(
-                global_state, usvs[int(uid)], target, positions[int(uid)], dispatch
+                nominal, nominal_usvs[int(uid)], nominal_targets[tid], nominal_usvs[int(uid)]["position"], dispatch
             )
             for uid in members
         }
         start = max(arrivals.values(), default=dispatch)
-        estimate = estimator.estimate(global_state, tid, members, start_time=start, arrival_times=arrivals)
+        estimate = estimator.estimate(nominal, tid, members, start_time=start, arrival_times=arrivals)
         probability, service_time = float(estimate.probability), float(estimate.service_time)
         if not isfinite(probability) or not 0.0 <= probability <= 1.0:
             raise ValueError("Efficacy estimators must return a finite probability in [0, 1].")
@@ -429,7 +518,15 @@ def decode_plan(
             raise ValueError("Efficacy estimators must return a finite nonnegative remaining service_time.")
         completion = start + service_time
         task_release = completion + release_buffer
-        timings[tid] = TaskTiming(tid, tuple(int(i) for i in members), dispatch, start, completion, task_release, probability, arrivals, is_active, dict(estimate.diagnostics))
+        timing_diagnostics = dict(estimate.diagnostics)
+        deadline = target.get("deadline")
+        timing_diagnostics.update(planned_start=dispatch, deadline_reference="current_time" if is_active else "dispatch_b_j",
+                                  remaining_deadline_s=max(0.0, float(deadline) - dispatch) if deadline is not None else None)
+        timings[tid] = TaskTiming(tid, tuple(int(i) for i in members), dispatch, start, completion, task_release,
+                                  probability, arrivals, is_active, timing_diagnostics, dispatch,
+                                  {"time": dispatch, "target_position": list(nominal_targets[tid]["position"]),
+                                   "member_positions": {int(i): list(nominal_usvs[int(i)]["position"]) for i in members},
+                                   **nominal["nominal_state"]})
         endpoint = projected_target_position(global_state, target, task_release)
         for uid in members:
             release[int(uid)] = task_release

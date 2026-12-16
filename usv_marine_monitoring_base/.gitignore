@@ -11,3 +11,4 @@ runs/
 # reports/check logs are explicitly tracked; training weights stay out of Git.
 results/foundation/
 results/v11/
+results/v12/

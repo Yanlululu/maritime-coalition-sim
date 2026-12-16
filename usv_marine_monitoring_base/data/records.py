@@ -156,10 +156,22 @@ def snapshot_hash(state):
     return hashlib.sha256(canonical_json(encode_snapshot(state))).hexdigest()
 
 
+def validate_execution_policy(record, definition=None):
+    """Bind actual data to the common untrained IDLE execution layer."""
+    from scheduling.execution import EXECUTION_POLICY_VERSION
+    value = record.get('execution_policy')
+    if value != EXECUTION_POLICY_VERSION or (definition is not None and definition.get('execution_policy') != value):
+        raise ValueError('Missing, outdated or inconsistent common IDLE execution policy identity')
+    return value
+
+
 def validate_cost_record(record):
     json_value(record)
+    validate_execution_policy(record)
     if record.get("schema") != "usv-ch4-rollout-v1":
         raise ValueError("unexpected Ch4 schema")
+    if record.get("foundation_version") != "v1.2-foundation":
+        raise ValueError("v1.2 requires newly acquired, version-bound Ch4 evidence")
     m = int(record["m"])
     if not 3 <= m <= 6 or sorted(record["pi"]) != list(range(m)):
         raise ValueError("pi must be a permutation of m coalition slots")
@@ -172,19 +184,71 @@ def validate_cost_record(record):
         raise ValueError("candidate rollout failed exact state restoration")
     if len(record["state_hash_before"]) != 64:
         raise ValueError("expected SHA256 state identity")
+    if (not isinstance(record.get("candidate_plan"), str) or
+            not record["candidate_plan"].startswith("plans/state-") or
+            len(record.get("candidate_plan_sha256", "")) != 64):
+        raise ValueError("Ch4 labels require their immutable pre-rollout candidate-plan identity")
+    validate_role_mapping(record["role_mapping"], record["pi"], record["lambdas"])
+    external = record["external_context"]
+    groups = external["active_external_coalitions"]
+    ids = [i for group in groups for i in group["member_ids"]]
+    distance = external["minimum_main_external_distance_m"]
+    if (external["nearby_threshold_m"] != 40. or any(not 3 <= len(group["member_ids"]) <= 6 for group in groups) or
+            len(ids) != len(set(ids)) or set(ids) != set(external["external_member_ids"]) or
+            set(ids) & set(record["role_mapping"]["member_ids"])):
+        raise ValueError("invalid active external-coalition evidence")
+    if distance is not None and (not np.isfinite(distance) or distance < 0):
+        raise ValueError("invalid measured external-boat distance")
+    if external["nearby_active_external_coalition"] != bool(ids and distance is not None and distance <= 40.):
+        raise ValueError("nearby context must be measured from an active external coalition within 40 m")
     return record
+
+
+def validate_role_mapping(mapping, pi=None, lambdas=None):
+    members = mapping["member_ids"]
+    permutation = mapping["pi"]
+    m = len(members)
+    if not 3 <= m <= 6 or len(set(members)) != m or sorted(permutation) != list(range(m)):
+        raise ValueError("invalid member-to-role bijection")
+    inverse = np.argsort(permutation).tolist()
+    if (mapping["role_to_member_index"] != inverse or
+            mapping["role_to_member_id"] != [members[index] for index in inverse] or
+            (pi is not None and list(pi) != permutation)):
+        raise ValueError("role/member inverse maps disagree")
+    values = mapping["lambdas_member"]
+    if lambdas is not None and values != list(lambdas):
+        raise ValueError("rollout lambda must remain in actual member order")
+    if values is None:
+        if mapping["lambdas_role"] is not None:
+            raise ValueError("adaptive lambda configuration has no fixed role values")
+    elif (len(values) != m or not np.isfinite(values).all() or any(not 0 <= value <= 1 for value in values) or
+          mapping["lambdas_role"] != [values[index] for index in inverse]):
+        raise ValueError("role-aligned lambda is not the exact member-order permutation")
 
 
 def validate_efficacy_record(record):
     json_value(record)
+    validate_execution_policy(record)
     if record.get("schema") != "usv-ch5-efficacy-v1":
         raise ValueError("unexpected Ch5 schema")
+    from .acquisition import NATURAL_PROTOCOL, validate_sampling_weight
+    if record.get("foundation_version") != "v1.2-foundation" or record.get("sampling_protocol") != NATURAL_PROTOCOL:
+        raise ValueError("v1.2 accepts only the natural-landmark protocol, never pressure/deadline overrides")
+    validate_sampling_weight(record)
+    if any(key not in record for key in ('reference_joint_probability','proposal_joint_probability')):
+        raise ValueError('Natural records must explicitly retain both joint sampling probabilities')
+    validate_role_mapping(record["role_mapping"])
+    if (record.get("right_censored") is not False or record.get("label_status") not in {"safe_confirmation", "observed_collision", "deadline_failure"} or
+            record.get("source_deadline_s") != record.get("target_spec", {}).get("deadline") or
+            record.get("terminal_before_requested_phase") is not None or
+            record.get("natural_distribution_calibration_eligible") is not True):
+        raise ValueError("natural labels must retain the unchanged source deadline, with no window censor or terminal rewind")
     if not 3 <= record["members_after"] <= 6 or record["members_before"] > record["members_after"]:
         raise ValueError("invalid coalition cardinality")
     if not 0 <= record["hold_fraction"] <= 1 or record["future_elapsed_s"] < 0:
         raise ValueError("invalid holding phase or elapsed label")
     if record["target_confirmed"] != (record["remaining_confirmation_time_s"] is not None):
-        raise ValueError("confirmation time must be null exactly when censored")
+        raise ValueError("confirmation time must be null exactly when no confirmation was observed")
     if record["remaining_confirmation_time_s"] is not None and record["remaining_confirmation_time_s"] < 0:
         raise ValueError("negative measured confirmation time")
     if record["physics_steps"] < 1 or record["state_hash_before"] != record["state_hash_after"]:
@@ -197,8 +261,8 @@ def validate_efficacy_record(record):
             raise ValueError("a t=0 allocation cannot count as midtask reinforcement")
     if record.get("safe_target_confirmation", False) != bool(record["target_confirmed"] and not record.get("collision", False)):
         raise ValueError("safe confirmation disagrees with physical terminal label")
-    if record["censored"] != (not record["target_confirmed"]):
-        raise ValueError("censoring indicator disagrees with observed confirmation")
+    if record['censored'] is not False or record.get('confirmation_time_observed') != record['target_confirmed']:
+        raise ValueError('Natural terminal labels are fully observed; missing successful time is not window censoring')
     if "label_status" in record:
         status = record["label_status"]
         right_censored = status in {"episode_horizon_censored", "label_horizon_censored"}
@@ -215,30 +279,6 @@ def validate_efficacy_record(record):
             raise ValueError("deadline/episode horizon status requires physical timeout")
         if status == "observed_collision" and not record["collision"]:
             raise ValueError("collision label lacks actual collision")
-    if record.get("sampling_protocol") in {"pressure-v1", "pressure-v2"}:
-        protocol = record["sampling_protocol"]
-        design = record.get("sampling_design", {})
-        deadline = design.get("absolute_deadline_s")
-        probability = 1. / 192. if protocol == "pressure-v1" else 1. / 96. if deadline == 30. else 1. / 288.
-        if (deadline not in (30., 60., 120., 180.) or record.get("future_horizon_s") != 180. or
-                record.get("natural_distribution_calibration_eligible") is not False or
-                record.get("target_spec", {}).get("deadline") != deadline):
-            raise ValueError(protocol + " deadline/horizon or natural-calibration exclusion violated")
-        if (design.get("stage") not in {"early", "holding"} or
-                design.get("holding_wait_cap_s") != min(30., .5 * deadline) or
-                design.get("design_cell_probability") != probability or
-                design.get("natural_importance_weight", "missing") is not None):
-            raise ValueError(protocol + " requires its preregistered stage rules and design probabilities")
-        if protocol == "pressure-v2" and (design.get("allocation_block_size") != 288 or design.get("allocation_slot_probability") != 1. / 288.):
-            raise ValueError("pressure-v2 allocation slots must not be confused with its 192 distinct factor cells")
-        if record.get("terminal_before_requested_phase") is not None:
-            raise ValueError(protocol + " must not rewind an already terminal trajectory")
-        if record["snapshot_time_s"] > design["holding_wait_cap_s"] + 1e-8:
-            raise ValueError(protocol + " sampled after its predeclared landmark cap")
-        for key in ("source_scene_sha256", "configured_scene_sha256"):
-            value = record.get(key)
-            if not isinstance(value, str) or len(value) != 64 or any(c not in "0123456789abcdef" for c in value):
-                raise ValueError(protocol + " requires source and configured scene content hashes")
     members = record["member_features"]
     task = record["task_features"]
     if len(members) != record["members_after"] or task["members_count"] != len(members):

@@ -214,6 +214,14 @@ def read_dataset_evidence(directory, expected_split):
     evidence = {"available": True, "valid": False, "root": str(root), "errors": []}
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        protocol_path=root.parent/'freeze_protocol.json'
+        protocol=json.loads(protocol_path.read_text(encoding='utf8'))
+        if (protocol.get('schema')!='usv-v12-freeze-protocol-v1' or
+            protocol.get('splits',{}).get(expected_split,{}).get('sha256')!=_sha(manifest_path) or
+            protocol.get('generator_sha256')!=manifest.get('generator_sha256') or
+            protocol.get('generator_sha256')!=_sha(ROOT/'env/scenarios.py')):
+            raise ValueError('Frozen dataset/protocol/generator hash chain disagrees')
+        evidence.update(freeze_protocol_sha256=_sha(protocol_path),protocol_frozen_at_utc=protocol['frozen_at_utc'])
         evidence.update(manifest_sha256=_sha(manifest_path), frozen_at_utc=manifest.get("frozen_at_utc"),
                         split=manifest.get("split"), seed_reservation=manifest.get("seed_reservation"))
         _utc(manifest["frozen_at_utc"])
@@ -292,17 +300,18 @@ def check_dataset_chronology(dev, evaluation, evaluation_manifests=()):
             "chronology_limit": "Checks recorded hashes and UTC ordering; cannot independently prove absence of later manual eval feedback."}
 
 
-def build_audit(dev_path=None, eval_path=None, evaluation_manifests=()):
+def build_audit(dev_path=None, eval_path=None, evaluation_manifests=(), *, train_path=None, training_provenances=()):
     motion = measure_motion_sensitivity()
     deadline = measure_deadline_effect()
+    train = read_dataset_evidence(train_path, "train")
     dev = read_dataset_evidence(dev_path, "dev")
     evaluation = read_dataset_evidence(eval_path, "eval")
-    observed_fields = set(dev.get("target_fields", ())) | set(evaluation.get("target_fields", ()))
+    observed_fields = set(train.get("target_fields", ())) | set(dev.get("target_fields", ())) | set(evaluation.get("target_fields", ()))
     registered_physical = set(PARAMETER_CONSUMERS) - METADATA_FIELDS - TASK_FIELDS
     tested = {row["parameter"] for row in motion if row["pass"]}
     unused = sorted((registered_physical - tested) | (observed_fields - set(PARAMETER_CONSUMERS)))
     audit = {
-        "schema": "usv-scenario-parameter-audit-v1.1", "audited_at_utc": datetime.now(timezone.utc).isoformat(),
+        "schema": "usv-scenario-parameter-audit-v1.2", "audited_at_utc": datetime.now(timezone.utc).isoformat(),
         "source_sha256": {"targets.py": _sha(ROOT / "env/targets.py"),
                           "scenarios.py": _sha(ROOT / "env/scenarios.py"),
                           "audit_scenario_parameters.py": _sha(Path(__file__))},
@@ -311,21 +320,38 @@ def build_audit(dev_path=None, eval_path=None, evaluation_manifests=()):
                              "metadata": sorted(METADATA_FIELDS)},
         "unused_physical_fields": unused, "motion_tests": motion, "task_tests": [deadline],
         "split_reservations": split_reservation_audit(), "paired_target_initialization": paired_target_audit(),
-        "dev_dataset": dev, "eval_dataset": evaluation,
+        "train_dataset": train, "dev_dataset": dev, "eval_dataset": evaluation,
         **rejection_audit(), **check_dataset_chronology(dev, evaluation, evaluation_manifests),
     }
     audit["parameter_checks_pass"] = bool(not unused and all(row["pass"] for row in motion)
         and deadline["pass"] and audit["unknown_fields_rejected"] and audit["inactive_fields_rejected"]
         and audit["split_reservations"]["pass"] and audit["paired_target_initialization"]["pass"])
-    audit["pass"] = bool(audit["parameter_checks_pass"] and audit["dev_eval_disjoint"]
-                          and audit["eval_frozen_before_evaluation"]
-                          and dev.get("complete_100_scene_sets") and evaluation.get("complete_100_scene_sets")
-                          and dev.get("generator_versions") == [2] and evaluation.get("generator_versions") == [2])
+    datasets=(train,dev,evaluation)
+    import itertools
+    disjoint=all(d.get('valid') for d in datasets) and all(set(a['unique_seeds']).isdisjoint(b['unique_seeds']) and set(a['scene_sha256']).isdisjoint(b['scene_sha256']) for a,b in itertools.combinations(datasets,2))
+    chronology=[]
+    for path in training_provenances:
+        row={'path':str(path),'pass':False}
+        try:
+            provenance=json.loads(Path(path).read_text(encoding='utf8'))
+            started=datetime.fromtimestamp(provenance['started_at_unix'],tz=timezone.utc)
+            row.update(sha256=_sha(path),role=provenance['mode'],seed=provenance['seed'],started_at_utc=started.isoformat())
+            row['pass']=provenance.get('foundation_version')=='v1.2-foundation' and provenance.get('run_role')=='main' and all(_utc(d['protocol_frozen_at_utc'])<=started for d in datasets)
+        except (KeyError,ValueError,TypeError,OSError) as error: row['error']=str(error)
+        chronology.append(row)
+    identities={(r.get('role'),r.get('seed')) for r in chronology}
+    audit.update(train_dev_eval_disjoint=bool(disjoint),training_chronology=chronology,
+                 all_splits_frozen_before_training=len(identities)==6 and all(r['pass'] for r in chronology),
+                 final_holdout_generated=False,final_holdout_read=False)
+    audit['pass']=bool(audit['parameter_checks_pass'] and disjoint and audit['all_splits_frozen_before_training'] and
+                      audit['eval_frozen_before_evaluation'] and all(d.get('complete_100_scene_sets') and d.get('generator_versions')==[3] for d in datasets))
     return audit
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--train", type=Path)
+    parser.add_argument("--training-provenance",type=Path,action="append",default=[])
     parser.add_argument("--dev", type=Path, help="existing frozen development directory")
     parser.add_argument("--eval", type=Path, help="existing frozen evaluation directory")
     parser.add_argument("--evaluation-manifest", type=Path, action="append", default=[],
@@ -333,7 +359,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--require-complete", action="store_true", help="also require full dataset and chronology evidence")
     args = parser.parse_args()
-    result = build_audit(args.dev, args.eval, args.evaluation_manifest)
+    result = build_audit(args.dev, args.eval, args.evaluation_manifest, train_path=args.train, training_provenances=args.training_provenance)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(args.out), "parameter_checks_pass": result["parameter_checks_pass"],

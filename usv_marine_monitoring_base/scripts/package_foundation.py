@@ -25,20 +25,11 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-VERSION = "v1.1-foundation"
+VERSION = "v1.2-foundation"
 MAX_ARCHIVE_BYTES = 2_000_000_000
-REQUIRED_GATES = {
-    "evaluation_records", "categorical_partition", "physical_holding_duration",
-    "evaluation_provenance", "single_complete_grid", "multi_complete_grid",
-    "zero_constraint_violations", "shared_multi_controller", "frozen_dataset_manifest",
-    "single_ARBoids_per_seed_performance", "multi_primary_collision_rates",
-    "empirical_training_plateau", "ch4_schema_and_real_labels", "ch5_schema_and_real_labels",
-    "pytest", "smoke", "measured_report_figures", "no_dead_scenario_parameters",
-    "nontrivial_difficulty_and_capability_gradient", "fusion_weight_non_collapse",
-    "baseline_statistical_separation", "control_safety_and_performance",
-    "multi_target_3seed_and_reinforcement_activity", "data_volume_and_informativeness",
-    "release_evidence_integrity",
-}
+from data.foundation_gates import MANDATORY_GROUPS
+REQUIRED_GATES = set(MANDATORY_GROUPS)
+
 TEXT_SUFFIXES = {".json", ".jsonl", ".md", ".txt", ".log", ".csv", ".yaml", ".yml", ".toml", ".sh", ".ps1", ".py", ".ini", ".cfg", ".pem", ".key"}
 SECRET_PATTERNS = (
     re.compile(rb"gh[pousr]_[A-Za-z0-9]{20,}"),
@@ -139,6 +130,9 @@ def validate_actual_checks(directory):
     path = relative_file(directory, "actual_checks.json")
     document = read_json(path)
     rows = document.get("checks", [])
+    from scripts.check_foundation import tested_source_hashes
+    if document.get('source_unchanged_during_checks') is not True or document.get('tested_source_sha256') != tested_source_hashes():
+        raise PackageError('Actual tests were not executed against the unchanged current source')
     if document.get("schema") != "usv-foundation-checks-v1" or not isinstance(rows, list):
         raise PackageError("Missing actual check execution records")
     if len(rows) != 2 or {row.get("name") for row in rows} != {"pytest", "smoke"}:
@@ -153,6 +147,16 @@ def validate_actual_checks(directory):
             raise PackageError("Actual check log is empty or disagrees with its SHA256")
         if row["name"] == "pytest" and not re.search(r"\b[1-9][0-9]* passed\b", log.read_text(encoding="utf-8", errors="replace")):
             raise PackageError("pytest log has no actual positive pass count")
+        if row['name'] == 'pytest':
+            from scripts.check_foundation import junit_counts
+            junit=relative_file(directory,row.get('junit','__missing__'))
+            counts=junit_counts(junit)
+            if sha256(junit)!=row.get('junit_sha256') or counts!=row.get('test_counts') or not counts['lean_gate_passed']:
+                raise PackageError('Require40–60actualpassingtests,zero skips,and intact JUnit receipt')
+        if row['name']=='smoke':
+            smoke=relative_file(directory,row.get('smoke_json','__missing__'))
+            if sha256(smoke)!=row.get('smoke_sha256') or read_json(smoke).get('status')!='PASS':
+                raise PackageError('Actual smoke JSON does not match its execution receipt')
         output.append({"name": row["name"], "executed": True, "exit_code": 0,
                        "log": "evidence/checks/" + member_name(row["log"]), "sha256": digest})
     return output
@@ -188,7 +192,7 @@ def verify_report_inputs(evidence, training):
         verified[path] = row["sha256"]
     for relative in ("report/FOUNDATION_REPORT.md", "report/report.json", "report/acceptance_gates.json",
                      "report/training_curves.pdf", "report/representative_trajectories.pdf", "report/release_evidence_audit.json", "checks/actual_checks.json",
-                     "single/evaluation_manifest.json", "multi/evaluation_manifest.json", "ch4/dataset.jsonl", "ch5/dataset.jsonl"):
+                     "checks/interface_audit.json", "checks/pytest-junit.xml", "report/credential_scan.json", "single/evaluation_manifest.json", "multi/evaluation_manifest.json", "ch4/dataset.jsonl", "ch5/dataset.jsonl"):
         if relative_file(evidence, relative) not in verified:
             raise PackageError("Report checksum coverage is incomplete: " + relative)
     return verified
@@ -207,7 +211,7 @@ def validate_release_audit(document):
                        ("fusion", "audited_episodes", 7200), ("trajectories", "episode_npz_files", 7200),
                        ("reinforcement", "episode_event_logs", 7200))
     if (any(counts[section].get(key) != expected for section, key, expected in expected_counts) or
-            not isinstance(counts["ch5"].get("rows"), int) or counts["ch5"]["rows"] < 2000 or
+            not isinstance(counts["ch5"].get("rows"), int) or counts["ch5"]["rows"] < 3000 or
             counts["ch5"].get("audited_rows") != counts["ch5"]["rows"]):
         raise PackageError("Release evidence audit did not inspect every required episode and Ch5 row")
     return {name: sections[name]["counts"] for name in sorted(required)}
@@ -218,11 +222,15 @@ def preflight(evidence, training):
     gates = validate_gate_document(read_json(gate_path))
     release_audit = validate_release_audit(read_json(relative_file(evidence, "report/release_evidence_audit.json")))
     checks = validate_actual_checks(evidence / "checks")
+    interface=read_json(relative_file(evidence,'checks/interface_audit.json'))
+    scan=read_json(relative_file(evidence,'report/credential_scan.json'))
+    if interface.get('passed') is not True or scan.get('passed') is not True:
+        raise PackageError('Interface audit and actual credential scan must both PASS')
     complete = read_json(relative_file(evidence, "pipeline_complete.json"))
     if complete.get("version") != VERSION or complete.get("status") != "PASS" or not complete.get("completed_at_utc"):
         raise PackageError("Full pipeline has no genuine completed PASS receipt")
     for key, relative in (("report_sha256", "report/FOUNDATION_REPORT.md"), ("acceptance_gates_sha256", "report/acceptance_gates.json"),
-                          ("checkpoint_manifest_sha256", "main_checkpoint_manifest.json")):
+                          ("checkpoint_manifest_sha256", "main_checkpoint_manifest.json"), ("report_checksums_sha256", "report/checksums.json")):
         if sha256(relative_file(evidence, relative)) != complete.get(key):
             raise PackageError("Completed pipeline receipt no longer matches its evidence")
     report = read_json(relative_file(evidence, "report/report.json"))
@@ -246,7 +254,12 @@ def preflight(evidence, training):
         if any(prior.get(key) != model.get(key) for key in ("sha256", "provenance_sha256", "selected_checkpoint_SAC_updates")):
             raise PackageError("Frozen evaluation controller differs from the supplied formal training run")
         run = training / f"{mode}_seed_{seed}"
-        for name in ("config.json", "requested_config.json", "provenance.json", "summary.json", "selection.json", "train.jsonl", "validation.jsonl", "console.log", "lower.pt", "best.pt", "stable_best.pt"):
+        required = ["config.json", "requested_config.json", "provenance.json", "summary.json", "train.jsonl", "validation.jsonl", "lower.pt", "best.pt"]
+        if model.get('selection_evidence'):
+            required += ['averaged_validation.jsonl','averaged_policy_summary.json','random_initial_validation.json','initial.pt']
+        else:
+            required += ['selection.json','stable_best.pt']
+        for name in required:
             if relative_file(run, name).stat().st_size == 0:
                 raise PackageError("A required main training artifact is empty")
         if not list((run / "checkpoints").glob("validation_*.pt")):
@@ -260,12 +273,15 @@ def preflight(evidence, training):
         if updates < model["selected_checkpoint_SAC_updates"]:
             raise PackageError("Final training snapshot predates the selected validation policy")
         del saved
-        stable = read_checkpoint(run / "stable_best.pt")
+        selected_relative = Path(model['checkpoint']).relative_to(run.resolve()).as_posix()
+        stable = read_checkpoint(relative_file(run, selected_relative))
         if stable.get("checkpoint_kind") != "inference_only":
-            raise PackageError("Selected policy must use the declared v1.1 inference snapshot contract")
+            raise PackageError("Selected policy must use the declared v1.2 inference snapshot contract")
         del stable
         models.append({"role": mode, "seed": seed, "directory": f"training/{mode}_seed_{seed}",
-                       "stable_best_sha256": model["sha256"], "provenance_sha256": model["provenance_sha256"],
+                       "selected_checkpoint":selected_relative, "selected_checkpoint_sha256": model["sha256"],
+                       "selection_kind":'fixed_final_actor_parameter_mean' if model.get('selection_evidence') else 'raw_stable_best',
+                       "provenance_sha256": model["provenance_sha256"],
                        "selected_checkpoint_SAC_updates": model["selected_checkpoint_SAC_updates"], "final_training_updates": updates})
     verified = verify_report_inputs(evidence, training)
     # Passing JSON alone is insufficient: require the complete measured grid on disk.
@@ -284,7 +300,7 @@ def preflight(evidence, training):
                 target = relative_file(evidence / mode, record.get(key, "__missing__"))
                 if target not in verified:
                     raise PackageError("A raw trajectory/event log is not protected by the report checksums")
-    for kind, minimum in (("ch4", 10000), ("ch5", 2000)):
+    for kind, minimum in (("ch4", 15000), ("ch5", 3000)):
         summary = read_json(relative_file(evidence, kind + "/collection_summary.json"))
         path = relative_file(evidence, kind + "/dataset.jsonl")
         with path.open(encoding="utf-8") as stream:
@@ -569,15 +585,21 @@ def main(argv=None):
     if len(payload) >= args.max_archive_bytes:
         raise PackageError("ARTIFACTS.json itself would exceed the configured asset limit")
     artifact_path = output / "ARTIFACTS.json"
-    with artifact_path.open("xb") as stream:
+    with artifact_path.with_suffix('.json.partial').open("xb") as stream:
         stream.write(payload)
     lines = [f"{row['sha256']}  {row['path']}\n" for row in archives]
     lines.append(f"{hashlib.sha256(payload).hexdigest()}  ARTIFACTS.json\n")
     checksum_bytes = "".join(lines).encode("utf-8")
     if len(checksum_bytes) >= args.max_archive_bytes:
         raise PackageError("SHA256SUMS itself would exceed the configured asset limit")
-    with (output / "SHA256SUMS").open("xb") as stream:
+    with (output / "SHA256SUMS.partial").open("xb") as stream:
         stream.write(checksum_bytes)
+    artifact_path.with_suffix('.json.partial').replace(artifact_path)
+    (output/'SHA256SUMS.partial').replace(output/'SHA256SUMS')
+    from data.records import atomic_json
+    atomic_json(output/'PACKAGE_COMPLETE.json', {'foundation_version':VERSION, 'prepared_not_published':True,
+                'artifacts_sha256':hashlib.sha256(payload).hexdigest(), 'sha256sums_sha256':hashlib.sha256(checksum_bytes).hexdigest(),
+                'completed_at_utc':datetime.now(timezone.utc).isoformat()})
     print(json.dumps({"event": "package_prepared_not_published", "archives": len(archives),
                       "archive_bytes": document["actual_archive_bytes"], "metadata_bytes": len(payload) + len(checksum_bytes),
                       "available_bytes_after": shutil.disk_usage(output).free}), flush=True)

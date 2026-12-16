@@ -19,13 +19,16 @@ import numpy as np
 SCHEMA = "usv-scene-v1"
 GROUPS = ((3, 1), (4, 1), (5, 1), (6, 1), (6, 3), (9, 4))
 MODES = ("linear", "circle", "sine", "apf", "bearing")
-EVAL_SEED_START, EVAL_SEED_STOP = 18_100_000, 18_160_000
-DEV_SEED_START, DEV_SEED_STOP = 19_100_000, 19_160_000
+TRAIN_SEED_START, TRAIN_SEED_STOP = 28_100_000, 28_160_000
+DEV_SEED_START, DEV_SEED_STOP = 29_100_000, 29_160_000
+EVAL_SEED_START, EVAL_SEED_STOP = 30_100_000, 30_160_000
+FINAL_HOLDOUT_SEED_START, FINAL_HOLDOUT_SEED_STOP = 31_100_000, 31_160_000
 DEFAULT_CONFIG = {
     "dt_sim": 0.05, "dt_control": 0.2, "dt_config": 1.0,
     "scheduling_period": 12.0, "horizon": 420.0,
     "radius": 16.0, "r_min": 13.0, "r_max": 19.0,
     "r_safe": 5.0, "phi_gap_max": math.radians(160.0), "T_hold": 8.0,
+    "safety_prediction_horizon": .5, "epsilon_p": .01,
 }
 
 
@@ -59,7 +62,7 @@ def _difficulty(value, rng):
 
 
 def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
-    """Version 2 challenge scenes; generation never runs or selects a policy.
+    """Version 3 physical challenge scenes; no policy-dependent generation.
 
     Independent seed reservations protect development and final evaluation.
     Target randomness uses a separate stream: a paired seed keeps exactly the
@@ -69,6 +72,13 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
     split = {"test": "eval", "evaluation": "eval", "validation": "dev"}.get(split, split)
     if split not in {"train", "dev", "eval"}:
         raise ValueError("split must be train, dev or eval")
+    if FINAL_HOLDOUT_SEED_START <= seed < FINAL_HOLDOUT_SEED_STOP:
+        raise ValueError('final_holdout is configuration-only and sealed in v1.2')
+    reservations = {'train': (TRAIN_SEED_START, TRAIN_SEED_STOP),
+                    'dev': (DEV_SEED_START, DEV_SEED_STOP),
+                    'eval': (EVAL_SEED_START, EVAL_SEED_STOP)}
+    if any(lo <= seed < hi and split != name for name, (lo, hi) in reservations.items()):
+        raise ValueError('Seed belongs to a different frozen split')
     if seed < 0 or (split != "eval" and EVAL_SEED_START <= seed < EVAL_SEED_STOP):
         raise ValueError("training/development cannot use frozen evaluation seeds")
     if split != 'eval' and 8_100_000 <= seed < 8_160_000:
@@ -99,18 +109,19 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
         target_pos[0] = rng.uniform(-8., 8., 2)
 
     specs, velocities, headings = [], [], []
+    # Shared across coalition sizes for a paired seed, including its deadline.
+    encounter_range = float(target_rng.uniform(30., 45.))
     for j in range(n_targets):
         # Every multi-target scene mixes capability tiers. No task outcomes
         # or controller choices enter this assignment.
         local_level = level if n_targets == 1 else (0., .5, 1.)[(j + seed) % 3]
         local_tier = ("low" if local_level < 1/3 else "medium" if local_level < 2/3 else "high")
-        speed = float(target_rng.uniform(.65, .85) + 1.45 * local_level)
-        # Development-only operating-envelope calibration (pilot_d): +5% of
-        # all maneuver time scales. Cap effective speed at 75% of the measured
-        # 10/3 m/s hull equilibrium; no policy/evaluation outcome is consulted.
-        agility = float(1.05 * target_rng.uniform(.95, 1.05))
-        speed = min(speed, 2.5 / agility)
-        turn = float(.07 + .22 * local_level)
+        agility = float(target_rng.uniform(.97, 1.03))
+        fraction = float(target_rng.uniform(.65, .80)) if local_level >= 2/3 else None
+        effective_speed = ((10./3.)*fraction if fraction is not None else
+                           float(target_rng.uniform(.65, .85) + 1.35*local_level))
+        speed = effective_speed / agility
+        turn = float(.07 + .30*local_level) / agility
         heading = float(target_rng.uniform(-np.pi, np.pi))
         mode = MODES[(seed + j) % len(MODES)]
         if n_targets > 1:
@@ -120,9 +131,10 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
         spec = {
             "id": j, "mode": mode, "difficulty": local_tier,
             "max_speed": speed, "max_turn_rate": turn, "agility": agility,
-            "deadline": float(target_rng.uniform(230., 340.) if n_targets > 1 else 180.),
-            "cruise_heading": heading, "response_time": float(1.5 - .7 * local_level),
-            "acceleration_max": float(.3 + .35 * local_level),
+            "deadline": float(target_rng.uniform(150., 230.) if n_targets > 1 else
+                              np.clip(15.+1.5*encounter_range, 55., 85.)),
+            "cruise_heading": heading, "response_time": float(1.5 - 1.0 * local_level),
+            "acceleration_max": float(.3 + .50 * local_level),
             "cruise_speed": float(speed * target_rng.uniform(.90, .97)),
         }
         if mode == "circle":
@@ -132,7 +144,7 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
                         sine_frequency=float(.035 + .075 * local_level),
                         bearing_amplitude=float(.55 + .45 * local_level))
         if mode in {"apf", "bearing"}:
-            spec.update(rho_target=32., apf_gain=float(1.2 + 2.8 * local_level))
+            spec.update(rho_target=32., apf_gain=float(1.2 + 4.8 * local_level))
         if mode == "bearing":
             spec["bearing_amplitude"] = float(.35 + .45 * local_level)
         specs.append(spec)
@@ -149,7 +161,7 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
                 bearings = phase + np.where(np.arange(n_usv) % 2, np.pi, 0.) + hull_rng.uniform(-.45, .45, n_usv)
             else:
                 bearings = phase + np.arange(n_usv) * 2 * np.pi / n_usv + hull_rng.uniform(-.65, .65, n_usv)
-            radius = hull_rng.uniform(28., 48., n_usv)
+            radius = hull_rng.uniform(max(28., encounter_range-7.), encounter_range+7., n_usv)
             state[:, :2] = target_pos[0] + radius[:, None] * _direction(bearings)
             if _minimum_pair_distance(state[:, :2]) > 8.:
                 break
@@ -180,7 +192,7 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
     state[:, 5] = hull_rng.uniform(-.015, .015, n_usv)
     current_angle = float(rng.uniform(-np.pi, np.pi))
     current_speed = float(rng.uniform(0., .08))
-    cfg = dict(DEFAULT_CONFIG, horizon=360. if n_targets > 1 else 180.)
+    cfg = dict(DEFAULT_CONFIG, horizon=max(spec['deadline'] for spec in specs))
     scene = {
         "schema": SCHEMA, "id": f"{split}-{n_usv}_{n_targets}-{seed}",
         "seed": seed, "split": split, "n_usv": n_usv, "n_targets": n_targets,
@@ -192,7 +204,8 @@ def generate_scene(n_usv, n_targets, seed, split="train", difficulty=None):
         "design": {"difficulty": tier, "difficulty_value": level, "heading_family": family,
                    "geometry": geometry if n_targets == 1 else "fleet_grid_mixed_targets",
                    "fleet_grid_spacing_m": grid_spacing, "frozen_before_policy_evaluation": split == "eval",
-                   "generator_version": 2, "target_speed_fraction_reference_mps": 10./3.},
+                   "generator_version": 3, "encounter_range_m": encounter_range,
+                   "target_speed_fraction_reference_mps": 10./3.},
     }
     validate_scene(scene)
     return scene
@@ -254,9 +267,9 @@ def load_scene(path, expected_sha256=None):
 
 
 def freeze_benchmarks(root, count=100, split="eval"):
-    if split not in {"dev", "eval"}:
-        raise ValueError("only dev/eval sets can be frozen")
-    seed_start = EVAL_SEED_START if split == "eval" else DEV_SEED_START
+    if split not in {"train", "dev", "eval"}:
+        raise ValueError("only train/dev/eval sets can be frozen")
+    seed_start = {"train": TRAIN_SEED_START, "dev": DEV_SEED_START, "eval": EVAL_SEED_START}[split]
     """Write exactly 100 per group once; reject any changed existing byte stream."""
     if count != 100:
         raise ValueError("the frozen benchmark requires exactly 100 scenes per group")
@@ -327,7 +340,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["freeze"])
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--split", choices=["dev", "eval"], default="eval")
+    parser.add_argument("--split", choices=["train", "dev", "eval"], default="eval")
     options = parser.parse_args()
     result = freeze_benchmarks(options.root, split=options.split)
     print(json.dumps({"count": result["count"], "frozen_at_utc": result["frozen_at_utc"],

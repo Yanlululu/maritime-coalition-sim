@@ -12,14 +12,16 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np
 
-from data.collecting import collect_jobs, completed_sample, finish_sample, prepare_collection, save_snapshot
+from data.collecting import collect_jobs, completed_sample, declare_candidate_plan, finish_sample, prepare_collection, save_snapshot
 from data.records import atomic_json, file_sha256, json_value, snapshot_hash, validate_cost_record
 from data.quality import cost_information
-from env.scenarios import generate_scene
+from data.acquisition import active_external_snapshot
+from data.scenarios import generate_scene
 
 
 def collect_state(job):
     from control.controller import FusionController
+    from scheduling.execution import ensure_fleet_execution_controller
     from control.matching import top_k_matchings, arrival_cost_matrix, reference_slots, crossing_count
     from control.rollout import RolloutCost
     from env.world import World
@@ -29,14 +31,21 @@ def collect_state(job):
     if completed:
         return completed
     m = 3 + job["index"] % 4
-    scene = generate_scene(m, 1, job["seed"], split=job.get("split", "train"), difficulty=("low", "medium", "high")[job["index"] % 3])
+    external_requested = bool((job["index"] // 4) % 2)
+    scene = generate_scene(m + 3 if external_requested else m, 2 if external_requested else 1,
+                           job["seed"], split=job.get("split", "train"), difficulty=("low", "medium", "high")[job["index"] % 3])
     world = World(scene)
-    controller = FusionController(checkpoint=job["checkpoint"], baseline=job["baseline"],
-                                  device="cpu", seed=job["seed"])
+    if external_requested:
+        from scheduling import ScheduleDecision
+        world.apply_decision(ScheduleDecision(new_coalitions=[{"target_id": 0, "members": list(range(m))},
+                                                             {"target_id": 1, "members": list(range(m, m+3))}],
+                                              reinforcements=[], pending_order=[], pending_coalitions={}))
+    controller = ensure_fleet_execution_controller(FusionController(
+        checkpoint=job["checkpoint"], baseline=job["baseline"], device="cpu", seed=job["seed"]))
     warmup = job["warmup_times"][job["index"] % len(job["warmup_times"])]
     while not world.done and world.time < warmup - 1e-9:
         world.step(controller.act(world), max_dt=warmup - world.time)
-    if world.done:
+    if world.done or world.confirmed[0]:
         # A predeclared sampling time cannot be silently replaced by C-dt.
         # Retain the real terminal evidence rather than manufacturing a late
         # decision sample with almost no remaining configuration influence.
@@ -48,9 +57,9 @@ def collect_state(job):
                      "terminal_snapshot": terminal_path,
                      "terminal_snapshot_sha256": file_sha256(out / terminal_path)})
     state = world.save_state()
+    external_context = active_external_snapshot(world, target_id=0)
     state_identity = snapshot_hash(state)
     snapshot_path = "snapshots/" + name + ".json"
-    save_snapshot(out / snapshot_path, scene, state, world.global_state())
     configurations = top_k_matchings(world, target_id=0, k=job["pi_count"])
     lambda_vectors = [[value] * m for value in job["lambda_grid"]]
     rng = np.random.default_rng(np.random.SeedSequence([job["seed"], 4]))
@@ -61,9 +70,13 @@ def collect_state(job):
         if permutation not in used:
             configurations.append({"pi": list(permutation), "source": "unfiltered_random",
                                    "geometric_cost": float(arrival_matrix[np.arange(m), permutation].sum()),
-                                   "crossings": crossing_count(world.state[:, :2], slots[list(permutation)])})
+                                   "crossings": crossing_count(world.state[world._crews[0], :2], slots[list(permutation)])})
             used.add(permutation)
     lambda_vectors += rng.uniform(0.0, 1.0, (job["random_lambda_vectors"], m)).tolist()
+    plan = declare_candidate_plan(out, name, job["fingerprint"], state_identity,
+        [dict(pi=candidate["pi"], lambdas=weights, horizon_H_s=job["horizon"])
+         for candidate in configurations for weights in lambda_vectors])
+    save_snapshot(out / snapshot_path, scene, state, world.global_state())
     scorer = RolloutCost(world, controller)
     records = []
     for candidate in configurations:
@@ -76,11 +89,16 @@ def collect_state(job):
             after = snapshot_hash(world.save_state())
             record = {
                 "schema": "usv-ch4-rollout-v1", "run_fingerprint": job["fingerprint"],
+                "foundation_version": "v1.2-foundation",
+                "execution_policy": controller.execution_policy,
                 "state_id": name, "scene_id": scene["id"], "scene_seed": job["seed"],
                 "split": job.get("split", "train"), "snapshot": snapshot_path, "snapshot_time_s": float(world.time),
                 "geometry": scene["design"]["geometry"], "warmup_requested_s": warmup,
-                "sampling_protocol": "fixed-early-times-v2",
+                "sampling_protocol": "natural-nearby-coalitions-v12",
+                "external_coalition_requested": external_requested, "external_context": external_context,
+                "role_mapping": measured["role_mapping"],
                 "state_hash_before": before, "state_hash_after": after,
+                **plan,
                 "checkpoint_sha256": job["checkpoint_sha256"], "baseline": job["baseline"],
                 "target_mode": scene["targets"][0]["mode"], "difficulty": scene["design"]["difficulty"],
                 "target_id": 0, "m": m, "pi": candidate["pi"], "lambdas": weights,
@@ -106,7 +124,7 @@ def main():
     parser.add_argument("--baseline", choices=("ARBoids", "ArrivalCost+Fusion", "Boids"), default="ARBoids")
     parser.add_argument("--states", type=int, default=240)
     parser.add_argument("--split", choices=("train", "dev"), default="train")
-    parser.add_argument("--seed-start", type=int, default=40_000)
+    parser.add_argument("--seed-start", type=int, default=28_150_000)
     parser.add_argument("--horizon", type=float, default=20.0)
     parser.add_argument("--pi-count", type=int, default=6)
     parser.add_argument("--random-pi-count", type=int, default=4, help="Also retain unfiltered candidate permutations to expose risky configurations")
@@ -130,7 +148,11 @@ def main():
     checkpoint = str(args.checkpoint.resolve()) if args.checkpoint else None
     definition = {k: v for k, v in vars(args).items() if k not in ("out", "checkpoint", "workers", "shard_index", "shard_count", "merge_only")}
     definition["schema"] = "usv-ch4-rollout-v1"
-    definition["sampling_protocol"] = "fixed-early-times-v2"
+    definition["sampling_protocol"] = "natural-nearby-coalitions-v12"
+    definition["foundation_version"] = "v1.2-foundation"
+    definition["external_allocation"] = "alternating balanced four-size blocks, 50% two-active-coalition scenes"
+    definition["nearby_threshold_m"] = 40.0
+    definition["final_holdout_generated"] = definition["final_holdout_read"] = False
     fingerprint, digest = prepare_collection(args.out, definition, checkpoint)
     jobs = [{"out": str(args.out.resolve()), "index": i, "seed": args.seed_start + i,
              "checkpoint": checkpoint, "checkpoint_sha256": digest, "fingerprint": fingerprint,

@@ -10,7 +10,7 @@ from .targets import advance_targets
 DEFAULT_CONFIG = dict(dt_sim=.05, dt_control=.2, dt_config=1., scheduling_period=12.,
                       horizon=420., radius=16., r_min=13., r_max=19., r_safe=5.,
                       phi_gap_max=np.deg2rad(160.), T_hold=8., L_agi=1.,
-                      safety_enabled=True, safety_margin=3., p_min=.8)
+                      safety_enabled=True, safety_prediction_horizon=.5, p_min=.8, epsilon_p=.01)
 TERMINAL_REASONS = ('safe_success', 'intra_collision', 'inter_collision', 'target_collision', 'timeout')
 
 
@@ -108,12 +108,15 @@ class World:
         ids = self._crews[j]
         relative = self.state[ids, :2] - self.target_pos[j]
         angles = np.arctan2(relative[:, 1], relative[:, 0])
-        center = np.arctan2(np.mean(np.sin(angles)), np.mean(np.cos(angles)))
-        unwrapped = center + wrap(angles - center)
-        order = np.argsort(unwrapped, kind='stable')
         pi = np.empty(len(ids), int)
+        phase = self.target_reference_heading(j)
+        clockwise = np.mod(phase - angles, TAU)
+        order = np.argsort(clockwise, kind='stable')
+        # Anchor the front role to the locally nearest bearing on either side
+        # of zero; wrapping across zero must not rotate all role assignments.
+        front = int(np.argmin(np.abs(wrap(angles-phase))))
+        order = np.roll(order, -int(np.flatnonzero(order == front)[0]))
         pi[order] = np.arange(len(ids))
-        phase = float(np.mean(unwrapped[order] - TAU * np.arange(len(ids)) / len(ids)))
         old = self.coalition_configs.get(j, {})
         self.coalition_configs[j] = dict(pi=pi.tolist(), lambdas=None, phase=phase,
                                           updated_at=float(self.time), frozen=False)
@@ -125,9 +128,32 @@ class World:
         m = len(self._crews[j])
         if not m:
             return np.empty((0, 2))
-        phase = self.coalition_configs[j]['phase']
-        angles = phase + TAU * np.arange(m) / m
+        phase = self.target_reference_heading(j)
+        angles = phase - TAU * np.arange(m) / m
         return self.target_pos[j] + self.radius * np.column_stack((np.cos(angles), np.sin(angles)))
+
+    @property
+    def active_target_ids(self):
+        """Confirmed target history remains auditable, but ceases to be objects."""
+        return np.flatnonzero(~self.confirmed)
+
+    def target_reference_heading(self, target_id):
+        velocity = self.target_vel[int(target_id)]
+        return (float(np.arctan2(velocity[1], velocity[0])) if np.linalg.norm(velocity) > 1e-8
+                else float(self.target_heading[int(target_id)]))
+
+    def role_mapping(self, target_id=0):
+        j = int(target_id)
+        ids = self._crews[j]
+        pi = np.asarray(self.coalition_configs[j]['pi'], dtype=int)
+        inverse = np.argsort(pi)
+        values = self.coalition_configs[j].get('lambdas')
+        return dict(target_id=j, member_ids=ids.tolist(), pi=pi.tolist(),
+                    role_to_member_index=inverse.tolist(), role_to_member_id=ids[inverse].tolist(),
+                    reference_heading=self.target_reference_heading(j),
+                    role_frame='target-motion-front-clockwise-v1',
+                    lambdas_member=values,
+                    lambdas_role=None if values is None else np.asarray(values)[inverse].tolist())
 
     def references(self, target_id=0):
         j = int(target_id)
@@ -152,9 +178,9 @@ class World:
     def boat_velocities(self):
         return earth_velocity(self.state, self.current)
 
-    def observation(self):
+    def observation(self, mode='fusion'):
         from control.features import observe
-        return observe(self)
+        return observe(self, mode=mode)
 
     def _refresh_metrics(self):
         for j, ids in enumerate(self._crews):
@@ -173,6 +199,7 @@ class World:
         distances = swept_distance_sq(old_boats[ii] - old_boats[jj], self.state[ii, :2] - self.state[jj, :2])
         target_distances = swept_distance_sq(old_boats[:, None] - old_targets[None],
                                             self.state[:, None, :2] - self.target_pos[None])
+        target_distances[:, self.confirmed] = np.inf
         self.minimum_separation = min(self.minimum_separation,
                                       float(np.sqrt(distances.min())) if len(distances) else np.inf,
                                       float(np.sqrt(target_distances.min())))
@@ -200,8 +227,10 @@ class World:
             if not len(ids):
                 continue
             ranges = np.linalg.norm(self.state[ids, :2] - self.target_pos[j], axis=1)
-            slot_error = np.linalg.norm(self.state[ids, :2] - self.references(j), axis=1)
-            value[ids] = (-.8 * np.abs(ranges - self.radius) / self.radius - .6 * slot_error / self.radius +
+            # Common task-geometric reward for both policies. A pure SAC has
+            # no assigned-slot observations, so hidden slot tracking would
+            # otherwise create an unfair partially observed reward target.
+            value[ids] = (-.8 * np.abs(ranges - self.radius) / self.radius +
                           1.2 * (1 - self.gaps[j] / TAU) + .6 * self.valid_counts[j] / len(ids) +
                           1.5 * self.hold[j] / self.T_hold)
         return value
@@ -220,8 +249,15 @@ class World:
         self.last_raw_action = np.clip(raw, -1., 1.)
         self.last_action = self.safety_filter.apply(self, raw)
         self.last_thrust = to_thrust(self.last_action)
-        stop = min(self.horizon, self.time + interval)
+        # A task deadline is a physical integration boundary, including for
+        # pending tasks. Never allow a late hold confirmation to escape timeout
+        # merely because the episode horizon belongs to a different task.
+        deadline = min((float(self.target_specs[j].get('deadline', self.horizon))
+                        for j in self.active_target_ids), default=self.horizon)
+        stop = min(self.horizon, deadline, self.time + interval)
         self.last_completed = []
+        if stop <= self.time + 1.e-11:
+            self.reason = 'timeout'
         while self.time < stop - 1.e-11:
             next_grid = (int(np.floor((self.time + 1.e-10) / self.dt_sim)) + 1) * self.dt_sim
             h = min(stop, next_grid) - self.time
@@ -305,6 +341,7 @@ class World:
                                 started_at=None if np.isnan(self.started_at[j]) else float(self.started_at[j]),
                                 completion_time=None if np.isnan(self.completion_times[j]) else float(self.completion_times[j])))
         return dict(time=float(self.time), n_usv=self.n_usv, n_targets=self.n_targets, usvs=usvs, targets=targets,
+                    active_target_ids=self.active_target_ids.tolist(),
                     config=copy.deepcopy(self.config), reason=self.reason, scene_id=self.scene.get('id'))
 
     def apply_decision(self, decision):

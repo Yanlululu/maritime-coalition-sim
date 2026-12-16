@@ -23,8 +23,9 @@ def _components(world, target_id):
     pos = world.state[:, :2]
     pairs = np.triu_indices(len(pos), 1)
     bb = np.linalg.norm(pos[pairs[0]] - pos[pairs[1]], axis=1)
-    bt = np.linalg.norm(pos[:, None, :] - world.target_pos[None, :, :], axis=2).ravel()
-    nearest = float(min(np.min(bb), np.min(bt)))
+    active = np.asarray(world.active_target_ids, dtype=int)
+    bt = np.linalg.norm(pos[:, None, :] - world.target_pos[None, active, :], axis=2).ravel()
+    nearest = float(min(np.min(bb), np.min(bt) if len(bt) else np.inf))
     safe = float(getattr(world, "r_safe", world.config.get("r_safe", 5.0)))
     safety = max(0.0, (safe + 3.0 - nearest) / 3.0)**2
     return {"approach": approach, "coverage": coverage, "hold": hold, "safety": safety}
@@ -52,12 +53,13 @@ class RolloutCost:
             if world.done:
                 raise ValueError("Candidate rollouts require a nonterminal starting state")
             world.set_coalition_config(pi, lambdas, target_id=target_id)
+            role_mapping = controller.coalition_config(world, target_id)
             start = float(world.time)
             stop = min(start + float(horizon_H), float(world.horizon))
             initial_physics = int(getattr(world, "physics_steps", 0))
             integrated = {key: 0.0 for key in self.weights}
             steps = 0
-            with controller.frozen_configuration():
+            with controller.frozen_configuration(target_id=target_id):
                 while not world.done and world.time < stop - 1e-10:
                     before = float(world.time)
                     values = _components(world, target_id)
@@ -81,6 +83,7 @@ class RolloutCost:
                     "physics_steps": int(getattr(world, "physics_steps", 0)) - initial_physics,
                     "reason": world.reason, "target_confirmed": bool(world.confirmed[target_id]),
                     "pi": [int(x) for x in pi], "lambdas": None if lambdas is None else np.asarray(lambdas, dtype=float).tolist(),
+                    "role_mapping": role_mapping,
                     "final_state": world.state.copy(), "final_target_pos": world.target_pos.copy()}
         finally:
             world.restore_state(caller)

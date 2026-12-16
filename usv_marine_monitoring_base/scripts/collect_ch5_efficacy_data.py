@@ -1,10 +1,10 @@
-"""Measure future confirmation labels, including mid-task reinforcement.
+"""Measure natural-deadline task futures at preregistered physical landmarks.
 
-Holding phases are reached by real controller steps. The collector never edits
-positions, velocities, time or holding timers to manufacture a desired phase.
+No target/deadline override, terminal rewind, window-truncated label, outcome
+filter or post-outcome replenishment is permitted. Source scene IDs, exact
+P/Q weights and unavailable landmark attempts remain part of the evidence.
 """
 from __future__ import annotations
-
 import argparse
 from collections import Counter
 import copy
@@ -12,142 +12,14 @@ import hashlib
 import json
 from pathlib import Path
 import sys
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-
 import numpy as np
-
+from data.acquisition import NATURAL_PROTOCOL, select_natural_design, unchanged_natural_scene
 from data.collecting import collect_jobs, completed_sample, finish_sample, prepare_collection, save_snapshot
 from data.records import atomic_json, atomic_npz, canonical_json, file_sha256, json_value, snapshot_hash, validate_efficacy_record
 from data.quality import efficacy_information
-from env.scenarios import benchmark_scenes, generate_scene
-
-PRESSURE_DEADLINES = (30.0, 60.0, 120.0, 180.0)
-PRESSURE_V2_SLOTS = (30.0, 30.0, 30.0, 60.0, 120.0, 180.0)
-
-
-def pressure_collection_case(index, protocol="pressure-v1"):
-    """Allocate known input strata before observing any outcome.
-
-    Both versions have 192 distinct factor cells. V2 allocates 288 slots,
-    repeating the 30 s boundary cells three times with independent train seeds.
-    """
-    if protocol not in {"pressure-v1", "pressure-v2"}:
-        raise ValueError("unknown pressure protocol")
-    slots = PRESSURE_DEADLINES if protocol == "pressure-v1" else PRESSURE_V2_SLOTS
-    block_size = 48 * len(slots)
-    final_count = 3 + index % 4
-    value = index // 4
-    tier = ("low", "medium", "high")[value % 3]
-    value //= 3
-    slot = value % len(slots)
-    deadline = slots[slot]
-    value //= len(slots)
-    holding = bool(value % 2)
-    arm = (value // 2) % 2
-    reinforced = bool(arm and final_count > 3)
-    base_count = max(3, final_count - 1 - (final_count % 2)) if reinforced else final_count
-    return {"base_count": base_count, "final_count": final_count, "difficulty": tier,
-            "planned_reinforcement": reinforced, "reinforcement_arm": arm,
-            "stage": "holding" if holding else "early", "deadline_s": deadline,
-            "hold_fraction_requested": (.5 if arm else .25) if holding else 0.0,
-            "warmup_s": 5.0 if arm else 0.0, "holding_wait_cap_s": min(30.0, .5 * deadline),
-            "source_index_within_tier": (index % (block_size // 2)) // 12 + 2 * len(slots) * (index // block_size),
-            "allocation_slot": slot, "allocation_block_size": block_size,
-            "allocation_slot_probability": 1. / block_size,
-            "design_cell_probability": 1. / 192. if protocol == "pressure-v1" else 1. / 96. if deadline == 30. else 1. / 288.}
-
-
-def pressure_protocol_definition(protocol="pressure-v1"):
-    if protocol not in {"pressure-v1", "pressure-v2"}:
-        raise ValueError("unknown pressure protocol")
-    slots = PRESSURE_DEADLINES if protocol == "pressure-v1" else PRESSURE_V2_SLOTS
-    return {"name": protocol, "absolute_deadlines_s": list(PRESSURE_DEADLINES),
-            "deadline_allocation_slots_s": list(slots), "allocation_block_size": 48 * len(slots),
-            "deadline_sampling_probabilities": {str(value): slots.count(value) / len(slots) for value in PRESSURE_DEADLINES},
-            "future_horizon_s": 180.0, "early_times_s": [0.0, 5.0],
-            "requested_early_fraction": .5, "requested_holding_fraction": .5,
-            "holding_fractions": [.25, .5], "holding_wait_cap": "min(30 s, 0.5 * absolute_deadline)",
-            "factors": ["final_coalition_size", "maneuver_tier", "absolute_deadline", "requested_stage", "reinforcement_arm"],
-            "full_factorial_cells": 192, "planned_reinforcement_fraction_per_full_block": .375,
-            "terminal_before_landmark": "retain unavailable marker and full observed warmup; never rewind to confirmation-minus-dt",
-            "natural_distribution_calibration_eligible": False,
-            "weight_interpretation": "design probabilities only; no natural-population importance weight is asserted"}
-
-
-def pressure_sampling_audit(out, records, summary, planned_states, protocol="pressure-v1"):
-    """Account for every completed attempt, including unavailable landmarks."""
-    by_state = {record["state_id"]: record for record in records}
-    factors = {name: {} for name in ("deadline_s", "stage", "final_count", "difficulty", "reinforcement_arm")}
-    cells, unavailable = {}, []
-
-    def bucket(container, key):
-        return container.setdefault(str(key), {"attempts": 0, "labeled": 0, "safe_confirmation": 0,
-                   "observed_task_failure": 0, "right_censored": 0, "actual_reinforcement": 0,
-                   "actual_holding": 0, "unavailable": 0, "unavailable_terminal_outcomes": {}})
-
-    for marker in summary["samples"]:
-        details = marker["details"]
-        design = details["sampling_design"]
-        name = Path(marker["records"]).stem
-        row = by_state.get(name)
-        if (marker["status"] == "collected") != (row is not None) or marker["count"] != int(row is not None):
-            raise ValueError("pressure attempt ledger and observed labels disagree")
-        key = "|".join(str(design[field]) for field in factors)
-        destinations = [bucket(cells, key), *(bucket(factors[field], design[field]) for field in factors)]
-        for counts in destinations:
-            counts["attempts"] += 1
-            if row is None:
-                counts["unavailable"] += 1
-                reason = details["observed_terminal_reason"]
-                counts["unavailable_terminal_outcomes"][reason] = counts["unavailable_terminal_outcomes"].get(reason, 0) + 1
-            else:
-                counts["labeled"] += 1
-                counts["safe_confirmation"] += int(row["safe_target_confirmation"])
-                counts["observed_task_failure"] += int(row["observed_task_failure"])
-                counts["right_censored"] += int(row["right_censored"])
-                counts["actual_reinforcement"] += int(row["midtask_reinforcement"])
-                counts["actual_holding"] += int(row["hold_fraction"] > 0)
-        if row is None:
-            if file_sha256(Path(out) / details["trajectory"]) != details["trajectory_sha256"]:
-                raise ValueError("unavailable landmark lost its real terminal trajectory")
-            unavailable.append({"state_id": name, **details})
-    path = Path(out) / "unavailable_landmarks.jsonl"
-    temporary = path.with_suffix(".jsonl.tmp")
-    temporary.write_bytes(b"".join(canonical_json(row) for row in unavailable))
-    temporary.replace(path)
-    return {"protocol_definition": pressure_protocol_definition(protocol), "planned_attempts": planned_states,
-            "completed_attempts": len(summary["samples"]), "labeled_attempts": len(records),
-            "unavailable_attempts": len(unavailable), "all_completed_attempts_accounted_for": len(records) + len(unavailable) == len(summary["samples"]),
-            "all_requested_attempts_completed": len(summary["samples"]) == planned_states,
-            "unavailable_ledger": path.name, "unavailable_ledger_sha256": file_sha256(path),
-            "factor_order": list(factors), "factor_tables": factors, "full_design_cells": cells,
-            "labeled_outcome_fractions_are_conditional_on_observable_landmark": True,
-            "natural_population_risk_claim": False}
-
-
-def collection_case(index, phase_count=4):
-    """Cross m x requested hold phase x difficulty in blocks of 12*phase_count."""
-    return {"base_count": 3 + index % 4, "phase_index": (index // 4) % phase_count,
-            "difficulty": ("low", "medium", "high")[(index // (4 * phase_count)) % 3]}
-
-
-def balanced_collection_case(index, phase_count=4):
-    """Balance final coalition sizes before observing any outcomes.
-
-    Half of eligible size-4/5/6 cases dispatch extra idle vessels only after
-    physical warmup. This gives 37.5% planned mid-task reinforcement overall.
-    No successful/failed rows are resampled to force a desired label fraction.
-    """
-    final_count = 3 + index % 4
-    block = index // 4
-    reinforced = bool(block % 2 and final_count > 3)
-    base_count = max(3, final_count - 1 - (block // 2) % 2) if reinforced else final_count
-    return {"base_count": base_count, "final_count": final_count,
-            "phase_index": (block // 2) % phase_count,
-            "difficulty": ("low", "medium", "high")[(block // (2 * phase_count)) % 3],
-            "planned_reinforcement": reinforced}
+from data.scenarios import benchmark_scenes
 
 
 def observation_features(world, target_id):
@@ -186,7 +58,7 @@ def observation_features(world, target_id):
         "effective_count": int(world.valid_counts[target_id]),
         "r_min": float(world.r_min), "r_max": float(world.r_max),
         "phi_gap_max_rad": float(world.phi_gap_max), "rho_target": float(spec.get("rho_target", 25.0)),
-        "reference_phase_rad": float(world.coalition_configs[target_id]["phase"]),
+        "reference_phase_rad": float(world.target_reference_heading(target_id)),
     }
     return member_features, task_features
 
@@ -224,281 +96,210 @@ def _decision(world, target_id, new_members, reinforcement):
 def collect_state(job):
     from control.controller import FusionController
     from env.world import World
-
     out, name = Path(job["out"]), f"state-{job['index']:06d}"
     prior = completed_sample(out, name, job["fingerprint"])
     if prior:
         return prior
-    protocol = job.get("sampling_protocol", "natural")
-    if protocol not in {"natural", "pressure-v1", "pressure-v2"}:
-        raise ValueError("unknown Ch5 sampling protocol")
-    pressure = protocol.startswith("pressure-")
-    if pressure and (job["horizon"] != 180.0 or not job.get("balanced", True)):
-        raise ValueError("pressure protocols fix H=180 and one preassigned reinforcement arm per state")
-    balanced = True if pressure else job.get("balanced", False)
-    case = pressure_collection_case(job["index"], protocol) if pressure else (balanced_collection_case if balanced else collection_case)(job["index"], len(job["hold_phases"]))
-    # A task-level experiment has one target and up to six vessels, with idle
-    # members present as real dynamic obstacles. Unscheduled unrelated target
-    # deadlines must not censor this task's physical outcome.
-    scene = copy.deepcopy(job["source_scene"]) if job.get("source_scene") else generate_scene(
-        6, 1, job["seed"], split=job.get("split", "train"), difficulty=case["difficulty"])
-    if scene["split"] != job.get("split", "train") or scene["n_usv"] != 6 or scene["n_targets"] != 1:
-        raise ValueError("Ch5 source scenario must belong to its declared split and have six vessels/one target")
+    if job.get("sampling_protocol") != NATURAL_PROTOCOL or not job.get("source_scene"):
+        raise ValueError("v1.2 requires its frozen-source natural landmark protocol")
+    scene = copy.deepcopy(job["source_scene"])
+    design = copy.deepcopy(job["sampling_design"])
+    if scene["split"] != job["split"] or scene["split"] not in {"train", "dev"} or scene["n_usv"] != 6 or scene["n_targets"] != 1:
+        raise ValueError("collection may only read frozen train/dev 6/1 sources")
     target_id = 0
-    source_scene_sha256 = job.get("source_scene_sha256") or hashlib.sha256(canonical_json(scene)).hexdigest()
-    sampling_design = None
-    if pressure:
-        if scene["design"]["difficulty"] != case["difficulty"]:
-            raise ValueError("pressure source scene does not match its preregistered maneuver tier")
-        source_deadline = float(scene["targets"][target_id]["deadline"])
-        scene["targets"][target_id]["deadline"] = case["deadline_s"]
-        sampling_design = {**case, "source_deadline_s": source_deadline,
-                           "absolute_deadline_s": case["deadline_s"],
-                           "stage_rule": "clock landmark" if case["stage"] == "early" else "first holding threshold or registered wait cap",
-                           "natural_importance_weight": None}
-    base_count = case["base_count"]
-    order = np.argsort(np.linalg.norm(np.asarray(scene["usv_state"])[:, :2] - scene["target_pos"][0], axis=1))
-    initial_members = order[:base_count]
+    order = np.argsort(np.linalg.norm(np.asarray(scene["usv_state"])[:, :2] - scene["target_pos"][0], axis=1), kind="stable")
     scene["initial_assignments"] = [-1] * 6
-    for member in initial_members:
+    for member in order[:design["base_count"]]:
         scene["initial_assignments"][int(member)] = target_id
+    unchanged_natural_scene(job["source_scene"], scene)
     world = World(scene)
-    controller = FusionController(checkpoint=job["checkpoint"], baseline=job["baseline"],
-                                  device="cpu", seed=job["seed"])
-    phase = case["hold_fraction_requested"] if pressure else job["hold_phases"][case["phase_index"]]
-    warmup_index = job["index"] // (4 * len(job["hold_phases"])) + job["index"] % 4
-    warmup = job["warmup_times"][warmup_index % len(job["warmup_times"])]
-    if case.get("planned_reinforcement"):
-        warmup = max(float(world.dt_control), warmup)
-    if pressure:
-        warmup = max(case["warmup_s"], float(world.dt_control) if case["planned_reinforcement"] else 0.0)
-    fallback_state, fallback_controller = world.save_state(), copy.deepcopy(controller.save_state())
-    terminal_before_requested_phase = None
-    warmup_frames = [_physical_frame(world)]
-    warmup_cap = case["holding_wait_cap_s"] if pressure and phase > 0 else warmup if pressure else job["max_warmup"]
-    # The pressure design stops online at a registered landmark/cap. No future
-    # outcome is used to rewind an unavailable landmark to just before success.
-    while not world.done and not world.confirmed[target_id]:
-        reached = world.hold[target_id] / world.T_hold >= phase if phase > 0 else world.time >= warmup
-        if pressure and case["planned_reinforcement"] and world.time < world.dt_control - 1e-9:
-            reached = False
-        if reached or world.time >= warmup_cap - 1e-9:
+    if world.horizon < float(world.target_specs[0]["deadline"]) - 1e-9:
+        raise ValueError("source episode horizon would censor the natural task deadline")
+    from scheduling.execution import ensure_fleet_execution_controller
+    controller = ensure_fleet_execution_controller(FusionController(
+        checkpoint=job["checkpoint"], baseline=job["baseline"], device="cpu", seed=job["seed"]))
+    phase = float(design["hold_fraction_requested"])
+    minimum = world.dt_control if design["planned_reinforcement"] else 0.
+    cap = max(float(design["landmark_cap_s"]), minimum)
+    warmup = max(float(design["warmup_s"]), minimum)
+    frames = [_physical_frame(world)]
+    while not world.done:
+        reached = (world.hold[0] / world.T_hold >= phase if phase > 0 else world.time >= warmup)
+        if (reached and world.time >= minimum - 1e-9) or world.time >= cap - 1e-9:
             break
-        fallback_state, fallback_controller = world.save_state(), copy.deepcopy(controller.save_state())
-        world.step(controller.act(world), max_dt=warmup_cap - world.time)
-        warmup_frames.append(_physical_frame(world))
-    if world.done or world.confirmed[target_id]:
-        terminal_before_requested_phase = str(world.reason)
-        if pressure:
-            trajectory = "trajectories/" + name + "-unavailable-warmup.npz"
-            _save_trajectory(out / trajectory, warmup_frames)
-            details = {"sampling_protocol": protocol, "sampling_design": sampling_design,
-                       "source_scene_sha256": source_scene_sha256,
-                       "configured_scene_sha256": hashlib.sha256(canonical_json(scene)).hexdigest(),
-                       "scene_id": scene["id"], "scene_seed": job["seed"], "split": job.get("split", "train"),
-                       "status": "terminal_before_registered_landmark", "observed_terminal_reason": str(world.reason),
-                       "observed_time_s": float(world.time), "observed_safe_confirmation": bool(world.confirmed[target_id] and not str(world.reason).endswith("collision")),
-                       "observed_target_confirmation": bool(world.confirmed[target_id]),
-                       "observed_hold_fraction": float(world.hold[target_id] / world.T_hold),
-                       "observed_physics_steps": int(world.physics_steps),
-                       "trajectory": trajectory, "trajectory_sha256": file_sha256(out / trajectory),
-                       "checkpoint_sha256": job["checkpoint_sha256"], "rewound_to_preterminal": False}
-            return finish_sample(out, name, job["fingerprint"], [], status="unavailable", details=details)
-        world.restore_state(fallback_state)
-        controller.restore_state(fallback_controller)
-        warmup_frames.pop()
-    snapshot = world.save_state()
-    snapshot_identity = snapshot_hash(snapshot)
-    controller_state = copy.deepcopy(controller.save_state())
-    global_state = world.global_state()
-    snapshot_file = "snapshots/" + name + ".json"
-    save_snapshot(out / snapshot_file, scene, snapshot, global_state)
-    warmup_trajectory = "trajectories/" + name + "-warmup.npz"
-    _save_trajectory(out / warmup_trajectory, warmup_frames)
-    before_members = np.flatnonzero(world.assignments == target_id)
+        world.step(controller.act(world), max_dt=cap-world.time)
+        frames.append(_physical_frame(world))
+    configured_sha = hashlib.sha256(canonical_json(scene)).hexdigest()
+    if world.done:
+        trajectory = f"trajectories/{name}-unavailable-warmup.npz"
+        _save_trajectory(out / trajectory, frames)
+        details = dict(sampling_protocol=NATURAL_PROTOCOL, sampling_design=design,
+                       sampling_weight=design["sampling_weight"], source_scene_sha256=job["source_scene_sha256"],
+                       configured_scene_sha256=configured_sha, scene_id=scene["id"], scene_seed=scene["seed"], split=scene["split"],
+                       observed_terminal_reason=world.reason, observed_time_s=float(world.time),
+                       observed_safe_confirmation=bool(world.confirmed[0] and not world.reason.endswith("collision")),
+                       observed_physics_steps=int(world.physics_steps), trajectory=trajectory,
+                       trajectory_sha256=file_sha256(out/trajectory), checkpoint_sha256=job["checkpoint_sha256"],
+                       rewound_to_preterminal=False)
+        return finish_sample(out, name, job["fingerprint"], [], status="unavailable", details=details)
+    snapshot, controller_state = world.save_state(), copy.deepcopy(controller.save_state())
+    identity = snapshot_hash(snapshot)
+    snapshot_file, warmup_file = f"snapshots/{name}.json", f"trajectories/{name}-warmup.npz"
+    save_snapshot(out/snapshot_file, scene, snapshot, world.global_state())
+    _save_trajectory(out/warmup_file, frames)
+    before_members = np.flatnonzero(world.assignments == 0)
     idle = np.flatnonzero(world.assignments < 0)
-    idle = idle[np.argsort(np.linalg.norm(world.state[idle, :2] - world.target_pos[target_id], axis=1))]
-    hold_fraction = float(world.hold[target_id] / world.T_hold)
-    records = []
-    for count in ([case["final_count"]] if balanced else range(len(before_members), 7)):
-        added = idle[:count - len(before_members)].tolist()
-        try:
-            world.restore_state(copy.deepcopy(snapshot))
-            controller.restore_state(copy.deepcopy(controller_state))
-            before_hash = snapshot_hash(world.save_state())
-            physical_before = world.state.copy()
-            start = float(world.time)
-            if added:
-                world.apply_decision(_decision(world, target_id, added, reinforcement=True))
-            if not np.array_equal(world.state, physical_before) or float(world.time) != start:
+    idle = idle[np.argsort(np.linalg.norm(world.state[idle, :2] - world.target_pos[0], axis=1), kind="stable")]
+    added = idle[:design["final_count"] - len(before_members)].tolist()
+    hold_fraction = float(world.hold[0]/world.T_hold)
+    start = float(world.time)
+    before_steps = int(world.physics_steps)
+    events = []
+    try:
+        if added:
+            previous_state = world.state.copy()
+            decision = _decision(world, 0, added, reinforcement=True)
+            world.apply_decision(decision)
+            if not np.array_equal(previous_state, world.state) or world.time != start:
                 raise AssertionError("reinforcement changed physical state or time")
-            member_features, task_features = observation_features(world, target_id)
-            planning_global_state = world.global_state()
-            future_frames = [_physical_frame(world)]
-            initial_steps = int(world.physics_steps)
-            stop = min(start + job["horizon"], world.horizon)
-            while not world.done and not world.confirmed[target_id] and world.time < stop - 1e-9:
-                world.step(controller.act(world), max_dt=stop - world.time)
-                future_frames.append(_physical_frame(world))
-            confirmed = bool(world.confirmed[target_id])
-            collision = str(world.reason).endswith("collision")
-            elapsed = float(world.time - start)
-            physics_steps = int(world.physics_steps) - initial_steps
-            when = float(world.completion_times[target_id]) if confirmed else None
-            if confirmed and not collision:
-                label_status = "safe_confirmation"
-            elif collision:
-                label_status = "observed_collision"
-            elif world.reason == "timeout" and world.time >= float(world.target_specs[target_id]["deadline"]) - 1e-8:
-                label_status = "deadline_failure"
-            elif world.reason == "timeout":
-                label_status = "episode_horizon_censored"
-            else:
-                label_status = "label_horizon_censored"
-            trajectory = "trajectories/" + name + f"-members-{count}.npz"
-            _save_trajectory(out / trajectory, future_frames)
-            record = {
-                "schema": "usv-ch5-efficacy-v1", "run_fingerprint": job["fingerprint"],
-                "state_id": name, "scene_id": scene["id"], "scene_seed": job["seed"], "split": job.get("split", "train"),
-                "source_scene_sha256": source_scene_sha256,
-                "configured_scene_sha256": hashlib.sha256(canonical_json(scene)).hexdigest(),
-                "geometry": scene["design"]["geometry"], "label_scope": "deadline_stratified_task_with_real_idle_vessels" if pressure else "one_task_with_real_idle_vessels",
-                "sampling_protocol": protocol, "sampling_design": sampling_design,
-                "natural_distribution_calibration_eligible": not pressure,
-                "actual_sampling_stage": "holding" if hold_fraction > 0 else "approaching",
-                "planning_global_state": planning_global_state,
-                "members": [member["id"] for member in member_features],
-                "terminal_before_requested_phase": terminal_before_requested_phase,
-                "snapshot": snapshot_file, "snapshot_time_s": start,
-                "warmup_trajectory": warmup_trajectory, "trajectory": trajectory,
-                "trajectory_sha256": file_sha256(out / trajectory),
-                "warmup_trajectory_sha256": file_sha256(out / warmup_trajectory),
-                "state_hash_before": before_hash, "checkpoint_sha256": job["checkpoint_sha256"],
-                "baseline": job["baseline"], "target_id": int(target_id),
-                "target_mode": scene["targets"][target_id]["mode"],
-                "target_spec": copy.deepcopy(scene["targets"][target_id]),
-                "feature_frame": "relative_world_xy_and_vessel_body_velocity",
-                "member_features": member_features, "task_features": task_features,
-                "difficulty": scene["design"]["difficulty"],
-                "members_before": len(before_members), "members_after": count,
-                "member_ids_before": before_members.tolist(), "added_member_ids": added,
-                "midtask_reinforcement": bool(added and start > 0),
-                "hold_phase_requested": phase, "hold_phase_reached": bool(hold_fraction >= phase),
-                "hold_fraction": hold_fraction, "hold_required_s": float(world.T_hold),
-                "future_horizon_s": job["horizon"], "future_elapsed_s": elapsed,
-                "target_confirmed": confirmed, "safe_target_confirmation": bool(confirmed and not collision),
-                "collision": collision, "future_reason": str(world.reason),
-                "stopped_on": "target_confirmation" if confirmed else "terminal" if world.done else "label_horizon",
-                "actual_confirmation_time_s": when,
-                "remaining_confirmation_time_s": (when - start) if confirmed else None,
-                "censored": not confirmed, "physics_steps": physics_steps,
-                "label_status": label_status,
-                "right_censored": label_status in {"episode_horizon_censored", "label_horizon_censored"},
-                "observed_task_failure": label_status in {"observed_collision", "deadline_failure"},
-                "final_state": world.state.copy(), "final_target_pos": world.target_pos.copy(),
-            }
-        finally:
-            world.restore_state(copy.deepcopy(snapshot))
-            controller.restore_state(copy.deepcopy(controller_state))
-        record["state_hash_after"] = snapshot_hash(world.save_state())
-        if record["state_hash_after"] != snapshot_identity:
-            raise AssertionError("future label collection failed exact state restoration")
-        validate_efficacy_record(record)
-        records.append(json_value(record))
-    return finish_sample(out, name, job["fingerprint"], records,
-                         details={"hold_phase_requested": phase, "actual_hold_fraction": hold_fraction,
-                                  "sampling_protocol": protocol, "sampling_design": sampling_design})
+            events.append(dict(kind="task_reinforced", time=start, target_id=0, members=added,
+                               members_before=before_members.tolist(), members_after=world._crews[0].tolist(),
+                               physical_state=world.state[added].tolist(), decision=decision.to_dict()))
+        member_features, task_features = observation_features(world, 0)
+        planning_global_state = world.global_state()
+        role_mapping = controller.coalition_config(world, 0)
+        future_frames = [_physical_frame(world)]
+        # The physical environment's existing natural deadline is the only
+        # unsuccessful time stop. The collector never applies a label window.
+        while not world.done and not world.confirmed[0]:
+            world.step(controller.act(world))
+            future_frames.append(_physical_frame(world))
+        confirmed = bool(world.confirmed[0])
+        collision = str(world.reason).endswith("collision")
+        when = float(world.completion_times[0]) if confirmed else None
+        if confirmed and not collision:
+            label_status = "safe_confirmation"
+        elif collision:
+            label_status = "observed_collision"
+        elif world.reason == "timeout" and world.time >= float(scene["targets"][0]["deadline"]) - 1e-7:
+            label_status = "deadline_failure"
+        else:
+            raise RuntimeError("natural collection encountered a non-task window truncation")
+        trajectory = f"trajectories/{name}-members-{design['final_count']}.npz"
+        _save_trajectory(out/trajectory, future_frames)
+        event_file = f"trajectories/{name}.events.jsonl"
+        (out/event_file).write_bytes(b"".join(canonical_json(event) for event in events))
+        record = dict(schema="usv-ch5-efficacy-v1", foundation_version="v1.2-foundation",
+            execution_policy=controller.execution_policy,
+            run_fingerprint=job["fingerprint"], state_id=name, scene_id=scene["id"], scene_seed=scene["seed"], split=scene["split"],
+            source_scene_sha256=job["source_scene_sha256"], configured_scene_sha256=configured_sha,
+            source_deadline_s=float(job["source_scene"]["targets"][0]["deadline"]),
+            geometry=scene["design"]["geometry"], label_scope="natural_task_with_real_idle_vessels",
+            sampling_protocol=NATURAL_PROTOCOL, sampling_design=design, sampling_weight=design["sampling_weight"],
+            reference_joint_probability=design["reference_joint_probability"], proposal_joint_probability=design["proposal_joint_probability"],
+            natural_distribution_calibration_eligible=True, actual_sampling_stage="holding" if hold_fraction > 0 else "approaching",
+            planning_global_state=planning_global_state, members=[member["id"] for member in member_features],
+            terminal_before_requested_phase=None, snapshot=snapshot_file, snapshot_time_s=start,
+            warmup_trajectory=warmup_file, trajectory=trajectory, events=event_file,
+            trajectory_sha256=file_sha256(out/trajectory), warmup_trajectory_sha256=file_sha256(out/warmup_file),
+            events_sha256=file_sha256(out/event_file), state_hash_before=identity, checkpoint_sha256=job["checkpoint_sha256"],
+            baseline=job["baseline"], target_id=0, target_mode=scene["targets"][0]["mode"], target_spec=scene["targets"][0],
+            feature_frame="relative_world_xy_and_vessel_body_velocity", member_features=member_features, task_features=task_features,
+            role_mapping=role_mapping, difficulty=scene["design"]["difficulty"],
+            members_before=len(before_members), members_after=design["final_count"], member_ids_before=before_members.tolist(),
+            added_member_ids=added, midtask_reinforcement=bool(added and start > 0),
+            hold_phase_requested=phase, hold_phase_reached=bool(hold_fraction >= phase), hold_fraction=hold_fraction,
+            hold_required_s=float(world.T_hold), future_horizon_s=float(scene["targets"][0]["deadline"])-start,
+            future_elapsed_s=float(world.time-start), target_confirmed=confirmed, safe_target_confirmation=bool(confirmed and not collision),
+            collision=collision, future_reason=str(world.reason), stopped_on="target_confirmation" if confirmed else "terminal",
+            actual_confirmation_time_s=when, remaining_confirmation_time_s=when-start if confirmed else None,
+            censored=False, confirmation_time_observed=confirmed, physics_steps=int(world.physics_steps)-before_steps,
+            label_status=label_status, right_censored=False, observed_task_failure=not (confirmed and not collision),
+            final_state=world.state.copy(), final_target_pos=world.target_pos.copy())
+    finally:
+        world.restore_state(copy.deepcopy(snapshot))
+        controller.restore_state(controller_state)
+    record["state_hash_after"] = snapshot_hash(world.save_state())
+    validate_efficacy_record(record)
+    return finish_sample(out, name, job["fingerprint"], [json_value(record)],
+                         details=dict(sampling_protocol=NATURAL_PROTOCOL, sampling_design=design, sampling_weight=design["sampling_weight"]))
 
 
-def main():
+def sampling_audit(out, rows, summary, expected):
+    labeled = {row["state_id"]: row for row in rows}
+    unavailable, strata = [], {}
+    for marker in summary["samples"]:
+        name = Path(marker["records"]).stem
+        design = marker["details"]["sampling_design"]
+        item = strata.setdefault(design["stratum"], dict(attempts=0, labeled=0, unavailable=0, observed_failures=0, reinforcements=0))
+        item["attempts"] += 1
+        row = labeled.get(name)
+        if row is None:
+            if marker["status"] == "collected" or marker["count"]:
+                raise ValueError("a completed attempt has lost its label")
+            item["unavailable"] += 1
+            unavailable.append(dict(state_id=name, **marker["details"]))
+        else:
+            item["labeled"] += 1
+            item["observed_failures"] += int(row["observed_task_failure"])
+            item["reinforcements"] += int(row["midtask_reinforcement"])
+    ledger = Path(out)/"unavailable_landmarks.jsonl"
+    ledger.write_bytes(b"".join(canonical_json(row) for row in unavailable))
+    return dict(protocol=NATURAL_PROTOCOL, planned_attempts=expected, completed_attempts=len(summary["samples"]),
+                labeled_attempts=len(rows), unavailable_attempts=len(unavailable),
+                all_completed_attempts_accounted_for=len(rows)+len(unavailable)==len(summary["samples"]),
+                all_requested_attempts_completed=len(summary["samples"])==expected,
+                unavailable_ledger=ledger.name, unavailable_ledger_sha256=file_sha256(ledger),
+                strata=strata, no_outcome_dependent_acceptance=True, terminal_rewind=False,
+                labeled_outcomes_condition_on_observable_landmark=True, population_risk_is_real_world_prevalence=False)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--baseline", choices=("ARBoids", "ArrivalCost+Fusion", "Boids"), default="ARBoids")
-    parser.add_argument("--states", type=int, default=2_400)
+    parser.add_argument("--scenario-dataset", type=Path, required=True, help="Frozen train/dev library; eval/holdout forbidden")
     parser.add_argument("--split", choices=("train", "dev"), default="train")
-    parser.add_argument("--sampling-protocol", choices=("natural", "pressure-v1", "pressure-v2"), default="natural",
-                        help="Natural calibration protocol or preregistered Ch5-only deadline/landmark pressure design")
-    parser.add_argument("--scenario-dataset", type=Path, help="Use fixed 6/1 initial states from a frozen dev manifest; eval is forbidden")
-    parser.add_argument("--all-reinforcement-alternatives", action="store_true", help="Counterfactual alternatives instead of balanced final-size sampling")
-    parser.add_argument("--seed-start", type=int, default=60_000)
-    parser.add_argument("--horizon", type=float, default=120.0)
-    parser.add_argument("--max-warmup", type=float, default=180.0)
-    parser.add_argument("--hold-phases", type=float, nargs="+", default=[0.0, 0.25, 0.5, 0.75])
-    parser.add_argument("--warmup-times", type=float, nargs="+", default=[0.0, 10.0, 30.0, 60.0])
+    parser.add_argument("--sampling-protocol", choices=(NATURAL_PROTOCOL,), default=NATURAL_PROTOCOL)
+    parser.add_argument("--states", type=int, default=4000)
+    parser.add_argument("--design-seed", type=int, default=1212)
+    parser.add_argument("--tier-proposal", type=float, nargs=3, help="Predeclared low/medium/high proposal; exact allocated P/Q is retained")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
     parser.add_argument("--merge-only", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.baseline != "Boids" and args.checkpoint is None:
-        parser.error("a learned efficacy collector requires an on-disk trained checkpoint")
-    if args.states < 1 or args.horizon <= 0 or args.max_warmup < 0:
-        parser.error("positive state count/horizon and nonnegative warmup are required")
-    if args.sampling_protocol.startswith("pressure-") and (args.horizon != 180.0 or args.all_reinforcement_alternatives):
-        parser.error("pressure protocols require --horizon 180 and their balanced, preassigned reinforcement arms")
-    if any(not 0 <= phase < 1 for phase in args.hold_phases) or any(t < 0 for t in args.warmup_times):
-        parser.error("hold phases must be in [0,1), warmup times nonnegative")
+        parser.error("a learned collector requires its fixed checkpoint")
     if not 0 <= args.shard_index < args.shard_count:
         parser.error("require 0 <= shard-index < shard-count")
-    source_scenes = []
-    if args.scenario_dataset:
-        if args.split != "dev":
-            parser.error("a frozen calibration source requires --split dev")
-        source_manifest = json.loads((args.scenario_dataset / "manifest.json").read_text(encoding="utf-8"))
-        if source_manifest.get("split") != "dev":
-            parser.error("calibration collection must never read the eval library")
-        source_scenes = list(benchmark_scenes(args.scenario_dataset, ["6_1"]))
-        if not source_scenes or any(scene["split"] != "dev" for _, scene in source_scenes):
-            parser.error("invalid frozen dev source scenes")
-    by_tier = {tier: [(entry, scene) for entry, scene in source_scenes if scene["design"]["difficulty"] == tier]
-               for tier in ("low", "medium", "high")}
-    if source_scenes and args.sampling_protocol.startswith("pressure-") and any(not rows for rows in by_tier.values()):
-        parser.error("pressure dev pilot requires real source scenes in all three maneuver tiers")
+    manifest = json.loads((args.scenario_dataset/"manifest.json").read_text())
+    if manifest.get("split") != args.split or args.split not in {"train", "dev"}:
+        parser.error("never read evaluation/holdout for label acquisition")
+    sources = list(benchmark_scenes(args.scenario_dataset, ["6_1"]))
+    if len(sources) != 100:
+        parser.error("the declared source reference population has exactly 100 frozen 6/1 cases")
+    proposal = dict(zip(("low", "medium", "high"), args.tier_proposal)) if args.tier_proposal else None
+    selected = select_natural_design(sources, states=args.states, seed=args.design_seed, tier_proposal=proposal)
+    definition = {key: value for key, value in vars(args).items() if key not in {"out", "checkpoint", "workers", "shard_index", "shard_count", "merge_only"}}
+    definition.update(schema="usv-ch5-efficacy-v1", foundation_version="v1.2-foundation",
+                      source_dataset_manifest_sha256=file_sha256(args.scenario_dataset/"manifest.json"),
+                      acquisition_design_sha256=hashlib.sha256(canonical_json([{key: item[key] for key in ("source_scene_sha256", "sampling_design")} for item in selected])).hexdigest(),
+                      final_holdout_generated=False, final_holdout_read=False, deadline_override=False, outcome_filtering=False)
     checkpoint = str(args.checkpoint.resolve()) if args.checkpoint else None
-    definition = {k: v for k, v in vars(args).items() if k not in ("out", "checkpoint", "workers", "shard_index", "shard_count", "merge_only")}
-    definition["schema"] = "usv-ch5-efficacy-v1"
-    definition["source_dataset_manifest_sha256"] = file_sha256(args.scenario_dataset / "manifest.json") if args.scenario_dataset else None
-    if args.sampling_protocol.startswith("pressure-"):
-        definition["protocol_definition"] = pressure_protocol_definition(args.sampling_protocol)
     fingerprint, digest = prepare_collection(args.out, definition, checkpoint)
-    jobs = []
-    for i in range(args.states):
-        if args.merge_only or i % args.shard_count != args.shard_index:
-            continue
-        entry, scene = None, None
-        if source_scenes:
-            if args.sampling_protocol.startswith("pressure-"):
-                case = pressure_collection_case(i, args.sampling_protocol)
-                choices = by_tier[case["difficulty"]]
-                entry, scene = choices[case["source_index_within_tier"] % len(choices)]
-            else:
-                entry, scene = source_scenes[i % len(source_scenes)]
-        jobs.append({"out": str(args.out.resolve()), "index": i,
-                     "seed": scene["seed"] if scene else args.seed_start + i,
-                     "source_scene": scene, "source_scene_sha256": entry["sha256"] if entry else None,
-                     "checkpoint": checkpoint, "checkpoint_sha256": digest, "fingerprint": fingerprint,
-                     "baseline": args.baseline, "horizon": args.horizon, "max_warmup": args.max_warmup,
-                     "split": args.split, "balanced": not args.all_reinforcement_alternatives,
-                     "sampling_protocol": args.sampling_protocol,
-                     "hold_phases": args.hold_phases, "warmup_times": args.warmup_times})
-    result = collect_jobs(collect_state, jobs, args.workers, args.out)
-    rows = [json.loads(line) for line in (args.out / "dataset.jsonl").read_text(encoding="utf-8").splitlines()]
-    states = {row["state_id"]: row for row in rows}
-    result["coverage"] = {
-        "member_counts_after": dict(Counter(str(row["members_after"]) for row in rows)),
-        "target_modes": dict(Counter(row["target_mode"] for row in rows)),
-        "difficulty": dict(Counter(row["difficulty"] for row in states.values())),
-        "distinct_requested_m_phase_difficulty": len({(row["members_before"], row["hold_phase_requested"], row["difficulty"]) for row in states.values()}),
-        "actual_positive_hold_states": sum(row["hold_fraction"] > 0 for row in states.values()),
-        "unreached_requested_hold_states": sum(not row["hold_phase_reached"] for row in states.values()),
-        "positive_hold_reinforcement_labels": sum(row["hold_fraction"] > 0 and bool(row["added_member_ids"]) for row in rows),
-    }
-    result["information_quality"] = efficacy_information(rows)
-    if args.sampling_protocol.startswith("pressure-"):
-        result["sampling_audit"] = pressure_sampling_audit(args.out, rows, result, args.states, args.sampling_protocol)
-    atomic_json(args.out / "collection_summary.json", result)
-    print(json.dumps({"out": str(args.out), "states": result["states"], "labels": result["labels"]}))
+    atomic_json(args.out/"acquisition_design.json", [{key: item[key] for key in ("source_scene_sha256", "sampling_design")} for item in selected])
+    jobs = [dict(out=str(args.out.resolve()), index=i, seed=item["source_scene"]["seed"], **item,
+                 fingerprint=fingerprint, checkpoint=checkpoint, checkpoint_sha256=digest,
+                 baseline=args.baseline, split=args.split, sampling_protocol=NATURAL_PROTOCOL)
+            for i, item in enumerate(selected) if not args.merge_only and i % args.shard_count == args.shard_index]
+    summary = collect_jobs(collect_state, jobs, args.workers, args.out)
+    rows = [json.loads(line) for line in (args.out/"dataset.jsonl").read_text().splitlines() if line.strip()]
+    summary["information_quality"] = efficacy_information(rows)
+    summary["sampling_audit"] = sampling_audit(args.out, rows, summary, len(selected))
+    atomic_json(args.out/"collection_summary.json", summary)
+    print(json.dumps(dict(states=summary["states"], labels=summary["labels"], quality=summary["information_quality"]["status"])))
 
 
 if __name__ == "__main__":

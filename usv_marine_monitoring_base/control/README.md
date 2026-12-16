@@ -1,82 +1,66 @@
-# Continuous fusion-control interfaces
+# v1.2 continuous-control interfaces
 
-`FusionController.act(world)` returns one normalized port/starboard command for every vessel, including idle vessels. Only `World.step` changes physical state. The environment applies its common safety filter to all baseline methods.
+`FusionController.act(world)` returns bounded twin-thruster commands for every real vessel. Only `World.step` advances physical state. All methods share the environment's short reactive safety projection; the controller must handle longer-range approaches and crossing traffic.
 
-```python
-from control.controller import FusionController
+`Boids`, `SAC`, `ARBoids`, and `ArrivalCost+Fusion` are distinct named methods. A learned controller requires a real checkpoint, except the explicit `training=True, actor=...` path. Pure SAC requires its separately trained role; a fusion actor cannot be relabeled as SAC.
 
-controller = FusionController(checkpoint="runs/fusion-seed41/lower.pt", baseline="ARBoids")
-while not world.done:
-    world.step(controller.act(world))
-```
+## Physical-only SAC
 
-Supported names are `Boids`, `SAC`, `ARBoids`, and `ArrivalCost+Fusion`. Boids sets the mixture to zero. The named SAC baseline requires an independently trained `policy_mode=sac` checkpoint and fixes the mixture to one; ARBoids uses a `policy_mode=fusion` checkpoint and the learned Adapter. Loading a fusion checkpoint as the named SAC baseline is rejected. Every learned baseline requires a checkpoint. `training=True, actor=...` is the explicit exception for an in-memory network being trained or tested.
+`observe(world, mode="sac")` (alias `"pure"`) uses the independent `marine-physical-sac-v1` contract. It does not import/call the Boids field routine, read reference slots or role assignments, or expose desired forces, desired headings, teacher actions, separation/alignment/cohesion forces. Its 67 packed values contain:
 
-`world.set_coalition_config(pi, lambdas, target_id)` assigns slots and fusion weights. `pi[k]` is the slot assigned to the kth vessel in the sorted coalition; `lambdas[k]` is that same vessel's mixture weight. `None` uses the Adapter. A fixed vector overrides the Adapter for fusion baselines. Boids and SAC retain their named zero/one endpoints. Configuration changes never modify position, heading, velocity or physical time.
+- 19 measured ego/task values: target relative position and velocity, own surge/sway/yaw rate, observed target velocity, actual range/bearing, coverage, hold, participation, nearest obstacle ranges, crew size and remaining time fraction.
+- 8 measured nearest-obstacle context values: relative position and velocity of the nearest other hull and nearest still-active target.
+- Five padded 7-value teammate relative-state rows and their five validity masks.
 
-The Boids field contains separate inverse-square separation, velocity alignment, centroid cohesion, and moving-ring guidance. Radial and tangential feedback approach an assigned target-relative slot without prescribing a chord through the target. The dynamics-aware surge/yaw servo uses the standard foundation Fossen coefficients; large heading errors reduce forward speed. This is a declared task-specific thrust mapping, not a claim that the original ARBoids unit-vector thrust mapping was unchanged.
+The full MOE topology remains 256 ego + 256 physical context + 128 mean-neighbor features. Decision remains 640→512→512 with two squashed Gaussian actuator outputs. Each full critic remains 768→512→512→1, with a 128-value embedding of the two physical actions. Adapter layers are retained but bypassed and receive no pure-SAC update. No rule action is computed to manufacture a logging placeholder: `action_details()["boids"]` is `None` for SAC. The executed raw action is exactly Decision output; mathematical actuator saturation and the common safety projection still apply.
 
-`ArrivalCost+Fusion` solves the geometric ETA assignment with Hungarian matching once per configuration period. A small improvement threshold avoids assignment chatter. ETA is used only for ranking slots, never for moving the physical clock. Previous matching and its update time are kept in the World snapshot.
+Pure SAC requires `imitation_steps=imitation_updates=bc_updates=0`. Nonzero teacher collection or supervised updates are rejected. Initial validation is the random-initialized policy before its first RL update. No BC or teacher loss is used during pure-SAC training. The task reward is shared geometric coverage/hold/safety feedback, with no unobserved assigned-slot error.
 
-## Networks and learning
+## Adaptive fusion and roles
 
-`sac.py` retains the complete MOE/Decision/Adapter/twin-Q backbone: independent self/Boids branches, masked mean neighbor embedding, a 640→512→512 Decision network, two-dimensional squashed Gaussian actions, an action-conditioned Adapter mean head, and independent critics with 768→512→512→1 layers and joint `(a_DRL_left,a_DRL_right,theta)` encoding. New observation dimensions are 27 ego/features, up to five 7-dimensional neighbors, five mask entries, and two Boids actions: 69 packed values per vessel.
+New fusion training uses `marine-fusion-external-context-v5`: 27 ego/guidance values, two Boids actuator values, eight observed external-obstacle position/velocity values, five 7-value teammate rows and five masks, totaling 77. The external context selects the nearest hull outside the current coalition and the nearest unfinished target other than its assigned target; an absent entity contributes zeros. It supplies no future target model, and does not represent all secondary external threats. The full MOE/Decision/action-conditioned Adapter/joint-action twin-Q structure is retained. The conditional Gaussian Adapter uses `lambda=(tanh(z)+1)/2` with the exact half-range Jacobian and a separate entropy temperature. Behavior samples, Actor optimization and Bellman backups share the same joint distribution. Deterministic execution transforms the conditional latent mean. There is no acceptance-band clamp or fixed learned lambda.
 
-Version 1.1 repairs the Adapter's sampling and entropy objective. Its existing mean head is augmented by one learned scalar `adapter_log_std`: `theta=(tanh(z_A)+1)/2`, with `z_A` Gaussian conditional on the state and sampled Decision action. Each vessel receives an independent reparameterized sample. Behavior, Actor optimization and Bellman targets use the same distribution. Its exact log density includes `log[0.5*(1-tanh(z_A)^2)]`; the joint log density is the Decision term plus the conditional Adapter term. Separate learned temperatures regulate the two components, with default entropy targets −2.0 and −0.5. Deterministic evaluation transforms the latent means. There is no fixed mixture or clamp to an acceptance interval.
+Explicit legacy contracts remain readable: `marine-fusion-role-v3` has 69 values; `marine-fusion-physical-context-v4` has 77 but may select its own teammates or assigned target again. No checkpoint is silently padded or assigned the newer semantics. The pure-SAC 67-value contract remains unchanged.
 
-The original deterministic Adapter plus externally added, batch-shared noise is retained only for explicit legacy checkpoint loading. The `theta_noise` key selects that legacy noise behavior; it does not switch v2 away from its conditional Gaussian. This is a documented training-consistency repair of the preserved architecture, not a claim of unchanged original-paper numerical behavior. See `docs/LOWER_MAPPING.md` for the full module mapping and audit boundaries.
+Role 0 is in front of the target along its instantaneous observed velocity; near zero speed uses observed target heading. Roles proceed clockwise. `pi[k]` maps the kth member in the current coalition-member order to a role. Input `lambdas[k]` belongs to that member, not the role. `None` selects the autonomous Adapter. Boids and pure SAC remain their zero/one endpoints.
 
-```bash
-# Small real learning/serialization diagnostic, not a performance experiment.
-python -m control.train --out runs/control-smoke --steps 48 --warmup 8 \
-  --batch-size 16 --capacity 256 --threads 1 --workers 1 --validation-every 0
+`controller.coalition_config(world, target_id)` and `action_details()["role_maps"]` expose `member_ids`, `pi`, `role_to_member_index`, `role_to_member_id`, `lambdas_member`, and `lambdas_role`. The latter uses actual executed pre-safety fusion weights. Configuration changes never move physical state or time. Confirmed targets leave every control obstacle/observation set.
 
-# Stored v1.1 experiment configurations; schedule resources before launching.
-python -m control.train --config configs/foundation_v11_fusion.json \
-  --out runs/fusion-seed41 --seed 41
-python -m control.train --config configs/foundation_v11_sac.json \
-  --out runs/sac-seed41 --seed 41
+ArrivalCost+Fusion uses the declared ETA/Hungarian assignment once per configuration period. It does not substitute ETA for real elapsed time. `top_k_matchings` ranks true permutations by geometric ETA and crossing count, retaining the previous assignment and, when K≥2, a prior pair-swap neighbor. Every candidate contains explicit role maps. These candidate rankings are neither physical forecasts nor a future learned optimizer.
 
-# Resume a full v2 training checkpoint, retaining its recorded curriculum.
-python -m control.train --out runs/fusion-seed41 \
-  --resume runs/fusion-seed41/lower.pt --steps 200000
-```
+## Frozen-library training and evidence
 
-The trainer cycles 3–6-vessel single coalitions and six-vessel/two-target episodes with idle vessels and real post-completion reassignment. Target modes cover linear, circle, sine, APF and bearing response. Training difficulty randomly includes low, medium and high by default. A four-stage curriculum changes the environment's `L_agi`; target dynamics combine it with each scene's `agility` without repeatedly modifying the stored capability parameters. Training excludes both reserved dev and eval seeds. The default 60-case validation grid covers all five motion modes, four coalition sizes and three difficulty levels on separate dev seeds. Repeat the stored configurations with independent seeds 41, 73 and 109 for the three-seed comparison.
-
-By default eight persistent worker processes own their physics worlds. Each uses one numerical thread; the parent batches every worker's observations for one GPU Actor inference and performs all SAC updates on that device. `steps` counts actual World.step calls summed across workers, not process rounds or vessel rows. `update_every` retains that same unit. `--workers 1` uses the sequential collector. The worker count and learner threads are explicit so the caller can stay within its measured CPU/memory allocation.
-
-`policy_mode=sac` fixes theta to one in behavior, replay generation, target-Q actions and Actor-Q actions. The Adapter layers are retained but receive no update from this ablation, and no Adapter entropy or temperature enters its objective. Optional Boids imitation trains the Decision branch before genuine SAC in either mode; imitation interactions and updates remain separately labelled. The stored configuration records the actual initialization and learning settings. Adapter-specific settings (`initial_adapter_log_std`, `initial_adapter_alpha`, `adapter_target_entropy`) and `decision_target_entropy` are supplied through the JSON/YAML configuration.
-
-Current checkpoints use `marine-foundation-sac-v2` and record `conditional-squashed-gaussian-v2` plus the Actor constructor metadata. `lower.pt` contains the full networks, optimizers, both temperature states for fusion, RNG states and optionally replay. Validation checkpoints, `best.pt` and `stable_best.pt` are marked `inference_only` and cannot be used to resume training. `load_actor` also accepts foundation-v1 checkpoints through an explicit `legacy-deterministic-v1` path for historical comparison; training refuses silent v1→v2 continuation, policy-mode mismatches or changed entropy objectives. Original upstream weights require their original interface or an explicit diagnostic mapping.
-
-Each validation preserves `checkpoints/validation_<step>.pt`. `best.pt` selects only final-curriculum candidates, ranked by success rate, fewer collisions, then shorter successful completion time. `stable_best.pt` is created only from a window satisfying the empirical plateau criterion; `selection.json` records that evidence. The criterion uses the configured window of final-curriculum points, a success floor, collision ceiling, success-rate span, relative mean-return span and relative completion-time span. These thresholds are empirical stability checks, not mathematical convergence claims. Budget termination is explicitly `budget_exhausted`; `--early-stop-plateau` stops only when the criterion passes and records `empirical_plateau_criterion` instead.
-
-`train.jsonl`, `validation.jsonl`, `config.json` and `summary.json` record actual execution, including `policy_mode`, physical workers and updates. Training diagnostics include both entropies and temperatures, Adapter/Decision gradient norms, sampled mixture variation and deterministic state-dependent mixture variation. Resuming a full checkpoint restores saved replay/optimizers/RNGs, preserves the recorded curriculum schedule and starts fresh physical episodes; it is not bitwise continuation of an interrupted active world.
-
-The execution kernel in `env/dynamics.py` is the corrected Fossen model described in `docs/LOWER_MAPPING.md`. Its mass/drag/thruster parameters derive from ARBoids WAMV, but its Coriolis, velocity-frame and current semantics are explicitly revised. The historical `source_check.py` imports `marine.*`; its old equal-weight and dynamics results do not establish equivalence for the current physical kernel or v2 policy distribution. Current safety prediction uses the same hull and target integrators, including batched reactive targets, and remains an empirical filter rather than a formal safety guarantee.
-
-## Candidate rollouts and future extensions
-
-```python
-from control.matching import top_k_matchings
-from control.rollout import RolloutCost
-
-snapshot = world.save_state()
-candidates = top_k_matchings(world, target_id=0, k=6)
-result = RolloutCost(world, controller).rollout_cost(
-    snapshot, candidates[0]["pi"], [0.3] * len(world._crews[0]),
-    horizon_H=15.0, target_id=0,
-)
-```
-
-Candidate ranking combines geometric ETA and segment-crossing features, includes the previous assignment, and includes the two-opt neighborhood. Hypothetical segments are ranking features only; actual candidates are executed through the controller and full World physics. `RolloutCost` freezes configuration updates for the requested horizon and restores the caller's complete World/controller state even on errors. Its labels contain measured elapsed time, physical steps, final state, feasibility and costs for approach, coverage, hold and safety. The scalar cost is a declared weighted training label, not an estimated completion time or success probability.
-
-`AbstractFutureCostEstimator` and `CEMPlanner` are unimplemented extension points. Neither is called by the delivered baselines.
-
-Current controller and distribution checks:
+Main training requires already frozen train/dev/eval manifests. `--train-library` supplies immutable initial cases. The ordinary collector uses the 400 single-target scenes; explicitly configured `mission_training=true` adds real event-driven multi-target worlds, with separate single/multi World-step and Replay-insertion counts. Only active assigned vessels enter the learned-policy Replay; IDLE safety control is not mislabeled as the actor's action. `--dev-library` supplies a fixed size-interleaved development subset selected before training. Only the eval manifest identity/time is read by training; no eval scenes or outcomes are used. File hashes are verified and logged. Natural scene deadlines/horizons are retained; only the explicitly recorded training `L_agi` curriculum varies, ending exactly at 1. Validation always uses 1. Generated cases require `experiment_role="pilot"` and separate calibration seeds.
 
 ```bash
-python -m pytest tests/test_control_contract.py tests/test_v11_fusion.py \
-  tests/test_v11_predictive_safety.py tests/test_v11_batched_targets.py
+# Three independent seeds for each role; schedule resources before launching.
+python -X utf8 scripts/train_foundation.py \
+  --train-library data/benchmarks_v12/train --dev-library data/benchmarks_v12/dev \
+  --out results/v12/main_training --device cpu --workers 4 --threads 2
+
+# Optional bounded GPU allocation, after checking other jobs' headroom.
+python -X utf8 scripts/train_foundation.py \
+  --train-library data/benchmarks_v12/train --dev-library data/benchmarks_v12/dev \
+  --out results/v12/main_training --device cuda:0 --cuda-memory-fraction .12 \
+  --workers 4 --threads 1
 ```
+
+The driver runs one learner at a time. Worker counts and threads are explicit. The CUDA allocator cap is applied before model/optimizer allocation; it does not reserve memory or guarantee that other processes will leave sufficient capacity.
+
+Every log distinguishes BC interactions/updates from real RL environment steps and SAC updates. The fusion role may use explicitly recorded Decision-only BC before RL; the pure role may not. `initial_validation.initialization_phase` records whether step zero is random or after BC. `rl_phase_start` records the transition. Active-vessel lambda samples produce both joint episode standard deviation and per-member temporal standard deviations, preventing between-member differences from being mislabeled temporal adaptation.
+
+`best.pt` and `stable_best.pt` selection uses development evidence only. The fixed five-point empirical plateau checks success/collision levels, variation of success, return and successful completion time, and minimum real RL steps/updates. It never enforces a desired eval ranking or clips a policy into a performance band. Budget exhaustion and empirical stability are separate outcomes; neither is mathematical convergence.
+
+An explicitly preregistered observer run may instead select its **final** five-Actor parameter mean. It preserves raw SAC curves and adds genuine closed-loop measurements of each derived policy. The release path verifies the original completed budget, unchanged plateau thresholds, all measured development episodes, five consecutive source tensors, exact float64-mean-to-float32 arithmetic and unchanged non-Actor metadata. It never renames this policy `stable_best.pt`, smooths outcome curves, falls back to a better intermediate window, or converts a raw-policy plateau failure into a raw-policy PASS. The selected path is recorded in `main_checkpoint_manifest.json`. A direct observer launcher may attach a separately dated driver receipt with `scripts/register_observer_run.py`; this requires an already preserved initial checkpoint, immutable origin, earlier protocol and exact request bytes, and states explicitly that the supplementary receipt was not written at launch.
+
+## Checkpoints, counterfactual rollout and checks
+
+`marine-foundation-sac-v3` records role-specific observation dimensions, semantic schema, target-motion role frame and Actor constructor metadata. `lower.pt` contains the full learner/optimizer/temperature/RNG state and configured replay. Validation/selection snapshots are marked `inference_only` and cannot resume training. Historical v1/v2 weights are rejected; their original tagged checkout remains the honest historical execution environment. No shape padding or implicit conversion is provided.
+
+`controller.frozen_configuration(target_id=j)` freezes only the main coalition's selected configuration during a counterfactual rollout. Other coalitions continue the same frozen controller's normal feedback and periodic configuration updates. Calling it without a target retains the explicit all-coalition freeze behavior. World/controller snapshots restore both physical and configuration state. No Transformer, CEM, Set Transformer or future custom ALNS model is implemented here.
+
+```bash
+python -X utf8 -m pytest tests/test_v12_control.py -q
+```
+
+These ten tests cover runtime feature purity, BC rejection and real pure-SAC updates, exited targets, unconstrained Adapter learning, role/frame/inverse maps and candidate retention, scoped freezing, temporal lambda statistics, frozen-library use, real short training/checkpoint reload, and legacy/cross-role rejection. They are contract checks, not performance or convergence experiments.

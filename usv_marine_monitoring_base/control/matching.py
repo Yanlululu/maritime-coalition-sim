@@ -8,15 +8,38 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 from .constants import wrap_angle
+from .observations import ROLE_FRAME
 
 
 def reference_slots(world, target_id=0):
     if hasattr(world, "reference_slots"):
         return np.asarray(world.reference_slots(target_id), dtype=float)
     members = np.asarray(world._crews[target_id], dtype=int)
-    configuration = world.coalition_configs[target_id]
-    angles = float(configuration["phase"]) + 2.0 * np.pi * np.arange(len(members)) / len(members)
+    velocity = np.asarray(world.target_vel[target_id], dtype=float)
+    heading = float(np.arctan2(velocity[1], velocity[0])) if np.linalg.norm(velocity) > 1e-8 else float(world.target_heading[target_id])
+    angles = heading - 2.0 * np.pi * np.arange(len(members)) / len(members)
     return world.target_pos[target_id] + world.radius * np.column_stack((np.cos(angles), np.sin(angles)))
+
+
+def coalition_role_map(world, target_id=0, lambdas=None, pi=None):
+    """Explicit member-index→role, inverse index/ID and role-aligned weights."""
+    members = np.asarray(world._crews[target_id], dtype=int)
+    config = world.coalition_configs[target_id]
+    permutation = np.asarray(config["pi"] if pi is None else pi)
+    if (permutation.shape != (len(members),) or not np.issubdtype(permutation.dtype, np.integer)
+            or sorted(permutation.tolist()) != list(range(len(members)))):
+        raise ValueError("pi must map each coalition member index to a distinct role")
+    inverse = np.argsort(permutation, kind="stable")
+    values = config.get("lambdas") if lambdas is None else lambdas
+    if values is not None:
+        values = np.asarray(values, dtype=float)
+        if values.shape != (len(members),) or not np.isfinite(values).all() or np.any((values < 0) | (values > 1)):
+            raise ValueError("lambdas must be finite [0,1] weights in member order")
+    return {"target_id": int(target_id), "role_frame": ROLE_FRAME,
+            "member_ids": members.tolist(), "pi": permutation.tolist(),
+            "role_to_member_index": inverse.tolist(), "role_to_member_id": members[inverse].tolist(),
+            "lambdas_member": None if values is None else values.tolist(),
+            "lambdas_role": None if values is None else values[inverse].tolist()}
 
 
 def arrival_cost_matrix(world, target_id=0):
@@ -102,13 +125,21 @@ def top_k_matchings(world, target_id=0, k=6, previous=None, crossing_penalty=8.0
         crossings = crossing_count(positions, slots[list(permutation)])
         eta = float(matrix[np.arange(m), permutation].sum())
         source = "previous" if permutation == previous else "hungarian" if permutation == hungarian else "two_opt" if permutation in two_opt else "permutation"
-        candidates.append({"pi": list(permutation), "geometric_cost": eta + crossing_penalty * crossings,
+        candidates.append({**coalition_role_map(world, target_id, pi=permutation), "geometric_cost": eta + crossing_penalty * crossings,
                            "eta_sum": eta, "crossings": crossings, "source": source})
     candidates.sort(key=lambda item: (item["geometric_cost"], tuple(item["pi"])))
     selected = candidates[:int(k)]
     if not any(tuple(item["pi"]) == previous for item in selected):
         previous_item = next(item for item in candidates if tuple(item["pi"]) == previous)
         selected[-1] = previous_item
+    # With space for at least two proposals, retain a nearby prior swap as
+    # well as the exact prior. This is a candidate set, not an execution rule.
+    prior_neighbors = set(two_opt_neighbors(previous))
+    if len(selected) >= 2 and not any(tuple(item["pi"]) in prior_neighbors for item in selected):
+        neighbor = next(item for item in candidates if tuple(item["pi"]) in prior_neighbors)
+        replace = next(index for index in range(len(selected) - 1, -1, -1)
+                       if tuple(selected[index]["pi"]) != previous)
+        selected[replace] = neighbor
     return selected
 
 

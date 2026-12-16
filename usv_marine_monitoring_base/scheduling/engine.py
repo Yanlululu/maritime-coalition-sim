@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import asdict, dataclass, field
 from math import floor
 from time import perf_counter
-from typing import Any, Callable
+from typing import Any, Callable, Generator
 
 from .base import ScheduleDecision
+from .execution import ensure_fleet_execution_controller
 from .model_core import AnalyticEfficacyEstimator, ConstraintViolation, check_hard_constraints, estimate_current_efficacy, state_maps
 
 
@@ -37,6 +39,34 @@ class MissionResult:
         return result
 
 
+@dataclass(frozen=True)
+class MissionBoundary:
+    """One action boundary, after scheduling and before physical integration.
+
+    ``reward`` is a copy of the unmodified previous ``world.step`` result (None
+    before any step). ``transition_before`` retains that action-time assignment;
+    ``transition_after`` is its physical successor, before any subsequent
+    dispatch. ``state`` includes the current dispatch and may therefore differ
+    from ``transition_after`` without any elapsed physical time. Treat these
+    snapshots as read-only and pair rewards with ``transition_before``, never
+    with a later coalition assignment.
+
+    ``done`` means this mission driver has stopped. ``world_done`` separately
+    records the physical terminal flag, so a max_steps/max_time truncation does
+    not become a fabricated Bellman terminal. A final boundary carries result
+    and accepts no further physical action.
+    """
+
+    state: dict[str, Any]
+    reward: Any
+    done: bool
+    world_done: bool
+    steps: int
+    transition_before: dict[str, Any] | None = None
+    transition_after: dict[str, Any] | None = None
+    result: MissionResult | None = None
+
+
 def _done(world) -> bool:
     value = world.done
     return bool(value() if callable(value) else value)
@@ -61,9 +91,8 @@ def _risk_details(state, estimator, scheduler=None):
     return risks, signature
 
 
-def run_mission(
+def mission_boundaries(
     world,
-    controller,
     scheduler,
     *,
     max_time: float | None = None,
@@ -73,12 +102,20 @@ def run_mission(
     raise_on_violation: bool = True,
     event_callback: Callable[[dict[str, Any]], None] | None = None,
     step_callback: Callable[[dict[str, Any], dict[str, Any], Any], None] | None = None,
-) -> MissionResult:
-    """Schedule on mission start, observed completion/release, period, and risk.
+) -> Generator[MissionBoundary, Any, MissionResult]:
+    """The single event loop, externally driven with ``send(executed_actions)``.
 
-    ``world.step(controller.act(world))`` is the sole physical clock advance.
-    The world's safety filter and dt_control/dt_sim integration stay in world.
-    Estimates never trigger completion; target.confirmed and release events do.
+    ``next(driver)`` performs due scheduling and returns the first action-time
+    boundary, with reward=None. Each send invokes exactly one ``world.step``;
+    its raw reward is returned at the next boundary. Completion/release, risk,
+    full-plan validation and crew-wait bookkeeping use this same loop whether
+    driven by an RL worker or by ``run_mission``. A terminal boundary is yielded
+    once, without dispatching or integrating again; stop sending when done.
+
+    This interface has no controller dependency. The caller must explicitly use
+    the common fleet execution adapter for IDLE navigation before sending the
+    action. Safety and dt_control/dt_sim integration remain inside world;
+    scheduler estimates never advance its clock or confirm a target.
     """
     wall_start = perf_counter()
     state = world.global_state()
@@ -96,14 +133,43 @@ def run_mission(
     steps = schedule_calls = 0
     pending_triggers = ["mission_start"]
     risk_signature = None
+    crew_waits = {}
+    wait_sequence = 0
     estimator = getattr(scheduler, "estimator", None) or AnalyticEfficacyEstimator()
     stop_reason = None
+    reward = None
+    transition_before = transition_after = None
 
     def emit(kind: str, **details) -> None:
         event = {"kind": kind, "time": float(state.get("time", 0.0)), **details}
         events.append(event)
         if event_callback:
             event_callback(event)
+
+    def finish_wait(tid, outcome):
+        waiting = crew_waits.pop(tid)
+        duration = max(0.0, float(state.get("time", 0.0)) - waiting["started_at"])
+        emit("wait_for_crew_finished", **waiting, duration_s=duration,
+             actual_wait=duration > 0.0, outcome=outcome,
+             censored=outcome == "mission_ended")
+
+    def observe_waits(decision):
+        nonlocal wait_sequence
+        planned = {int(item["target_id"]): item for item in decision.metadata.get("wait_for_crew", [])
+                   if item.get("reason") != "attention_idle_preference"}
+        started = {int(item["target_id"]) for item in decision.new_coalitions}
+        for tid, waiting in list(crew_waits.items()):
+            replacement = planned.get(tid)
+            if tid in started:
+                finish_wait(tid, "dispatched")
+            elif replacement is None or tuple(replacement["members"]) != tuple(waiting["members"]):
+                finish_wait(tid, "replanned")
+        for tid, item in planned.items():
+            if tid not in crew_waits:
+                wait_sequence += 1
+                waiting = dict(item, wait_id=wait_sequence, started_at=float(state.get("time", 0.0)))
+                crew_waits[tid] = waiting
+                emit("wait_for_crew_started", **waiting)
 
     while not _done(world):
         now = float(state.get("time", 0.0))
@@ -146,15 +212,19 @@ def run_mission(
                     raise RuntimeError("world.apply_decision must not advance the physical clock.")
                 state = refreshed
                 emit("schedule", triggers=triggers, decision=decision.to_dict())
+                observe_waits(decision)
                 for item in decision.new_coalitions:
                     emit("task_started", target_id=int(item["target_id"]), members=list(item["members"]))
                 for item in decision.reinforcements:
                     emit("task_reinforced", target_id=int(item["target_id"]), members=list(item["members"]))
+        actions = yield MissionBoundary(
+            state, reward, False, False, steps, transition_before, transition_after,
+        )
         before = state
-        actions = controller.act(world)
-        world.step(actions)
+        reward = deepcopy(world.step(actions))
         steps += 1
         state = world.global_state()
+        transition_before, transition_after = before, state
         if step_callback:
             step_callback(before, state, actions)
         if float(state.get("time", 0.0)) <= float(before.get("time", 0.0)) and not _done(world):
@@ -182,10 +252,52 @@ def run_mission(
             pending_triggers.append("release")
     final_time = float(state.get("time", 0.0))
     reason = stop_reason or str(getattr(world, "reason", "done") or "done")
+    for tid in list(crew_waits):
+        finish_wait(tid, "mission_ended")
     confirmed = sorted(int(t["id"]) for t in state.get("targets", []) if t.get("confirmed", False))
     emit("mission_finished", reason=reason, confirmed=confirmed)
-    return MissionResult(
+    result = MissionResult(
         final_time, reason, confirmed, getattr(world, "assignments", None), steps,
         schedule_calls, events, violations, completion_times, schedule_latencies,
         perf_counter() - wall_start, origin,
     )
+    yield MissionBoundary(
+        state, reward, True, _done(world), steps,
+        transition_before, transition_after, result,
+    )
+    return result
+
+
+def run_mission(
+    world,
+    controller,
+    scheduler,
+    *,
+    max_time: float | None = None,
+    max_steps: int | None = None,
+    scheduler_period: float | None = None,
+    risk_check_period: float | None = None,
+    raise_on_violation: bool = True,
+    event_callback: Callable[[dict[str, Any]], None] | None = None,
+    step_callback: Callable[[dict[str, Any], dict[str, Any], Any], None] | None = None,
+) -> MissionResult:
+    """Drive the common event loop with the explicit fleet execution adapter.
+
+    Each action is selected after the boundary's actual dispatch. The same
+    generator supplies step callbacks, event order and final MissionResult to
+    both this convenience runner and externally stepped training workers.
+    """
+    controller = ensure_fleet_execution_controller(controller)
+    driver = mission_boundaries(
+        world, scheduler, max_time=max_time, max_steps=max_steps,
+        scheduler_period=scheduler_period, risk_check_period=risk_check_period,
+        raise_on_violation=raise_on_violation, event_callback=event_callback,
+        step_callback=step_callback,
+    )
+    try:
+        boundary = next(driver)
+        while not boundary.done:
+            boundary = driver.send(controller.act(world))
+        return boundary.result
+    finally:
+        driver.close()

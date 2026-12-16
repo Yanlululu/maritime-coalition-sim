@@ -20,8 +20,10 @@ def _physics_worker(connection, settings):
     import torch
     torch.set_num_threads(1)
     from .features import observe
-    from .sac import BOIDS_END, EGO_DIM, fuse_actions, pack_observation
-    from .train import _continue_training_coalition, _episode_record, _factory
+    from .sac import actions_from_joint, pack_observation
+    from .train import _continue_training_coalition, _episode_record, _factory, record_policy_weights
+    policy_mode = settings.get("policy_mode", "fusion")
+    observation_schema = settings.get('observation_schema')
     slot = None
     packed = None
     try:
@@ -34,7 +36,7 @@ def _physics_worker(connection, settings):
                     _, episode_id, step, reset_seed = request
                     slot = _factory(settings, np.random.default_rng(reset_seed), episode_id, step)
                     _continue_training_coalition(slot)
-                    packed = pack_observation(observe(slot["world"]))
+                    packed = pack_observation(observe(slot["world"], mode=policy_mode, schema=observation_schema))
                     response = {"observation": packed, "n_usv": slot["world"].n_usv,
                                 "L_agi": slot["L_agi"], "mode": slot["mode"]}
                 elif request[0] == "step":
@@ -42,13 +44,12 @@ def _physics_worker(connection, settings):
                     if slot is None or slot["world"].done:
                         raise RuntimeError("A process world must be reset before stepping")
                     world = slot["world"]
-                    slot['theta_sum'] = slot.get('theta_sum', 0.) + float(joint[:, 2].sum())
-                    slot['theta_count'] = slot.get('theta_count', 0) + len(joint)
-                    rewards = world.step(fuse_actions(packed[:, EGO_DIM:BOIDS_END], joint))
+                    record_policy_weights(slot, joint[:, 2])
+                    rewards = world.step(actions_from_joint(packed, joint, policy_mode, observation_schema=observation_schema))
                     slot["return"] += float(np.mean(rewards))
                     slot["steps"] += 1
                     _continue_training_coalition(slot)
-                    successor = pack_observation(observe(world))
+                    successor = pack_observation(observe(world, mode=policy_mode, schema=observation_schema))
                     if not np.isfinite(rewards).all() or not np.isfinite(successor).all():
                         raise FloatingPointError("Worker generated a nonfinite physical transition")
                     response = {"successor": successor, "rewards": rewards, "terminal": bool(world.done),
@@ -76,6 +77,14 @@ class ProcessCollector:
         self.workers = min(int(settings["workers"]), int(settings["worlds"]))
         if self.workers < 2:
             raise ValueError("ProcessCollector requires at least two worlds/workers")
+        mission_training = bool(settings.get('mission_training', False))
+        if mission_training and self.workers % 2:
+            raise ValueError('Mixed mission training requires equally many single/multi physical workers')
+        if mission_training:
+            from .mission_collectors import mission_physics_worker
+            worker_target = mission_physics_worker
+        else:
+            worker_target = _physics_worker
         self.episodes_started = int(episodes_started)
         self.processes, self.connections = [], []
         self.observations = [None] * self.workers
@@ -88,9 +97,10 @@ class ProcessCollector:
             # restoring the parent's environment does not alter live children.
             for key in thread_variables:
                 os.environ[key] = "1"
-            for _ in range(self.workers):
+            for worker_index in range(self.workers):
                 parent, child = context.Pipe()
-                process = context.Process(target=_physics_worker, args=(child, settings), daemon=True)
+                worker_arguments = (child, settings, worker_index) if mission_training else (child, settings)
+                process = context.Process(target=worker_target, args=worker_arguments, daemon=True)
                 process.start()
                 child.close()
                 self.processes.append(process)

@@ -109,19 +109,31 @@ def _pool_summary(rows, *, prior_probability, probability_strength, prior_log_ra
     n = len(rows)
     successes = sum(int(row["success"]) for row in rows)
     failures = n - successes
-    alpha = successes + probability_strength * prior_probability
-    beta = failures + probability_strength * (1.0 - prior_probability)
+    weights = [row.get("sampling_weight", 1.0) for row in rows]
+    weight_sum, weight_sq = sum(weights), sum(w * w for w in weights)
+    effective_n = weight_sum * weight_sum / weight_sq if weight_sq else 0.0
+    success_sum = sum(w * row["success"] for w, row in zip(weights, rows))
+    success_mass = effective_n * success_sum / weight_sum if weight_sum else 0.0
+    alpha = success_mass + probability_strength * prior_probability
+    beta = effective_n - success_mass + probability_strength * (1.0 - prior_probability)
     times = [row["measured_time"] for row in rows if row["success"]]
     ratios = [row["log_duration_ratio"] for row in rows if row["success"]]
+    time_weights = [row.get("sampling_weight", 1.0) for row in rows if row["success"]]
+    time_weight_sum = sum(time_weights)
+    time_effective_n = time_weight_sum ** 2 / sum(w * w for w in time_weights) if time_weights else 0.0
     count = len(times)
     if count + time_strength <= 0:
         raise ValueError("A duration pool needs measured successful times or an explicit measured fallback.")
-    log_ratio = (sum(ratios) + time_strength * prior_log_ratio) / (count + time_strength)
+    weighted_log_mean = sum(w * ratio for w, ratio in zip(time_weights, ratios)) / time_weight_sum if time_weight_sum else 0.0
+    log_ratio = (time_effective_n * weighted_log_mean + time_strength * prior_log_ratio) / (time_effective_n + time_strength)
     return {
         "n": n, "success": successes, "fail": failures, "unique_state_count": len({row["state_id"] for row in rows}),
+        "sampling_weight_sum": weight_sum, "sampling_weight_sum_sq": weight_sq,
+        "weighted_success_sum": success_sum, "weighted_fail_sum": weight_sum - success_sum,
+        "effective_n": effective_n, "probability_likelihood_success": success_mass,
         "probability": alpha / (alpha + beta), "beta_alpha": alpha, "beta_beta": beta,
         "prior_probability": prior_probability, "prior_strength": probability_strength,
-        "shrinkage_weight": probability_strength / (n + probability_strength),
+        "shrinkage_weight": probability_strength / (effective_n + probability_strength),
         "fallback": "none" if n else probability_fallback,
         "time_n": count, "time_sum_s": float(sum(times)),
         "time_mean_s": float(np.mean(times)) if count else None,
@@ -129,7 +141,9 @@ def _pool_summary(rows, *, prior_probability, probability_strength, prior_log_ra
         "time_min_s": float(min(times)) if count else None, "time_max_s": float(max(times)) if count else None,
         "log_duration_ratio_sum": float(sum(ratios)), "log_duration_ratio": log_ratio,
         "duration_scale": exp(log_ratio), "duration_prior_scale": exp(prior_log_ratio),
-        "time_prior_strength": time_strength, "time_shrinkage_weight": time_strength / (count + time_strength),
+        "time_prior_strength": time_strength, "time_shrinkage_weight": time_strength / (time_effective_n + time_strength),
+        "time_effective_n": time_effective_n, "time_sampling_weight_sum": time_weight_sum,
+        "weighted_time_mean_s": sum(w * value for w, value in zip(time_weights, times)) / time_weight_sum if time_weight_sum else None,
         "time_fallback": "none" if count else time_fallback,
         "motion_feature_mean": {key: float(np.mean([row["motion_features"][key] for row in rows])) if n else None for key in MOTION_FEATURES},
     }
@@ -143,7 +157,9 @@ def fit_efficacy_calibration(records, *, min_samples=12, probability_strength=4.
     target_confirmed, remaining_confirmation_time_s, future_elapsed_s,
     future_horizon_s, physics_steps, scene_id, checkpoint_sha256, and equal
     state_hash_before/state_hash_after. Failed/censored outcomes keep null times.
-    A common observation horizon and measured successful times are required. There
+    Legacy samples need a common observation horizon. Natural-landmarks-v12
+    samples instead run to their own unchanged natural deadline, without window
+    censoring. Measured safe-success times are required. There
     are no size-monotonicity constraints. Each of the twelve cells reports its
     actual counts, successful-time statistics, shrinkage and fallback. Success
     frequencies use Beta pseudo-counts explicitly separate from observed n.
@@ -159,11 +175,21 @@ def fit_efficacy_calibration(records, *, min_samples=12, probability_strength=4.
         raise ValueError(f"Need at least {max(2, int(min_samples))} measured development samples.")
     if not all(isfinite(float(value)) and float(value) > 0 for value in (probability_strength, motion_strength, time_strength)):
         raise ValueError("Shrinkage strengths must be finite positive pseudo-counts.")
+    natural_deadline = all(row.get("sampling_protocol") == "natural-landmarks-v12" for row in records)
+    if not natural_deadline and any(row.get("sampling_protocol") == "natural-landmarks-v12" for row in records):
+        raise ValueError("Do not mix natural-deadline and legacy fixed-window calibration protocols.")
     probabilities, labels, measured_times, raw_times, observations = [], [], [], [], []
     horizons, splits, scenes, controllers, state_ids = set(), set(), set(), set(), set()
     for index, row in enumerate(records):
         if str(row.get("sampling_protocol", "")).startswith("pressure-") or row.get("natural_distribution_calibration_eligible") is False:
             raise ValueError(f"Sample {index}: pressure or explicitly ineligible records cannot be used for natural-distribution calibration, including on the dev split.")
+        weight = float(row.get("sampling_weight", 1.0))
+        if not isfinite(weight) or weight <= 0:
+            raise ValueError(f"Sample {index}: sampling_weight must be finite and positive.")
+        if "reference_joint_probability" in row and "proposal_joint_probability" in row:
+            reference, proposal = float(row["reference_joint_probability"]), float(row["proposal_joint_probability"])
+            if not (0 < reference <= 1 and 0 < proposal <= 1) or abs(weight - reference / proposal) > 1e-8 * max(1.0, weight):
+                raise ValueError(f"Sample {index}: sampling_weight must equal the declared reference/proposal probability ratio.")
         split = str(row.get("split", ""))
         if split not in DEVELOPMENT_SPLITS:
             raise ValueError(f"Sample {index}: calibration is development-only, never eval/test/train by implicit reuse.")
@@ -185,20 +211,36 @@ def fit_efficacy_calibration(records, *, min_samples=12, probability_strength=4.
         usvs, targets = state_maps(state)
         if tid not in targets or targets[tid].get("confirmed", False) or not 3 <= len(set(members)) == len(members) <= 6 or any(uid not in usvs for uid in members):
             raise ValueError(f"Sample {index}: invalid unconfirmed target/coalition snapshot.")
-        success = row.get("target_confirmed")
-        if not isinstance(success, bool):
+        confirmed = row.get("target_confirmed")
+        if not isinstance(confirmed, bool):
             raise ValueError(f"Sample {index}: target_confirmed must be a measured boolean.")
+        success = row.get("safe_target_confirmation", confirmed and not row.get("collision", False))
+        if not isinstance(success, bool) or (success and (not confirmed or row.get("collision", False))):
+            raise ValueError(f"Sample {index}: safe confirmation must be collision-free observed confirmation.")
         measured = row.get("remaining_confirmation_time_s")
-        if success != (measured is not None):
+        if confirmed != (measured is not None):
             raise ValueError(f"Sample {index}: unsuccessful/censored durations must remain null.")
-        if success and (not isfinite(float(measured)) or measured <= 0 or measured > float(row["future_elapsed_s"]) + 1e-6):
+        if confirmed and (not isfinite(float(measured)) or measured <= 0 or measured > float(row["future_elapsed_s"]) + 1e-6):
             raise ValueError(f"Sample {index}: inconsistent measured confirmation time.")
+        if natural_deadline:
+            deadline = targets[tid].get("deadline")
+            if deadline is None or not isfinite(float(deadline)) or abs(horizon - (float(deadline) - float(state.get("time", 0.0)))) > 1e-6:
+                raise ValueError(f"Sample {index}: natural observation horizon must equal deadline minus snapshot time.")
+            if row.get("right_censored") is not False:
+                raise ValueError(f"Sample {index}: natural-deadline calibration requires an observed terminal outcome, not window censoring.")
+            observed_time = float(state.get("time", 0.0))
+            identities = ((row.get("source_deadline_s"), float(deadline)),
+                          (row.get("snapshot_time_s"), observed_time),
+                          (row.get("target_spec", {}).get("deadline"), float(deadline)))
+            if any(value is not None and (not isfinite(float(value)) or abs(float(value) - expected) > 1e-6)
+                   for value, expected in identities):
+                raise ValueError(f"Sample {index}: source deadline/snapshot identity disagrees with the measured planning state.")
         base, arrival_delay = _base_prediction(state, tid, members, horizon)
         target = targets[tid]
         required_hold = max(0.0, float(target.get("T_hold", state.get("config", {}).get("T_hold", 10.0))) - float(target.get("hold", 0.0)))
         reference_time = arrival_delay + max(required_hold, float(state.get("config", {}).get("dt_sim", 0.05)))
         observation = {"size": len(members), "declared_motion": str(target.get("difficulty", "")).lower(),
-                       "motion_features": target_motion_features(state, target, members), "success": success,
+                       "motion_features": target_motion_features(state, target, members), "success": success, "sampling_weight": weight,
                        "measured_time": float(measured) if success else None, "state_id": before,
                        "arrival_delay": arrival_delay, "remaining_hold": required_hold,
                        "reference_time": reference_time, "log_duration_ratio": log(float(measured) / reference_time) if success else None}
@@ -216,7 +258,7 @@ def fit_efficacy_calibration(records, *, min_samples=12, probability_strength=4.
         scenes.add(str(row["scene_id"]))
         controllers.add(controller)
         state_ids.add(before)
-    if len(horizons) != 1:
+    if len(horizons) != 1 and not natural_deadline:
         raise ValueError("Use a single declared future_horizon_s per calibration; do not mix observation windows.")
     if not measured_times:
         raise ValueError("Duration calibration needs at least one measured successful development outcome.")
@@ -248,18 +290,30 @@ def fit_efficacy_calibration(records, *, min_samples=12, probability_strength=4.
     canonical = json.dumps(records, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
     return {
         "schema": CALIBRATION_SCHEMA, "artifact_version": 2, "method": CALIBRATION_METHOD,
+        "weighting": {"method": "self_normalized_importance_with_kish_effective_sample_size",
+                      "field": "sampling_weight", "missing_weight": 1.0,
+                      "reference": "declared experimental reference distribution, not real mission prevalence",
+                      "conditioned_on_reached_natural_landmarks": natural_deadline},
         "parameters": {"global": overall, "motion": motion_pools, "bins": bins,
                        "shrinkage": {"global_beta_prior": [0.5, 0.5], "probability_strength": float(probability_strength),
                                      "motion_strength": float(motion_strength), "time_strength": float(time_strength)}},
         "motion_classifier": classifier,
-        "prediction_horizon_s": horizons.pop(),
+        "prediction_horizon_s": max(horizons),
+        "prediction_horizon_policy": "natural_task_deadline" if natural_deadline else "fixed_observation_window",
+        "observation_horizon_summary": {"minimum_s": min(horizons), "maximum_s": max(horizons),
+                                        "distinct_values": len(horizons),
+                                        "maximum_is_prediction_cap": not natural_deadline},
         "provenance": {"splits": sorted(splits), "samples": len(records), "successes": int(sum(labels)),
+                       "sampling_protocols": sorted({str(row.get("sampling_protocol", "legacy_natural")) for row in records}),
+                       "success_definition": "collision-free observed target confirmation",
                        "failures": int(len(labels) - sum(labels)), "scene_ids": sorted(scenes),
                        "checkpoint_sha256": sorted(controllers), "unique_state_count": len(state_ids),
                        "samples_sha256": hashlib.sha256(canonical).hexdigest()},
         "development_fit_diagnostics": {
-            "brier_before": float(np.mean((np.asarray(probabilities) - y) ** 2)),
-            "brier_after": float(np.mean((calibrated - y) ** 2)),
+            "brier_before": float(np.average((np.asarray(probabilities) - y) ** 2, weights=[row["sampling_weight"] for row in observations])),
+            "brier_after": float(np.average((calibrated - y) ** 2, weights=[row["sampling_weight"] for row in observations])),
+            "brier_weighting": "sampling_weight",
+            "duration_error_weighting": "unweighted descriptive median of successful records",
             "brier_after_scope": "in-sample cell probabilities before future time-budget adjustment",
             "duration_median_absolute_error_before_s": float(np.median(np.abs(np.asarray(raw_times) - measured_times))),
             "duration_median_absolute_error_after_scale_s": float(np.median(np.abs(np.asarray(fitted_times) - measured_times))),
@@ -280,6 +334,9 @@ class CalibratedEfficacyEstimator(BaseEfficacyEstimator):
             raise ValueError("Unsupported efficacy calibration artifact.")
         parameters = artifact.get("parameters", {})
         self.horizon = float(artifact["prediction_horizon_s"])
+        self.horizon_policy = artifact.get("prediction_horizon_policy", "fixed_observation_window")
+        if self.horizon_policy not in {"fixed_observation_window", "natural_task_deadline"}:
+            raise ValueError("Unknown calibration observation-horizon policy.")
         if not isfinite(self.horizon) or self.horizon <= 0:
             raise ValueError("The declared calibration horizon must be finite and positive.")
         provenance = artifact.get("provenance", {})
@@ -322,8 +379,12 @@ class CalibratedEfficacyEstimator(BaseEfficacyEstimator):
                 strength, prior = float(cell["prior_strength"]), float(cell["prior_probability"])
                 if not isfinite(strength) or strength <= 0 or not isfinite(prior) or not 0 <= prior <= 1:
                     raise ValueError(f"{key}: invalid explicit Beta prior.")
-                expected_probability = (cell["success"] + strength * prior) / (cell["n"] + strength)
-                if abs(cell["probability"] - expected_probability) > 1e-10 or abs(cell["shrinkage_weight"] - strength / (cell["n"] + strength)) > 1e-10:
+                effective_n = float(cell.get("effective_n", cell["n"]))
+                success_mass = float(cell.get("probability_likelihood_success", cell["success"]))
+                if not (isfinite(effective_n) and 0 <= success_mass <= effective_n <= cell["n"] + 1e-8):
+                    raise ValueError(f"{key}: invalid effective sample mass.")
+                expected_probability = (success_mass + strength * prior) / (effective_n + strength)
+                if abs(cell["probability"] - expected_probability) > 1e-10 or abs(cell["shrinkage_weight"] - strength / (effective_n + strength)) > 1e-10:
                     raise ValueError(f"{key}: probability/shrinkage does not follow its recorded empirical counts.")
             if sum(cell["n"] for cell in self._bins.values()) != provenance["samples"] or sum(cell["success"] for cell in self._bins.values()) != provenance["successes"]:
                 raise ValueError("Stratum counts must agree with the recorded calibration sample totals.")
@@ -353,7 +414,7 @@ class CalibratedEfficacyEstimator(BaseEfficacyEstimator):
         path.write_text(json.dumps(self._artifact, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
     def cache_key(self):
-        return (type(self).__qualname__, self._parameter_digest, self.horizon,
+        return (type(self).__qualname__, self._parameter_digest, self.horizon, self.horizon_policy,
                 self._artifact["provenance"]["samples_sha256"])
 
     @property
@@ -364,18 +425,25 @@ class CalibratedEfficacyEstimator(BaseEfficacyEstimator):
                 "bin_counts": {key: cell["n"] for key, cell in getattr(self, "_bins", {}).items()},
                 "samples_sha256": self._artifact["provenance"]["samples_sha256"],
                 "prediction_horizon_s": self.horizon,
+                "prediction_horizon_policy": self.horizon_policy,
                 "checkpoint_sha256": list(self._artifact["provenance"]["checkpoint_sha256"])}
 
     def estimate(self, global_state, target_id, members, *, start_time, arrival_times):
-        view = _horizon_view(global_state, target_id, self.horizon)
-        base = self._base.estimate(view, target_id, members, start_time=start_time, arrival_times=arrival_times)
-        delay = max(0.0, start_time - float(global_state.get("time", 0.0)))
         _, targets = state_maps(global_state)
         target = targets[int(target_id)]
+        horizon = self.horizon
+        if self.horizon_policy == "natural_task_deadline":
+            if target.get("deadline") is None or not isfinite(float(target["deadline"])):
+                raise ValueError("Natural-deadline calibration requires a finite observable target deadline.")
+            horizon = max(0.0, float(target["deadline"]) - float(global_state.get("time", 0.0)))
+        view = _horizon_view(global_state, target_id, horizon)
+        base = self._base.estimate(view, target_id, members, start_time=start_time, arrival_times=arrival_times)
+        delay = max(0.0, start_time - float(global_state.get("time", 0.0)))
         remaining_hold = max(0.0, float(target.get("T_hold", global_state.get("config", {}).get("T_hold", 10.0))) - float(target.get("hold", 0.0)))
         diagnostics = {
             "kind": self._method, "calibrated": True, "planning_only": True,
-            "prediction_horizon_s": self.horizon, "raw_probability": base.probability,
+            "prediction_horizon_s": horizon, "prediction_horizon_policy": self.horizon_policy,
+            "raw_probability": base.probability,
             "raw_service_time_s": base.service_time,
             "calibration_samples_sha256": self._artifact["provenance"]["samples_sha256"],
         }
@@ -392,7 +460,7 @@ class CalibratedEfficacyEstimator(BaseEfficacyEstimator):
             cell = self._bins[key]
             reference_time = delay + max(remaining_hold, float(global_state.get("config", {}).get("dt_sim", 0.05)))
             service_time = max(remaining_hold, cell["duration_scale"] * reference_time - delay)
-            available = self.horizon
+            available = horizon
             deadline = target.get("deadline")
             if deadline is not None and isfinite(float(deadline)):
                 available = min(available, max(0.0, float(deadline) - float(global_state.get("time", 0.0))))

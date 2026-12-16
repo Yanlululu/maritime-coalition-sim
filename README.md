@@ -1,21 +1,21 @@
 # 多无人艇连续协同环形观测研究底座
 
-当前分支建设 **v1.1-foundation**：事件驱动联盟调度、标准 Fossen 3-DoF 双推进器闭环、可配置 Boids/SAC 融合、连续保持确认和统一安全筛选。v1.1 增加独立 dev/eval 难度库、随机 Adapter 与双温度 SAC、多算子自适应通用 ALNS、实测效能标定和反退化验收。旧 HeteroMRTA 强化学习上层保持归档，不再作为主线训练。发布状态以对应版本的实测报告与验收 JSON 为准。
+当前工作区执行 **v1.2-foundation 整改，尚未验收发布**。主线为事件驱动动态联盟、Fossen 三自由度闭环、Boids/SAC 可配置融合及持续保持确认。v1.2 使用短视距反应式安全投影、无 Boids 特征且零 BC 的纯 SAC、自然截止时限和冻结 train/dev/eval；历史版本结果不充当新版本证据。
 
-- [完整工程、模块映射与复现命令](usv_marine_monitoring_base/README.md)
-- [Foundation 实测报告与验收状态](usv_marine_monitoring_base/FOUNDATION_REPORT.md)
-- [v1.0-foundation 权重、日志和数据](https://github.com/Yanlululu/maritime-coalition-sim/releases/tag/v1.0-foundation)
-- [ARBoids 原始源码归档](https://github.com/Yanlululu/upstream-arboids-archive)
-- [HeteroMRTA 原始源码归档](https://github.com/Yanlululu/upstream-heteromrta-archive)
-- [历史 c3e4d25 实验发布包](https://github.com/Yanlululu/maritime-coalition-sim/releases/tag/apf-ring-base-20261201)
+- [工程说明与复现命令](usv_marine_monitoring_base/README.md)
+- [当前研究进展与实测记录](usv_marine_monitoring_base/RESEARCH_PLAN.md)
+- [v1.2 冻结验收定义](usv_marine_monitoring_base/docs/V1_2_ACCEPTANCE.md)
+- [v1.1 历史发布](https://github.com/Yanlululu/maritime-coalition-sim/releases/tag/v1.1-foundation)
+- [ARBoids 原始归档](https://github.com/Yanlululu/upstream-arboids-archive)
+- [HeteroMRTA 原始归档](https://github.com/Yanlululu/upstream-heteromrta-archive)
 
 ```bash
 git clone --recurse-submodules https://github.com/Yanlululu/maritime-coalition-sim.git
 cd maritime-coalition-sim/usv_marine_monitoring_base
 python -m pip install -r requirements.txt
-python -X utf8 foundation.py smoke --out results/smoke-foundation
-# 全量训练、独立开发/评测场景、多种子基线、数据与报告：
-python -X utf8 foundation.py full --out results/v11/reproduction --workers 16 --training-workers 6 --calibration-horizon 180
+python -X utf8 baselines/attention_upstream/fetch_sadcher.py --source-root /path/to/cache/SADCHER
+python -X utf8 foundation.py check --out results/v12/checks --sadcher-source-root /path/to/cache/SADCHER
+python -X utf8 foundation.py full --out results/v12/reproduction --workers 8 --training-workers 2 --sadcher-source-root /path/to/cache/SADCHER
 ```
 
-原仓 `refs/` 固定原始提交且不修改。主代码位于 `usv_marine_monitoring_base/`；历史原型保留在 Git 历史和归档目录，旧结果不充当 Foundation 数据。本阶段仅建设研究底座，不实现后续 Transformer/CEM 或 Set Transformer/创新 ALNS 模型。
+refs/ 固定原始提交并保持不变。本阶段不实现后续 Transformer/CEM 或 Set Transformer/创新 ALNS 模型。最终发布只接受新版本完整实测报告、七组门禁全 PASS 和 SHA-256 证据链。

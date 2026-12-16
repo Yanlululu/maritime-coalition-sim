@@ -19,37 +19,66 @@ from torch.distributions import Normal
 from torch.nn import functional as F
 
 from .constants import BOIDS_FEATURES, EGO_DIM, NEIGHBOR_DIM
+from .observations import FUSION_OBSERVATION, FUSION_SCHEMA, FUSION_CONTEXT_SCHEMAS, ROLE_FRAME, observation_spec
 
 
 WIDTH = 512
 MAX_NEIGHBORS = 5
 FORCE_START = EGO_DIM - BOIDS_FEATURES
 BOIDS_END = EGO_DIM + 2
-MASK_START = BOIDS_END + MAX_NEIGHBORS * NEIGHBOR_DIM
-OBS_DIM = MASK_START + MAX_NEIGHBORS
+MASK_START = FUSION_OBSERVATION.mask_start
+OBS_DIM = FUSION_OBSERVATION.packed_dim
 LEGACY_CHECKPOINT_FORMAT = "marine-foundation-sac-v1"
-CHECKPOINT_FORMAT = "marine-foundation-sac-v2"
+CHECKPOINT_FORMAT = "marine-foundation-sac-v3"
 POLICY_DISTRIBUTION = "conditional-squashed-gaussian-v2"
 
 
 def pack_observation(observation: dict[str, np.ndarray]) -> np.ndarray:
-    """Pack a team batch for independent per-vessel replay."""
+    """Pack the declared role's schema; never pad SAC with guidance features."""
+    spec = observation_spec(observation.get("policy_mode", "fusion"), observation.get("schema"))
     ego = np.asarray(observation["ego"], dtype=np.float32)
     neighbors = np.asarray(observation["neighbors"], dtype=np.float32)
     mask = np.asarray(observation["mask"], dtype=bool)
-    boids = np.asarray(observation["boids"], dtype=np.float32)
     count = len(ego)
-    if ego.shape != (count, EGO_DIM) or boids.shape != (count, 2):
-        raise ValueError("Invalid per-vessel state or twin-thrust shape.")
+    if ego.shape != (count, spec.ego_dim):
+        raise ValueError("Invalid per-vessel state for declared observation schema")
     if neighbors.shape != (count, MAX_NEIGHBORS, NEIGHBOR_DIM) or mask.shape != neighbors.shape[:2]:
         raise ValueError("Invalid padded neighbor batch or validity mask.")
-    return np.concatenate((ego, boids, neighbors.reshape(count, -1), mask), axis=1)
+    if spec.policy_mode == "sac":
+        if "boids" in observation:
+            raise ValueError("Pure SAC observation cannot contain a rule action")
+        context = np.asarray(observation["context"], dtype=np.float32)
+        if context.shape != (count, spec.context_dim):
+            raise ValueError("Invalid physical obstacle context")
+    else:
+        context = np.asarray(observation["boids"], dtype=np.float32)
+        if context.shape != (count, 2):
+            raise ValueError("Fusion observation requires two Boids actuator values")
+        if spec.schema in FUSION_CONTEXT_SCHEMAS:
+            physical = np.asarray(observation["physical_context"], dtype=np.float32)
+            if physical.shape != (count, 8):
+                raise ValueError("Fusion physical context requires eight nearest-obstacle values")
+            context = np.concatenate((context, physical), axis=1)
+        elif "physical_context" in observation:
+            raise ValueError("Legacy fusion schema cannot silently discard physical context")
+    packed = np.concatenate((ego, context, neighbors.reshape(count, -1), mask), axis=1)
+    if packed.shape[1] != spec.packed_dim or not np.isfinite(packed).all():
+        raise ValueError("Observation must match its schema and contain finite physical features")
+    return packed
 
 
 def fuse_actions(boids: np.ndarray, joint: np.ndarray) -> np.ndarray:
     """Blend normalized port/starboard thrusts. The actuator map is affine."""
     theta = joint[:, 2:3]
     return (1.0 - theta) * boids + theta * joint[:, :2]
+
+
+def actions_from_joint(packed, joint, policy_mode, observation_schema=None):
+    """Execute pure learned thrust directly; only fusion reads rule actions."""
+    spec = observation_spec(policy_mode, observation_schema)
+    if np.asarray(packed).shape[-1] != spec.packed_dim:
+        raise ValueError("Policy action uses an incompatible observation schema")
+    return np.asarray(joint)[:, :2].copy() if spec.policy_mode == "sac" else fuse_actions(packed[:, EGO_DIM:BOIDS_END], joint)
 
 
 def _initialize(module: nn.Module) -> None:
@@ -59,22 +88,25 @@ def _initialize(module: nn.Module) -> None:
 
 
 class MeanObservationEmbedding(nn.Module):
-    """Independent ego, Boids, and masked mean teammate branches."""
+    """Full ego/context/masked-mean topology, with a physical context for SAC."""
 
-    def __init__(self) -> None:
+    def __init__(self, policy_mode="fusion", observation_schema=None) -> None:
         super().__init__()
-        self.ego = nn.Linear(FORCE_START, WIDTH // 2)
-        self.boids = nn.Linear(BOIDS_FEATURES + 2, WIDTH // 2)
+        self.spec = observation_spec(policy_mode, observation_schema)
+        self.ego = nn.Linear(self.spec.own_dim, WIDTH // 2)
+        self.context = nn.Linear(self.spec.context_dim, WIDTH // 2)
         self.neighbor = nn.Linear(NEIGHBOR_DIM, WIDTH // 4)
 
     def forward(self, state: torch.Tensor) -> torch.Tensor:
-        own = F.leaky_relu(self.ego(state[:, :FORCE_START]))
-        forces = F.leaky_relu(self.boids(state[:, FORCE_START:BOIDS_END]))
-        neighbors = state[:, BOIDS_END:MASK_START].reshape(-1, MAX_NEIGHBORS, NEIGHBOR_DIM)
-        valid = state[:, MASK_START:].bool().unsqueeze(-1)
+        if state.ndim != 2 or state.shape[1] != self.spec.packed_dim:
+            raise ValueError("Network input does not match its versioned observation contract")
+        own = F.leaky_relu(self.ego(state[:, :self.spec.own_dim]))
+        context = F.leaky_relu(self.context(state[:, self.spec.own_dim:self.spec.context_end]))
+        neighbors = state[:, self.spec.context_end:self.spec.mask_start].reshape(-1, MAX_NEIGHBORS, NEIGHBOR_DIM)
+        valid = state[:, self.spec.mask_start:].bool().unsqueeze(-1)
         embedded = F.leaky_relu(self.neighbor(neighbors.masked_fill(~valid, 0.0)))
         pooled = embedded.masked_fill(~valid, 0.0).sum(dim=1) / valid.sum(dim=1).clamp_min(1)
-        return torch.cat((own, forces, pooled), dim=1)
+        return torch.cat((own, context, pooled), dim=1)
 
 
 class LowerPolicy(nn.Module):
@@ -82,7 +114,8 @@ class LowerPolicy(nn.Module):
 
     def __init__(self, theta_init: float = 0.5, trim_action: float = 0.0, theta_noise: str = "uniform",
                  initial_log_std: float = 0.0, *, initial_adapter_log_std: float = -1.0,
-                 adapter_distribution: str = POLICY_DISTRIBUTION) -> None:
+                 adapter_distribution: str = POLICY_DISTRIBUTION, policy_mode="fusion",
+                 observation_schema=None) -> None:
         super().__init__()
         if not 0 < theta_init < 1 or not -1 < trim_action < 1:
             raise ValueError("Initial action and mixture must lie inside their tanh ranges.")
@@ -96,8 +129,11 @@ class LowerPolicy(nn.Module):
             raise ValueError("initial_adapter_log_std must lie in [-5,2]")
         self.theta_noise = theta_noise
         self.adapter_distribution = adapter_distribution
-        self.policy_mode = "fusion"
-        self.observation = MeanObservationEmbedding()
+        self.spec = observation_spec(policy_mode, observation_schema)
+        self.policy_mode = self.spec.policy_mode
+        self.observation_schema = self.spec.schema
+        self.observation_dim = self.spec.packed_dim
+        self.observation = MeanObservationEmbedding(self.policy_mode, self.observation_schema)
         self.hidden1 = nn.Linear(WIDTH * 5 // 4, WIDTH)
         self.hidden2 = nn.Linear(WIDTH, WIDTH)
         self.mean = nn.Linear(WIDTH, 2)
@@ -139,6 +175,8 @@ class LowerPolicy(nn.Module):
         both entropy terms belong in the Bellman backup and actor objective.
         Pure SAC bypasses the Adapter and returns a zero Adapter log density.
         """
+        if self.policy_mode != self.spec.policy_mode:
+            raise ValueError("A controller role cannot be changed after its observation network is constructed")
         hidden = F.leaky_relu(self.hidden1(self.observation(state)))
         hidden = F.leaky_relu(self.hidden2(hidden))
         mean = self.mean(hidden)
@@ -192,37 +230,40 @@ class LowerPolicy(nn.Module):
     def distribution_config(self) -> dict:
         """Constructor metadata for multiprocessing and checkpoint loading."""
         return {"theta_noise": self.theta_noise, "adapter_distribution": self.adapter_distribution,
+                "policy_mode": self.policy_mode, "observation_schema": self.observation_schema,
                 "initial_adapter_log_std": (float(self.adapter_log_std.detach().clamp(-5.0, 2.0).cpu())
                                             if hasattr(self, "adapter_log_std") else -1.0)}
 
     def act(self, observation: dict[str, np.ndarray], explore: bool = False) -> np.ndarray:
         state = pack_observation(observation)
-        return fuse_actions(state[:, EGO_DIM:BOIDS_END], self.behavior(state, explore))
+        return actions_from_joint(state, self.behavior(state, explore), self.policy_mode,
+                                  self.observation_schema)
 
 
 class ActionValue(nn.Module):
     """One branch of ARBoids' double critic with its own observation embedding."""
 
-    def __init__(self) -> None:
+    def __init__(self, policy_mode="fusion", observation_schema=None) -> None:
         super().__init__()
-        self.observation = MeanObservationEmbedding()
-        self.joint_action = nn.Linear(3, WIDTH // 4)
+        self.spec = observation_spec(policy_mode, observation_schema)
+        self.observation = MeanObservationEmbedding(policy_mode, observation_schema)
+        self.joint_action = nn.Linear(2 if self.spec.policy_mode == "sac" else 3, WIDTH // 4)
         self.hidden1 = nn.Linear(WIDTH * 3 // 2, WIDTH)
         self.hidden2 = nn.Linear(WIDTH, WIDTH)
         self.value = nn.Linear(WIDTH, 1)
         self.apply(_initialize)
 
     def forward(self, state: torch.Tensor, joint: torch.Tensor) -> torch.Tensor:
-        joint_features = F.leaky_relu(self.joint_action(joint))
+        joint_features = F.leaky_relu(self.joint_action(joint[:, :self.joint_action.in_features]))
         hidden = F.leaky_relu(self.hidden1(torch.cat((self.observation(state), joint_features), dim=1)))
         return self.value(F.leaky_relu(self.hidden2(hidden)))
 
 
 class TwinCritic(nn.Module):
-    def __init__(self) -> None:
+    def __init__(self, policy_mode="fusion", observation_schema=None) -> None:
         super().__init__()
-        self.q1 = ActionValue()
-        self.q2 = ActionValue()
+        self.q1 = ActionValue(policy_mode, observation_schema)
+        self.q2 = ActionValue(policy_mode, observation_schema)
 
     def forward(self, state: torch.Tensor, joint: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         return self.q1(state, joint), self.q2(state, joint)
@@ -235,12 +276,15 @@ class SharedSAC:
         self.policy_mode = settings.get("policy_mode", "fusion")
         if self.policy_mode not in ("fusion", "sac"):
             raise ValueError("policy_mode must be fusion or sac")
+        if self.policy_mode == "sac" and any(float(settings.get(k, 0)) != 0 for k in ("imitation_steps", "imitation_updates", "bc_updates")):
+            raise ValueError("Pure SAC must be trained from scratch: all BC steps and updates must be zero")
         self.device = torch.device(settings["device"])
         self.actor = LowerPolicy(settings["theta_init"], settings["trim_action"], settings["theta_noise"],
                                  settings.get("initial_log_std", 0.0),
-                                 initial_adapter_log_std=settings.get("initial_adapter_log_std", -1.0)).to(self.device)
-        self.actor.policy_mode = self.policy_mode
-        self.critic = TwinCritic().to(self.device)
+                                 initial_adapter_log_std=settings.get("initial_adapter_log_std", -1.0),
+                                 policy_mode=self.policy_mode,
+                                 observation_schema=settings.get("observation_schema")).to(self.device)
+        self.critic = TwinCritic(self.policy_mode, self.actor.observation_schema).to(self.device)
         self.target = copy.deepcopy(self.critic).requires_grad_(False)
         initial_alpha = float(settings.get("initial_alpha", 1.0))
         if not math.isfinite(initial_alpha) or initial_alpha <= 0:
@@ -379,9 +423,12 @@ class SharedSAC:
             "adapter_target_entropy": self.adapter_target_entropy,
             "policy_distribution": POLICY_DISTRIBUTION,
             "actor_config": self.actor.distribution_config(),
+            "observation_contract": self.actor.spec.metadata(),
         }
 
     def restore(self, state: dict) -> None:
+        if state.get("observation_contract") != self.actor.spec.metadata():
+            raise ValueError("Checkpoint observation/role-frame contract is incompatible; legacy warm starts are not v1.2 from-scratch training")
         if state.get("policy_distribution") != POLICY_DISTRIBUTION:
             raise ValueError("Legacy deterministic-Adapter training cannot silently resume under the v2 stochastic objective")
         if state.get("policy_mode", "fusion") != self.policy_mode:
@@ -404,10 +451,25 @@ class SharedSAC:
 
 def read_checkpoint(path: str | Path, *, memory_map: bool = True) -> dict:
     state = torch.load(Path(path), map_location="cpu", weights_only=True, mmap=memory_map)
-    if state.get("format") not in {CHECKPOINT_FORMAT, LEGACY_CHECKPOINT_FORMAT} or state.get("observation_dims") != [EGO_DIM, BOIDS_FEATURES, NEIGHBOR_DIM]:
-        raise ValueError("Checkpoint and foundation observation schema are incompatible.")
-    if state["format"] == CHECKPOINT_FORMAT and state["training"].get("policy_distribution") != POLICY_DISTRIBUTION:
-        raise ValueError("v2 checkpoint is missing its stochastic policy distribution contract")
+    if state.get("format") != CHECKPOINT_FORMAT:
+        raise ValueError("v1.2 requires an explicit v3 checkpoint; use the archived v1/v2 checkout for historical weights")
+    mode = state.get("config", {}).get("policy_mode")
+    contract = state.get("observation_contract")
+    if not isinstance(contract, dict) or not isinstance(contract.get("schema"), str):
+        raise ValueError("Checkpoint must explicitly declare its observation schema; shape inference is forbidden")
+    spec = observation_spec(mode, contract["schema"])
+    if contract != spec.metadata() or state["training"].get("observation_contract") != spec.metadata():
+        raise ValueError("Checkpoint and v1.2 role-specific observation schema are incompatible")
+    if state["training"].get("policy_distribution") != POLICY_DISTRIBUTION:
+        raise ValueError("Checkpoint is missing its stochastic policy distribution contract")
+    if state["training"].get("policy_mode") != mode:
+        raise ValueError("Checkpoint role metadata is inconsistent")
+    actor_config = state["training"].get("actor_config", {})
+    if actor_config.get("policy_mode") != mode or actor_config.get("observation_schema") != spec.schema:
+        raise ValueError("Checkpoint Actor constructor must explicitly match its observation schema and role")
+    configured_schema = state.get("config", {}).get("observation_schema")
+    if configured_schema is not None and configured_schema != spec.schema:
+        raise ValueError("Checkpoint configuration contradicts its observation schema")
     return state
 
 
@@ -415,11 +477,8 @@ def load_actor(path: str | Path, device: str = "cpu") -> LowerPolicy:
     state = read_checkpoint(path)
     # Evaluation should not consume randomness used by allocating/training a separate policy.
     with torch.random.fork_rng(devices=[]):
-        if state["format"] == LEGACY_CHECKPOINT_FORMAT:
-            actor = LowerPolicy(theta_noise=state["config"]["theta_noise"],
-                                adapter_distribution="legacy-deterministic-v1")
-        else:
-            actor = LowerPolicy(**state["training"]["actor_config"])
+        actor = LowerPolicy(**state["training"]["actor_config"])
     actor.load_state_dict(state["training"]["actor"])
-    actor.policy_mode = state["config"].get("policy_mode", "fusion")
+    if actor.spec.metadata() != state["observation_contract"]:
+        raise ValueError("Serialized Actor constructor does not match its observation contract")
     return actor.to(device).eval()

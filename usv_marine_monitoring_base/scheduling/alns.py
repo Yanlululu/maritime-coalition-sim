@@ -21,8 +21,8 @@ from dataclasses import dataclass
 from math import exp, hypot, isfinite
 from random import Random
 
-from .baselines import NearestDistance, _idle_ids, coalition_candidates, copy_decision
-from .model_core import decode_plan, state_maps, validate_decision
+from .baselines import NearestDistance, coalition_candidates, copy_decision, dispatch_ready_plan
+from .model_core import EPSILON_P, decode_plan, rank_objective_candidates, state_maps, validate_decision
 
 
 @dataclass
@@ -161,18 +161,24 @@ class GenericALNS(NearestDistance):
                 options.append((decoded.objective, position, tuple(members), proposal))
         if not options:
             raise ValueError("No feasible coalition is available for insertion.")
-        return sorted(options, key=lambda row: (row[0], row[1], row[2]))
+        return rank_objective_candidates(options, objective=lambda row: row[0], tie_break=lambda row: (row[1], row[2]))
 
     def greedy_repair(self, state, partial, removed):
         candidate = copy_decision(partial)
         remaining = list(removed)
         trace = []
         while remaining:
-            choices = [(self._insertion_options(state, candidate, tid)[0], tid) for tid in remaining]
-            option, tid = min(choices, key=lambda row: (row[0][0], row[1]))
+            # Use one reference for the whole insertion set. Selecting one
+            # option per task first could shift the reference at the next level.
+            choices = [(option, tid) for tid in remaining for option in self._insertion_options(state, candidate, tid)]
+            reference = min(row[0][0].shortfall for row in choices)
+            option, tid = rank_objective_candidates(choices, objective=lambda row: row[0][0],
+                                                    tie_break=lambda row: (row[1], row[0][1], row[0][2]))[0]
             candidate = option[3]
             trace.append({"target_id": tid, "position": option[1], "members": list(option[2]),
-                          "insertion_objective": list(option[0].as_tuple())})
+                          "insertion_objective": list(option[0].as_tuple()),
+                          "reference_shortfall": reference,
+                          "band_members": sum(row[0][0].shortfall <= reference + EPSILON_P + 1e-12 for row in choices)})
             remaining.remove(tid)
         candidate.metadata["repair_trace"] = trace
         return candidate
@@ -186,16 +192,23 @@ class GenericALNS(NearestDistance):
             for tid in remaining:
                 options = self._insertion_options(state, candidate, tid)
                 best = options[0]
+                reference = min(option[0].shortfall for option in options)
                 if len(options) == 1:
                     priority = (1, 0.0, 0.0, -tid)  # A forced insertion precedes optional ones.
                 else:
                     second = options[1][0]
-                    priority = (0, second.shortfall - best[0].shortfall,
-                                second.makespan - best[0].makespan, -tid)
-                choices.append((priority, tid, best[3]))
-            priority, tid, candidate = max(choices, key=lambda row: row[0])
+                    outside_band = second.shortfall > reference + EPSILON_P + 1e-12
+                    # Both alternatives use the same fixed reference. Losing
+                    # its admissible band is risk regret, even if the two
+                    # pairwise shortfalls happen to differ by less than epsilon.
+                    priority = (0, second.shortfall - reference - EPSILON_P if outside_band else 0.0,
+                                0.0 if outside_band else max(0.0, second.makespan - best[0].makespan), -tid)
+                choices.append((priority, tid, best[3], reference,
+                                sum(option[0].shortfall <= reference + EPSILON_P + 1e-12 for option in options)))
+            priority, tid, candidate, reference, band_members = max(choices, key=lambda row: row[0])
             trace.append({"target_id": tid, "forced": bool(priority[0]),
-                          "regret_shortfall": priority[1], "regret_makespan": priority[2]})
+                          "regret_shortfall": priority[1], "regret_makespan": priority[2],
+                          "reference_shortfall": reference, "band_members": band_members})
             remaining.remove(tid)
         candidate.metadata["repair_trace"] = trace
         return candidate
@@ -204,7 +217,7 @@ class GenericALNS(NearestDistance):
         """SA on the first differing lexicographic component, not a weighted sum."""
         if candidate <= current:
             return True, 1.0, None, 0.0, "nonworsening"
-        if candidate.shortfall > current.shortfall:
+        if candidate.shortfall > current.shortfall + EPSILON_P + 1e-12:
             delta, component = (candidate.shortfall - current.shortfall) / risk_scale, "shortfall"
         else:
             delta, component = (candidate.makespan - current.makespan) / time_scale, "makespan"
@@ -244,11 +257,12 @@ class GenericALNS(NearestDistance):
                 if row["proposed_members"]:
                     row["decision"] = "deferred_by_global_lex"
             choices.append(("deferred", deferred, decode_plan(global_state, deferred, self.estimator)))
-        selected, seed, _ = min(choices, key=lambda item: (
-            item[2].objective, sum(len(action["members"]) for action in item[1].reinforcements)))
+        selected, seed, _ = rank_objective_candidates(choices, objective=lambda item: item[2].objective,
+            tie_break=lambda item: (sum(len(action["members"]) for action in item[1].reinforcements), item[0]))[0]
         seed.metadata["reinforcement_seed_selection"] = {
             "physical_time": float(global_state.get("time", 0.0)),
-            "rule": "same_decoder_lexicographic_then_fewer_additions", "selected": selected,
+            "rule": "fixed_minimum_shortfall_epsilon_band_then_fewer_additions", "selected": selected,
+            "reference_shortfall": min(item[2].objective.shortfall for item in choices),
             "candidates": [{"choice": name, "reinforcements": copy_decision(plan).reinforcements,
                             "objective": list(decoded.objective.as_tuple())}
                            for name, plan, decoded in choices],
@@ -264,29 +278,16 @@ class GenericALNS(NearestDistance):
         for another busy member. The remaining full plan is reconsidered at the
         next real event; no predicted completion advances the physical clock.
         """
-        result = copy_decision(plan)
-        idle = set(_idle_ids(global_state))
-        idle.difference_update(int(uid) for item in result.reinforcements for uid in item["members"])
-        now = float(global_state.get("time", 0.0))
-        result.new_coalitions = []
-        result.pending_order = []
-        result.pending_coalitions = {}
-        for tid in plan.pending_order:
-            members = list(plan.pending_coalitions[tid])
-            ready = decoded.timings[tid].dispatch_time <= now + 1e-9
-            if ready and set(members) <= idle:
-                result.new_coalitions.append({"target_id": tid, "members": members})
-                idle.difference_update(members)
-            else:
-                result.pending_order.append(tid)
-                result.pending_coalitions[tid] = members
-        return result
+        return dispatch_ready_plan(global_state, plan, decoded)
 
     def schedule(self, global_state):
         best = self._search_seed(global_state)
         best_decode = decode_plan(global_state, best, self.estimator)
         initial_objective = best_decode.objective.as_tuple()
         current, current_decode = copy_decision(best), best_decode
+        archive = [(copy_decision(best), best_decode, -1)]
+        reference = best_decode.objective.shortfall
+        band_members = 1
         temperature = self.initial_temperature
         risk_scale = max(1.0, float(global_state.get("config", {}).get("p_min", 0.8)) * len(best_decode.timings))
         time_scale = max(1.0, best_decode.makespan)
@@ -307,10 +308,18 @@ class GenericALNS(NearestDistance):
             changed = _plan_signature(candidate) != _plan_signature(current)
             accept, probability, draw, delta, component = self._sa_accept(
                 current_decode.objective, decoded.objective, temperature, risk_scale, time_scale)
-            best_improved = decoded.objective < best_decode.objective
+            previous_best = (best_decode.objective.as_tuple(), _plan_signature(best))
+            archive.append((copy_decision(candidate), decoded, iteration))
+            reference = min(item[1].objective.shortfall for item in archive)
+            chosen_plan, chosen_decode, chosen_iteration = rank_objective_candidates(
+                archive, objective=lambda item: item[1].objective,
+                tie_break=lambda item: (_plan_signature(item[0]), item[2]))[0]
+            best, best_decode = copy_decision(chosen_plan), chosen_decode
+            archive_best_changed = previous_best != (best_decode.objective.as_tuple(), _plan_signature(best))
+            best_improved = chosen_iteration == iteration and archive_best_changed
+            band_members = sum(item[1].objective.shortfall <= reference + EPSILON_P + 1e-12 for item in archive)
             current_improved = decoded.objective < current_decode.objective
             if best_improved:
-                best, best_decode = copy_decision(candidate), decoded
                 outcome, score = "global_best", self.scores[0]
             elif current_improved:
                 outcome, score = "current_improvement", self.scores[1]
@@ -333,6 +342,9 @@ class GenericALNS(NearestDistance):
                 "current_before": list(current_before.as_tuple()), "candidate": list(decoded.objective.as_tuple()),
                 "current_after": list(current_decode.objective.as_tuple()), "best_before": list(best_before.as_tuple()),
                 "best_after": list(best_decode.objective.as_tuple()), "changed": changed,
+                "set_selection": "fixed_minimum_shortfall_epsilon_band",
+                "reference_shortfall": reference, "band_members": band_members,
+                "archive_best_changed": archive_best_changed,
                 "accepted": accept, "outcome": outcome, "score": score,
                 "temperature": temperature, "sa_probability": probability, "sa_draw": draw,
                 "sa_delta": delta, "sa_component": component,
@@ -348,6 +360,10 @@ class GenericALNS(NearestDistance):
             "algorithm_family": "generic_adaptive_lns", "adaptive_operator_weights": True,
             "destroy_operators": list(self.destroy_stats), "repair_operators": list(self.repair_stats),
             "acceptance": "simulated_annealing_lexicographic_components",
+            "epsilon_p": EPSILON_P,
+            "set_selection": "fixed_minimum_shortfall_epsilon_band",
+            "reference_shortfall": reference, "band_members": band_members,
+            "archive_candidates": len(archive), "best_scope": "seed_and_completed_search_iterations",
             "initial_operator_weights": initial_weights,
             "final_operator_weights": {"destroy": self.destroy_weights, "repair": self.repair_weights},
             "operator_statistics": {"destroy": {k: vars(v).copy() for k, v in self.destroy_stats.items()},

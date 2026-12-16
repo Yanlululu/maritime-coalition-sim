@@ -13,9 +13,11 @@ from .model_core import (
     DecodedSchedule,
     MAX_COALITION,
     MIN_COALITION,
+    EPSILON_P,
     decode_plan,
     estimate_current_efficacy,
     estimated_travel_time,
+    rank_objective_candidates,
     state_maps,
     validate_decision,
 )
@@ -75,8 +77,41 @@ def coalition_candidates(state, tid, *, decoded: DecodedSchedule | None = None, 
     return candidates
 
 
+def dispatch_ready_plan(state, plan, decoded, *, allowed_starts=None):
+    """Dispatch a selected initial coalition atomically, or retain it in full.
+
+    A busy selected member is never replaced by an arbitrary idle member, and
+    having three idle vessels does not authorize a partial coalition dispatch.
+    """
+    result = copy_decision(plan)
+    idle = set(_idle_ids(state))
+    idle.difference_update(int(uid) for item in result.reinforcements for uid in item["members"])
+    now = float(state.get("time", 0.0))
+    result.new_coalitions, result.pending_order, result.pending_coalitions = [], [], {}
+    waiting = []
+    for tid in plan.pending_order:
+        members = list(plan.pending_coalitions[tid])
+        policy_wait = allowed_starts is not None and tid not in allowed_starts
+        ready = decoded.timings[tid].dispatch_time <= now + 1e-9 and not policy_wait
+        unavailable = sorted(set(members) - idle)
+        if ready and not unavailable:
+            result.new_coalitions.append({"target_id": tid, "members": members})
+            idle.difference_update(members)
+        else:
+            result.pending_order.append(tid)
+            result.pending_coalitions[tid] = members
+            waiting.append({"target_id": tid, "members": members, "unavailable_members": unavailable,
+                            "idle_count": len(idle), "planned_start": decoded.timings[tid].planned_start,
+                            "wait_despite_idle_triple": len(idle) >= MIN_COALITION,
+                            "reason": "attention_idle_preference" if policy_wait else "selected_crew_not_fully_released" if unavailable else "planned_resource_predecessor"})
+    result.metadata.update(wait_for_crew=waiting, wait_for_crew_count=len(waiting),
+                           initial_coalition_policy="wait_for_full_selected_crew")
+    validate_decision(state, result, require_complete_plan=True)
+    return result
+
+
 class NearestDistance(BaseScheduler):
-    """Dispatch nearest idle USVs; add members until the risk proxy is sufficient.
+    """Nearest-task planning with complete initial 3..6-member coalitions.
 
     Current at-risk coalitions get nearest-idle reinforcements before a new task
     is started. The fixed-size and no-reinforcement baselines override these two
@@ -247,11 +282,22 @@ class NearestDistance(BaseScheduler):
             ranking = sorted(usvs, key=lambda uid: (
                 decoded.resource_release[uid] + estimated_travel_time(state, usvs[uid], targets[tid], decoded.resource_positions[uid], decoded.resource_release[uid]), uid
             ))
-            members = self._size_members(state, tid, ranking)
             prefix = len(decision.pending_order)
-            decision.pending_order.append(tid)
-            decision.pending_coalitions[tid] = members
-            decoded = decode_plan(state, decision, self.estimator, previous=decoded, changed_from=prefix, require_complete_plan=False)
+            sizes = [self.fixed_size] if self.fixed_size is not None else range(MIN_COALITION, min(MAX_COALITION, len(ranking)) + 1)
+            choices = []
+            for size in sizes:
+                proposal = copy_decision(decision)
+                proposal.pending_order.append(tid)
+                proposal.pending_coalitions[tid] = list(ranking[:size])
+                prediction = decode_plan(state, proposal, self.estimator, previous=decoded,
+                                         changed_from=prefix, require_complete_plan=False)
+                choices.append((prediction.objective, size, proposal, prediction))
+            reference = min(option[0].shortfall for option in choices)
+            _, _, decision, decoded = rank_objective_candidates(
+                choices, objective=lambda option: option[0], tie_break=lambda option: option[1])[0]
+            decision.metadata.setdefault("coalition_selection", []).append({
+                "target_id": tid, "reference_shortfall": reference,
+                "band_members": sum(option[0].shortfall <= reference + EPSILON_P + 1e-12 for option in choices)})
             waiting.remove(tid)
         validate_decision(state, decision, require_complete_plan=True)
         decision.metadata.update({
@@ -261,11 +307,17 @@ class NearestDistance(BaseScheduler):
             "efficacy_estimator": type(self.estimator).__name__,
             "efficacy_calibration": deepcopy(getattr(self.estimator, "calibration_identity", None)),
             "physical_time_advanced": False,
+            "epsilon_p": EPSILON_P,
+            "set_selection": "fixed_minimum_shortfall_epsilon_band",
         })
         return decision
 
     def schedule(self, global_state: Mapping[str, Any]) -> ScheduleDecision:
-        return self._complete_future(global_state, self._immediate(global_state))
+        decision = ScheduleDecision()
+        if self.allow_reinforcement:
+            self._reinforce(global_state, decision, _idle_ids(global_state))
+        plan = self._complete_future(global_state, decision)
+        return dispatch_ready_plan(global_state, plan, decode_plan(global_state, plan, self.estimator))
 
 
 class Fixed3Parallel(NearestDistance):
@@ -274,9 +326,13 @@ class Fixed3Parallel(NearestDistance):
     allow_reinforcement = False
     fixed_size = MIN_COALITION
 
+    def schedule(self, global_state):
+        # The declared parallel-triples baseline keeps its immediate idle rule.
+        return self._complete_future(global_state, self._immediate(global_state))
+
 
 class NoReinforcement(NearestDistance):
-    """Use the same adaptive-size nearest rule but never add to active tasks."""
+    """Choose full initial crews of 3..6, including waiting; never augment later."""
 
     allow_reinforcement = False
 

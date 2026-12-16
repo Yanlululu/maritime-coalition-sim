@@ -66,12 +66,12 @@ def advance_targets(world, h):
 
     Hulls/target states may be (..., n, 6), (..., m, 2), and (..., m).
     Time, target specifications, configuration and confirmation flags are
-    shared across the batch. This is one motion model for execution and
-    predictive safety; APF always sees its own candidate's full hull set.
+    shared across the batch. This execution model is never used by the
+    reactive safety guard. APF sees the actual current full hull set.
     """
     for j, spec in enumerate(world.target_specs):
-        # External takeover removes a confirmed object from the moving task
-        # process, but its last position stays a global static obstacle.
+        # External takeover removes the object from tasks AND obstacles.
+        # Retained arrays are historical records, masked by active_target_ids.
         if world.confirmed[j]:
             world.target_vel[..., j, :] = 0.
             continue
