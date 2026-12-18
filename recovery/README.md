@@ -18,7 +18,7 @@ sha256sum -c recover-usv.pyz.sha256
 python3 recover-usv.pyz --dest "$HOME/usv-recovered" --jobs 8
 ```
 
-也可从[源码快照分支](https://github.com/Yanlululu/maritime-coalition-sim/tree/snapshot/v1.2-dev-20261216)的根目录使用 `python3 recovery/restore.py --dest "$HOME/usv-recovered" --jobs 8`。两种入口使用相同的清单。程序只向 GitHub 请求私有仓库资源。原训练服务器、旧电脑、上游作者仓库和额外的 Python 包下载服务均无需连接。
+也可从[源码快照标签](https://github.com/Yanlululu/maritime-coalition-sim/tree/v1.2-dev-snapshot-20261216)的根目录使用 `python3 recovery/restore.py --dest "$HOME/usv-recovered" --jobs 8`。两种入口使用相同的清单。程序只向 GitHub 请求私有仓库资源。原训练服务器、旧电脑、上游作者仓库和额外的 Python 包下载服务均无需连接。
 
 下载中断后重复同一条命令即可。恢复过程校验完整分卷、逐文件内容、Git 引用与工作区状态，在隔离的 CPU 环境里实际加载两个训练批次的九个检查点。它不会更新参数、开始仿真、生成留出集或执行正式评测。运行结果保存在 `$HOME/usv-recovered/.recovery/verification.json`。
 
