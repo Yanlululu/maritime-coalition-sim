@@ -57,13 +57,18 @@ def derivative(state, thrust, current=None):
     return np.concatenate((earth_velocity(state, current), r[..., None], acceleration), axis=-1)
 
 
-def advance_hulls(state, thrust, current, h):
-    """Euler substep; no velocity/position clipping, only input saturation.
+def hull_midpoint(state, thrust, current, h):
+    """Predict the joint half-step without changing the accepted hull state."""
+    return state + (.5*float(h))*derivative(state, thrust, current)
+
+
+def advance_hulls(state, thrust, current, h, *, midpoint=None):
+    """Euler by default. A supplied stage evaluates the explicit midpoint slope.
 
     The continuous linear pose segment is also used by swept collision/hold
     monitors. Finer dt_sim is available for integration sensitivity checks.
     """
-    state += float(h) * derivative(state, thrust, current)
+    state += float(h) * derivative(state if midpoint is None else midpoint, thrust, current)
     state[..., 2] = wrap(state[..., 2])
     if not np.isfinite(state).all():
         raise FloatingPointError("Nonfinite vessel state")

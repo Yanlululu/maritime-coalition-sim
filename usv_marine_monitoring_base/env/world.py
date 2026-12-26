@@ -2,10 +2,13 @@
 from __future__ import annotations
 import copy
 import numpy as np
-from .dynamics import advance_hulls, earth_velocity, to_thrust, wrap
+from .dynamics import advance_hulls, earth_velocity, hull_midpoint, to_thrust, wrap
 from .geometry import coverage, advance_hold, swept_distance_sq, TAU
 from .safety import SafetyFilter
 from .targets import advance_targets
+
+COURSE_FRAME = "crew-formation-course-clockwise-v1"
+MOTION_FRAME = "target-motion-front-clockwise-v1"
 
 DEFAULT_CONFIG = dict(dt_sim=.05, dt_control=.2, dt_config=1., scheduling_period=12.,
                       horizon=420., radius=16., r_min=13., r_max=19., r_safe=5.,
@@ -21,6 +24,10 @@ class World:
         self.config['scheduler_period'] = self.config['scheduling_period']
         from .thesis import check_batch
         check_batch(scene, self.config)
+        if self.config.get("role_frame", MOTION_FRAME) not in (MOTION_FRAME, COURSE_FRAME):
+            raise ValueError("Unknown role frame")
+        if self.config.get("integrator", "legacy") not in ("legacy", "midpoint"):
+            raise ValueError("Unknown integrator. Expected legacy or midpoint")
         self.dt_sim = float(self.config['dt_sim'])
         self.dt_control = self.dt = float(self.config['dt_control'])
         self.dt_config = float(self.config['dt_config'])
@@ -94,6 +101,8 @@ class World:
         self.last_collision = None
         self.minimum_separation = np.inf
         self.safety_filter = SafetyFilter(self.config)
+        if self.config.get("role_frame") == COURSE_FRAME:
+            self.measured_acceleration = np.zeros_like(self.target_vel)
         self._cached_obs = None
         self._refresh_metrics()
         if self._collision(self.state[:, :2], self.target_pos) is not None:
@@ -125,12 +134,19 @@ class World:
         if old.get('lambdas') is not None and len(old['lambdas']) == len(ids):
             self.coalition_configs[j]['lambdas'] = old['lambdas']
 
+    def reference_heading(self, j):
+        # Optional translating polygon. Re-anchor only when the crew changes.
+        # The sensor reading target_reference_heading() always remains live.
+        if self.config.get("role_frame") == COURSE_FRAME and len(self._crews[j]):
+            return self.coalition_configs[j]["phase"]
+        return self.target_reference_heading(j)
+
     def reference_slots(self, target_id=0):
         j = int(target_id)
         m = len(self._crews[j])
         if not m:
             return np.empty((0, 2))
-        phase = self.target_reference_heading(j)
+        phase = self.reference_heading(j)
         angles = phase - TAU * np.arange(m) / m
         return self.target_pos[j] + self.radius * np.column_stack((np.cos(angles), np.sin(angles)))
 
@@ -152,8 +168,8 @@ class World:
         values = self.coalition_configs[j].get('lambdas')
         return dict(target_id=j, member_ids=ids.tolist(), pi=pi.tolist(),
                     role_to_member_index=inverse.tolist(), role_to_member_id=ids[inverse].tolist(),
-                    reference_heading=self.target_reference_heading(j),
-                    role_frame='target-motion-front-clockwise-v1',
+                    reference_heading=self.reference_heading(j),
+                    role_frame=self.config.get("role_frame", MOTION_FRAME),
                     lambdas_member=values,
                     lambdas_role=None if values is None else np.asarray(values)[inverse].tolist())
 
@@ -247,6 +263,10 @@ class World:
         if interval <= 1.e-11:
             raise ValueError('Positive integration interval required')
         before, start = self._potential(), self.time
+        midpoint = self.config.get("integrator", "legacy") == "midpoint"
+        course_frame = self.config.get("role_frame") == COURSE_FRAME
+        if course_frame:
+            previous_velocity = self.target_vel.copy()
         original = self.assignments.copy()
         self.last_raw_action = np.clip(raw, -1., 1.)
         self.last_action = self.safety_filter.apply(self, raw)
@@ -264,8 +284,21 @@ class World:
             next_grid = (int(np.floor((self.time + 1.e-10) / self.dt_sim)) + 1) * self.dt_sim
             h = min(stop, next_grid) - self.time
             old_boats, old_targets = self.state[:, :2].copy(), self.target_pos.copy()
-            advance_targets(self, h)
-            advance_hulls(self.state, self.last_thrust, self.current, h)
+            if midpoint:
+                # A hold could first mature between grid points. End this
+                # segment there, then let the usual collision and swept-hold
+                # tests decide. A reset alone never starts a new control step.
+                for j, ids in enumerate(self._crews):
+                    if len(ids) and not self.confirmed[j]:
+                        left = self.T_hold - self.hold[j]
+                        if 0. < left < h - 1.e-11:
+                            h = float(left)
+                stage = hull_midpoint(self.state, self.last_thrust, self.current, h)
+                advance_targets(self, h, midpoint_hulls=stage)
+                advance_hulls(self.state, self.last_thrust, self.current, h, midpoint=stage)
+            else:
+                advance_targets(self, h)
+                advance_hulls(self.state, self.last_thrust, self.current, h)
             self.time += h
             self.physics_steps += 1
             collision = self._collision(old_boats, old_targets)
@@ -295,6 +328,11 @@ class World:
             if self.last_completed or self.reason != 'running':
                 break
         elapsed = self.time - start
+        if course_frame and elapsed > 0:
+            # Backward difference from two physically observed velocities.
+            # Storing the filter here makes each snapshot self-contained.
+            self.measured_acceleration = (.4*self.measured_acceleration +
+                                          .6*(self.target_vel-previous_velocity)/elapsed)
         reward = 3. * (self._potential() - before) - .02 * elapsed * (original >= 0)
         for j in self.last_completed:
             ids = self._crews[j].copy()
@@ -342,6 +380,9 @@ class World:
                                 hold_resets=int(self.hold_resets[j]),
                                 started_at=None if np.isnan(self.started_at[j]) else float(self.started_at[j]),
                                 completion_time=None if np.isnan(self.completion_times[j]) else float(self.completion_times[j])))
+            if self.config.get("role_frame") == COURSE_FRAME and len(ids):
+                targets[-1]["reference_heading"] = self.reference_heading(j)
+                targets[-1]["role_by_id"] = dict(zip(ids.tolist(), self.coalition_configs[j]["pi"]))
         return dict(time=float(self.time), n_usv=self.n_usv, n_targets=self.n_targets, usvs=usvs, targets=targets,
                     active_target_ids=self.active_target_ids.tolist(),
                     config=copy.deepcopy(self.config), reason=self.reason, scene_id=self.scene.get('id'))

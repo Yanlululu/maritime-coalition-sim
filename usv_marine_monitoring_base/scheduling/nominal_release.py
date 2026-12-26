@@ -91,8 +91,15 @@ def predict_releases(usvs, target, members, duration, config):
         bearings[uid] = phase - atan2(y - ty, x - tx)
     order = sorted(bearings, key=lambda uid: bearings[uid] % (2*pi))
     front = order.index(min(bearings, key=lambda uid: abs(_wrap(bearings[uid]))))
+    ordered = order[front:] + order[:front]
+    # A continuing team retains its actual permutation. New dispatches and
+    # reinforcements get new slots at their nominal formation epoch.
+    existing = {int(i): role for i, role in target.get("role_by_id", {}).items()}
+    if existing and set(existing) == set(order):
+        phase = target["reference_heading"]
+        ordered = sorted(order, key=existing.get)
     result = {}
-    for role, uid in enumerate(order[front:] + order[:front]):
+    for role, uid in enumerate(ordered):
         angle = phase - 2*pi*role / len(order)
         slot = tx + radius*cos(angle), ty + radius*sin(angle)
         speed = usvs[uid].get("max_speed", config.get("usv_max_speed", config.get("v_max", 3.)))

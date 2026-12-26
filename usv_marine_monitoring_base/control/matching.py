@@ -35,7 +35,7 @@ def coalition_role_map(world, target_id=0, lambdas=None, pi=None):
         values = np.asarray(values, dtype=float)
         if values.shape != (len(members),) or not np.isfinite(values).all() or np.any((values < 0) | (values > 1)):
             raise ValueError("lambdas must be finite [0,1] weights in member order")
-    return {"target_id": int(target_id), "role_frame": ROLE_FRAME,
+    return {"target_id": int(target_id), "role_frame": getattr(world, "config", {}).get("role_frame", ROLE_FRAME),
             "member_ids": members.tolist(), "pi": permutation.tolist(),
             "role_to_member_index": inverse.tolist(), "role_to_member_id": members[inverse].tolist(),
             "lambdas_member": None if values is None else values.tolist(),

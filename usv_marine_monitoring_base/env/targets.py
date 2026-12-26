@@ -61,7 +61,39 @@ def _scalar_norm_compatible(vectors):
     return np.sqrt(np.matmul(vectors[..., None, :], vectors[..., :, None])[..., 0, 0])
 
 
-def advance_targets(world, h):
+def _turn_rate(world, j, spec, scale, time, hulls, position, heading):
+    """Same instantaneous turn law at the accepted or predicted joint state."""
+    turn_max = float(spec['max_turn_rate']) * scale
+    mode = spec.get('mode', 'apf')
+    cruise = (float(spec['cruise_heading']) if 'cruise_heading' in spec
+              else np.asarray(world.initial_target_heading)[..., j])
+    phase = float(spec.get('phase', 0.))
+    frequency = float(spec.get('sine_frequency', spec.get('frequency', .025)))
+    if mode == 'circle':
+        desired_heading = cruise + float(spec.get('turn_sign', spec.get('turn_direction', 1.))) * .55 * turn_max * time
+    elif mode == 'sine':
+        desired_heading = cruise + float(spec.get('bearing_amplitude', .8)) * np.sin(frequency * scale * time + phase)
+    else:
+        desired_heading = cruise
+    desired_direction = np.stack((np.cos(desired_heading), np.sin(desired_heading)), axis=-1)
+    if mode in {'apf', 'bearing'}:
+        relative = position[..., None, :] - hulls[..., :, :2]
+        distance = np.linalg.norm(relative, axis=-1)
+        rho = float(spec.get('rho_target', 25.))
+        proximity = np.clip(1. - distance / rho, 0., 1.)
+        smooth = proximity ** 2 * (3. - 2. * proximity)
+        repulsion = (relative / np.maximum(distance[..., None], 1.e-9) * smooth[..., None]).sum(axis=-2)
+        if mode == 'bearing':
+            # Bearing-reactive tangent plus outward APF, bounded turn.
+            repulsion += float(spec.get('bearing_amplitude', .35)) * np.stack((-repulsion[..., 1], repulsion[..., 0]), axis=-1)
+        desired_direction = desired_direction + float(spec.get('apf_gain', spec.get('avoidance_gain', 1.25))) * repulsion
+        desired_heading = np.where(_scalar_norm_compatible(desired_direction) > 1.e-10,
+                                   np.arctan2(desired_direction[..., 1], desired_direction[..., 0]), desired_heading)
+    return np.clip(wrap(desired_heading - heading) /
+                   (float(spec.get('response_time', 1.8)) / max(scale, 1.e-9)), -turn_max, turn_max)
+
+
+def advance_targets(world, h, *, midpoint_hulls=None):
     """Advance one world or a leading batch of same-scene counterfactuals.
 
     Hulls/target states may be (..., n, 6), (..., m, 2), and (..., m).
@@ -77,38 +109,27 @@ def advance_targets(world, h):
             continue
         scale = float(world.config.get('L_agi', 1.)) * float(spec.get('agility', 1.))
         speed_max = float(spec['max_speed']) * scale
-        turn_max = float(spec['max_turn_rate']) * scale
-        mode = spec.get('mode', 'apf')
-        cruise = (float(spec['cruise_heading']) if 'cruise_heading' in spec
-                  else np.asarray(world.initial_target_heading)[..., j])
-        phase = float(spec.get('phase', 0.))
-        frequency = float(spec.get('sine_frequency', spec.get('frequency', .025)))
-        if mode == 'circle':
-            desired_heading = cruise + float(spec.get('turn_sign', spec.get('turn_direction', 1.))) * .55 * turn_max * world.time
-        elif mode == 'sine':
-            desired_heading = cruise + float(spec.get('bearing_amplitude', .8)) * np.sin(frequency * scale * world.time + phase)
-        else:
-            desired_heading = cruise
-        desired_direction = np.stack((np.cos(desired_heading), np.sin(desired_heading)), axis=-1)
-        if mode in {'apf', 'bearing'}:
-            relative = world.target_pos[..., j, None, :] - world.state[..., :, :2]
-            distance = np.linalg.norm(relative, axis=-1)
-            rho = float(spec.get('rho_target', 25.))
-            proximity = np.clip(1. - distance / rho, 0., 1.)
-            smooth = proximity ** 2 * (3. - 2. * proximity)
-            repulsion = (relative / np.maximum(distance[..., None], 1.e-9) * smooth[..., None]).sum(axis=-2)
-            if mode == 'bearing':
-                # Bearing-reactive tangent plus outward APF, bounded turn.
-                repulsion += float(spec.get('bearing_amplitude', .35)) * np.stack((-repulsion[..., 1], repulsion[..., 0]), axis=-1)
-            desired_direction = desired_direction + float(spec.get('apf_gain', spec.get('avoidance_gain', 1.25))) * repulsion
-            desired_heading = np.where(_scalar_norm_compatible(desired_direction) > 1.e-10,
-                                       np.arctan2(desired_direction[..., 1], desired_direction[..., 0]), desired_heading)
-        rate = np.clip(wrap(desired_heading - world.target_heading[..., j]) /
-                       (float(spec.get('response_time', 1.8)) / max(scale, 1.e-9)), -turn_max, turn_max)
+        position, heading = world.target_pos[..., j, :], world.target_heading[..., j]
+        rate = _turn_rate(world, j, spec, scale, world.time, world.state, position, heading)
+        if midpoint_hulls is not None:
+            # All first slopes use the accepted joint state. Maneuver response
+            # and APF/bearing interactions see the same physical half-time.
+            half_heading = wrap(heading + .5*h*rate)
+            half_position = position + .5*h*world.target_vel[..., j, :]
+            rate = _turn_rate(world, j, spec, scale, world.time + .5*h, midpoint_hulls,
+                              half_position, half_heading)
         world.target_heading[..., j] = wrap(world.target_heading[..., j] + h * rate)
         desired_speed = min(speed_max, float(spec.get('cruise_speed', float(spec['max_speed']) * spec.get('cruise_fraction', .85))) * scale)
         old_speed = _scalar_norm_compatible(world.target_vel[..., j, :])
         acceleration = float(spec.get('acceleration_max', .45)) * scale
         speed = np.clip(old_speed + np.clip(desired_speed - old_speed, -acceleration * h, acceleration * h), 0., speed_max)
         world.target_vel[..., j, :] = speed[..., None] * np.stack((np.cos(world.target_heading[..., j]), np.sin(world.target_heading[..., j])), axis=-1)
-        world.target_pos[..., j, :] += h * world.target_vel[..., j, :]
+        if midpoint_hulls is None:
+            world.target_pos[..., j, :] += h * world.target_vel[..., j, :]
+        else:
+            # Speed slews to a constant setpoint. Evaluate this bounded ramp
+            # at both half-time (translation) and end-time (reported velocity).
+            half_speed = np.clip(old_speed + np.clip(desired_speed - old_speed,
+                                 -.5*h*acceleration, .5*h*acceleration), 0., speed_max)
+            direction = np.stack((np.cos(half_heading), np.sin(half_heading)), axis=-1)
+            world.target_pos[..., j, :] += h * half_speed[..., None] * direction
