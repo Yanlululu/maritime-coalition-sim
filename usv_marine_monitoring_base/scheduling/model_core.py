@@ -177,12 +177,25 @@ def validate_decision(
 @dataclass(frozen=True)
 class EfficacyEstimate:
     probability: float
-    service_time: float
+    service_time: float | None
     diagnostics: Mapping[str, Any] = field(default_factory=dict)
 
 
 class BaseEfficacyEstimator(ABC):
-    """Replaceable estimate of success and *remaining* service after arrival."""
+    """Success probability and conditional service time in seconds.
+
+    The historical analytic and calibrated estimators use 'last_arrival'.
+    An end-to-end estimator must declare time_origin = "dispatch":
+    its service_time starts at the current decision (active task) or the
+    planned dispatch (new task), including approach and holding. It receives
+    a detached, post-decision coalition view in ID order. Its arrival_times
+    are diagnostic only, never an extra delay or a prerequisite for release.
+    Return service_time=None or diagnostics['conditional_time_defined']=False
+    when no reliable conditional duration exists. In this mode invalid plans
+    have no numeric objective and must be excluded before final selection.
+    """
+
+    time_origin = "last_arrival"
 
     @abstractmethod
     def estimate(
@@ -327,32 +340,38 @@ def lexicographic_objective(probabilities: Sequence[float], makespan: float, p_m
 class TaskTiming:
     target_id: int
     members: tuple[int, ...]
-    dispatch_time: float
-    start_time: float
-    completion_time: float
-    release_time: float
-    probability: float
+    dispatch_time: float | None
+    start_time: float | None
+    completion_time: float | None
+    release_time: float | None
+    probability: float | None
     arrival_times: Mapping[int, float]
     is_active: bool
     diagnostics: Mapping[str, Any] = field(default_factory=dict)
     planned_start: float | None = None
     nominal_state: Mapping[str, Any] = field(default_factory=dict, repr=False)
 
+    @property
+    def release_states(self):
+        """Forecast by member ID. Empty for unsupported or historical estimates."""
+        return self.nominal_state.get("release_states", {})
+
 
 @dataclass
 class DecoderSnapshot:
-    release_times: dict[int, float]
-    positions: dict[int, tuple[float, float]]
+    release_times: dict[int, float | None]
+    positions: dict[int, tuple[float, float] | None]
     timings: dict[int, TaskTiming]
+    resource_states: dict[int, dict] = field(default_factory=dict)
 
 
 @dataclass
 class DecodedSchedule:
     timings: dict[int, TaskTiming]
     pending_order: tuple[int, ...]
-    objective: LexicographicObjective
-    resource_release: dict[int, float]
-    resource_positions: dict[int, tuple[float, float]]
+    objective: LexicographicObjective | None
+    resource_release: dict[int, float | None]
+    resource_positions: dict[int, tuple[float, float] | None]
     reused_prefix: int = 0
     recomputed_tasks: int = 0
     _snapshots: list[DecoderSnapshot] = field(default_factory=list, repr=False)
@@ -360,10 +379,18 @@ class DecodedSchedule:
     _current_key: Any = field(default=None, repr=False)
     _plan_key: tuple[Any, ...] = field(default_factory=tuple, repr=False)
     _estimator_key: Any = field(default=None, repr=False)
+    resource_states: dict[int, dict] = field(default_factory=dict)
+    invalid_reasons: dict[int, str] = field(default_factory=dict)
+    remaining_makespan: float | None = None
+    batch_makespan: float | None = None
 
     @property
-    def makespan(self) -> float:
-        return self.objective.makespan
+    def valid_for_selection(self) -> bool:
+        return self.objective is not None and not self.invalid_reasons
+
+    @property
+    def makespan(self) -> float | None:
+        return self.objective.makespan if self.objective is not None else None
 
 
 def _freeze(value: Any) -> Any:
@@ -392,7 +419,7 @@ class NominalStatePredictor:
     Only this detached nominal dict receives a future timestamp.
     """
 
-    def predict(self, state, when, *, positions=None, position_times=None):
+    def predict(self, state, when, *, positions=None, position_times=None, release_states=None):
         now = float(state.get("time", 0.0))
         when = max(now, float(when))
         view = deepcopy(dict(state))
@@ -404,6 +431,9 @@ class NominalStatePredictor:
                 target["remaining_deadline_s"] = max(0.0, float(deadline) - when)
         for usv in view.get("usvs", []):
             uid = int(usv["id"])
+            if release_states and uid in release_states:
+                for key in ("heading", "velocity", "body_velocity"):
+                    usv[key] = deepcopy(release_states[uid][key])
             position = (positions or {}).get(uid, usv.get("position", [0.0, 0.0]))
             origin = (position_times or {}).get(uid, now)
             velocity = usv.get("velocity", [0.0, 0.0])
@@ -424,11 +454,67 @@ def estimated_travel_time(state, usv, target, position, dispatch_time) -> float:
     return distance / closing_speed
 
 
-def estimate_current_efficacy(state, target_id, members, estimator=None) -> EfficacyEstimate:
-    estimator = estimator or AnalyticEfficacyEstimator()
+def _time_origin(estimator):
+    origin = getattr(estimator, "time_origin", "last_arrival")
+    if origin not in ("last_arrival", "dispatch"):
+        raise ValueError("Estimator time_origin must be 'last_arrival' or 'dispatch'.")
+    return origin
+
+
+def _remaining_budget(target, config, now):
+    limits = [float(value) for value in (target.get("deadline"), config.get("horizon"))
+              if value is not None]
+    return max(0.0, min(limits) - now) if limits else None
+
+
+def _candidate_view(state, tid, members):
+    """Project only the focal task; never carry stale predecessor assignments.
+
+    State positions and time have already been projected to dispatch for
+    future tasks. Use the physical environment's exact annulus/gap convention
+    without advancing a World. IDs in this view need not be contiguous.
+    """
+    import numpy as np
+    from env.geometry import coverage
+    from env.world import DEFAULT_CONFIG
+
+    usvs, targets = state_maps(state)
+    target = deepcopy(targets[tid])
+    prior = set(_members(target))
+    if not prior.issubset(members) or target.get("confirmed", False):
+        raise ValueError("A candidate cannot withdraw active members or reopen a confirmed task.")
+    now = float(state.get("time", 0.0))
+    config = deepcopy(state.get("config", {}))
+    crew = [deepcopy(usvs[uid]) for uid in members]
+    relative = np.asarray([u["position"] for u in crew]) - np.asarray(target["position"])
+    _, effective, gap = coverage(
+        relative, *(float(config.get(key, DEFAULT_CONFIG[key]))
+                    for key in ("r_min", "r_max", "phi_gap_max")))
+    for u, engaged in zip(crew, effective):
+        new = int(u["id"]) not in prior
+        status = "ENGAGED" if engaged else "APPROACHING"
+        if new or u.get("status") != status:
+            u["status_since"] = now
+        reinforcing = bool(prior) if new else bool(u.get("reinforcement", False))
+        u.update(target_id=tid, status=status, reinforcement=reinforcing and not engaged)
+    if not prior:
+        target.update(started_at=now, hold=0.0, hold_resets=0)
+    target.update(members=list(members), max_gap=gap, planned_start=now,
+                  effective=[uid for uid, engaged in zip(members, effective) if engaged])
+    budget = _remaining_budget(target, config, now)
+    if budget is not None:
+        target["remaining_deadline_s"] = budget
+    return {"time": now, "config": config, "usvs": crew, "targets": [target],
+            "n_usv": len(crew), "n_targets": 1, "active_target_ids": [tid]}
+
+
+def _estimate_task(state, tid, members, estimator, origin):
+    if origin == "dispatch":
+        members = sorted(map(int, members))
+        state = _candidate_view(state, tid, members)
     usvs, targets = state_maps(state)
     now = float(state.get("time", 0.0))
-    target = targets[int(target_id)]
+    target = targets[tid]
     effective = set(int(i) for i in target.get("effective", []))
     arrivals = {
         int(uid): now if int(uid) in effective else now + estimated_travel_time(
@@ -436,7 +522,45 @@ def estimate_current_efficacy(state, target_id, members, estimator=None) -> Effi
         )
         for uid in members
     }
-    return estimator.estimate(state, int(target_id), members, start_time=max(arrivals.values(), default=now), arrival_times=arrivals)
+    start = now if origin == "dispatch" else max(arrivals.values(), default=now)
+    if origin == "dispatch":
+        budget = target.get("remaining_deadline_s", float("inf"))
+        required = float(target.get("T_hold", state["config"].get("T_hold", 0.0)))
+        hold_left = max(0.0, required - float(target.get("hold", 0.0)))
+        if budget <= 0.0 or budget + 1e-9 < hold_left:
+            return EfficacyEstimate(0.0, None, {
+                "insufficient_time": True, "conditional_time_defined": False,
+                "invalid_reason": "expired" if budget <= 0.0 else "insufficient_hold_budget",
+            }), start, arrivals
+    estimate = estimator.estimate(state, tid, members, start_time=start, arrival_times=arrivals)
+    if not 0.0 <= float(estimate.probability) <= 1.0:
+        raise ValueError("Efficacy estimators must return a finite probability in [0, 1].")
+    if origin == "dispatch":
+        diagnostics = dict(estimate.diagnostics)
+        reason = diagnostics.get("invalid_reason")
+        duration = estimate.service_time
+        if not reason:
+            if not estimate.probability:
+                reason = "zero_success_probability"
+            elif duration is None or not diagnostics.get("conditional_time_defined", True):
+                reason = "unsupported_conditional_time"
+            elif not isfinite(float(duration)) or float(duration) <= 0.0:
+                reason = "invalid_duration"
+            elif float(duration) + 1e-9 < hold_left:
+                reason = "shorter_than_remaining_hold"
+            elif float(duration) > budget + 1e-9:
+                reason = "beyond_deadline"
+        if reason:
+            diagnostics.update(conditional_time_defined=False, invalid_reason=reason)
+            return EfficacyEstimate(estimate.probability, None, diagnostics), start, arrivals
+    elif estimate.service_time is None or not isfinite(float(estimate.service_time)) or float(estimate.service_time) < 0.0:
+        raise ValueError("Efficacy estimators must return a finite nonnegative remaining service_time.")
+    return estimate, start, arrivals
+
+
+def estimate_current_efficacy(state, target_id, members, estimator=None) -> EfficacyEstimate:
+    estimator = estimator or AnalyticEfficacyEstimator()
+    return _estimate_task(state, int(target_id), members, estimator, _time_origin(estimator))[0]
 
 
 def decode_plan(
@@ -454,6 +578,12 @@ def decode_plan(
     Future tasks are placed as soon as all of their members are available. Disjoint
     tasks can overlap. Incremental reuse is permitted only for an unchanged state,
     estimator, immediate decision, and exact prefix of the future plan.
+
+    With dispatch-relative efficacy, the objective reports total batch time
+    from state['t0'] (default zero), and remaining_makespan reports time from
+    now. Historical estimators retain their original time-from-now objective.
+    No valid conditional release means the affected successors have unknown
+    dispatch times. Such a plan must be rejected via valid_for_selection.
     """
     d = _decision(decision)
     if float(global_state.get("config", {}).get("epsilon_p", EPSILON_P)) != EPSILON_P:
@@ -462,12 +592,16 @@ def decode_plan(
     estimator = estimator or AnalyticEfficacyEstimator()
     usvs, targets = state_maps(global_state)
     now = float(global_state.get("time", 0.0))
+    t0 = float(global_state.get("t0", 0.0))
+    if not isfinite(t0) or t0 > now:
+        raise ValueError("The batch start t0 must be finite and no later than the event.")
     order = tuple(int(i) for i in d.pending_order)
     coalitions = {int(k): [int(i) for i in v] for k, v in d.pending_coalitions.items()}
     state_key = _freeze(global_state)
     current_key = _freeze((d.new_coalitions, d.reinforcements))
     plan_key = tuple((tid, tuple(coalitions[tid])) for tid in order)
-    estimator_key = estimator.cache_key()
+    origin = _time_origin(estimator)
+    estimator_key = (origin, estimator.cache_key())
     prefix = 0
     can_reuse = previous is not None and previous._state_key == state_key and previous._current_key == current_key and previous._estimator_key == estimator_key
     if can_reuse:
@@ -480,11 +614,13 @@ def decode_plan(
         release = dict(snapshot.release_times)
         positions = dict(snapshot.positions)
         timings = dict(snapshot.timings)
+        resource_states = dict(snapshot.resource_states)
         snapshots = previous._snapshots[:prefix + 1]
     else:
         release = {uid: now for uid in usvs}
         positions = {uid: tuple(float(x) for x in u.get("position", [0.0, 0.0])) for uid, u in usvs.items()}
         timings: dict[int, TaskTiming] = {}
+        resource_states: dict[int, dict] = {}
         snapshots: list[DecoderSnapshot] = []
         for uid, usv in usvs.items():
             if str(usv.get("status", "IDLE")).upper() == "RELEASED":
@@ -492,46 +628,75 @@ def decode_plan(
 
     release_buffer = max(0.0, float(global_state.get("config", {}).get("release_buffer", 0.0)))
 
+    def snapshot_now():
+        return DecoderSnapshot(dict(release), dict(positions), dict(timings), dict(resource_states))
+
     def append_task(tid: int, members: Sequence[int], is_active: bool) -> None:
         nonlocal recomputed
         target = targets[tid]
-        dispatch = now if is_active else max(release[int(i)] for i in members)
+        members = tuple(map(int, members))
+        recomputed += 1
+        blocked = [i for i in members if release[i] is None]
+        if blocked:
+            timings[tid] = TaskTiming(tid, members, None, None, None, None, None, {}, is_active, {
+                "invalid_reason": "unknown_predecessor_release", "blocked_members": blocked,
+                "conditional_time_defined": False,
+            })
+            for uid in members:
+                release[uid] = positions[uid] = None
+                resource_states.pop(uid, None)
+            return
+        dispatch = now if is_active else max(release[i] for i in members)
         nominal = NominalStatePredictor().predict(
             global_state, dispatch,
-            positions=None if is_active else {int(i): positions[int(i)] for i in members},
-            position_times=None if is_active else {int(i): release[int(i)] for i in members})
+            positions=None if is_active else {i: positions[i] for i in members},
+            position_times=None if is_active else {i: release[i] for i in members},
+            release_states={i: resource_states[i] for i in members if i in resource_states})
         nominal_usvs, nominal_targets = state_maps(nominal)
         nominal_targets[tid]["planned_start"] = dispatch
-        effective = set(int(i) for i in target.get("effective", [])) if is_active else set()
-        arrivals = {
-            int(uid): dispatch if int(uid) in effective else dispatch + estimated_travel_time(
-                nominal, nominal_usvs[int(uid)], nominal_targets[tid], nominal_usvs[int(uid)]["position"], dispatch
-            )
-            for uid in members
-        }
-        start = max(arrivals.values(), default=dispatch)
-        estimate = estimator.estimate(nominal, tid, members, start_time=start, arrival_times=arrivals)
-        probability, service_time = float(estimate.probability), float(estimate.service_time)
-        if not isfinite(probability) or not 0.0 <= probability <= 1.0:
-            raise ValueError("Efficacy estimators must return a finite probability in [0, 1].")
-        if not isfinite(service_time) or service_time < 0.0:
-            raise ValueError("Efficacy estimators must return a finite nonnegative remaining service_time.")
-        completion = start + service_time
-        task_release = completion + release_buffer
+        if origin == "dispatch" and not is_active:
+            for uid in members:
+                if release[int(uid)] > now:
+                    nominal_usvs[int(uid)]["release_time"] = release[int(uid)]
+        estimate, start, arrivals = _estimate_task(nominal, tid, members, estimator, origin)
+        probability = float(estimate.probability)
+        completion = None if estimate.service_time is None else start + float(estimate.service_time)
+        task_release = None if completion is None else completion + release_buffer
         timing_diagnostics = dict(estimate.diagnostics)
         deadline = target.get("deadline")
         timing_diagnostics.update(planned_start=dispatch, deadline_reference="current_time" if is_active else "dispatch_b_j",
                                   remaining_deadline_s=max(0.0, float(deadline) - dispatch) if deadline is not None else None)
-        timings[tid] = TaskTiming(tid, tuple(int(i) for i in members), dispatch, start, completion, task_release,
-                                  probability, arrivals, is_active, timing_diagnostics, dispatch,
-                                  {"time": dispatch, "target_position": list(nominal_targets[tid]["position"]),
-                                   "member_positions": {int(i): list(nominal_usvs[int(i)]["position"]) for i in members},
-                                   **nominal["nominal_state"]})
-        endpoint = projected_target_position(global_state, target, task_release)
-        for uid in members:
-            release[int(uid)] = task_release
-            positions[int(uid)] = endpoint
-        recomputed += 1
+        if origin == "dispatch":
+            timing_diagnostics.update(time_origin=origin, includes_approach=True,
+                                      last_arrival_s=max(arrivals.values()),
+                                      remaining_deadline_s=_remaining_budget(target, nominal.get("config", {}), dispatch))
+        nominal_state = {"time": dispatch, "target_position": list(nominal_targets[tid]["position"]),
+                         "member_positions": {i: list(nominal_usvs[i]["position"]) for i in members},
+                         **nominal["nominal_state"]}
+        if origin == "dispatch" and task_release is not None:
+            from .nominal_release import predict_releases
+
+            forecast = predict_releases(nominal_usvs, nominal_targets[tid], members,
+                                        completion - dispatch, nominal.get("config", {}))
+            for uid, member in forecast.items():
+                # If a buffer is configured, coast after task completion.
+                if release_buffer:
+                    member["position"] = [x + release_buffer*v for x, v in
+                                          zip(member["position"], member["velocity"])]
+                member["release_time"] = task_release
+                positions[uid] = tuple(member["position"])
+            resource_states.update(forecast)
+            nominal_state.update(release_states=forecast, release_model="bounded_ring_cv_v1")
+        elif task_release is None:
+            for uid in members:
+                positions[uid] = None
+                resource_states.pop(uid, None)
+        else:
+            endpoint = projected_target_position(global_state, target, task_release)
+            positions.update(dict.fromkeys(members, endpoint))
+        release.update(dict.fromkeys(members, task_release))
+        timings[tid] = TaskTiming(tid, members, dispatch, start, completion, task_release,
+                                  probability, arrivals, is_active, timing_diagnostics, dispatch, nominal_state)
 
     if not can_reuse:
         current = {tid: _members(t) for tid, t in targets.items() if _members(t) and not t.get("confirmed", False)}
@@ -545,14 +710,23 @@ def decode_plan(
         for uid, usv in usvs.items():
             if str(usv.get("status", "IDLE")).upper() in {"APPROACHING", "ENGAGED"} and not any(uid in t.members for t in timings.values()):
                 raise ConstraintViolation([ConstraintIssue("MISSING_ACTIVE_TASK", "A busy USV has no active target in the snapshot.", usv_id=uid)])
-        snapshots.append(DecoderSnapshot(dict(release), dict(positions), dict(timings)))
+        snapshots.append(snapshot_now())
     for tid in order[prefix:]:
         append_task(tid, coalitions[tid], False)
-        snapshots.append(DecoderSnapshot(dict(release), dict(positions), dict(timings)))
+        snapshots.append(snapshot_now())
     p_min = float(global_state.get("config", {}).get("p_min", 0.8))
-    makespan = max((t.completion_time - now for t in timings.values()), default=0.0)
-    objective = lexicographic_objective([t.probability for t in timings.values()], makespan, p_min)
-    return DecodedSchedule(timings, order, objective, dict(release), dict(positions), prefix, recomputed, snapshots, state_key, current_key, plan_key, estimator_key)
+    invalid = {tid: t.diagnostics["invalid_reason"] for tid, t in timings.items() if t.completion_time is None}
+    objective = remaining = batch = None
+    if not invalid:
+        finish = max((t.completion_time for t in timings.values()), default=now)
+        remaining, batch = finish - now, finish - t0
+        makespan = batch if origin == "dispatch" else remaining
+        objective = lexicographic_objective([t.probability for t in timings.values()], makespan, p_min)
+    return DecodedSchedule(
+        timings, order, objective, dict(release), dict(positions), prefix, recomputed,
+        snapshots, state_key, current_key, plan_key, estimator_key,
+        resource_states=resource_states, invalid_reasons=invalid,
+        remaining_makespan=remaining, batch_makespan=batch)
 
 
 decode_schedule = decode_plan
