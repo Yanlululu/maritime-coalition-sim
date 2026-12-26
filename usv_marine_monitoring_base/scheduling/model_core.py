@@ -336,6 +336,17 @@ def lexicographic_objective(probabilities: Sequence[float], makespan: float, p_m
     return LexicographicObjective(fsum(max(0.0, float(p_min) - float(p)) for p in probabilities), float(makespan))
 
 
+@dataclass(frozen=True, order=True)
+class DispatchObjective:
+    """Search order only. Use RoundArchive.select for the final tolerance rule."""
+
+    shortfall: float
+    makespan: float
+
+    def as_tuple(self):
+        return self.shortfall, self.makespan
+
+
 @dataclass(frozen=True)
 class TaskTiming:
     target_id: int
@@ -369,7 +380,7 @@ class DecoderSnapshot:
 class DecodedSchedule:
     timings: dict[int, TaskTiming]
     pending_order: tuple[int, ...]
-    objective: LexicographicObjective | None
+    objective: LexicographicObjective | DispatchObjective | None
     resource_release: dict[int, float | None]
     resource_positions: dict[int, tuple[float, float] | None]
     reused_prefix: int = 0
@@ -586,10 +597,14 @@ def decode_plan(
     dispatch times. Such a plan must be rejected via valid_for_selection.
     """
     d = _decision(decision)
-    if float(global_state.get("config", {}).get("epsilon_p", EPSILON_P)) != EPSILON_P:
-        raise ValueError("v1.2 fixes epsilon_p at 0.01.")
-    validate_decision(global_state, d, require_complete_plan=require_complete_plan)
     estimator = estimator or AnalyticEfficacyEstimator()
+    origin = _time_origin(estimator)
+    cfg = global_state.get("config", {})
+    if origin == "last_arrival" and float(cfg.get("epsilon_p", EPSILON_P)) != EPSILON_P:
+        raise ValueError("v1.2 fixes epsilon_p at 0.01.")
+    if origin == "dispatch" and float(cfg.get("release_buffer", 0.0)) != 0.0:
+        raise ValueError("The thesis protocol requires immediate release at confirmation.")
+    validate_decision(global_state, d, require_complete_plan=require_complete_plan)
     usvs, targets = state_maps(global_state)
     now = float(global_state.get("time", 0.0))
     t0 = float(global_state.get("t0", 0.0))
@@ -600,7 +615,6 @@ def decode_plan(
     state_key = _freeze(global_state)
     current_key = _freeze((d.new_coalitions, d.reinforcements))
     plan_key = tuple((tid, tuple(coalitions[tid])) for tid in order)
-    origin = _time_origin(estimator)
     estimator_key = (origin, estimator.cache_key())
     prefix = 0
     can_reuse = previous is not None and previous._state_key == state_key and previous._current_key == current_key and previous._estimator_key == estimator_key
@@ -679,10 +693,6 @@ def decode_plan(
             forecast = predict_releases(nominal_usvs, nominal_targets[tid], members,
                                         completion - dispatch, nominal.get("config", {}))
             for uid, member in forecast.items():
-                # If a buffer is configured, coast after task completion.
-                if release_buffer:
-                    member["position"] = [x + release_buffer*v for x, v in
-                                          zip(member["position"], member["velocity"])]
                 member["release_time"] = task_release
                 positions[uid] = tuple(member["position"])
             resource_states.update(forecast)
@@ -716,12 +726,18 @@ def decode_plan(
         snapshots.append(snapshot_now())
     p_min = float(global_state.get("config", {}).get("p_min", 0.8))
     invalid = {tid: t.diagnostics["invalid_reason"] for tid, t in timings.items() if t.completion_time is None}
+    if origin == "dispatch":
+        if not 0. <= p_min <= 1.:
+            raise ValueError("Require probability threshold p_min in [0, 1].")
+        invalid.update({tid: "missing_task" for tid, t in targets.items()
+                        if tid not in timings and not t.get("confirmed", False)})
     objective = remaining = batch = None
     if not invalid:
         finish = max((t.completion_time for t in timings.values()), default=now)
         remaining, batch = finish - now, finish - t0
         makespan = batch if origin == "dispatch" else remaining
-        objective = lexicographic_objective([t.probability for t in timings.values()], makespan, p_min)
+        value = lexicographic_objective([t.probability for t in timings.values()], makespan, p_min)
+        objective = DispatchObjective(*value.as_tuple()) if origin == "dispatch" else value
     return DecodedSchedule(
         timings, order, objective, dict(release), dict(positions), prefix, recomputed,
         snapshots, state_key, current_key, plan_key, estimator_key,

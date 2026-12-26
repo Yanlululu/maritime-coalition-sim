@@ -123,6 +123,8 @@ class NearestDistance(BaseScheduler):
 
     def __init__(self, estimator: BaseEfficacyEstimator | None = None):
         self.estimator = estimator or AnalyticEfficacyEstimator()
+        if getattr(self.estimator, "time_origin", "last_arrival") != "last_arrival":
+            raise ValueError("v1.2 baselines require last_arrival. Use ThesisScheduler for dispatch durations.")
 
     def _difficulty(self, state, tid, members):
         """Use observed service progress as well as the planning risk estimate."""

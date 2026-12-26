@@ -50,7 +50,7 @@ def relay(n, speed):
 
 def check_case(args):
     scene, model, root, out, run = args
-    world = World(scene)
+    world = World(scene, config={"dt_sim": .025} if run==2 else None)
     path = weights(root, 41) if model == "ARBoids" else None
     controller = FusionController(path, baseline=model, seed=41)
     if path:
@@ -110,7 +110,12 @@ def check_case(args):
         if used.intersection(d["members"]):
             reuse += 1
         used.update(d["members"])
-    return dict(scene=scene["id"], controller=model, trace_sha256=digest, reason=world.reason,
+    schedules = [e for e in events if e["kind"]=="schedule"]
+    return dict(scene=scene["id"], controller=model, dt_s=world.dt_sim,
+                trace_sha256=digest, reason=world.reason, resets=world.hold_resets.tolist(),
+                schedules=len(schedules),
+                unsupported_with_pending=sum(bool(e["metadata"].get("waiting_for_supported_plan"))
+                                              and bool(e["pending_order"]) for e in schedules),
                 elapsed_s=world.time, constrained_errors=len(mission.constraint_violations),
                 no_supported_plan=sum(bool(e["metadata"].get("waiting_for_supported_plan"))
                                       for e in events if e["kind"]=="schedule"),
@@ -131,14 +136,18 @@ def main():
     cases = [with_batch_deadline(s) for g in ("6_3","9_4") for _,s in list(benchmark_scenes(DEV,[g]))[:4]]
     jobs = [(s,m,args.assets,args.out,0) for s,m in product(sources+cases,("ARBoids","Boids"))]
     jobs += [(s,"ARBoids",args.assets,args.out,1) for s in sources]
-    plan = dict(model_sha256=file_sha256(weights(args.assets,41)), schema="marine-fusion-external-context-v5",
+    jobs += [(s,"ARBoids",args.assets,args.out,2) for s in sources]
+    plan = dict(refinement="run 2: halve integration dt to .025, common .2 s control",
+                model_sha256=file_sha256(weights(args.assets,41)), schema="marine-fusion-external-context-v5",
                 uses_formal_scenes=False, scheduler="ThesisScheduler dispatch proxy, uncalibrated",
                 cases=[(j[0]["id"],j[1],j[4]) for j in jobs])
     atomic_json(args.out/"plan.json", plan)
     from evaluate_foundation import _worker_init
     with ProcessPoolExecutor(args.workers,initializer=_worker_init) as pool:
         rows = list(pool.map(check_case, jobs))
-    main_rows = rows[:len(rows)-len(sources)]
+    primary_end = len(rows) - 2*len(sources)
+    main_rows = rows[:primary_end]
+    repeats, refined = rows[primary_end:primary_end+len(sources)], rows[primary_end+len(sources):]
     errors = [e for r in main_rows for e in r["errors"]]
     report = {}
     for origin in ("first","latest"):
@@ -148,13 +157,13 @@ def main():
                        ("age_s","completion_abs_s","position_m","heading_rad","speed_vector_mps")} if selected else {})
     for row in rows:
         row.pop("errors")
-    for a,b in zip(main_rows[:len(sources)*2:2],rows[len(main_rows):],strict=True):
+    for a,b in zip(main_rows[:len(sources)*2:2],repeats,strict=True):
         if canonical_json(a) != canonical_json(b):
             raise AssertionError("Inconsistent fixed-policy replay")
     final = dict(checkpoint=plan["model_sha256"], scheduler=plan["scheduler"], repeated_identical=len(sources),
-                 release_error=report, cases=main_rows)
+                 release_error=report, cases=main_rows, refined=refined)
     atomic_json(args.out/"summary.json", final)
-    print(json.dumps({k:v for k,v in final.items() if k!="cases"}))
+    print(json.dumps({k:v for k,v in final.items() if k not in ("cases", "refined")}))
 
 
 if __name__ == "__main__":

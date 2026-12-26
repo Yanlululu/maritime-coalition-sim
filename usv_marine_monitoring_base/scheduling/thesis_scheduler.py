@@ -100,6 +100,8 @@ class ThesisScheduler(BaseScheduler):
     def schedule(self, state):
         if any(t["deadline"] != state["config"]["horizon"] for t in state["targets"]):
             raise ValueError("ThesisScheduler requires one batch deadline")
+        if float(state["config"].get("epsilon_p", self.epsilon)) != self.epsilon:
+            raise ValueError("Conflicting thesis selection tolerances")
         archive = RoundArchive(self.epsilon)
         seen, reasons = set(), Counter()
         previous = None

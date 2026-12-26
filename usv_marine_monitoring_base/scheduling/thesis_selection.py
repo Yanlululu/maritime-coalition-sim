@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import isfinite
+from math import isclose, isfinite
 
 
 def strict_key(value):
@@ -13,7 +13,8 @@ def strict_key(value):
 
 
 def strictly_better(candidate, incumbent):
-    return incumbent is None or strict_key(candidate) < strict_key(incumbent)
+    key = strict_key(candidate)
+    return incumbent is None or key < strict_key(incumbent)
 
 
 @dataclass(frozen=True)
@@ -62,5 +63,9 @@ class RoundArchive:
             raise ValueError("No complete plan with supported conditional durations")
         minimum = self.best.objective.shortfall
         limit = 0.0 if minimum == 0.0 else minimum + self.epsilon
-        eligible = [e for e in self.front if e.objective.shortfall <= limit]
+        # A sum of binary probability differences can exceed a decimal
+        # boundary by a few ulps. Never relax the zero-deficit rule or ε=0.
+        eligible = [e for e in self.front if e.objective.shortfall <= limit or
+                    (minimum > 0. and self.epsilon > 0. and
+                     isclose(e.objective.shortfall, limit, rel_tol=0., abs_tol=1e-12))]
         return min(eligible, key=lambda e: (e.objective.makespan, e.objective.shortfall, e.key))

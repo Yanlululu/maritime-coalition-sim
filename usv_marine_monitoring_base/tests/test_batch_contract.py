@@ -19,3 +19,31 @@ def test_one_budget_binds_world_and_planning_state_and_separates_groups():
         World(a, config={"horizon": 181})
     with pytest.raises(ValueError):
         generate_batch(6, 3, 0, split="eval", deadline=180)
+
+
+@pytest.mark.parametrize("budget,expected", [(7.999,"timeout"), (8.,"safe_success"), (8.001,"safe_success")])
+def test_all_targets_release_on_the_same_boundary_or_none(budget, expected):
+    import numpy as np
+
+    scene = generate_batch(6, 2, 0, split="dev", deadline=budget)
+    scene["initial_assignments"] = [0]*3 + [1]*3
+    scene["current"] = [0., 0.]
+    scene["target_pos"] = [[-50., 0.], [50., 0.]]
+    scene["target_velocity"] = [[0., 0.], [0., 0.]]
+    scene["target_heading"] = [0., 0.]
+    for target in scene["targets"]:
+        target.update(cruise_speed=0., max_speed=0., max_turn_rate=0.)
+    state = np.zeros((6,6))
+    for j, xy in enumerate(scene["target_pos"]):
+        state[3*j:3*j+3,:2] = np.array(xy) + np.array([[16.,0.],[-8.,14.],[-8.,-14.]])
+    scene["usv_state"] = state.tolist()
+    world = World(scene)
+    while not world.done:
+        world.step(np.full((6,2), -1./3.))
+    assert world.reason == expected
+    if expected == "timeout":
+        assert not world.confirmed.any() and list(world.assignments) == scene["initial_assignments"]
+    else:
+        assert world.last_completed == [0,1]
+        assert world.release_time == pytest.approx([8.]*6)
+        assert (world.assignments == -1).all()
