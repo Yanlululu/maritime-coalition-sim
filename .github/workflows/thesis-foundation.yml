@@ -23,7 +23,6 @@ jobs:
       MKL_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       MPLBACKEND: Agg
-      SADCHER_SOURCE_ROOT: ${{ runner.temp }}/sadcher-research-cache
     defaults:
       run:
         working-directory: usv_marine_monitoring_base
@@ -33,6 +32,7 @@ jobs:
           persist-credentials: false
       - name: Install the tested CPU dependencies
         run: |
+          echo "SADCHER_SOURCE_ROOT=$RUNNER_TEMP/sadcher-research-cache" >> "$GITHUB_ENV"
           python3 -m venv .venv-ci
           .venv-ci/bin/python -m pip install --upgrade pip
           .venv-ci/bin/python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
