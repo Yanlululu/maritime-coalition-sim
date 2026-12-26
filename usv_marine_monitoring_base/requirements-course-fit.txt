@@ -1,0 +1,2 @@
+# Optional, used only while fitting the empirical scheduling baseline.
+scikit-learn==1.8.0
