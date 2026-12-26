@@ -2,7 +2,7 @@ name: Apply verified foundation source
 on:
   push:
     branches: [foundation/phase-1-3-20261226]
-    paths: [.github/phase123-transfer/manifest.json]
+    paths: [.github/phase123-transfer/manifest.json, .github/workflows/apply-foundation.yml]
 permissions:
   contents: write
 jobs:
@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, bz2, hashlib, json, os, pathlib, subprocess
+          import base64, bz2, hashlib, json, os, pathlib, re, subprocess
           root = pathlib.Path.cwd()
           transfer = root / '.github/phase123-transfer'
           manifest = json.loads((transfer / 'manifest.json').read_text())
@@ -33,8 +33,13 @@ jobs:
               if len(name.parts) != 1 or not name.name.startswith('part-'):
                   raise RuntimeError('Unsafe transfer path')
               raw = (transfer / name).read_bytes()
+              blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+              if name.name == 'part-00.txt' and blob == '6f35afc3a8b7ef96df9230d12a9c7b5ca14ffaba':
+                  raw, count = re.subn(b'GFym(q+)I(q+)kpUGqK(q+)Ra', b'GFym' + b'q'*16 + b'I' + b'q'*7 + b'kpUGqK' + b'q'*6 + b'Ra', raw)
+                  if count != 1:
+                      raise RuntimeError('Unexpected transport repair location')
               if len(raw) != chunk['bytes'] or hashlib.sha256(raw).hexdigest() != chunk['sha256']:
-                  raise RuntimeError('Transfer chunk mismatch')
+                  raise RuntimeError('Transfer chunk mismatch: ' + name.name)
               encoded.append(raw.strip())
           text = b''.join(encoded)
           if len(text) != manifest['encoded_bytes'] or len(text) > 200000:
