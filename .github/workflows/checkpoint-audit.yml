@@ -1,0 +1,123 @@
+name: Common-step checkpoint acquisition
+on:
+  push:
+    branches: [foundation/phase-1-3-20261226]
+    paths: [.github/workflows/checkpoint-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify release volumes and recover predeclared diagnostic models
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import concurrent.futures, gzip, hashlib, io, json, os, pathlib, tarfile, time, urllib.request
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'checkpoint-audit'
+          parts = root / 'parts'
+          output = root / 'selected'
+          parts.mkdir(parents=True)
+          output.mkdir()
+          meta = json.loads(pathlib.Path('recovery/snapshot.json').read_text())
+          group = next(g for g in meta['groups'] if g['name'] == 'server')
+          base = f"https://github.com/{meta['repository']}/releases/download/{meta['tag']}/"
+          def get(item):
+              dest = parts / item['name']
+              for attempt in range(3):
+                  try:
+                      digest = hashlib.sha256()
+                      with urllib.request.urlopen(base + item['name'], timeout=120) as response, dest.open('wb') as out:
+                          while chunk := response.read(1024 * 1024):
+                              digest.update(chunk)
+                              out.write(chunk)
+                      if dest.stat().st_size != item['size'] or digest.hexdigest() != item['sha256']:
+                          raise RuntimeError('size/hash mismatch: ' + item['name'])
+                      return dest
+                  except Exception:
+                      dest.unlink(missing_ok=True)
+                      if attempt == 2:
+                          raise
+                      time.sleep(attempt + 1)
+          inventory = json.loads(gzip.decompress(get(group['inventory']).read_bytes()))
+          chosen = []
+          for row in inventory['entries']:
+              p = row['path']
+              if row.get('dir') or 'target' in row or not row.get('sha256'):
+                  continue
+              model = ('main_training_attempt003/fusion_seed_' in p and p.endswith('/checkpoints/validation_000700000.pt')) or ('main_training_attempt002/sac_seed_' in p and p.endswith('/checkpoints/validation_000600000.pt'))
+              provenance = ('main_training_attempt003/fusion_seed_' in p or 'main_training_attempt002/sac_seed_' in p) and p.endswith(('/config.json', '/training_origin.json', '/training_manifest.json', '/train_log.jsonl'))
+              if model or provenance:
+                  chosen.append(row)
+          models = [r for r in chosen if r['path'].endswith('.pt')]
+          if len(models) != 6:
+              raise RuntimeError('Expected exactly three fusion-700k and three SAC-600k checkpoints')
+          if sum(r['size'] for r in chosen) > 200 * 1024**2:
+              raise RuntimeError('Selected output exceeds declared 200 MiB bound')
+          (output / 'selection.json').write_text(json.dumps({'selection': 'fixed common training step, chosen before new evaluation; historical diagnostic weights only', 'models': chosen, 'formal_evaluation': False}, indent=2))
+          by_hash = {}
+          for row in chosen:
+              by_hash.setdefault(row['sha256'], []).append(row)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              volumes = list(pool.map(get, group['parts']))
+          class Volumes(io.RawIOBase):
+              def __init__(self, paths):
+                  self.paths = iter(paths)
+                  self.current = None
+              def readable(self):
+                  return True
+              def readinto(self, buffer):
+                  while True:
+                      if self.current is None:
+                          path = next(self.paths, None)
+                          if path is None:
+                              return 0
+                          self.current = path.open('rb')
+                      count = self.current.readinto(buffer)
+                      if count:
+                          return count
+                      self.current.close()
+                      self.current = None
+              def close(self):
+                  if self.current is not None:
+                      self.current.close()
+                  super().close()
+          found = set()
+          with io.BufferedReader(Volumes(volumes)) as stream, tarfile.open(fileobj=stream, mode='r|gz') as archive:
+              for member in archive:
+                  digest = member.name.removeprefix('blobs/')
+                  if digest not in by_hash:
+                      continue
+                  if not member.isfile() or member.size > 200 * 1024**2:
+                      raise RuntimeError('Unexpected archive member')
+                  data = archive.extractfile(member).read()
+                  if hashlib.sha256(data).hexdigest() != digest:
+                      raise RuntimeError('Extracted payload hash mismatch')
+                  for row in by_hash[digest]:
+                      if len(data) != row['size']:
+                          raise RuntimeError('Extracted size mismatch')
+                      relative = pathlib.PurePosixPath(row['path'])
+                      if relative.is_absolute() or '..' in relative.parts:
+                          raise RuntimeError('Unsafe output path')
+                      dest = output / relative
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      dest.write_bytes(data)
+                  found.add(digest)
+          if found != set(by_hash):
+              raise RuntimeError('Missing selected payloads')
+          receipt = {'inventory_sha256': group['inventory']['sha256'], 'verified_volume_count': len(volumes), 'verified_volume_bytes': sum(p.stat().st_size for p in volumes), 'models_verified': len(models), 'selected_files_verified': len(chosen), 'release_tag': meta['tag'], 'run_id': os.environ['GITHUB_RUN_ID']}
+          (output / 'receipt.json').write_text(json.dumps(receipt, indent=2))
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: common-step-diagnostic-checkpoints
+          path: ${{ runner.temp }}/checkpoint-audit/selected/
+          retention-days: 7
+          if-no-files-found: error
