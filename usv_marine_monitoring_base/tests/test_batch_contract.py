@@ -47,3 +47,18 @@ def test_all_targets_release_on_the_same_boundary_or_none(budget, expected):
         assert world.last_completed == [0,1]
         assert world.release_time == pytest.approx([8.]*6)
         assert (world.assignments == -1).all()
+
+
+def test_batch_output_distinguishes_unobserved_releases_from_estimates(tmp_path):
+    import json
+    import numpy as np
+    from scripts.run_thesis_batch import run
+
+    result = run(generate_batch(6,3,0,split="dev",deadline=1.27), tmp_path/"unit")
+    assert result["reason"] == "timeout" and not result["confirmed"]
+    assert result["last_release_s"] == [None]*6
+    forecasts = json.loads((tmp_path/"unit"/"predictions.json").read_bytes())
+    assert forecasts and all(e["nominal_only"] and not e["forecasts"] for e in forecasts)
+    with np.load(tmp_path/"unit"/"trajectory.npz", allow_pickle=False) as log:
+        assert log["time"][-1] == pytest.approx(1.27)
+        assert log["last_thrust"].shape == (7,6,2)
