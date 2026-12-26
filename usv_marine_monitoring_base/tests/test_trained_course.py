@@ -160,7 +160,7 @@ def test_audit_detects_actuator_mismatch_even_if_archive_hashed(tmp_path, learne
     checkpoint = tmp_path/"fixture.pt"
     torch.save(dict(format=FORMAT, contract=CONTRACT, actor=learner.actor.state_dict(),
                     updates=1, bc_updates=1), checkpoint)
-    scene = generate_batch(6, 3, 0, split="dev", deadline=.41)
+    scene = generate_batch(6, 3, 0, split="dev", deadline=1.41)
     row = run(scene, TrainedCourseController(checkpoint), tmp_path, repeat=False)
     path = tmp_path / (str(row["seed"])+".npz")
     verify_trace(row, path)
