@@ -29,7 +29,8 @@ from scheduling.execution import ensure_fleet_execution_controller
 from scripts.collect_ch5_efficacy_data import _decision
 from scripts.collect_course_handoffs import IMMEDIATE, LABEL_POLICY, _branch, _save
 from scripts.collect_thesis_events import follow_candidate
-from scripts.diagnose_thesis import WEIGHTS, weights
+from scripts.diagnose_thesis import WEIGHTS
+from scripts.collect_course_handoffs import controller_config, build_controller
 
 # The summary binds plan.json and every raw file. Check bytes before any
 # snapshot reconstruction and pass only these verified records to workers.
@@ -44,15 +45,17 @@ def _verified(path, digest):
     return json.loads(data)
 
 
-def load_handoffs(root, trusted_summary_sha256):
+def load_handoffs(root, trusted_summary_sha256, *, model=None):
     """Only use a trusted digest from a locally produced collector run."""
     if (len(trusted_summary_sha256) != 64 or
             any(c not in "0123456789abcdef" for c in trusted_summary_sha256)):
         raise ValueError("Expected a lowercase SHA-256 digest")
     summary = _verified(root/"summary.json", trusted_summary_sha256)
     plan = _verified(root/"plan.json", summary["plan_sha256"])
+    if model is None:
+        model = dict(controller="CourseController",weight=.1,checkpoint_sha256=WEIGHTS[41])
     if (plan["integrator"] != "midpoint" or plan["role_frame"] != COURSE_FRAME or
-            plan["seed"] != 41 or plan["weight"] != .1 or plan["checkpoint_sha256"] != WEIGHTS[41]):
+            plan["seed"] != 41 or any(plan[k]!=v for k,v in model.items())):
         raise ValueError("Incompatible handoff archive")
     for name, digest in plan["implementation"]["files"].items():
         if name.startswith(("env/", "control/", "scheduling/")) and file_sha256(ROOT/name) != digest:
@@ -62,6 +65,8 @@ def load_handoffs(root, trusted_summary_sha256):
         name = config["run_id"] + ".json"
         record = _verified(root/"sources"/name, summary["source_files"][name])
         if (config["split"] not in {"train", "dev"} or any(record[k] != v for k, v in config.items())
+                or record["actor_weight"] != model["weight"]
+                or record["checkpoint_sha256"] != model["checkpoint_sha256"]
                 or record["events"][0]["intervention"] != IMMEDIATE):
             raise ValueError("Unexpected source or non-immediate snapshot")
         records.append(record)
@@ -139,7 +144,8 @@ def collect(record, controller):
     base = _branch(World(scene, config=dict(role_frame=COURSE_FRAME, integrator="midpoint")), controller, snap)
     pending = event["target_id"]
     if (base.time != event["time_s"] or base.done or base.config["integrator"] != "midpoint"
-            or base.config["role_frame"] != COURSE_FRAME or controller.weight != .1
+            or base.config["role_frame"] != COURSE_FRAME or controller.weight != record["actor_weight"]
+            or file_sha256(controller.checkpoint) != record["checkpoint_sha256"]
             or controller.version != record["controller_version"]
             or base.confirmed[pending] or len(base._crews[pending]) or not base.last_completed
             or base.horizon != record["horizon_s"] or not np.isnan(base.started_at[pending])):
@@ -167,9 +173,8 @@ def collect(record, controller):
 
 
 def job(args):
-    from control.course_controller import CourseController
-    record, assets, out, digest = args
-    actor = CourseController(weights(assets, 41), weight=.1)
+    record, assets, out, digest, trained = args
+    actor = build_controller(assets,trained,record["checkpoint_sha256"])
     event = collect(record, actor)
     batch = {k: record[k] for k in ("run_id", "source_id", "source_group", "seed", "arm", "split",
              "cohort", "horizon_s", "budget_pair", "geometry_sha256", "derived_sha256", "source_sha256",
@@ -223,28 +228,31 @@ def summarize(records):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for key in ("assets", "handoffs", "out"):
+    policy = p.add_mutually_exclusive_group(required=True)
+    policy.add_argument("--assets",type=Path)
+    policy.add_argument("--trained-course",type=Path)
+    for key in ("handoffs", "out"):
         p.add_argument("--"+key, type=Path, required=True)
     p.add_argument("--workers", type=int, choices=(1, 2), default=2)
     p.add_argument("--trusted-summary-sha256", required=True,
                    help="SHA-256 of summary.json from your own trusted handoff run. Never trust external archives.")
     args = p.parse_args()
-    inputs, archive = load_handoffs(args.handoffs, args.trusted_summary_sha256)
-    weights(args.assets, 41)
+    model = controller_config(args.assets,args.trained_course)
+    inputs, archive = load_handoffs(args.handoffs,args.trusted_summary_sha256,model=model)
     args.out.mkdir(parents=True, exist_ok=False)
     atomic_json(args.out/"plan.json", dict(
         archive_sha256=args.trusted_summary_sha256, handoff_files=archive["source_files"],
         sources=[dict(run_id=b["run_id"], group=b["source_group"], split=b["split"],
                       state_id=b["events"][0].get("state_id")) for b in inputs],
-        target_rule="minimum active ID before successor dispatch", actor_weight=.1,
+        target_rule="minimum active ID before successor dispatch", actor_weight=model["weight"],
         candidate_order=OPTIONS, addition_rule="nearest newly released, substitute second nearest for add_1",
-        controller="CourseController", checkpoint_sha256=WEIGHTS[41], role_frame=COURSE_FRAME,
+        controller=model["controller"], checkpoint_sha256=model["checkpoint_sha256"], role_frame=COURSE_FRAME,
         integrator="midpoint", label_policy=LABEL_POLICY, deferred_successor=True,
         implementation=implementation_fingerprint(ROOT),
         scripts={p.name:file_sha256(p) for p in (Path(__file__), ROOT/"scripts/collect_course_handoffs.py",
                                                ROOT/"scripts/collect_thesis_events.py")}))
     from evaluate_foundation import _worker_init
-    jobs = [(b, args.assets, args.out, archive["source_files"][b["run_id"]+".json"]) for b in inputs]
+    jobs = [(b, args.assets, args.out, archive["source_files"][b["run_id"]+".json"],args.trained_course) for b in inputs]
     with ProcessPoolExecutor(args.workers, initializer=_worker_init) as pool:
         paths = list(pool.map(job, jobs))
     records = [json.loads(path.read_bytes()) for path in paths]

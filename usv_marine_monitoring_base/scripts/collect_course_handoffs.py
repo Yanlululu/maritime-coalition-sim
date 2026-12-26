@@ -215,7 +215,7 @@ def collect_scene(config, scene, controller):
     source = dict(**config, schema="course-handoffs-v2", role_frame=COURSE_FRAME,
                   scheduling_support=support,
                   controller_version=controller.version, actor_weight=controller.weight,
-                  checkpoint_sha256=WEIGHTS[41], execution_policy=controller.execution_policy,
+                  checkpoint_sha256=file_sha256(controller.checkpoint), execution_policy=controller.execution_policy,
                   source_stop=world.reason, source_time_s=world.time, source_collision=world.last_collision,
                   source_trajectory_sha256=source_hash.hexdigest(), source_terminal_id=final_id,
                   source_dispatches=world.dispatch_log, source_completion_s=result.completion_times,
@@ -358,10 +358,31 @@ def summarize(records):
     return summary
 
 
+def controller_config(assets, trained):
+    if (assets is None) == (trained is None):
+        raise ValueError("Require exactly one deployment policy")
+    if trained is not None:
+        return dict(controller="TrainedCourseController", weight=None,
+                    checkpoint_sha256=file_sha256(trained))
+    weights(assets,41)
+    return dict(controller="CourseController", weight=.1, checkpoint_sha256=WEIGHTS[41])
+
+
+def build_controller(assets, trained, digest):
+    if trained is not None:
+        from control.trained_course import TrainedCourseController
+        controller = TrainedCourseController(trained)
+    else:
+        from control.course_controller import CourseController
+        controller = CourseController(weights(assets, 41), weight=.1)
+    if file_sha256(controller.checkpoint) != digest:
+        raise ValueError("Deployed policy differs from declared policy")
+    return controller
+
+
 def job(args):
-    from control.course_controller import CourseController
-    config, scene, assets, out = args
-    actor = CourseController(weights(assets, 41), weight=.1)
+    config, scene, assets, out, trained, digest = args
+    actor = build_controller(assets, trained, digest)
     record = collect_scene(config, scene, actor)
     path = out / "sources" / (config["run_id"] + ".json")
     atomic_json(path, record)
@@ -372,12 +393,16 @@ def job(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--assets", type=Path, required=True)
+    policy = p.add_mutually_exclusive_group(required=True)
+    policy.add_argument("--assets", type=Path)
+    policy.add_argument("--trained-course", type=Path)
     p.add_argument("--workers", type=int, choices=(1, 2), default=2)
     p.add_argument("--integrator", choices=("legacy", "midpoint"), default="legacy")
     p.add_argument("--budget-pair", type=float, help="Additional shorter common deadline in seconds")
     args = p.parse_args()
-    weights(args.assets, 41)
+    if args.trained_course and args.integrator != "midpoint":
+        p.error("Trained course requires --integrator midpoint")
+    model = controller_config(args.assets,args.trained_course)
     cases = list(sources(integrator=args.integrator, budget_pair=args.budget_pair))
     arms = 1 if args.budget_pair is None else 2
     if (len(cases) != 12*arms or len({c["source_group"] for c, _ in cases}) != 12
@@ -387,8 +412,8 @@ def main():
     atomic_json(args.out / "plan.json", dict(
         sources=[c for c, _ in cases], role_frame=COURSE_FRAME, scheduler="DispatchBaseline",
         integrator=args.integrator, budget_pair=args.budget_pair, grouping_unit="source_group",
-        strategy="compare", seed=41, checkpoint_sha256=WEIGHTS[41], controller="CourseController",
-        weight=.1, candidate_order=OPTIONS, candidate_rule="nearest spare replaces farthest or augments original",
+        strategy="compare", seed=41, **model,
+        candidate_order=OPTIONS, candidate_rule="nearest spare replaces farthest or augments original",
         fixed_followup=LABEL_POLICY, wait_intervention=WAIT,
         implementation=implementation_fingerprint(ROOT),
         scripts={p.name: file_sha256(p) for p in (Path(__file__), ROOT/"scripts/collect_thesis_events.py",
@@ -396,7 +421,8 @@ def main():
         formal_evaluation=False, calibration_eligible=False))
     from evaluate_foundation import _worker_init
     with ProcessPoolExecutor(args.workers, initializer=_worker_init) as pool:
-        paths = list(pool.map(job, [(c, s, args.assets, args.out) for c, s in cases]))
+        paths = list(pool.map(job, [(c,s,args.assets,args.out,args.trained_course,model["checkpoint_sha256"])
+                                    for c,s in cases]))
     records = [json.loads(path.read_bytes()) for path in paths]
     if any(any(r[k] != v for k, v in c.items()) for r, (c, _) in zip(records, cases, strict=True)):
         raise ValueError("Source group mismatch")
