@@ -1,6 +1,7 @@
 """Paired dev runs and independent full decoding of every logged candidate.
 
-Collect with --assets ROOT --out NEW_DIR. Replay with --verify-only DIR.
+Collect with --assets ROOT or --trained-course ACTOR --efficacy MODEL.
+Replay with --verify-only DIR and the corresponding --efficacy if fitted.
 Replay uses the recorded pre-safety actions, re-running scheduling, dynamics,
 safety projection, risk triggers and releases without loading a neural policy.
 """
@@ -59,8 +60,8 @@ def jobs():
             yield scene, method, name
 
 
-def new_scheduler(method):
-    return method(seed=SEED, **dict(iterations=ITERATIONS) if method is DispatchALNS else {})
+def new_scheduler(method, estimator=None):
+    return method(seed=SEED, estimator=estimator, **dict(iterations=ITERATIONS) if method is DispatchALNS else {})
 
 
 def metrics(scene, method, world, result):
@@ -76,15 +77,36 @@ def metrics(scene, method, world, result):
                             for m in world.dispatch_log])
 
 
-def collect(root, assets):
-    checkpoint = weights(assets, SEED)
+def calibrated_protocol(checkpoint_sha256, model):
+    from scheduling.course_estimator import CourseEstimator
+    from control.trained_course import TrainedCourseController
+    est = CourseEstimator.load(model,controller_hash=checkpoint_sha256,
+                               controller=TrainedCourseController.version,actor_weight=None)
+    for scene, _, _ in jobs():
+        require(scene["design"]["source_group"] not in est.source_groups, "Training group reused")
+    return dict(protocol(), controller=TrainedCourseController.version, checkpoint=checkpoint_sha256,
+                weight=None, efficacy_sha256=est.digest), est
+
+
+def collect(root, assets, trained=None, model=None):
+    if trained is None:
+        require(model is None and assets is not None, "Expected transfer assets")
+        checkpoint = weights(assets, SEED)
+        plan, estimator = protocol(), None
+    else:
+        from control.trained_course import TrainedCourseController
+        require(assets is None and model is not None, "Expected dedicated model and actor")
+        plan, estimator = calibrated_protocol(file_sha256(trained),model)
+
     root.mkdir(parents=True, exist_ok=False)
-    atomic_json(root/"plan.json", dict(**protocol(), sources=implementation_fingerprint(ROOT)))
+    atomic_json(root/"plan.json", dict(**plan, sources=implementation_fingerprint(ROOT)))
     summary = []
     for scene, method, name in jobs():
         world = World(scene, config=SETTINGS)
-        controller = CourseController(checkpoint, weight=WEIGHT)
-        scheduler = new_scheduler(method)
+        controller = (TrainedCourseController(trained) if trained else
+                      CourseController(checkpoint, weight=WEIGHT))
+        require(file_sha256(controller.checkpoint)==plan["checkpoint"], "Actor changed")
+        scheduler = new_scheduler(method, estimator)
         trace = {k: [] for k in FIELDS}
 
         def record(*args):
@@ -126,11 +148,11 @@ def audit_history(meta, supported):
     require(best == meta.get("strict_best"), "Strict archive drift")
 
 
-def audit_decision(state, decision, counts):
+def audit_decision(state, decision, counts, estimator=None):
     """Check against every proposal without prefix reuse or Pareto pruning."""
     meta = decision.metadata
     supported = []
-    estimator = MotionProxy()
+    estimator = estimator or MotionProxy()
     for row in meta["candidate_log"]:
         additions, pending = row["key"]
         plan = ScheduleDecision(reinforcements=[dict(target_id=j, members=list(m)) for j, m in additions],
@@ -169,9 +191,9 @@ def audit_decision(state, decision, counts):
     counts["selected_events"] += 1
 
 
-def replay(scene, method, path, contents):
+def replay(scene, method, path, contents, model=None):
     world = World(scene, config=SETTINGS)
-    scheduler = new_scheduler(method)
+    scheduler = new_scheduler(method,model)
     counts = Counter()
 
     class CheckedScheduler:
@@ -179,7 +201,7 @@ def replay(scene, method, path, contents):
 
         def schedule(self, state):
             result = scheduler.schedule(state)
-            audit_decision(state, result, counts)
+            audit_decision(state, result, counts, scheduler.estimator)
             return result
 
     with np.load(path, allow_pickle=False) as saved:
@@ -214,9 +236,11 @@ def replay(scene, method, path, contents):
     return dict(scene=scene["id"], method=method.__name__, terminal=world.reason, steps=result.steps, **counts)
 
 
-def verify(root):
+def verify(root, model=None):
     saved = json.loads((root/"plan.json").read_text(encoding="utf-8"))
-    require(canonical_json({k: saved[k] for k in protocol()}) == canonical_json(protocol()), "Wrong protocol")
+    require(("efficacy_sha256" in saved) == (model is not None), "Need the matching efficacy model")
+    plan, estimator = calibrated_protocol(saved["checkpoint"],model) if model else (protocol(),None)
+    require(canonical_json({k: saved[k] for k in plan}) == canonical_json(plan), "Wrong protocol")
     summary = json.loads((root/"summary.json").read_text(encoding="utf-8"))
     checks = []
     for (scene, method, name), row in zip(jobs(), summary, strict=True):
@@ -227,7 +251,7 @@ def verify(root):
         require(canonical_json(contents["scene"]) == canonical_json(scene), "Unexpected source scene")
         trace = path.with_suffix(".npz")
         require(file_sha256(trace) == contents["trace_sha256"], "Trace hash mismatch")
-        check = replay(scene, method, trace, contents)
+        check = replay(scene, method, trace, contents, estimator)
         checks.append(dict(sha256=row["sha256"], **check))
         print("Verified", name, check, flush=True)
     return dict(checks=checks, source_sha256=saved["sources"]["sha256"],
@@ -237,18 +261,21 @@ def verify(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assets", type=Path)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--assets", type=Path)
+    source.add_argument("--trained-course", type=Path)
+    parser.add_argument("--efficacy", type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, help="Collect and verify in a new directory")
     mode.add_argument("--verify-only", type=Path, help="Read and check a completed directory without writing")
     args = parser.parse_args()
     if args.out is not None:
-        if args.assets is None:
-            parser.error("--out requires --assets")
-        collect(args.out, args.assets)
-        atomic_json(args.out/"full_replay_audit.json", verify(args.out))
+        if args.assets is None and (not args.trained_course or not args.efficacy):
+            parser.error("--out requires --assets or --trained-course with --efficacy")
+        collect(args.out, args.assets, args.trained_course, args.efficacy)
+        atomic_json(args.out/"full_replay_audit.json", verify(args.out,args.efficacy))
     else:
-        verify(args.verify_only)
+        verify(args.verify_only,args.efficacy)
 
 
 if __name__ == "__main__":

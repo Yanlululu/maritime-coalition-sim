@@ -159,7 +159,8 @@ class CourseEstimator(BaseEfficacyEstimator):
 
     def estimate(self, global_state, target_id, members, *, start_time, arrival_times):
         cfg = global_state["config"]
-        if any(cfg.get(k) != v for k, v in self.contract.items()):
+        if (cfg.get("safety_projection", "reactive") != self.contract.get("safety_projection", "reactive")
+                or any(cfg.get(k) != v for k, v in self.contract.items())):
             raise ValueError("Incompatible control frame, geometry or integration protocol")
         task = state_maps(global_state)[1][target_id]
         x = features(global_state, target_id, members)
