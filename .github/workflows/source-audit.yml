@@ -1,0 +1,81 @@
+name: Pinned source acquisition
+on:
+  push:
+    branches: [foundation/phase-1-3-20261226]
+    paths: [.github/workflows/source-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Fetch pinned originals and check every tracked blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/source-audit"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'source-audit'
+          def run(*args, cwd=None):
+              return subprocess.check_output(args, cwd=cwd)
+          sources = [
+              ('ARBoids', 'https://github.com/taojy687/ARBoids.git', '67bfd8577c94b1e3a52deca4e77006eba1739c82'),
+              ('HeteroMRTA', 'https://github.com/marmotlab/HeteroMRTA.git', 'db51e29535e34bcaa8cb75f70be3fd28b0027988'),
+          ]
+          repos = [('project', pathlib.Path.cwd(), os.environ['GITHUB_SHA'], 'current branch')]
+          for name, url, sha in sources:
+              dest = root / name
+              run('git', 'init', '-q', str(dest))
+              run('git', 'remote', 'add', 'origin', url, cwd=dest)
+              run('git', 'fetch', '--depth=1', 'origin', sha, cwd=dest)
+              run('git', 'checkout', '--detach', '-q', 'FETCH_HEAD', cwd=dest)
+              assert run('git', 'rev-parse', 'HEAD', cwd=dest).decode().strip() == sha
+              run('git', 'fsck', '--full', cwd=dest)
+              repos.append((name, dest, sha, url))
+          summary = {'schema': 'pinned-source-acquisition-v1', 'run_id': os.environ['GITHUB_RUN_ID'], 'sources': []}
+          for name, dest, sha, url in repos:
+              records, gitlinks, pointers = [], [], []
+              entries = run('git', 'ls-tree', '-rz', '--full-tree', 'HEAD', cwd=dest).split(b'\0')
+              for entry in filter(None, entries):
+                  header, path = entry.split(b'\t', 1)
+                  mode, kind, oid = header.decode().split()
+                  path = os.fsdecode(path)
+                  if kind == 'commit':
+                      gitlinks.append({'path': path, 'commit': oid})
+                      continue
+                  p = dest / path
+                  data = os.fsencode(os.readlink(p)) if mode == '120000' else p.read_bytes()
+                  actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                  if actual != oid:
+                      raise RuntimeError(f'{name}/{path}: working bytes differ from Git blob')
+                  if data.startswith(b'version https://git-lfs.github.com/spec/v1'):
+                      pointers.append(path)
+                  records.append({'path': path, 'mode': mode, 'git_blob_sha1': oid, 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)})
+              manifest = {'name': name, 'source': url, 'commit': sha, 'tree': run('git', 'rev-parse', 'HEAD^{tree}', cwd=dest).decode().strip(), 'files': records, 'gitlinks': gitlinks, 'lfs_pointers': pointers}
+              (root / f'{name}-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
+              archive = root / f'{name}.tar.gz'
+              with archive.open('wb') as out:
+                  subprocess.run(['git', 'archive', '--format=tar.gz', '--prefix=' + name + '/', 'HEAD'], cwd=dest, stdout=out, check=True)
+              item = {'name': name, 'commit': sha, 'files_verified': len(records), 'bytes_verified': sum(r['bytes'] for r in records), 'gitlinks': gitlinks, 'lfs_pointers': pointers, 'archive_sha256': hashlib.sha256(archive.read_bytes()).hexdigest()}
+              summary['sources'].append(item)
+              print(json.dumps(item, ensure_ascii=False))
+              if name != 'project' and (gitlinks or pointers):
+                  raise RuntimeError('Upstream acquisition is not complete: unresolved submodules or LFS pointers')
+          (root / 'acquisition.json').write_text(json.dumps(summary, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pinned-source-trees
+          path: |
+            ${{ runner.temp }}/source-audit/*.tar.gz
+            ${{ runner.temp }}/source-audit/*-manifest.json
+            ${{ runner.temp }}/source-audit/acquisition.json
+          if-no-files-found: error
+          retention-days: 7
