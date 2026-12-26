@@ -690,13 +690,17 @@ def decode_plan(
         if origin == "dispatch" and task_release is not None:
             from .nominal_release import predict_releases
 
+            mean_velocity = timing_diagnostics.get("nominal_mean_velocity")
             forecast = predict_releases(nominal_usvs, nominal_targets[tid], members,
-                                        completion - dispatch, nominal.get("config", {}))
+                                        completion - dispatch, nominal.get("config", {}),
+                                        mean_velocity=mean_velocity)
             for uid, member in forecast.items():
                 member["release_time"] = task_release
                 positions[uid] = tuple(member["position"])
             resource_states.update(forecast)
-            nominal_state.update(release_states=forecast, release_model="bounded_ring_cv_v1")
+            nominal_state.update(release_states=forecast,
+                                 release_model="bounded_ring_cv_v1" if mean_velocity is None
+                                 else "bounded_ring_mean_displacement_v1")
         elif task_release is None:
             for uid in members:
                 positions[uid] = None

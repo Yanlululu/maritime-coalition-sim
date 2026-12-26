@@ -380,6 +380,11 @@ class World:
                                 hold_resets=int(self.hold_resets[j]),
                                 started_at=None if np.isnan(self.started_at[j]) else float(self.started_at[j]),
                                 completion_time=None if np.isnan(self.completion_times[j]) else float(self.completion_times[j])))
+            if self.config.get("role_frame") == COURSE_FRAME:
+                # Derived solely from measurements at or before the current step.
+                targets[-1]["observed_acceleration"] = self.measured_acceleration[j].tolist()
+                targets[-1]["initial_velocity"] = list(map(float, self.scene["target_velocity"][j]))
+                targets[-1]["initial_position"] = list(map(float, self.scene["target_pos"][j]))
             if self.config.get("role_frame") == COURSE_FRAME and len(ids):
                 targets[-1]["reference_heading"] = self.reference_heading(j)
                 targets[-1]["role_by_id"] = dict(zip(ids.tolist(), self.coalition_configs[j]["pi"]))

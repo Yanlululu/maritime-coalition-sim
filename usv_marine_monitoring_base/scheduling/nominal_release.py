@@ -79,7 +79,7 @@ def _project_member(member, target_velocity, slot, role, duration, speed, yaw_ra
                 nominal_speed_limit=speed, nominal_yaw_rate_limit=yaw_rate)
 
 
-def predict_releases(usvs, target, members, duration, config):
+def predict_releases(usvs, target, members, duration, config, *, mean_velocity=None):
     """Return detached release states, invariant to input membership order."""
     tx, ty = target["position"]
     velocity = target.get("velocity", (0., 0.))
@@ -98,6 +98,13 @@ def predict_releases(usvs, target, members, duration, config):
     if existing and set(existing) == set(order):
         phase = target["reference_heading"]
         ordered = sorted(order, key=existing.get)
+    # Only the forecast centre moves with the fitted mean displacement.
+    # Slot orientation and membership still come from the dispatch snapshot.
+    if mean_velocity is not None:
+        from math import isfinite
+        if len(mean_velocity) != 2 or not all(isfinite(v) for v in mean_velocity):
+            raise ValueError("Require a finite 2-D centre velocity")
+        velocity = mean_velocity
     result = {}
     for role, uid in enumerate(ordered):
         angle = phase - 2*pi*role / len(order)
