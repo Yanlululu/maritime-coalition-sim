@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m pytest -q tests/test_batch_contract.py tests/test_thesis_*.py \
   tests/test_execution_diagnostics.py tests/test_feedback.py tests/test_relay_events.py \
+  tests/test_course_*.py tests/test_tracking_feedback.py tests/test_dispatch_baseline.py tests/test_midpoint.py \
   ../evidence/test_diagnose_development.py --junitxml="$out/checks.xml"
 python - "$out" <<'PY'
 from hashlib import sha256
