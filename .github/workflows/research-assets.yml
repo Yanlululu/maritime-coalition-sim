@@ -1,0 +1,55 @@
+name: Research inventory acquisition
+on:
+  push:
+    branches: [foundation/phase-1-3-20261226]
+    paths: [.github/workflows/research-assets.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Obtain verified inventories and external research-only source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import gzip, hashlib, json, os, pathlib, urllib.request
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'research-assets'
+          root.mkdir()
+          meta = json.loads(pathlib.Path('recovery/snapshot.json').read_text())
+          inventories = []
+          for group in meta['groups']:
+              if group['name'] not in ('server', 'workstation'):
+                  continue
+              item = group['inventory']
+              url = f"https://github.com/{meta['repository']}/releases/download/{meta['tag']}/{item['name']}"
+              with urllib.request.urlopen(url, timeout=90) as response:
+                  data = response.read()
+              assert len(data) == item['size'] and hashlib.sha256(data).hexdigest() == item['sha256']
+              (root / item['name']).write_bytes(data)
+              index = json.loads(gzip.decompress(data))
+              selected = [row for row in index['entries'] if not row.get('dir') and 'target' not in row and ('main_training_attempt003' in row['path'] or 'main_training_attempt002' in row['path']) and (row['path'].endswith('.pt') or row['path'].endswith('.json') or row['path'].endswith('.jsonl'))]
+              inventories.append({'group': group['name'], 'selected': selected})
+              print(group['name'], len(selected), 'matching files')
+          (root / 'selected-inventory.json').write_text(json.dumps(inventories, indent=2))
+          provenance = json.loads(pathlib.Path('usv_marine_monitoring_base/baselines/attention_upstream/provenance.json').read_text())
+          for name, item in provenance['sources']['SADCHER']['files'].items():
+              with urllib.request.urlopen(item['source_url'], timeout=60) as response:
+                  data = response.read()
+              assert hashlib.sha256(data).hexdigest() == item['sha256']
+              dest = root / 'SADCHER' / name
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(data)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: research-inventories-and-external-cache
+          path: ${{ runner.temp }}/research-assets/
+          retention-days: 1
+          if-no-files-found: error
