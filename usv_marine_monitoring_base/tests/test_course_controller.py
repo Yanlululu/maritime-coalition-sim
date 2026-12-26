@@ -97,3 +97,19 @@ def test_cli_identifies_control_physics_and_fallback(tmp_path, policy, method, s
     if policy == "course":
         assert json.loads((out/"predictions.json").read_text())[0]["local_fallback"]
         assert len(report["dispatches"]) == 2
+
+
+def test_trace_audit_rejects_a_fusion_or_idle_override_change():
+    from scripts.verify_course_execution import actions
+    rule = np.zeros((2, 3, 2))
+    net = np.ones_like(rule)
+    trace = dict(boids=rule, decision=net, policy_action=.1*net, action=.1*net,
+                 projected=.1*net, assignments=np.zeros((3, 3), int),
+                 theta=np.full((2, 3, 1), .1), idle_override=np.zeros((2, 3), bool))
+    assert actions(trace, .1)["active"] == 6
+    for key in ("policy_action", "action", "idle_override"):
+        modified = dict(trace)
+        modified[key] = trace[key].copy()
+        modified[key][0, 0] = True
+        with pytest.raises(ValueError):
+            actions(modified, .1)
