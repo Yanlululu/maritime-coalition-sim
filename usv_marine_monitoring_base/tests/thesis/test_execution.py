@@ -81,3 +81,17 @@ def test_engineering_truncation_is_not_a_timeout_label(tmp_path):
     assert result['right_censored'] and not result['terminal_observed'] and not result['safe_success']
     assert result['successful_completion_time_s'] is None
     assert result['reason']!='timeout'
+
+
+def test_integrator_hold_reset_outranks_zero_sampled_hold():
+    from thesis.diagnostics import classify_progress
+    world=two_static_targets()
+    world.started_at[0]=0.
+    world.hold_resets[0]=1
+    # The hold was interrupted within a physical substep, so no control-frame
+    # sample captures its positive value. This must not be labelled "never valid".
+    frames=[{'hold':np.zeros(2),'effective':np.array([2,0])}]
+    progress=classify_progress(world,frames)
+    assert progress[0]['stage']=='holding_interrupted'
+    assert progress[0]['max_observed_hold_s']==0.
+    assert progress[1]['stage']=='never_dispatched'

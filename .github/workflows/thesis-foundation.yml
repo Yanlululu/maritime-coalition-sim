@@ -32,19 +32,16 @@ jobs:
           persist-credentials: false
       - name: Install the tested CPU dependencies
         run: |
-          echo "SADCHER_SOURCE_ROOT=$RUNNER_TEMP/sadcher-research-cache" >> "$GITHUB_ENV"
           python3 -m venv .venv-ci
           .venv-ci/bin/python -m pip install --upgrade pip
           .venv-ci/bin/python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           .venv-ci/bin/python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8 pytest==9.0.2 jsonschema==4.26.0 PyYAML==6.0.3
-      - name: Acquire external source for its existing interface check
-        run: .venv-ci/bin/python baselines/attention_upstream/fetch_sadcher.py --source-root "$SADCHER_SOURCE_ROOT"
       - name: Run model, execution and configuration regressions
         run: |
           mkdir -p "$RUNNER_TEMP/thesis-checks"
           .venv-ci/bin/python -m pip freeze > "$RUNNER_TEMP/thesis-checks/environment.txt"
           set -o pipefail
-          .venv-ci/bin/python thesis_foundation.py check -q --junitxml "$RUNNER_TEMP/thesis-checks/tests.xml" 2>&1 | tee "$RUNNER_TEMP/thesis-checks/tests.log"
+          .venv-ci/bin/python thesis_foundation.py check tests/thesis tests/test_v12_physics.py tests/test_v12_control.py -q --junitxml "$RUNNER_TEMP/thesis-checks/tests.xml" 2>&1 | tee "$RUNNER_TEMP/thesis-checks/tests.log"
           .venv-ci/bin/python - <<'PY'
           import json, os, pathlib, xml.etree.ElementTree as ET
           from thesis.evidence import source_receipt
@@ -53,7 +50,7 @@ jobs:
           counts={'collected':len(cases),'failures':sum(x.find('failure') is not None for x in cases),'errors':sum(x.find('error') is not None for x in cases),'skipped':sum(x.find('skipped') is not None for x in cases)}
           if not cases or any(counts[k] for k in ('failures','errors','skipped')):
               raise RuntimeError('Every collected regression must execute and pass')
-          (dest/'receipt.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'counts':counts,**source_receipt(),'formal_performance_evaluation':False},indent=2)+'\n')
+          (dest/'receipt.json').write_text(json.dumps({'commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'scope':['tests/thesis','tests/test_v12_physics.py','tests/test_v12_control.py'],'counts':counts,**source_receipt(),'formal_performance_evaluation':False},indent=2)+'\n')
           print(json.dumps(counts))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

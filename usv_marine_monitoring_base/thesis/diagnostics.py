@@ -64,17 +64,22 @@ def classify_progress(world, frames):
             label = 'confirmed'
         elif np.isnan(world.started_at[tid]):
             label = 'never_dispatched'
-        elif maximum_effective < 3:
-            label = 'never_three_effective_members'
-        elif maximum_hold == 0:
-            label = 'never_valid_angular_coverage'
         elif world.hold_resets[tid]:
+            # The integrator can accumulate and reset a hold between recorded
+            # control frames. Its exact interruption counter outranks a zero
+            # sampled maximum; frame absence is not proof of physical absence.
             label = 'holding_interrupted'
+        elif maximum_effective < 3:
+            label = 'three_effective_members_not_observed_at_control_frames'
+        elif maximum_hold == 0:
+            label = 'valid_angular_coverage_not_observed_at_control_frames'
         else:
             label = 'insufficient_continuous_hold_before_terminal'
         result.append({'target_id': tid, 'stage': label, 'max_effective_members': maximum_effective,
             'max_observed_hold_s': maximum_hold, 'hold_resets': int(world.hold_resets[tid]),
-            'terminal_hold_s': float(world.hold[tid]), 'target_mode': spec['mode'],
+            'terminal_hold_s': float(world.hold[tid]),
+            'progress_evidence': 'integrator_reset_counter_and_sampled_control_frames',
+            'target_mode': spec['mode'],
             'difficulty': spec['difficulty']})
     return result
 

@@ -17,7 +17,7 @@ def _worker(job):
     import torch
     from control.controller import FusionController
     from env.world import World
-    from .controllers import FixedFusionController, HungarianBoidsController, ProfiledFusionController
+    from .controllers import FixedFusionController, ProfiledFixedFusionController, HungarianBoidsController, ProfiledFusionController
     from .diagnostics import trace_episode
     from .scheduling import DistanceDispatcher
     torch.set_num_threads(1)
@@ -29,7 +29,8 @@ def _worker(job):
     if method == 'HungarianBoids':
         controller = HungarianBoidsController()
     elif method.startswith('FixedLambda:'):
-        controller = FixedFusionController(checkpoint, float(method.split(':')[1]))
+        controller = (ProfiledFixedFusionController if job.get('task_trained') else FixedFusionController)(
+            checkpoint, float(method.split(':')[1]))
     elif job.get('task_trained', False):
         controller = ProfiledFusionController(checkpoint, baseline=method)
     else:

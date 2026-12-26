@@ -12,7 +12,7 @@ import multiprocessing as mp
 from pathlib import Path
 from data.records import atomic_json,file_sha256
 from env.scenarios import generate_scene
-from .evidence import new_run,source_receipt
+from .evidence import new_run,resume_run,source_receipt
 from .protocol import adapt_scene
 
 
@@ -28,6 +28,12 @@ def _worker(job):
         raise ValueError('Source changed after the experiment was declared')
     if file_sha256(job['checkpoint'])!=job['checkpoint_sha256']:
         raise ValueError('Checkpoint changed after declaration')
+    directory=Path(job['out'])
+    if directory.exists() and job.get('resume') and (directory/'unavailable.json').is_file():
+        prior=json.loads((directory/'unavailable.json').read_text())
+        if prior.get('job_identity') != job['job_identity']:
+            raise ValueError('Unavailable attempt does not match the original sampling plan')
+        return {k:v for k,v in prior.items() if k!='snapshot'}
     world=World(job['scene'])
     m=job['m']
     if job['external']:
@@ -49,11 +55,12 @@ def _worker(job):
         from data.records import encode_snapshot
         path=Path(job['out']);path.mkdir(parents=True,exist_ok=False)
         record={'id':job['id'],'available':False,'terminal_time':float(world.time),
-                'reason':world.reason,'physics_steps':world.physics_steps,'requested_time':job['warmup']}
+                'reason':world.reason,'physics_steps':world.physics_steps,'requested_time':job['warmup'],
+                'job_identity':job['job_identity']}
         atomic_json(path/'unavailable.json',{**record,'snapshot':encode_snapshot(world.save_state())})
         return record
     candidates=candidate_grid(world,seed=job['candidate_seed'],random_lambdas=job['random_lambdas'])
-    result=collect_group(world,controller,candidates,job['out'],horizon=job['horizon'],purpose=job['purpose'])
+    result=collect_group(world,controller,candidates,job['out'],horizon=job['horizon'],purpose=job['purpose'],resume=job.get('resume',False))
     if not result['complete']:
         return {'id':job['id'],'available':True,'complete':False,'result':result}
     rows=verify_group(job['out'])
@@ -65,7 +72,7 @@ def _worker(job):
             'geometric_ranking':metrics,'group_key':rows[0]['group_key']}
 
 
-def run(output,checkpoint,*,states=12,horizon=5.,workers=4,split='dev',seed_start=29151000,random_lambdas=4,profile=None):
+def run(output,checkpoint,*,states=12,horizon=5.,workers=4,split='dev',seed_start=29151000,random_lambdas=4,profile=None,resume=False):
     output=Path(output);checkpoint=Path(checkpoint).resolve()
     if not checkpoint.is_file():raise FileNotFoundError(checkpoint)
     if states<1 or not 1<=workers<=8 or split not in ('train','dev'):
@@ -92,13 +99,19 @@ def run(output,checkpoint,*,states=12,horizon=5.,workers=4,split='dev',seed_star
             'random_lambdas':random_lambdas,'horizon':horizon,'purpose':purpose,'profile':profile,
             'checkpoint':str(checkpoint),'checkpoint_sha256':file_sha256(checkpoint),
             'out':str(output.resolve()/f'state-{index:05d}')})
-    manifest=new_run(output,{'experiment':'same-state-thesis-configurations-v1',
+    definition={'experiment':'same-state-thesis-configurations-v2',
         'source_population':'generated train/dev physical scenes; not frozen evaluation',
         'protocol':'balanced size blocks; 0/6/12/24/36/48-second or 25/60-percent hold landmarks; hold caps 60/72 seconds; all attempts retained',
         'formal_evaluation':False,'states':states,'jobs':jobs,'workers':workers,'control_profile':profile,
         'failure_handling':'unavailable stays unavailable; no rewind, replenishment or outcome filtering',
-        'candidate_rule':'all six permutations for m=3; geometry top6 plus 4 random for m>3; five uniform lambda and declared random vectors'})
-    for job in jobs:job['source_sha256']=manifest['source_sha256']
+        'candidate_rule':'all six permutations for m=3; geometry top6 plus 4 random for m>3; five uniform lambda and declared random vectors'}
+    manifest=(resume_run(output,definition,resource_keys=('workers',)) if resume else new_run(output,definition))
+    from data.records import canonical_json
+    import hashlib
+    for job in jobs:
+        job['job_identity']=hashlib.sha256(canonical_json(job)).hexdigest()
+        job['source_sha256']=manifest['source_sha256']
+        job['resume']=resume
     results=[];errors=[]
     with ProcessPoolExecutor(max_workers=workers,mp_context=mp.get_context('spawn')) as pool:
         pending={pool.submit(_worker,j):j['id'] for j in jobs}
@@ -126,9 +139,10 @@ def main():
     parser.add_argument('--states',type=int,default=12);parser.add_argument('--horizon',type=float,default=5.)
     parser.add_argument('--workers',type=int,default=4);parser.add_argument('--split',choices=['train','dev'],default='dev')
     parser.add_argument('--seed-start',type=int,default=29151000);parser.add_argument('--random-lambdas',type=int,default=4)
+    parser.add_argument('--resume',action='store_true',help='Continue the identical declared experiment; never replace failed physical outcomes')
     parser.add_argument('--profile',choices=['legacy-guidance-v1','task-guidance-v2','task-guidance-v3'])
     args=parser.parse_args();result=run(args.out,args.checkpoint,states=args.states,horizon=args.horizon,
-        workers=args.workers,split=args.split,seed_start=args.seed_start,random_lambdas=args.random_lambdas,profile=args.profile)
+        workers=args.workers,split=args.split,seed_start=args.seed_start,random_lambdas=args.random_lambdas,profile=args.profile,resume=args.resume)
     print(json.dumps({k:v for k,v in result.items() if k!='states'}))
     if not result['complete']:raise SystemExit(1)
 

@@ -11,6 +11,7 @@ import hashlib
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 import numpy as np
 from control.matching import top_k_matchings, reference_slots, arrival_cost_matrix, crossing_count
@@ -145,8 +146,44 @@ def configuration_features(world, candidate, target_id=0):
         'speed_scale_mps': speed, 'radius_scale_m': radius}
 
 
+def _journal_rows(path):
+    """Recover only a torn final append; preserve its exact bytes and receipt.
+
+    Complete JSON rows are never discarded. Invalid complete lines remain an
+    error. A torn final record is not a committed label and its same predeclared
+    candidate is re-executed, without changing any physical task or outcome.
+    """
+    path=Path(path)
+    if not path.exists():return []
+    raw=path.read_bytes()
+    if raw and not raw.endswith(b'\n'):
+        boundary=raw.rfind(b'\n')+1
+        tail=raw[boundary:]
+        digest=hashlib.sha256(tail).hexdigest()
+        preserved=path.parent/('uncommitted-tail-'+digest+'.bin')
+        if preserved.exists() and preserved.read_bytes()!=tail:
+            raise ValueError('Recovery evidence was changed')
+        if not preserved.exists():preserved.write_bytes(tail)
+        try:
+            json.loads(tail)
+            repaired=raw+b'\n'
+            action='complete_missing_newline'
+        except (json.JSONDecodeError,UnicodeDecodeError):
+            repaired=raw[:boundary]
+            action='retain_torn_bytes_and_reexecute_same_candidate'
+        atomic_json(path.parent/('journal-recovery-'+digest+'.json'),
+            {'original_sha256':hashlib.sha256(raw).hexdigest(),
+             'repaired_sha256':hashlib.sha256(repaired).hexdigest(),
+             'preserved_tail':preserved.name,'tail_sha256':digest,
+             'committed_prefix_bytes':boundary,'action':action})
+        with path.open('r+b') as stream:
+            stream.write(repaired);stream.truncate();stream.flush();os.fsync(stream.fileno())
+        raw=repaired
+    return [json.loads(line) for line in raw.splitlines()]
+
+
 def collect_group(world, controller, candidates, output, *, horizon=5., target_id=0,
-                  purpose='development', repeat_first=True):
+                  purpose='development', repeat_first=True, resume=False):
     """Run each predeclared candidate from the identical complete snapshot.
 
     purpose=interface_test admits explicit untrained fixtures but irrevocably
@@ -191,25 +228,60 @@ def collect_group(world, controller, candidates, output, *, horizon=5., target_i
         'objective_scope': 'main_task_components_and_global_safety_until_H_or_world_terminal',
         'completion_label_scope': 'confirmation_during_this_short_future_not_deadline_probability',
         'external_context': active_external_snapshot(world, target_id=target_id)}
-    manifest = new_run(output, definition)
     out = Path(output)
-    atomic_json(out/'snapshot.json', {'world': encode_snapshot(state),
-        'controller': encode_snapshot(controller_state), 'world_hash': identity, 'controller_hash': controller_identity})
+    snapshot_record = {'world': encode_snapshot(state), 'controller': encode_snapshot(controller_state),
+                       'world_hash': identity, 'controller_hash': controller_identity}
+    if out.exists() and resume:
+        from .evidence import resume_run
+        manifest = resume_run(out, definition)
+        if json.loads((out/'snapshot.json').read_text()) != snapshot_record:
+            raise ValueError('Resume requires the identical complete world/controller snapshot')
+        if (out/'result.json').is_file():
+            previous = json.loads((out/'result.json').read_text())
+            if previous['complete']:
+                verify_group(out)
+                return previous
+    else:
+        manifest = new_run(out, definition)
+        atomic_json(out/'snapshot.json', snapshot_record)
+    # The manifest and snapshot exist before the first physical future. A durable
+    # candidate journal permits exact continuation, not resampling or replacement.
+    journal = out/'candidates.journal.jsonl'
+    records_by_id = {}
+    if journal.exists():
+        for entry in _journal_rows(journal):
+            cid = entry['candidate_id']
+            if cid in records_by_id or cid not in {c.identity for c in candidates}:
+                raise ValueError('Duplicate or unplanned candidate in recovery journal')
+            c = next(c for c in candidates if c.identity == cid)
+            if (entry['run_fingerprint'] != manifest['fingerprint'] or
+                    entry['state_id'] != identity or entry['state_hash_after'] != identity or
+                    entry['pi'] != list(c.pi) or entry['lambdas'] != list(c.lambdas)):
+                raise ValueError('Candidate journal contradicts the immutable experiment')
+            records_by_id[cid] = entry
+    first_digest_path = out/'first-future.json'
+    first_digest = (json.loads(first_digest_path.read_text())['sha256']
+                    if first_digest_path.is_file() else None)
+    historical_errors_path = out/'execution-errors.jsonl'
     scorer = RolloutCost(world, controller)
     matrix = arrival_cost_matrix(world, target_id)
     slots = reference_slots(world, target_id)
     members = world._crews[target_id].copy()
-    records, errors, first_measurement = [], [], None
+    records, errors = [], []
     try:
         for candidate in candidates:
+            if candidate.identity in records_by_id:
+                records.append(records_by_id[candidate.identity])
+                continue
             if snapshot_hash(world.save_state()) != identity or snapshot_hash(controller.save_state()) != controller_identity:
                 raise RuntimeError('Caller state changed before a candidate future')
             try:
                 measured = scorer.rollout_cost(state, candidate.pi, candidate.lambdas, horizon, target_id=target_id)
                 if snapshot_hash(world.save_state()) != identity or snapshot_hash(controller.save_state()) != controller_identity:
                     raise RuntimeError('Counterfactual evaluation failed exact restoration')
-                if first_measurement is None:
-                    first_measurement = canonical_json(measured)
+                if candidate.identity == candidates[0].identity:
+                    first_digest = hashlib.sha256(canonical_json(measured)).hexdigest()
+                    atomic_json(first_digest_path, {'candidate_id': candidate.identity, 'sha256': first_digest})
                 record = {'schema': 'thesis-config-cost-v1', 'candidate_id': candidate.identity,
                     'state_id': identity, 'group_key': group_key, 'split': world.scene['split'],
                     'run_fingerprint': manifest['fingerprint'], 'source_sha256': manifest['source_sha256'],
@@ -222,16 +294,23 @@ def collect_group(world, controller, candidates, output, *, horizon=5., target_i
                     'target_confirmed_in_future': measured['target_confirmed'],
                     'future_elapsed_s': measured['elapsed'], 'physics_steps': measured['physics_steps'],
                     'role_mapping': measured['role_mapping'], 'state_hash_after': identity}
-                records.append(json_value(record))
+                record = json_value(record)
+                with journal.open('ab') as stream:
+                    stream.write(canonical_json(record)); stream.flush(); os.fsync(stream.fileno())
+                records.append(record)
             except Exception as exc:
-                errors.append({'candidate_id': candidate.identity, 'type': type(exc).__name__, 'message': str(exc)})
+                failure = {'candidate_id': candidate.identity, 'type': type(exc).__name__, 'message': str(exc)}
+                errors.append(failure)
+                with historical_errors_path.open('ab') as stream:
+                    stream.write(canonical_json(failure)); stream.flush(); os.fsync(stream.fileno())
                 # Do not reuse a potentially corrupted post-exception state.
                 world.restore_state(deepcopy(state))
                 controller.restore_state(deepcopy(controller_state))
         repeated = None
         if repeat_first and not errors:
             c = candidates[0]
-            repeated = canonical_json(scorer.rollout_cost(state, c.pi, c.lambdas, horizon, target_id=target_id)) == first_measurement
+            repeated = hashlib.sha256(canonical_json(scorer.rollout_cost(
+                state, c.pi, c.lambdas, horizon, target_id=target_id))).hexdigest() == first_digest
             if not repeated:
                 errors.append({'type': 'NonRepeatableFuture', 'candidate_id': c.identity})
     finally:
@@ -244,7 +323,10 @@ def collect_group(world, controller, candidates, output, *, horizon=5., target_i
         'repeat_identical': repeated, 'restored': snapshot_hash(world.save_state())==identity and
             snapshot_hash(controller.save_state())==controller_identity,
         'research_eligible': purpose != 'interface_test', 'information': quality,
-        'dataset_sha256': file_sha256(out/'dataset.jsonl'), 'snapshot_sha256': file_sha256(out/'snapshot.json')}
+        'dataset_sha256': file_sha256(out/'dataset.jsonl'), 'snapshot_sha256': file_sha256(out/'snapshot.json'),
+        'reused_candidates': len(records_by_id), 'journal_sha256': file_sha256(journal) if journal.exists() else None,
+        'historical_execution_errors': (len(historical_errors_path.read_bytes().splitlines())
+                                       if historical_errors_path.exists() else 0)}
     atomic_json(out/'result.json', result)
     return result
 
@@ -313,6 +395,12 @@ def verify_group(path):
         if hashlib.sha256(canonical_json(snapshot[field])).hexdigest() != manifest['definition'][key]:
             raise ValueError('Snapshot does not match its initial-state contract')
     rows=[json.loads(line) for line in (path/'dataset.jsonl').read_text().splitlines()]
+    if result.get('journal_sha256') is not None:
+        verify_bytes(path/'candidates.journal.jsonl',result['journal_sha256'])
+        journal=[json.loads(line) for line in (path/'candidates.journal.jsonl').read_bytes().splitlines()]
+        if (len(journal)!=len(rows) or len({r['candidate_id'] for r in journal})!=len(journal)
+                or {r['candidate_id']:r for r in journal}!={r['candidate_id']:r for r in rows}):
+            raise ValueError('Committed candidate journal and final data disagree')
     plan={row['candidate_id']: row for row in manifest['definition']['candidate_plan']}
     if len(rows)!=len(plan) or {r['candidate_id'] for r in rows}!=set(plan):
         raise ValueError('Missing, duplicated or substituted candidate rows')

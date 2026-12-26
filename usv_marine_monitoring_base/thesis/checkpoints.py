@@ -18,7 +18,7 @@ def export_actor(source,destination):
     source,destination=Path(source),Path(destination)
     if destination.exists():raise FileExistsError(destination)
     saved=read_checkpoint(source)
-    if saved.get('inference_only') or int(saved.get('counters',{}).get('rl_updates',0))<=0:
+    if saved.get('inference_only') or int(saved.get('counters',{}).get('actor_updates',saved.get('counters',{}).get('rl_updates',0)))<=0:
         raise ValueError('Export requires a measured, nonempty completed RL training state')
     manifest=json.loads((source.parent/'manifest.json').read_text())
     fingerprint=manifest.pop('fingerprint')

@@ -21,7 +21,7 @@ from data.records import atomic_json, canonical_json, file_sha256
 from .configurations import configuration_features, ranking_metrics, verify_group
 from .evidence import new_run, source_receipt
 
-MODEL_FORMAT = 'thesis-configuration-cost-v1'
+MODEL_FORMAT = 'thesis-configuration-cost-v2'
 FEATURE_SCHEMA = 'thesis-config-observation-v2'
 EXECUTION_PARAMETERS = ('dt_sim','dt_control','dt_config','radius','r_min','r_max','r_safe',
     'phi_gap_max','T_hold','safety_prediction_horizon','safety_projection_margin','L_agi')
@@ -103,8 +103,19 @@ class CostNetwork(nn.Module):
 
 
 def _physics_digest(files):
-    subset={k:v for k,v in files.items() if k.startswith(('env/','control/'))}
+    relevant = {'scheduling/execution.py', 'thesis/controllers.py',
+                'thesis/protocol.py', 'thesis/profiles.py'}
+    subset={k:v for k,v in files.items() if k.startswith(('env/','control/')) or k in relevant}
     return hashlib.sha256(canonical_json(subset)).hexdigest()
+
+
+def execution_settings(config):
+    # Deadlines differ across source scenes and are explicit task features. All
+    # remaining settings are fixed: a rule/safety override must invalidate a
+    # trained surrogate even when someone leaves the profile name unchanged.
+    return {k:v for k,v in config.items() if k not in
+            {'horizon','batch_deadline','batch_start_time'}}
+
 
 
 def load_collection(path, split):
@@ -112,13 +123,34 @@ def load_collection(path, split):
     report=json.loads((path/'collection.json').read_text())
     if not report['complete'] or report['execution_errors']:
         raise ValueError('A complete accounted collection is required; partial data are not silently accepted')
+    unsigned={k:v for k,v in outer.items() if k!='fingerprint'}
+    if hashlib.sha256(canonical_json(unsigned)).hexdigest()!=outer['fingerprint']:
+        raise ValueError('Collection manifest has changed')
+    declared=outer['definition']['jobs']
+    expected={job['id']:job for job in declared}
+    actual=[item['id'] for item in report['states']]
+    if (len(expected)!=len(declared) or len(actual)!=len(set(actual)) or set(actual)!=set(expected)
+            or report['declared_attempts']!=len(declared) or report['attempts_accounted']!=len(declared)):
+        raise ValueError('Collection does not account for every declared sampling attempt')
     rows=[];contracts=[];sources=set()
     for item in report['states']:
-        if not item['available']:continue
         directory=path/f"state-{item['id']:05d}"
+        job=expected[item['id']]
+        if not item['available']:
+            unavailable=json.loads((directory/'unavailable.json').read_text())
+            original_job={k:v for k,v in job.items() if k not in ('job_identity','source_sha256','resume')}
+            if unavailable.get('job_identity')!=hashlib.sha256(canonical_json(original_job)).hexdigest():
+                raise ValueError('Unavailable source attempt was replaced or lost')
+            continue
         group=verify_group(directory)
         manifest=json.loads((directory/'manifest.json').read_text())
         definition=manifest['definition']
+        if (definition['scene']!=job['scene'] or definition['checkpoint_sha256']!=job['checkpoint_sha256']
+                or definition['horizon_s']!=job['horizon']):
+            raise ValueError('A state group contradicts the declared source/controller/horizon')
+        actual_result=json.loads((directory/'result.json').read_text())
+        if actual_result!=item['result']:
+            raise ValueError('Collection summary does not match its state-group receipt')
         if definition['split']!=split or not definition['research_eligible']:
             raise ValueError('Only the declared research train/dev split may be loaded')
         scene=definition['scene'];sources.add(int(scene['seed']))
@@ -130,10 +162,13 @@ def load_collection(path, split):
             'safety_guard_version':executed.get('safety_guard_version'),
             'physics_control_sha256':_physics_digest(manifest['files']),
             'feature_code_sha256':manifest['files']['thesis/configurations.py'],
-            'execution_parameters':{k:executed.get(k) for k in EXECUTION_PARAMETERS},
+            'execution_parameters':execution_settings(executed),
             'objective_scope':definition['objective_scope']}
         contracts.append(canonical_json(contract))
         rows.extend(group)
+    if (len(rows)!=report['labels'] or len(contracts)!=report['labeled_states']
+            or sum(not item['available'] for item in report['states'])!=report['unavailable_states']):
+        raise ValueError('Collection row/state counts contradict their verified artifacts')
     if not rows or len(set(contracts))!=1:
         raise ValueError('The collection must contain one consistent physical/controller/horizon contract')
     if any(r['J']<0 or not math.isfinite(r['J']) for r in rows):
@@ -264,7 +299,7 @@ class CostSurrogate:
     def validate_context(self,world,lower_checkpoint_sha256):
         for key in ('control_profile_sha256','task_protocol','safety_guard_version'):
             if world.config.get(key)!=self.contract[key]:raise ValueError(f'Cost inference context mismatch: {key}')
-        if {k:world.config.get(k) for k in EXECUTION_PARAMETERS} != self.contract['execution_parameters']:
+        if execution_settings(world.config) != self.contract['execution_parameters']:
             raise ValueError('Geometry, integrator or guard parameters differ from the label-generation contract')
         if lower_checkpoint_sha256!=self.contract['lower_checkpoint_sha256']:
             raise ValueError('Cost estimates are for a different lower policy')

@@ -75,13 +75,29 @@ class ProfiledFusionController(FusionController):
         self.expected_profile = profile
         self.expected_profile_sha256 = profile_digest(profile)
         self.expected_parameters = dict(PROFILES[profile])
-        if int(saved.get('counters',{}).get('rl_updates',0)) <= 0:
+        if int(saved.get('counters',{}).get('actor_updates',saved.get('counters',{}).get('rl_updates',0))) <= 0:
             raise ValueError('Task deployment requires actual RL updates, not initialization or BC alone')
         if 'export' in saved:
             from .checkpoints import physical_control_digest
             from .evidence import source_receipt
             if saved['export']['physics_control_sha256'] != physical_control_digest(source_receipt()['files']):
                 raise ValueError('The actor execution code differs from its training/export origin')
+        else:
+            # Full learner checkpoints need their original companion manifest.
+            # A matching profile name alone cannot certify execution semantics.
+            import json
+            import hashlib
+            from pathlib import Path
+            from data.records import canonical_json
+            from .checkpoints import physical_control_digest
+            from .evidence import source_receipt
+            origin=json.loads((Path(checkpoint).parent/'manifest.json').read_text())
+            unsigned={k:v for k,v in origin.items() if k!='fingerprint'}
+            if (hashlib.sha256(canonical_json(unsigned)).hexdigest()!=origin['fingerprint']
+                    or origin['fingerprint']!=saved['provenance']['run_fingerprint']):
+                raise ValueError('Full learner checkpoint lost its verified training origin')
+            if physical_control_digest(origin['files'])!=physical_control_digest(source_receipt()['files']):
+                raise ValueError('Full checkpoint physics/control bytes differ from its training source')
         self.training_phase = saved.get('task_training_phase')
         self.training_counters = dict(saved.get('counters', {}))
         super().__init__(checkpoint, baseline=baseline, device=device)
@@ -95,3 +111,7 @@ class ProfiledFusionController(FusionController):
                 or any(world.config.get(key) != value for key,value in self.expected_parameters.items())):
             raise ValueError('Execution settings differ from the policy training profile')
         return super().action_details(world)
+
+
+class ProfiledFixedFusionController(FixedFusionController, ProfiledFusionController):
+    """Fixed-lambda diagnostic with the same task checkpoint checks as deployment."""

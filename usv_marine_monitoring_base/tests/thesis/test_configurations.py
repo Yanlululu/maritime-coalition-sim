@@ -100,3 +100,53 @@ def test_group_leakage_and_within_state_ranking_regret():
     assert bad['selection_regret']==2 and bad['pairwise_accuracy']==0
     tied=ranking_metrics(records,[1.,1.,1.])
     assert tied['spearman'] is None and tied['pairwise_accuracy']==.5
+
+
+def test_interrupted_collection_resumes_only_unwritten_candidates(tmp_path,monkeypatch):
+    import thesis.configurations as module
+    torch.set_num_threads(1)
+    w=fixture_world();controller=FusionController(training=True,seed=41)
+    candidates=candidate_grid(w,uniform_lambdas=(.25,),random_lambdas=0)
+    original=module.RolloutCost.rollout_cost
+    calls=[]
+    def interrupt(self,*args,**kwargs):
+        calls.append(1)
+        if len(calls)==3:raise KeyboardInterrupt('simulated interruption after durable futures')
+        return original(self,*args,**kwargs)
+    before=snapshot_hash(w.save_state())
+    monkeypatch.setattr(module.RolloutCost,'rollout_cost',interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        collect_group(w,controller,candidates,tmp_path/'resume',horizon=.2,purpose='interface_test')
+    assert snapshot_hash(w.save_state())==before
+    assert len((tmp_path/'resume/candidates.journal.jsonl').read_text().splitlines())==2
+    calls.clear()
+    def count(self,*args,**kwargs):
+        calls.append(1);return original(self,*args,**kwargs)
+    monkeypatch.setattr(module.RolloutCost,'rollout_cost',count)
+    result=collect_group(w,controller,candidates,tmp_path/'resume',horizon=.2,purpose='interface_test',resume=True)
+    assert result['complete'] and result['repeat_identical'] and result['reused_candidates']==2
+    assert len(calls)==len(candidates)-2+1  # one declared first-future repeat
+    assert len(verify_group(tmp_path/'resume'))==len(candidates)
+    calls.clear()
+    collect_group(w,controller,candidates,tmp_path/'resume',horizon=.2,purpose='interface_test',resume=True)
+    assert not calls
+    with pytest.raises(ValueError):
+        collect_group(w,controller,candidates,tmp_path/'resume',horizon=.4,purpose='interface_test',resume=True)
+
+
+def test_torn_candidate_append_keeps_evidence_and_never_deletes_complete_rows(tmp_path):
+    import json
+    from thesis.configurations import _journal_rows
+    path=tmp_path/'candidates.journal.jsonl'
+    first=b'{"candidate_id":"complete","J":3.0}\n'
+    tail=b'{"candidate_id":"unfinished","J":'
+    path.write_bytes(first+tail)
+    assert _journal_rows(path)==[{'candidate_id':'complete','J':3.0}]
+    assert path.read_bytes()==first
+    assert next(tmp_path.glob('uncommitted-tail-*.bin')).read_bytes()==tail
+    receipt=json.loads(next(tmp_path.glob('journal-recovery-*.json')).read_text())
+    assert receipt['action']=='retain_torn_bytes_and_reexecute_same_candidate'
+    path.write_bytes(first+b'{"candidate_id":"second","J":4.0}')
+    assert len(_journal_rows(path))==2 and path.read_bytes().endswith(b'\n')
+    path.write_bytes(b'not-json\n')
+    with pytest.raises(json.JSONDecodeError):_journal_rows(path)

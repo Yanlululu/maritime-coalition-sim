@@ -80,3 +80,14 @@ def test_online_screen_uses_only_observed_target_motion_and_restores_caller():
     second=observable_screen(w,controller,c,horizon=.4)
     assert first==second
     with pytest.raises(ValueError):observable_screen(w,controller,c,horizon=2.)
+
+
+def test_surrogate_contract_includes_rule_and_standby_execution_settings():
+    from thesis.cost_model import execution_settings,_physics_digest
+    a={'horizon':90.,'batch_deadline':90.,'boids_heading_gain':1.35,'safety_projection_margin':.1}
+    b={**a,'horizon':120.,'batch_deadline':120.}
+    assert execution_settings(a)==execution_settings(b)
+    assert execution_settings(a)!=execution_settings({**a,'boids_heading_gain':1.5})
+    files={'env/world.py':'a','control/sac.py':'b','scheduling/execution.py':'c','thesis/train_control.py':'d'}
+    assert _physics_digest(files)!=_physics_digest({**files,'scheduling/execution.py':'changed'})
+    assert _physics_digest(files)==_physics_digest({**files,'thesis/train_control.py':'new trainer'})
