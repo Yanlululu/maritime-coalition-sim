@@ -19,6 +19,8 @@ class World:
         self.scene = copy.deepcopy(scene)
         self.config = {**DEFAULT_CONFIG, **scene.get('config', {}), **(config or {})}
         self.config['scheduler_period'] = self.config['scheduling_period']
+        from .thesis import check_batch
+        check_batch(scene, self.config)
         self.dt_sim = float(self.config['dt_sim'])
         self.dt_control = self.dt = float(self.config['dt_control'])
         self.dt_config = float(self.config['dt_config'])
