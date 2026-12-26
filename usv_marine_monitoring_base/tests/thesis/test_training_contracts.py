@@ -39,3 +39,23 @@ def test_training_profiles_do_not_silently_mutate_the_source_scene():
     assert scene==original and 'control_profile' not in scene['config']
     assert result['config']['boids_max_speed']==3.2
     with pytest.raises(ValueError):apply_profile(result,'task-guidance-v3')
+
+
+def test_critic_warmup_preserves_bc_actor_then_performs_real_policy_update():
+    from thesis.learner import WarmupSAC
+    torch.set_num_threads(1);torch.manual_seed(9)
+    cfg={**deepcopy(DEFAULTS),'policy_mode':'fusion','adapter_distribution':'legacy-deterministic-v1',
+         'critic_updates_before_actor':2}
+    learner=WarmupSAC(cfg);dim=learner.actor.observation_dim
+    observation=torch.zeros(8,dim);observation[:,-5:]=1.
+    with torch.no_grad():action,_=learner.actor(observation)
+    batch=(observation,action,torch.ones(8,1),observation,torch.zeros(8,1))
+    original={k:v.clone() for k,v in learner.actor.state_dict().items()}
+    first=learner.update(batch);second=learner.update(batch)
+    assert not first['actor_updated'] and not second['actor_updated']
+    assert all(torch.equal(original[k],v) for k,v in learner.actor.state_dict().items())
+    third=learner.update(batch)
+    assert third['actor_updated'] and learner.actor_updates==1 and learner.updates==3
+    assert any(not torch.equal(original[k],v) for k,v in learner.actor.state_dict().items())
+    restored=WarmupSAC(cfg);restored.restore(learner.training_state())
+    assert restored.actor_updates==1 and restored.updates==3

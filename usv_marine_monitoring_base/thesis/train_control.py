@@ -30,6 +30,7 @@ from .profiles import apply_profile, profile_digest, PROFILES
 from .protocol import adapt_scene, PROTOCOL
 from .scheduling import DistanceDispatcher
 from .controllers import HungarianBoidsController
+from .learner import WarmupSAC
 
 
 class Mailbox:
@@ -97,7 +98,7 @@ def make_sources(library, profile, multi_deadline):
 def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
           bc_steps=6000, bc_updates=2000, mode='fusion', worlds=4,
           adapter='legacy-deterministic-v1', update_every=4, batch_size=128,
-          threads=1, checkpoint_every=10000, multi_deadline=240., resume=None):
+          threads=1, checkpoint_every=10000, multi_deadline=240., resume=None, recipe='stabilized-v2'):
     if min(steps,worlds,update_every,batch_size,threads,checkpoint_every) < 1 or worlds > 8:
         raise ValueError('Positive bounded training configuration required')
     if min(bc_steps,bc_updates) < 0 or bool(bc_steps) != bool(bc_updates):
@@ -106,6 +107,9 @@ def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
         raise ValueError('Pure SAC requires zero teacher/BC steps')
     if adapter not in ('legacy-deterministic-v1','conditional-squashed-gaussian-v2'):
         raise ValueError('Declare the Adapter distribution')
+    if recipe not in ('legacy-v1','stabilized-v2'):
+        raise ValueError('Unknown training recipe')
+    stabilized = recipe == 'stabilized-v2'
     torch.set_num_threads(threads)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -113,8 +117,15 @@ def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
     keys = sorted(groups)
     out = Path(output)
     settings = {**deepcopy(DEFAULTS), 'policy_mode':mode, 'device':'cpu', 'seed':seed,
-        'learning_rate':1e-4, 'actor_learning_rate':5e-5, 'initial_alpha':.01,
-        'theta_init':.2, 'theta_noise':'uniform', 'initial_log_std':-2.,
+        'learning_rate':1e-4, 'actor_learning_rate':5e-5,
+        'initial_alpha':(1e-4 if mode=='fusion' else .1) if stabilized else .01,
+        'theta_init':.5 if stabilized else .2, 'theta_noise':'uniform',
+        'initial_log_std':(-2. if mode=='fusion' else -.5) if stabilized else -2.,
+        'warmup':2048 if stabilized else 0,
+        'critic_updates_before_actor':512 if stabilized else 0,
+        'random_action_steps':2048 if stabilized and mode=='sac' else 0,
+        'mixture_exploration_probability':.25 if stabilized and mode=='fusion' else 0.,
+        'training_recipe':recipe, 'curriculum_steps':0, 'agility_start':1., 'agility_end':1., 'agility_jitter':0.,
         'adapter_distribution':adapter, 'capacity':100000, 'batch_size':batch_size,
         'imitation_steps':bc_steps, 'imitation_updates':bc_updates,
         'task_protocol':PROTOCOL, 'world_config':deepcopy(PROFILES[profile]),
@@ -153,12 +164,14 @@ def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
         'library_manifest_sha256':file_sha256(Path(library)/'manifest.json'),
         'source_scene_ids':{k:[s['id'] for s in groups[k]] for k in keys},
         'formal_evaluation':False,'original_paper_replication':False})
-    learner = SharedSAC(settings)
+    learner = WarmupSAC(settings)
     settings['observation_schema'] = learner.actor.observation_schema
     replay = Replay(settings['capacity'],learner.actor.observation_dim)
     counters = {'bc_world_steps':0,'bc_member_examples':0,'bc_updates':0,
         'rl_world_steps':0,'rl_member_transitions':0,'rl_updates':0,
-        'single_world_steps':0,'multi_world_steps':0,'physical_steps':0}
+        'single_world_steps':0,'multi_world_steps':0,'physical_steps':0,
+        'actor_updates':0,'random_action_member_transitions':0,'exploratory_lambda_member_transitions':0,
+        'active_lambda_histogram':[0]*10}
     if parent is not None:
         learner.restore(parent['training']);replay.restore(parent['replay'])
         counters=dict(parent['counters'])
@@ -242,7 +255,17 @@ def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
             offset=0
             for i,packed in enumerate(observations):
                 slot=slots[i];world=slot.world;n=world.n_usv
-                chosen=joint[offset:offset+n];offset+=n
+                chosen=joint[offset:offset+n].copy();offset+=n
+                active_before=world.assignments>=0
+                if counters['rl_world_steps'] < settings['random_action_steps']:
+                    chosen[:,:2]=rng.uniform(-1.,1.,(n,2))
+                    counters['random_action_member_transitions']+=int(active_before.sum())
+                if mode=='fusion' and settings['mixture_exploration_probability']>0:
+                    explore=(rng.random(n)<settings['mixture_exploration_probability']) & active_before
+                    chosen[explore,2]=rng.uniform(0.,1.,int(explore.sum()))
+                    counters['exploratory_lambda_member_transitions']+=int(explore.sum())
+                bins=np.minimum(9,(chosen[active_before,2]*10).astype(int))
+                counters['active_lambda_histogram']=(np.asarray(counters['active_lambda_histogram'])+np.bincount(bins,minlength=10)).tolist()
                 command=actions_from_joint(packed,chosen,mode,learner.actor.observation_schema)
                 old_steps=world.physics_steps
                 rewards,active,terminal=slot.advance(command)
@@ -252,9 +275,10 @@ def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
                 counters['physical_steps']+=world.physics_steps-old_steps
                 counters['single_world_steps' if world.n_targets==1 else 'multi_world_steps']+=1
                 step=counters['rl_world_steps']
-                if replay.size>=batch_size and step%update_every==0:
+                if step>=settings['warmup'] and replay.size>=batch_size and step%update_every==0:
                     values=learner.update(replay.sample(batch_size,rng,'cpu'))
                     counters['rl_updates']+=1
+                    counters['actor_updates']=learner.actor_updates
                     if counters['rl_updates']%100==0:
                         row={'phase':'RL','world_step':step,'updates':learner.updates,**values}
                         metrics.write(canonical_json(row));metrics.flush()
@@ -272,7 +296,10 @@ def train(output, library, *, seed=41, profile='task-guidance-v3', steps=20000,
             'parent_checkpoint_sha256':parent_sha,'episode_counts_scope':'this invocation only','episode_counts':{f'{k[0]}:{k[1]}':v for k,v in episode_counts.items()},
             'checkpoint_sha256':file_sha256(out/'final.pt'),'source_sha256':manifest['source_sha256'],
             'control_profile':profile,'profile_sha256':profile_digest(profile),
-            'adapter_distribution':learner.actor.adapter_distribution,'selected_checkpoint':'final.pt'}
+            'adapter_distribution':learner.actor.adapter_distribution,'selected_checkpoint':'final.pt',
+            'training_recipe':recipe,'learning_starts_world_step':settings['warmup'],
+            'critic_updates_before_actor':settings['critic_updates_before_actor'],
+            'evaluation_lambda_clamping':False}
         atomic_json(out/'training.json',summary)
         return summary
     finally:
@@ -289,10 +316,11 @@ def main():
     p.add_argument('--adapter',choices=['legacy-deterministic-v1','conditional-squashed-gaussian-v2'],default='legacy-deterministic-v1')
     p.add_argument('--update-every',type=int,default=4);p.add_argument('--batch-size',type=int,default=128)
     p.add_argument('--threads',type=int,default=1);p.add_argument('--checkpoint-every',type=int,default=10000)
+    p.add_argument('--recipe',choices=['legacy-v1','stabilized-v2'],default='stabilized-v2')
     p.add_argument('--resume',type=Path,help='Full learner checkpoint; preserve original seed/mode/settings, use a new output directory')
     a=p.parse_args();report=train(a.out,a.library,seed=a.seed,profile=a.profile,steps=a.steps,bc_steps=a.bc_steps,
         bc_updates=a.bc_updates,mode=a.mode,worlds=a.worlds,adapter=a.adapter,update_every=a.update_every,
-        batch_size=a.batch_size,threads=a.threads,checkpoint_every=a.checkpoint_every,resume=a.resume)
+        batch_size=a.batch_size,threads=a.threads,checkpoint_every=a.checkpoint_every,resume=a.resume,recipe=a.recipe)
     print(json.dumps(report))
 
 if __name__=='__main__':main()
