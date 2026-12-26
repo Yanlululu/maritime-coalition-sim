@@ -1,7 +1,10 @@
-"""Algebraic fixtures for the finite-grid diagnostic, not physical observations."""
+"""Synthetic fixtures for the finite-grid diagnostic, not research results."""
 
 from itertools import product
+import json
+from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from scripts.enumerate_thesis_configs import (
@@ -65,3 +68,52 @@ def test_missing_landmark_is_an_attempt_without_a_rank_or_zero_loss():
     assert "joint" not in summary["mid_hold"]
     with pytest.raises(ValueError, match="Duplicate"):
         summarize([unavailable, unavailable])
+
+
+@pytest.mark.parametrize("course", [False, True])
+@pytest.mark.parametrize("integrator", ["legacy", "midpoint"])
+def test_grid_replay_preserves_source_frame_and_member_weights(tmp_path, monkeypatch, course, integrator):
+    from control.observations import FUSION_OBSERVATION, FUSION_SCHEMA
+    from data.records import canonical_json, decode_snapshot, snapshot_hash
+    from env.scenarios import generate_scene
+    from env.world import COURSE_FRAME, MOTION_FRAME, World
+    from scripts import enumerate_thesis_configs as grid
+
+    # Exercise both actual controller paths without a checkpoint or an
+    # eight-second benchmark run in the unit test.
+    actor = SimpleNamespace(policy_mode="fusion", spec=FUSION_OBSERVATION,
+                            observation_schema=FUSION_SCHEMA,
+                            behavior=lambda x, explore: np.zeros((len(x), 3), np.float32))
+    monkeypatch.setattr(grid, "weights", lambda assets, seed: "fixture.pt")
+    monkeypatch.setattr("control.controller.load_actor", lambda checkpoint, device: actor)
+    monkeypatch.setattr(grid, "HORIZON", .4)
+    source = generate_scene(3, 1, 29100000, split="dev")
+    original = canonical_json(source)
+    job = (source, "approach", tmp_path, tmp_path)
+    options = {"course": True} if course else {}
+    if integrator != "legacy":
+        options["integrator"] = integrator
+    record = grid.run(job, **options)
+    assert canonical_json(source) == original
+    assert record["repeat_exact"] and record["candidates"] == 54
+    name = record["key"] + ".json"
+    saved = json.loads((tmp_path / "snapshots" / name).read_bytes())
+    future = json.loads((tmp_path / "futures" / name).read_bytes())
+    world = World(saved["scene"])
+    frame = COURSE_FRAME if course else MOTION_FRAME
+    assert world.role_mapping()["role_frame"] == frame
+    assert world.config.get("integrator", "legacy") == integrator
+    if not options:
+        assert saved["scene"] == source
+    world.restore_state(decode_snapshot(saved["snapshot"]))
+    assert world.config.get("integrator", "legacy") == integrator
+    assert snapshot_hash(world.save_state()) == record["state_hash"] == future["state_hash"]
+    for row in future["candidates"]:
+        world.set_coalition_config(row["pi"], row["lambdas"])
+        mapping = world.role_mapping()
+        assert mapping["role_frame"] == frame
+        if course:
+            grid._check_course(world, 0, mapping)
+        else:
+            del mapping["reference_heading"]  # Preserve the original record schema.
+        assert row["role_mapping"] == mapping

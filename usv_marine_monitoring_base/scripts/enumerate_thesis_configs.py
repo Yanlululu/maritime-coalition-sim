@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from hashlib import sha256
 from itertools import permutations, product
 import json
@@ -26,12 +27,13 @@ from data.collecting import save_snapshot, worker_init
 from data.records import atomic_json, canonical_json, file_sha256, implementation_fingerprint, snapshot_hash
 from data.thesis_protocol import with_batch_deadline
 from env.scenarios import benchmark_scenes
-from env.world import World
+from env.world import COURSE_FRAME, World
 from scheduling import Fixed3Parallel, ensure_fleet_execution_controller
 from scripts.diagnose_thesis import DEV, WEIGHTS, weights
 
 
 HORIZON = 8.
+COURSE_WEIGHT = .1
 MATCHINGS = tuple(permutations(range(3)))
 REFERENCE = (.5, .5, .5)
 VECTORS = ((0.,)*3, REFERENCE, (1.,)*3, *permutations((.2, .5, .8)))
@@ -91,22 +93,45 @@ def _warmup(world, controller, phase, tid):
     return False
 
 
-def run(job):
+def _check_course(world, tid, expected):
+    """The assigned slots must translate with the contact through every action."""
+    if world.confirmed[tid]:
+        return  # No crew remains after confirmation.
+    if world.role_mapping(tid) != expected or expected["role_frame"] != COURSE_FRAME:
+        raise AssertionError("Course configuration changed during a fixed rollout")
+    pi = np.asarray(expected["pi"])
+    angles = expected["reference_heading"] - 2. * np.pi * pi / len(pi)
+    refs = world.target_pos[tid] + world.radius * np.column_stack((np.cos(angles), np.sin(angles)))
+    if not np.allclose(world.references(tid), refs, rtol=0., atol=1e-10):
+        raise AssertionError("Course references disagree with the assigned roles")
+
+
+def run(job, *, course=False, integrator="legacy"):
     from control.controller import FusionController
-    from control.matching import crossing_count, hungarian_assignment, reference_slots
+    from control.matching import coalition_role_map, crossing_count, hungarian_assignment, reference_slots
     from control.rollout import RolloutCost
 
     source, phase, assets, out = job
     if source["split"] != "dev":
         raise ValueError("Only the declared development cases may enter")
     scene = with_batch_deadline(source) if phase == "nearby" else source
+    # The saved scene must recreate all opt-in settings before World.restore_state.
+    # Keep the original source and legacy configuration byte-for-byte unchanged.
+    overrides = {"role_frame": COURSE_FRAME} if course else {}
+    if integrator != "legacy":
+        overrides["integrator"] = integrator
+    if overrides:
+        scene = {**scene, "config": {**scene["config"], **overrides}}
     key = f'{source["id"]}-{phase}'
     tid = 0
     trace = None
+    expected = None
 
     class TraceWorld(World):
         """Observe the common step return without altering the physical snapshot."""
         def step(self, action, max_dt=None):
+            if expected is not None:
+                _check_course(self, tid, expected)
             reward = super().step(action, max_dt=max_dt)
             if trace is not None:
                 trace["hash"].update(canonical_json([self.time, self.state, self.target_pos,
@@ -122,7 +147,12 @@ def run(job):
         decision = Fixed3Parallel().schedule(world.global_state())
         world.apply_decision(decision)
         tid = int(decision.new_coalitions[0]["target_id"])
-    controller = ensure_fleet_execution_controller(FusionController(weights(assets, 41), seed=41))
+    if course:
+        from control.course_controller import CourseController
+        policy = CourseController(weights(assets, 41), weight=COURSE_WEIGHT)
+    else:
+        policy = FusionController(weights(assets, 41), seed=41)
+    controller = ensure_fleet_execution_controller(policy)
     available = _warmup(world, controller, phase, tid)
     state = world.save_state()
     snapshot = out / "snapshots" / f"{key}.json"
@@ -147,9 +177,16 @@ def run(job):
     initial_interventions = int(world.safety_filter.interventions)
 
     def measure(pi, lambdas):
-        nonlocal trace
+        nonlocal trace, expected
         trace = dict(hash=sha256(), recovered=False)
+        if course:
+            expected = dict(coalition_role_map(world, tid, pi=pi, lambdas=lambdas),
+                            reference_heading=world.reference_heading(tid))
         measured = scorer.rollout_cost(state, list(pi), list(lambdas), HORIZON, tid)
+        if course:
+            measured["role_mapping"]["reference_heading"] = world.reference_heading(tid)
+            if measured["role_mapping"] != expected:
+                raise AssertionError("Recorded mapping differs from the replayed course configuration")
         if snapshot_hash(world.save_state()) != identity or controller.save_state() != controller_state:
             raise AssertionError("Rollout leaked physical or controller state")
         if measured["pi"] != list(pi) or measured["lambdas"] != list(lambdas):
@@ -224,6 +261,9 @@ def main():
     p.add_argument("--assets", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=3)
+    p.add_argument("--integrator", choices=("legacy", "midpoint"), default="legacy")
+    p.add_argument("--course", action="store_true",
+                   help="Use the formation-course rule with the original v5 actor (transfer only)")
     args = p.parse_args()
     weights(args.assets, 41)
     jobs, sources = [], []
@@ -242,9 +282,15 @@ def main():
                 approach="initial", mid_hold="first observed hold >= T_hold/2",
                 nearby="first Fixed3Parallel crew, active external crew within 40m at 5s, shared batch horizon",
                 script=file_sha256(__file__), implementation=implementation_fingerprint(ROOT))
+    if args.course:
+        from control.course_controller import CourseController
+        plan.update(controller=CourseController.version, role_frame=COURSE_FRAME,
+                    actor_usage="v5 transfer without retraining", unfixed_member_weight=COURSE_WEIGHT)
+    if args.course or args.integrator != "legacy":
+        plan["integrator"] = args.integrator
     atomic_json(args.out / "plan.json", plan)
     with ProcessPoolExecutor(max_workers=args.workers, initializer=worker_init) as pool:
-        records = list(pool.map(run, jobs))
+        records = list(pool.map(partial(run, course=args.course, integrator=args.integrator), jobs))
     summary = summarize(records)
     atomic_json(args.out / "records.json", records)
     atomic_json(args.out / "summary.json", summary)
