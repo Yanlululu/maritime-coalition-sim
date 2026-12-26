@@ -46,6 +46,7 @@ def main(destination):
                 if PATTERN.fullmatch(r["path"]) and r.get("sha256") and "target" not in r]
         require(len(rows) == 288 and sum(r["size"] for r in rows) < 80*1024**2, "Unexpected panel")
         destination.mkdir(parents=True, exist_ok=False)
+        shutil.copyfile(at(Path(tmp), group["inventory"]["name"]), destination / group["inventory"]["name"])
         with ThreadPoolExecutor(4) as pool:
             paths = list(pool.map(get, group["parts"]))
         wanted = {}

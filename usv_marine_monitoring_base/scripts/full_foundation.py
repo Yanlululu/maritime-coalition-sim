@@ -280,6 +280,7 @@ def main(argv=None):
     execute("single_full_grid", single)
     execute("multi_full_grid", multi)
     execute("ch4", ["scripts/collect_ch4_rollout_data.py", "--out", a.out / "ch4",
+                    "--sampling-design", "legacy-v12",
                     "--checkpoint", weights["fusion", a.collection_seed], "--states", a.ch4_states,
                     "--horizon", a.ch4_horizon, "--workers", a.workers])
     execute("ch5", ["scripts/collect_ch5_efficacy_data.py", "--out", a.out / "ch5",

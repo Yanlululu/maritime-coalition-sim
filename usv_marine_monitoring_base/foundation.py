@@ -11,6 +11,7 @@ COMMANDS={
     'train-one':['-m','control.train'],
     'evaluate':['evaluate_foundation.py'],
     'collect-ch4':['scripts/collect_ch4_rollout_data.py'],
+    'diagnose-thesis':['scripts/diagnose_thesis.py'],
     'collect-ch5':['scripts/collect_ch5_efficacy_data.py'],
     'report':['scripts/build_foundation_report.py'],
     'full':['scripts/full_foundation.py'],
