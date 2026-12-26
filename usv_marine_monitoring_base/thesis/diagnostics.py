@@ -119,6 +119,9 @@ def trace_episode(world, controller, scheduler, output, *, max_steps=None, defin
             'hold_resets': world.hold_resets.copy(), 'raw_action': world.last_raw_action.copy(),
             'applied_action': world.last_action.copy(), 'thrust': world.last_thrust.copy(),
             'policy_action': np.asarray(details.get('policy_action', action)).copy(),
+            'decision_action': np.asarray(details.get('decision', np.full((n,2),np.nan))).copy(),
+            'boids_action': (np.asarray(details['boids']).copy() if details.get('boids') is not None
+                             else np.full((n,2),np.nan)),
             'idle_override': np.asarray(details.get('idle_override', np.zeros(n, bool))).copy(),
             'lambda': np.asarray(details.get('theta', np.zeros((n, 1)))).reshape(n).copy(),
             'safety_mask': world.safety_filter.last_mask.copy(),
@@ -157,6 +160,29 @@ def trace_episode(world, controller, scheduler, output, *, max_steps=None, defin
     actual_weights = weights[active] if weights.size else np.asarray([])
     rates['active_lambda_mean'] = float(actual_weights.mean()) if actual_weights.size else None
     rates['active_lambda_std'] = float(actual_weights.std()) if actual_weights.size else None
+    # Separate temporal adaptation from between-member variation. Group each
+    # physical member by its actual assigned task before the action was issued.
+    temporal=[]
+    assignments=np.asarray(arrays.get('before_assignments',[]))
+    if weights.size:
+        for uid in range(world.n_usv):
+            for tid in np.unique(assignments[:,uid]):
+                if tid<0:continue
+                sample=weights[assignments[:,uid]==tid,uid]
+                temporal.append({'member_id':uid,'target_id':int(tid),'samples':len(sample),
+                    'mean':float(np.mean(sample)),'temporal_std':float(np.std(sample))})
+    rates['per_member_task_lambda']=temporal
+    rates['mean_member_temporal_lambda_std']=(float(np.mean([x['temporal_std'] for x in temporal]))
+                                           if temporal else None)
+    rule=np.asarray(arrays.get('boids_action',[]))
+    policy=np.asarray(arrays.get('policy_action',[]))
+    if rule.size and np.isfinite(rule[active]).all() and np.any(active):
+        difference=policy[active]-rule[active]
+        rates['fusion_correction_rms']=float(np.sqrt(np.mean(difference**2)))
+        rates['nonzero_fusion_correction_fraction']=float(np.mean(np.max(np.abs(difference),axis=1)>1e-5))
+    else:
+        rates['fusion_correction_rms']=None
+        rates['nonzero_fusion_correction_fraction']=None
     result = {'schema': 'thesis-episode-v1', 'run_fingerprint': manifest['fingerprint'],
         'reason': mission.reason, 'safe_success': mission.reason == 'safe_success',
         'terminal_observed': world.done, 'right_censored': not world.done,
