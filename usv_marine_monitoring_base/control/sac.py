@@ -282,6 +282,7 @@ class SharedSAC:
         self.actor = LowerPolicy(settings["theta_init"], settings["trim_action"], settings["theta_noise"],
                                  settings.get("initial_log_std", 0.0),
                                  initial_adapter_log_std=settings.get("initial_adapter_log_std", -1.0),
+                                 adapter_distribution=settings.get("adapter_distribution", POLICY_DISTRIBUTION),
                                  policy_mode=self.policy_mode,
                                  observation_schema=settings.get("observation_schema")).to(self.device)
         self.critic = TwinCritic(self.policy_mode, self.actor.observation_schema).to(self.device)
@@ -296,7 +297,7 @@ class SharedSAC:
         self.alpha_optimizer = torch.optim.Adam([self.log_alpha], lr=rate)
         self.log_adapter_alpha = None
         self.adapter_alpha_optimizer = None
-        if self.policy_mode == "fusion":
+        if self.policy_mode == "fusion" and self.actor.adapter_distribution == POLICY_DISTRIBUTION:
             adapter_alpha = float(settings.get("initial_adapter_alpha", 0.1))
             if not math.isfinite(adapter_alpha) or adapter_alpha <= 0:
                 raise ValueError("initial_adapter_alpha must be finite and positive")
@@ -314,7 +315,7 @@ class SharedSAC:
             raise ValueError("Entropy targets must be finite")
         if self.adapter_target_entropy > 0.0:
             raise ValueError("A distribution on [0,1] cannot have positive differential entropy")
-        self.target_entropy = self.decision_target_entropy + (self.adapter_target_entropy if self.policy_mode == "fusion" else 0.0)
+        self.target_entropy = self.decision_target_entropy + (self.adapter_target_entropy if self.log_adapter_alpha is not None else 0.0)
         self.updates = 0
 
     def _joint_for_mode(self, joint):
@@ -391,7 +392,7 @@ class SharedSAC:
             "adapter_alpha_loss": adapter_alpha_loss.item(),
             "decision_entropy": -decision_logp.mean().item(),
             "adapter_entropy": -adapter_logp.mean().item(),
-            "adapter_log_std": self.actor.adapter_log_std.detach().item(),
+            "adapter_log_std": (self.actor.adapter_log_std.detach().item() if hasattr(self.actor, "adapter_log_std") else None),
             "adapter_gradient_norm": adapter_gradient_norm,
             "decision_gradient_norm": decision_gradient_norm,
             "q_theta_gradient_mean": q_action_gradient[:, 2].mean().item(),
@@ -421,7 +422,7 @@ class SharedSAC:
             "target_entropy": self.target_entropy,
             "decision_target_entropy": self.decision_target_entropy,
             "adapter_target_entropy": self.adapter_target_entropy,
-            "policy_distribution": POLICY_DISTRIBUTION,
+            "policy_distribution": self.actor.adapter_distribution,
             "actor_config": self.actor.distribution_config(),
             "observation_contract": self.actor.spec.metadata(),
         }
@@ -429,8 +430,8 @@ class SharedSAC:
     def restore(self, state: dict) -> None:
         if state.get("observation_contract") != self.actor.spec.metadata():
             raise ValueError("Checkpoint observation/role-frame contract is incompatible; legacy warm starts are not v1.2 from-scratch training")
-        if state.get("policy_distribution") != POLICY_DISTRIBUTION:
-            raise ValueError("Legacy deterministic-Adapter training cannot silently resume under the v2 stochastic objective")
+        if state.get("policy_distribution") != self.actor.adapter_distribution:
+            raise ValueError("Resume requires exactly the same Adapter distribution/objective")
         if state.get("policy_mode", "fusion") != self.policy_mode:
             raise ValueError("Cannot resume a fusion checkpoint as independently trained pure SAC or vice versa")
         if (state.get("decision_target_entropy") != self.decision_target_entropy or
@@ -460,11 +461,14 @@ def read_checkpoint(path: str | Path, *, memory_map: bool = True) -> dict:
     spec = observation_spec(mode, contract["schema"])
     if contract != spec.metadata() or state["training"].get("observation_contract") != spec.metadata():
         raise ValueError("Checkpoint and v1.2 role-specific observation schema are incompatible")
-    if state["training"].get("policy_distribution") != POLICY_DISTRIBUTION:
-        raise ValueError("Checkpoint is missing its stochastic policy distribution contract")
+    distribution = state["training"].get("policy_distribution")
+    if distribution not in {POLICY_DISTRIBUTION, "legacy-deterministic-v1"}:
+        raise ValueError("Checkpoint is missing an explicit supported policy distribution contract")
     if state["training"].get("policy_mode") != mode:
         raise ValueError("Checkpoint role metadata is inconsistent")
     actor_config = state["training"].get("actor_config", {})
+    if actor_config.get("adapter_distribution") != distribution:
+        raise ValueError("Actor construction contradicts the recorded policy distribution")
     if actor_config.get("policy_mode") != mode or actor_config.get("observation_schema") != spec.schema:
         raise ValueError("Checkpoint Actor constructor must explicitly match its observation schema and role")
     configured_schema = state.get("config", {}).get("observation_schema")

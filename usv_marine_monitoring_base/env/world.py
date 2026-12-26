@@ -4,7 +4,7 @@ import copy
 import numpy as np
 from .dynamics import advance_hulls, earth_velocity, to_thrust, wrap
 from .geometry import coverage, advance_hold, swept_distance_sq, TAU
-from .safety import SafetyFilter
+from .safety import SafetyFilter, IntermediateSafetyFilter
 from .targets import advance_targets
 
 DEFAULT_CONFIG = dict(dt_sim=.05, dt_control=.2, dt_config=1., scheduling_period=12.,
@@ -18,6 +18,11 @@ class World:
     def __init__(self, scene: dict, config: dict | None = None):
         self.scene = copy.deepcopy(scene)
         self.config = {**DEFAULT_CONFIG, **scene.get('config', {}), **(config or {})}
+        if self.config.get('task_protocol') not in (None, 'thesis-foundation-v1'):
+            raise ValueError('Unknown task protocol; implicit fallback is forbidden')
+        if self.config.get('task_protocol') == 'thesis-foundation-v1':
+            from thesis.protocol import validate_protocol
+            validate_protocol(self.scene, self.config)
         self.config['scheduler_period'] = self.config['scheduling_period']
         self.dt_sim = float(self.config['dt_sim'])
         self.dt_control = self.dt = float(self.config['dt_control'])
@@ -91,7 +96,11 @@ class World:
         self.last_completed = []
         self.last_collision = None
         self.minimum_separation = np.inf
-        self.safety_filter = SafetyFilter(self.config)
+        guard = self.config.get('safety_guard_version', 'legacy-endpoint-v1')
+        if guard not in ('legacy-endpoint-v1', 'intermediate-projection-v2'):
+            raise ValueError('Unknown safety guard version')
+        self.safety_filter = (IntermediateSafetyFilter(self.config) if guard == 'intermediate-projection-v2'
+                              else SafetyFilter(self.config))
         self._cached_obs = None
         self._refresh_metrics()
         if self._collision(self.state[:, :2], self.target_pos) is not None:

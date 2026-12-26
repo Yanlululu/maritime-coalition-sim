@@ -98,6 +98,42 @@ def fields(world):
     desired_ground = (target_velocity + guide + separation_velocity + avoidance_velocity +
                       float(config.get("boids_alignment_gain", 0.15)) * alignment +
                       float(config.get("boids_cohesion_gain", 0.025)) * cohesion)
+    # Explicit task-adapted variant. The historical Boids field is unchanged
+    # unless the new profile requests closing-speed anticipation. This belongs
+    # to the rule controller, NOT the shared <=0.5 s emergency safety guard.
+    # Only present relative positions/velocities are used; no target model.
+    if config.get("boids_closing_avoidance", False):
+        normal = delta / np.maximum(distances[..., None], 1e-12)
+        relative_velocity = velocity[:, None, :] - velocity[None, :, :]
+        closing = np.maximum(0., -np.einsum("ijk,ijk->ij", normal, relative_velocity))
+        perception = float(config.get("boids_anticipation_range", 32.0))
+        boat_strength = r_safe * closing / np.maximum(distances-r_safe, .25*r_safe)
+        boat_strength *= distances < perception
+        anticipated = np.einsum("ij,ijd->id", boat_strength, normal)
+        target_relative_velocity = velocity[:, None, :] - np.asarray(world.target_vel)[None, :, :]
+        target_closing = np.maximum(0., -np.einsum("ijk,ijk->ij", outward, target_relative_velocity))
+        target_strength = r_safe * target_closing / np.maximum(target_distances-r_safe, .25*r_safe)
+        target_strength *= target_distances < perception
+        anticipated += np.einsum("ij,ijd->id", target_strength, outward)
+        if config.get("boids_tangent_avoidance", False):
+            # Radial repulsion alone cannot resolve a symmetric head-on
+            # encounter with an independently moving external target. Use a
+            # deterministic tangential steering field for a measured closing
+            # encounter; this is ordinary rule feedback, not trajectory search.
+            lookahead = float(config.get("boids_encounter_lookahead", 5.0))
+            def circulation(relative, rel_velocity, normals, distances):
+                squared = np.sum(rel_velocity**2, axis=-1)
+                tca = -np.sum(relative*rel_velocity, axis=-1) / np.maximum(squared, 1e-12)
+                endpoint = relative + np.clip(tca, 0., lookahead)[..., None]*rel_velocity
+                miss = np.linalg.norm(endpoint, axis=-1)
+                risk = np.clip((r_safe+3.-miss)/(r_safe+3.), 0., 1.)
+                risk *= (tca > 0.) & (tca < lookahead) & (distances < perception)
+                magnitude = .6*np.sqrt(squared)*risk
+                tangent = np.stack((normals[..., 1], -normals[..., 0]), axis=-1)
+                return np.einsum("ij,ijd->id", magnitude, tangent)
+            anticipated += circulation(delta, relative_velocity, normal, distances)
+            anticipated += circulation(relative, target_relative_velocity, outward, target_distances)
+        desired_ground[active] += _limit_vectors(anticipated, 2.4)[active]
     desired_ground[~active] = separation_velocity[~active] + avoidance_velocity[~active]
     desired_ground = _limit_vectors(desired_ground, float(config.get("boids_max_speed", 2.2)))
     thrust = velocity_to_thrust(world, desired_ground)

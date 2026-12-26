@@ -1,6 +1,6 @@
 [submodule "refs/ARBoids"]
 	path = refs/ARBoids
-	url = https://github.com/Yanlululu/upstream-arboids-archive.git
+	url = https://github.com/taojy687/ARBoids.git
 [submodule "refs/HeteroMRTA"]
 	path = refs/HeteroMRTA
-	url = https://github.com/Yanlululu/upstream-heteromrta-archive.git
+	url = https://github.com/marmotlab/HeteroMRTA.git

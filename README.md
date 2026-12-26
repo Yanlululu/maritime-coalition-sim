@@ -1,3 +1,5 @@
+> 论文底座开发入口：[`README_THESIS.md`](usv_marine_monitoring_base/README_THESIS.md)。本分支新增统一截止时刻、真实闭环故障修复、任务控制训练及候选配置学习/搜索。旧 v1.2 文件和结果保留历史含义；新结果不写回旧验收表。先阅读新入口区分两套协议。
+
 # 多无人艇协同观测与动态联盟调度
 
 当前进度为 **v1.2 开发暂停**。最新正式版本为 [v1.1-foundation](https://github.com/Yanlululu/maritime-coalition-sim/releases/tag/v1.1-foundation)。本仓库的主分支保留当前研究代码、冻结场景和恢复工具。
