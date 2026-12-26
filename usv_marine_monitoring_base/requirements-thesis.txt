@@ -1,0 +1,9 @@
+# Thesis foundation environment. Historical requirements.txt is unchanged.
+# Verified on CPython 3.13 locally and Python 3.12 in the Ubuntu 24.04 CI.
+# Install torch==2.10.0 from the CPU or appropriate CUDA wheel index separately.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+pytest==9.0.2
+jsonschema==4.26.0
+PyYAML==6.0.3
