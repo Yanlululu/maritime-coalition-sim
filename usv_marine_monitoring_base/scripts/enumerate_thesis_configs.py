@@ -106,12 +106,16 @@ def _check_course(world, tid, expected):
         raise AssertionError("Course references disagree with the assigned roles")
 
 
-def run(job, *, course=False, integrator="legacy"):
+def run(job, *, course=False, integrator="legacy", trained_course=None):
     from control.controller import FusionController
     from control.matching import coalition_role_map, crossing_count, hungarian_assignment, reference_slots
     from control.rollout import RolloutCost
 
     source, phase, assets, out = job
+    if trained_course is not None:
+        if course or assets is not None or integrator != "midpoint":
+            raise ValueError("The trained course grid requires its own checkpoint and midpoint integration")
+        course = True
     if source["split"] != "dev":
         raise ValueError("Only the declared development cases may enter")
     scene = with_batch_deadline(source) if phase == "nearby" else source
@@ -147,7 +151,10 @@ def run(job, *, course=False, integrator="legacy"):
         decision = Fixed3Parallel().schedule(world.global_state())
         world.apply_decision(decision)
         tid = int(decision.new_coalitions[0]["target_id"])
-    if course:
+    if trained_course is not None:
+        from control.trained_course import TrainedCourseController
+        policy = TrainedCourseController(trained_course)
+    elif course:
         from control.course_controller import CourseController
         policy = CourseController(weights(assets, 41), weight=COURSE_WEIGHT)
     else:
@@ -258,14 +265,24 @@ def summarize(records):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--assets", type=Path, required=True)
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--assets", type=Path)
+    source.add_argument("--trained-course", type=Path, help="Fresh course SAC inference checkpoint")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=3)
-    p.add_argument("--integrator", choices=("legacy", "midpoint"), default="legacy")
+    p.add_argument("--integrator", choices=("legacy", "midpoint"))
     p.add_argument("--course", action="store_true",
                    help="Use the formation-course rule with the original v5 actor (transfer only)")
     args = p.parse_args()
-    weights(args.assets, 41)
+    if args.trained_course is not None:
+        from control.trained_course import CONTRACT, TrainedCourseController
+        if args.course or args.integrator == "legacy":
+            p.error("Use --trained-course alone for the midpoint SAC grid")
+        args.integrator = "midpoint"
+        TrainedCourseController(args.trained_course)
+    else:
+        args.integrator = args.integrator or "legacy"
+        weights(args.assets, 41)
     jobs, sources = [], []
     for group, count, phases in (("3_1", 6, ("approach", "mid_hold")), ("6_3", 3, ("nearby",))):
         cases = list(benchmark_scenes(DEV, [group]))[:count]
@@ -282,7 +299,12 @@ def main():
                 approach="initial", mid_hold="first observed hold >= T_hold/2",
                 nearby="first Fixed3Parallel crew, active external crew within 40m at 5s, shared batch horizon",
                 script=file_sha256(__file__), implementation=implementation_fingerprint(ROOT))
-    if args.course:
+    if args.trained_course is not None:
+        plan.update(actor="course-sac", checkpoint_sha256=file_sha256(args.trained_course),
+                    controller=TrainedCourseController.version, observation_contract=CONTRACT,
+                    role_frame=COURSE_FRAME, actor_usage="fresh imitation and SAC training",
+                    unfixed_member_weight="learned_adapter")
+    elif args.course:
         from control.course_controller import CourseController
         plan.update(controller=CourseController.version, role_frame=COURSE_FRAME,
                     actor_usage="v5 transfer without retraining", unfixed_member_weight=COURSE_WEIGHT)
@@ -290,7 +312,8 @@ def main():
         plan["integrator"] = args.integrator
     atomic_json(args.out / "plan.json", plan)
     with ProcessPoolExecutor(max_workers=args.workers, initializer=worker_init) as pool:
-        records = list(pool.map(partial(run, course=args.course, integrator=args.integrator), jobs))
+        records = list(pool.map(partial(run, course=args.course, integrator=args.integrator,
+                                        trained_course=args.trained_course), jobs))
     summary = summarize(records)
     atomic_json(args.out / "records.json", records)
     atomic_json(args.out / "summary.json", summary)
