@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor,as_completed
 import json
+import math
 import multiprocessing as mp
 from pathlib import Path
 from data.records import atomic_json,file_sha256
@@ -72,11 +73,25 @@ def _worker(job):
             'geometric_ranking':metrics,'group_key':rows[0]['group_key']}
 
 
-def run(output,checkpoint,*,states=12,horizon=5.,workers=4,split='dev',seed_start=29151000,random_lambdas=4,profile=None,resume=False):
+def run(output,checkpoint,*,states=12,horizon=5.,workers=4,split='dev',seed_start=None,random_lambdas=4,profile='task-guidance-v3',resume=False):
     output=Path(output);checkpoint=Path(checkpoint).resolve()
     if not checkpoint.is_file():raise FileNotFoundError(checkpoint)
     if states<1 or not 1<=workers<=8 or split not in ('train','dev'):
         raise ValueError('Positive state count, workers 1..8, train/dev only')
+    if not math.isfinite(horizon) or horizon <= 0 or random_lambdas < 0:
+        raise ValueError('Positive finite horizon and nonnegative random candidate count required')
+    from .profiles import PROFILES
+    if profile not in PROFILES:
+        raise ValueError('Research collection requires an explicit verified execution profile')
+    # Reject initialization, wrong-policy and incompatible-source checkpoints
+    # before declaring hundreds of jobs or creating partial experiment folders.
+    from .controllers import ProfiledFusionController
+    policy = ProfiledFusionController(checkpoint, baseline='ARBoids')
+    if policy.expected_profile != profile:
+        raise ValueError('Collection profile differs from the trained feedback policy')
+    del policy
+    if seed_start is None:
+        seed_start = 28151000 if split == 'train' else 29151000
     purpose='training' if split=='train' else 'development'
     jobs=[]
     for index in range(states):
@@ -138,9 +153,9 @@ def main():
     parser.add_argument('--out',type=Path,required=True);parser.add_argument('--checkpoint',type=Path,required=True)
     parser.add_argument('--states',type=int,default=12);parser.add_argument('--horizon',type=float,default=5.)
     parser.add_argument('--workers',type=int,default=4);parser.add_argument('--split',choices=['train','dev'],default='dev')
-    parser.add_argument('--seed-start',type=int,default=29151000);parser.add_argument('--random-lambdas',type=int,default=4)
+    parser.add_argument('--seed-start',type=int,help='Defaults to the reserved train/dev source range for --split');parser.add_argument('--random-lambdas',type=int,default=4)
     parser.add_argument('--resume',action='store_true',help='Continue the identical declared experiment; never replace failed physical outcomes')
-    parser.add_argument('--profile',choices=['legacy-guidance-v1','task-guidance-v2','task-guidance-v3'])
+    parser.add_argument('--profile',choices=['legacy-guidance-v1','task-guidance-v2','task-guidance-v3'],default='task-guidance-v3')
     args=parser.parse_args();result=run(args.out,args.checkpoint,states=args.states,horizon=args.horizon,
         workers=args.workers,split=args.split,seed_start=args.seed_start,random_lambdas=args.random_lambdas,profile=args.profile,resume=args.resume)
     print(json.dumps({k:v for k,v in result.items() if k!='states'}))
