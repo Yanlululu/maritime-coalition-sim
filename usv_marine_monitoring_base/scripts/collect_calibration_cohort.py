@@ -118,12 +118,12 @@ def finish(row, world, releases):
                 final_target_vel=release["target_vel"] if release else None)
 
 
-def collect(scene, controller, scheduler, *, arm="baseline", dt=.05):
+def collect(scene, controller, scheduler, *, arm="baseline", dt=.05, world_class=World):
     if (scene["split"] not in ("train", "dev") or arm not in ARMS
             or (scene["split"] != "train" and arm != "baseline")):
         raise ValueError("Training interventions cannot enter development or formal cases")
     config = dict(dt_sim=dt, role_frame=COURSE_FRAME, integrator="midpoint")
-    w = World(scene, config=config)
+    w = world_class(scene, config=config)
     if not w.config["safety_enabled"] or w.dt_control != .2 or any(
             t["deadline"] != w.horizon for t in w.target_specs):
         raise ValueError("Require guarded joint-deadline execution")

@@ -141,9 +141,12 @@ def platt(p, y, weights):
 
 
 def contract(record):
-    return {key:record["config"][key] for key in
+    protocol = {key:record["config"][key] for key in
             ("integrator","role_frame","dt_control","r_min","r_max","radius","phi_gap_max","T_hold","r_safe","safety_enabled",
              "deadline_protocol","safety_prediction_horizon")}
+    if "safety_projection" in record["config"]:
+        protocol["safety_projection"] = record["config"]["safety_projection"]
+    return protocol
 
 
 def fit(plan, records):

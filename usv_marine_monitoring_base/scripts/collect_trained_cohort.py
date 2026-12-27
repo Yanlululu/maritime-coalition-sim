@@ -25,13 +25,17 @@ from scripts.collect_calibration_cohort import collect, design
 
 
 def job(args):
-    scene, arm, out, actor, digest = args
+    scene, arm, out, actor, digest, guard = args
     if file_sha256(actor) != digest:
         raise ValueError("Actor changed during collection")
     policy = TrainedCourseController(actor)
     if policy.weight is not None or file_sha256(actor) != digest:
         raise ValueError("Expected the frozen learned Adapter")
-    result = collect(scene, policy, DispatchBaseline(seed=41), arm=arm)
+    if guard:
+        from env.encounter_guard import EncounterWorld
+        result = collect(scene, policy, DispatchBaseline(seed=41), arm=arm, world_class=EncounterWorld)
+    else:
+        result = collect(scene, policy, DispatchBaseline(seed=41), arm=arm)
     path = out/"sources"/f"{scene['seed']}.json"
     atomic_json(path, result)
     print(scene["seed"], arm, result["reason"], len(result["rows"]), flush=True)
@@ -44,6 +48,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--start-index", type=int, default=2000)
     p.add_argument("--count", type=int, default=128)
+    p.add_argument("--encounter-guard", action="store_true", help="Collect a separate guarded training cohort")
     p.add_argument("--workers", type=int, default=4)
     args = p.parse_args()
     if args.workers < 1:
@@ -59,15 +64,19 @@ def main():
                 world_sha256=file_sha256(ROOT/"env/world.py"), formal_evaluation=False,
                 sources=[dict(id=scene["id"], arm=arm, source_group=scene["design"]["source_group"],
                               sha256=sha256(canonical_bytes(scene)).hexdigest()) for scene, arm in sources])
+    if args.encounter_guard:
+        from env.encounter_guard import VERSION
+        plan.update(safety_projection=VERSION, guard_sha256=file_sha256(ROOT/"env/encounter_guard.py"))
     args.out.mkdir(parents=True, exist_ok=False)
     atomic_json(args.out/"plan.json", plan)
     from evaluate_foundation import _worker_init
     with ProcessPoolExecutor(args.workers, initializer=_worker_init) as pool:
-        files = list(pool.map(job, [(s, arm, args.out, args.actor, digest) for s, arm in sources]))
+        files = list(pool.map(job, [(s, arm, args.out, args.actor, digest, args.encounter_guard) for s, arm in sources]))
     stats, events, labels, starts, interventions = Counter(), Counter(), Counter(), Counter(), Counter()
     for expected, path in zip(plan["sources"], files, strict=True):
         record = json.loads(path.read_bytes())
         if (record["source_group"] != expected["source_group"] or record["scene_sha256"] != expected["sha256"]
+                or record["config"].get("safety_projection") != plan.get("safety_projection")
                 or record["split"] != "train" or record["arm"] != expected["arm"]):
             raise ValueError("Source deviated from fixed training plan")
         stats[record["reason"]] += 1

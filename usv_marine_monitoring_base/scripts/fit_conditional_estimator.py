@@ -26,10 +26,11 @@ def cohort(folders):
         plans.append(plan)
         records.extend(batch)
     keys = ("schema","controller","checkpoint_sha256","actor_weight","role_frame","dt_sim",
-            "integrator","scheduler","actor_code_sha256","world_sha256","collector_sha256")
+            "integrator","scheduler","actor_code_sha256","world_sha256","collector_sha256",
+            "safety_projection","guard_sha256")
     if (not records or any(p.get(k) != plans[0].get(k) for p in plans for k in keys)
             or any(contract(r) != contract(records[0]) or
-                   r["config"].get("safety_projection","reactive") != "reactive" for r in records)):
+                   r["config"].get("safety_projection") != plans[0].get("safety_projection") for r in records)):
         raise ValueError("Mixed controller, execution or data protocols")
     split_groups(records)
     return plans[0], records
