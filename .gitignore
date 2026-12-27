@@ -1,9 +1,5 @@
 __pycache__/
-*.py[cod]
-.venv/
 .pytest_cache/
-runs/
-usv-recovered/
-usv-recovered.downloads/
-recover-usv.pyz
-recover-usv.pyz.sha256
+.venv*/
+results/
+*.pyc

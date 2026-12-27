@@ -1,34 +1,47 @@
-> 论文底座开发入口：[`README_THESIS.md`](usv_marine_monitoring_base/README_THESIS.md)。本分支新增统一截止时刻、真实闭环故障修复、任务控制训练及候选配置学习/搜索。旧 v1.2 文件和结果保留历史含义；新结果不写回旧验收表。先阅读新入口区分两套协议。
+# 原生基础控制重建
 
-# 多无人艇协同观测与动态联盟调度
+本分支 `rebuild/native-baselines-20261227` 从原作者实现重建基础学习，不加载上一版任务适配代码。旧代码、场景和实验仍保存在分支 `foundation/phase-1-3-20261226`（`0761195`）及原 Releases；main 和历史结果没有改动。
 
-当前进度为 **v1.2 开发暂停**。最新正式版本为 [v1.1-foundation](https://github.com/Yanlululu/maritime-coalition-sim/releases/tag/v1.1-foundation)。本仓库的主分支保留当前研究代码、冻结场景和恢复工具。
+工作树已移除额外的速度增强、提前/切向避让、独立到位匹配、投影安全层、规则待命、配置预测/搜索、调度包装器和全部 GitHub Actions 工作流。原作者 Boids、动力学与碰撞判据属于算法本体，不删除。
 
-## 在新电脑上接手
+## 源码与算法
 
-需要能读取此私有仓库的 GitHub 账号。使用 Linux x86-64 或 WSL2 Ubuntu，在 Linux 文件系统内准备 Git、GitHub CLI、Python 3.10 以上版本和至少 40 GiB 空间。
+`refs/ARBoids` 和 `refs/HeteroMRTA` 是两份完整公开源码，固定提交分别为 `67bfd8577c94b1e3a52deca4e77006eba1739c82`、`db51e29535e34bcaa8cb75f70be3fd28b0027988`。ARBoids 的原始 ActorSAC、ActorAdap、CriticSAC、TADEnv 和 WAMV 直接参与执行，不使用缩小的替代网络。
 
-在空目录运行以下命令。已登录 GitHub CLI 时可跳过第一行。
+`core/sac.py` 包含完整双 Q 目标、策略更新、温度优化和目标网络软更新；与作者 `policy/SAC.py` 进行实际 4096 批量的逐张量对照。`core/replay.py` 保留原来的逐艇存储、float64 缓冲及有放回采样。`core/training.py` 实现采样、课程、逐步学习、评估和完整在途回合续训。
+
+确定性 Adapter 没有额外熵项。原作者将融合策略目标熵设为 -3，虽然其对数概率来自两维 Gaussian Decision；本轮保留并披露，不静默改为 -2。没有教师数据、行为克隆、额外 Critic 预热或人为限制融合权重。
+
+## 基础训练
+
+ARBoids 配置文件与作者原文件相同：网络宽度 512、小批量 4096、学习率 0.0001、折扣 0.99、目标软更新系数 0.005、随机预热 50000 步、总预算 1000000 步、每 5000 步评估。恢复原课程和原融合探索；预热后每个环境步更新一次，首次更新按作者计数顺序发生在第 50000 步。SAC 和普通残差策略独立训练；纯 SAC 不接收 Boids 特征。
 
 ```bash
-gh auth login --hostname github.com --web
-gh release download v1.2-dev-snapshot-20261216 -R Yanlululu/maritime-coalition-sim -p 'recover-usv.pyz'
-echo '010900d31754cb28f229d999168837d4975ba738988130ae411840262065aba3  recover-usv.pyz' | sha256sum -c - &&
-  python3 recover-usv.pyz --dest "$HOME/usv-recovered" --jobs 8
+git submodule update --init --recursive
+python -m pip install -r requirements.txt
+python train.py --config configs/arboids.yaml --out results/arboids_seed41 --seed 41
+python train.py --config configs/sac.yaml --out results/sac_seed41 --seed 41
+python train.py --config configs/residual.yaml --out results/residual_seed41 --seed 41
 ```
 
-恢复工具会从 GitHub 下载约 13.61 GB 的附件，重建原工作区、研究目录、参考源码和 Python 环境，校验文件并在 CPU 上加载九个训练检查点。恢复后从 `$HOME/usv-recovered/server/usv_foundation_v12/` 查看实验，另建目录开展新工作。只执行 `git clone` 可以获取当前代码，模型和完整日志需通过上面的命令下载。
+从仓库根目录运行；`--device cuda:0` 使用可用 GPU，`--threads` 指定线程。依赖固定为本轮实际运行的 Python 3.13 / PyTorch 2.10.0 / NumPy 2.3.5 环境。作者原依赖仍在子模块中，其 NumPy 要求为 1.x；同环境代码等价不代表复现作者论文环境或成绩。当前实际执行范围见 `VALIDATION.json`，不能把配置中的百万步当成已执行步数。
 
-[换机说明](recovery/README.md) · [恢复包](https://github.com/Yanlululu/maritime-coalition-sim/releases/tag/v1.2-dev-snapshot-20261216) · [独立恢复记录](recovery/RESTORE_VERIFICATION.json)
+## 续训与评估
 
-## 研究进度
+```bash
+python train.py --config configs/arboids.yaml --out results/segment1 --seed 41 --stop-at 60000
+python train.py --config configs/arboids.yaml --out results/segment2 --seed 41 --resume results/segment1/final.pt
+python evaluate.py --checkpoint results/segment2/final.pt --seed-start 91000000 --count 100 --out results/arboids_evaluation.json
+python evaluate.py --boids --seed-start 91000000 --count 100 --out results/boids_evaluation.json
+python -m pytest -q
+```
 
-| 入口 | 内容 |
-| --- | --- |
-| [工程](usv_marine_monitoring_base/) | 三自由度仿真、融合控制、事件驱动调度、数据采集与 55 项核心测试 |
-| [研究记录](usv_marine_monitoring_base/RESEARCH_PLAN.md) | 检查点、已知问题、接续边界与历史记录 |
-| [开发评测](evidence/) | 逐回合索引、来源校验及分组核对 |
-| [验收状态](usv_marine_monitoring_base/acceptance_gates.json) | 1 项通过，6 项未通过。正式评测仍为单目标 0/4,800 和多目标 0/2,400 |
-| [参考仓库](refs/) | 固定到原提交的 ARBoids 和 HeteroMRTA |
+`--stop-at` 只分段执行，不缩短百万步课程。完整检查点包含策略、双 Q、目标 Q、三个优化器、温度、回放、随机数、艇体/目标状态及当前回合，不从随机新回合重新开始。`actor.pt` 仅用于推理，`final.pt`/`latest.pt` 用于续训。每段使用新输出目录；只加载可信检查点。精确续训拒绝静默更换数值环境、设备和算法设置。
 
-[原始工作区快照](https://github.com/Yanlululu/maritime-coalition-sim/tree/v1.2-dev-snapshot-20261216)保全当时的文件布局和完整试验记录。主分支已移除旧版工程副本、过期配置和历史发布输出。恢复时请保留快照及其所引用的 [GitHub Releases](https://github.com/Yanlululu/maritime-coalition-sim/releases) 附件。
+评估使用固定配对种子并恢复训练随机状态；这是对作者驱动的明确改动。所有失败保留，不按评估成绩选中间权重。检查只覆盖实际 SAC 数值更新、物理训练顺序、回放、在途续训和评估隔离，不设置预期成功率。
+
+## 不跨越的任务边界
+
+现在运行的是作者的三艇目标防御：捕获或守住至时限计为防御成功。这不是论文的持续合围，更不是多目标整批完成。论文中的三自由度运动、三至六艇联盟、持续保持、共同截止时刻和真实完成释放仍是后续迁移要求，不能由原生任务替代。
+
+HeteroMRTA 保留完整原始源码，暂不接入此前改变条件序列决策的包装器，不宣称已经在论文任务上训练。原生学习能力尚未验证充分之前，不加入 Transformer、CEM、Set Transformer 或改进 ALNS，也不以规则补偿掩盖学习失败。

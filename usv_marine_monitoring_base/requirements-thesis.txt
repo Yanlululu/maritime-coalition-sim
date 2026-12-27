@@ -1,9 +1,0 @@
-# Exact CPU numerical environment used for thesis-foundation development.
-# Python 3.11 or 3.12. Install torch==2.10.0 separately from the CPU wheel index.
-# Historical requirements.txt is intentionally unchanged.
-numpy==2.3.5
-scipy==1.17.0
-matplotlib==3.10.8
-pytest==9.0.2
-jsonschema==4.26.0
-PyYAML==6.0.3

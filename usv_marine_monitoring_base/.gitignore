@@ -1,8 +1,0 @@
-.mplconfig/
-.DS_Store
-*.tmp
-*.partial
-# Keep run outputs out of the source tree.
-results/
-*.pt
-*.pth

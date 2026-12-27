@@ -1,0 +1,8 @@
+# Runtime actually used for the numerical parity and physical training checks.
+# Original dependency ranges remain in refs/ARBoids/requirements.txt.
+torch==2.10.0
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+PyYAML==6.0.3
+pytest==9.0.2

@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-27",
+  "task": "native_target_defense_not_thesis_sustained_encirclement",
+  "checks": {
+    "executed": 10,
+    "failures": 0,
+    "skipped": 0
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu"
+  },
+  "full_published_budget": 1000000,
+  "full_budget_executed": false,
+  "convergence_established": false,
+  "runs": {
+    "arboids": {
+      "steps": 50100,
+      "new_steps": 50100,
+      "transitions": 150300,
+      "sac_updates": 101,
+      "behavior_cloning_updates": 0,
+      "episodes": 438,
+      "budget_complete": false,
+      "convergence_established": false,
+      "training_seconds": 262.4820956379999,
+      "latest_loss": {
+        "update": 101,
+        "critic_loss": 135.3588409423828,
+        "actor_loss": -1.10054349899292,
+        "alpha_loss": 4.325382709503174,
+        "alpha": 0.989954948425293,
+        "target_q_mean": -0.26151663064956665,
+        "q_mean": -0.25645673274993896,
+        "log_probability_mean": -1.3688362836837769
+      },
+      "checkpoint_sha256": "f534d78925ae269061f62e222630e9cdb00d872828f15bc6d96e2f433f6a3d60"
+    },
+    "sac": {
+      "steps": 50020,
+      "new_steps": 50020,
+      "transitions": 150060,
+      "sac_updates": 21,
+      "behavior_cloning_updates": 0,
+      "episodes": 613,
+      "budget_complete": false,
+      "convergence_established": false,
+      "training_seconds": 164.65432053999996,
+      "latest_loss": {
+        "update": 21,
+        "critic_loss": 186.12713623046875,
+        "actor_loss": -1.284335732460022,
+        "alpha_loss": 3.339493989944458,
+        "alpha": 0.9979018568992615,
+        "target_q_mean": -0.49225103855133057,
+        "q_mean": -0.05124490708112717,
+        "log_probability_mean": -1.3461805582046509
+      },
+      "checkpoint_sha256": "e0be144090ebdd6206b73cd9b3545f9609a06e318ed2496562a0d16551fb2ba5"
+    },
+    "residual": {
+      "steps": 50020,
+      "new_steps": 50020,
+      "transitions": 150060,
+      "sac_updates": 21,
+      "behavior_cloning_updates": 0,
+      "episodes": 590,
+      "budget_complete": false,
+      "convergence_established": false,
+      "training_seconds": 171.764944281,
+      "latest_loss": {
+        "update": 21,
+        "critic_loss": 194.49856567382812,
+        "actor_loss": -1.339209794998169,
+        "alpha_loss": 3.358093023300171,
+        "alpha": 0.9979022145271301,
+        "target_q_mean": -0.2034088522195816,
+        "q_mean": -0.019872721284627914,
+        "log_probability_mean": -1.364815592765808
+      },
+      "checkpoint_sha256": "adcd7f86314402e43fd14b6b2a76e1251709f09597287484c7d358f50c815398"
+    }
+  },
+  "diagnostic_evaluations": {
+    "arboids": {
+      "task": "native_target_defense_not_sustained_encirclement",
+      "controller": "AdaRes",
+      "count": 20,
+      "safe_defense_successes": 0,
+      "outcome_counts": {
+        "attacker_success": 7,
+        "defender_collision": 13,
+        "capture": 0,
+        "time_defended": 0
+      },
+      "success_rate": 0.0,
+      "upstream_mean_reward": -1.8230337836908372,
+      "training_step": 50100
+    },
+    "sac": {
+      "task": "native_target_defense_not_sustained_encirclement",
+      "controller": "RL",
+      "count": 20,
+      "safe_defense_successes": 0,
+      "outcome_counts": {
+        "attacker_success": 19,
+        "defender_collision": 1,
+        "capture": 0,
+        "time_defended": 0
+      },
+      "success_rate": 0.0,
+      "upstream_mean_reward": -2.383768279948085,
+      "training_step": 50020
+    },
+    "residual": {
+      "task": "native_target_defense_not_sustained_encirclement",
+      "controller": "Res",
+      "count": 20,
+      "safe_defense_successes": 7,
+      "outcome_counts": {
+        "attacker_success": 4,
+        "defender_collision": 9,
+        "capture": 7,
+        "time_defended": 0
+      },
+      "success_rate": 0.35,
+      "upstream_mean_reward": -1.3836141680423084,
+      "training_step": 50020
+    },
+    "boids": {
+      "task": "native_target_defense_not_sustained_encirclement",
+      "controller": "Boids",
+      "count": 20,
+      "safe_defense_successes": 14,
+      "outcome_counts": {
+        "attacker_success": 2,
+        "defender_collision": 4,
+        "capture": 14,
+        "time_defended": 0
+      },
+      "success_rate": 0.7,
+      "upstream_mean_reward": -0.7787117046068035,
+      "training_step": null
+    }
+  },
+  "new_optimization_modules_added": false,
+  "legacy_branch_preserved": "foundation/phase-1-3-20261226",
+  "main_modified": false,
+  "core_sha256": {
+    "core/sac.py": "979c338f1e67eb7882d7a727fc0d8d2ca240f151c57f81df02af35181b628e6e",
+    "core/training.py": "b73e520400a42798bc97fc1ae3719cce7cfcbe0578817ed2a0a58064a35b9e53",
+    "core/replay.py": "d18d8f1be384f39df2df571da2618df3bb602de1b0817e3546356d5bd7e390d2",
+    "core/source.py": "127b325c344662bc268d1248c0e1fb55d3560f0cab472782bef221e9f7f22f7d",
+    "core/__init__.py": "bb92c806d8bf39cf728574f464d80b50a0688a0a765d7ef5173e0f248e60d6f4"
+  },
+  "resume": {
+    "steps": 50102,
+    "new_steps": 2,
+    "transitions": 150306,
+    "sac_updates": 103,
+    "behavior_cloning_updates": 0,
+    "episodes": 438,
+    "budget_complete": false,
+    "convergence_established": false,
+    "training_seconds": 4.124105273000168,
+    "latest_loss": {
+      "update": 103,
+      "critic_loss": 120.52880096435547,
+      "actor_loss": -1.099344253540039,
+      "alpha_loss": 4.323085784912109,
+      "alpha": 0.9897575974464417,
+      "target_q_mean": -0.2614608705043793,
+      "q_mean": -0.2506519854068756,
+      "log_probability_mean": -1.367387294769287
+    },
+    "checkpoint_sha256": "e5e7f97a78e45a438d736b0d8c63f91d48139e16b80e133e91848a5815070b3a"
+  }
+}

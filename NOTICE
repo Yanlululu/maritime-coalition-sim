@@ -1,0 +1,6 @@
+ARBoids: taojy687/ARBoids, commit 67bfd8577c94b1e3a52deca4e77006eba1739c82 (Apache-2.0).
+HeteroMRTA: marmotlab/HeteroMRTA, commit db51e29535e34bcaa8cb75f70be3fd28b0027988 (Apache-2.0).
+The complete author sources and their licenses are retained as pinned submodules.
+core/sac.py and core/replay.py are adaptations of ARBoids/train/policy/SAC.py;
+changes add diagnostic returns, validation, and full state save/restore.
+No author paper performance or sustained-encirclement performance is claimed.

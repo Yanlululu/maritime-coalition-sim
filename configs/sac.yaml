@@ -1,0 +1,22 @@
+rl:
+  hidden_dim: 512
+  batch_size: 4096
+  learning_rate: 0.0001
+  GAMMA: 0.99
+  TAU: 0.005
+training:
+  model_name: sac.pth
+  warm_steps: 50000
+  total_steps: 1000000
+  eval_interval: 5000
+agent:
+  defender_num: 3
+  curriculum: true
+  residual: false
+  adaptive: false
+  boid_state: false
+  form_reward: true
+curriculum:
+  init_agility: 2.0
+  eva_agility: 2.0
+  ind_agility: 0.25
