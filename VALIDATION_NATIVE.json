@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-27",
+  "base_commit": "03e20132e0e00a9adf3c45a417ffc04d11f59874",
+  "implemented_scope": [
+    "native ARBoids/SAC/residual control training, inference, evaluation and resume",
+    "native HeteroMRTA serial POMO/REINFORCE training, inference, evaluation and resume"
+  ],
+  "original_control_learning_sources_unchanged": true,
+  "original_author_files_modified": false,
+  "thesis_task_migrated": false,
+  "published_performance_reproduced": false,
+  "convergence_established": false,
+  "runtime": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "numpy": "2.3.5",
+    "device": "cpu"
+  },
+  "tests": {
+    "executed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 1854,
+    "log_sha256": "ce6e86f88dcb9b04ec962f98381f6e6f83ff0d5e6c62128b697fed4dd1103bd1"
+  },
+  "arboids_execution": {
+    "steps": 50010,
+    "new_steps": 50010,
+    "transitions": 150030,
+    "sac_updates": 11,
+    "behavior_cloning_updates": 0,
+    "episodes": 437,
+    "budget_complete": false,
+    "convergence_established": false,
+    "training_seconds": 327.2478695499999,
+    "latest_loss": {
+      "update": 11,
+      "critic_loss": 134.68405151367188,
+      "actor_loss": -1.330387830734253,
+      "alpha_loss": 4.335048198699951,
+      "alpha": 0.9989006519317627,
+      "target_q_mean": -0.21607252955436707,
+      "q_mean": -0.006496133748441935,
+      "log_probability_mean": -1.3393851518630981
+    }
+  },
+  "heteromrta_first_segment": {
+    "groups": 6,
+    "new_groups": 6,
+    "sampled_episodes": 60,
+    "decisions": 2506,
+    "optimizer_updates": 1,
+    "discarded_decisions": 458,
+    "pending_decisions": 0,
+    "declared_group_budget_complete": false,
+    "convergence_established": false,
+    "seconds": 50.68239385200013,
+    "execution": "serial-native-sequential-decisions"
+  },
+  "heteromrta_resumed_segment": {
+    "groups": 8,
+    "new_groups": 2,
+    "sampled_episodes": 80,
+    "decisions": 3111,
+    "optimizer_updates": 1,
+    "discarded_decisions": 458,
+    "pending_decisions": 605,
+    "declared_group_budget_complete": true,
+    "convergence_established": false,
+    "seconds": 6.286596954000061,
+    "execution": "serial-native-sequential-decisions"
+  },
+  "actor_export_evaluation_matches_full_checkpoint": {
+    "arboids": true,
+    "heteromrta": true
+  },
+  "heteromrta_native_driver_differences": [
+    "serial instead of Ray asynchronous sampling",
+    "explicit training=True also for group zero",
+    "full 2048 sample loss accumulated in memory chunks before one update",
+    "declared decision cap also enforced during greedy evaluation; no policy action overrides",
+    "finite group budget and complete group-boundary state recovery"
+  ],
+  "no_new_control_rule_or_thesis_optimizer": true,
+  "diagnostic_evaluations": {
+    "arboids": {
+      "task": "native_target_defense_not_sustained_encirclement",
+      "controller": "AdaRes",
+      "count": 3,
+      "safe_defense_successes": 0,
+      "outcome_counts": {
+        "attacker_success": 1,
+        "defender_collision": 2,
+        "capture": 0,
+        "time_defended": 0
+      },
+      "success_rate": 0.0,
+      "upstream_mean_reward": -1.620993801850701,
+      "training_step": 50010
+    },
+    "heteromrta_trained": {
+      "task": "native_heterogeneous_task_allocation_with_given_service_times",
+      "protocol": "author_run_episode_greedy",
+      "count": 3,
+      "mean_reward": -139.57817743466865,
+      "all_tasks_completed_episodes": 2,
+      "mean_task_completion_fraction": 0.8285714285714286,
+      "decision_limit_count": 0,
+      "incomplete_execution_count": 0
+    },
+    "heteromrta_author_weights": {
+      "task": "native_heterogeneous_task_allocation_with_given_service_times",
+      "protocol": "author_run_episode_greedy",
+      "count": 3,
+      "mean_reward": -57.77645832863786,
+      "all_tasks_completed_episodes": 3,
+      "mean_task_completion_fraction": 1.0,
+      "decision_limit_count": 0,
+      "incomplete_execution_count": 0
+    }
+  },
+  "evaluation_is_not_a_performance_comparison": true
+}

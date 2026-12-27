@@ -4,3 +4,7 @@ The complete author sources and their licenses are retained as pinned submodules
 core/sac.py and core/replay.py are adaptations of ARBoids/train/policy/SAC.py;
 changes add diagnostic returns, validation, and full state save/restore.
 No author paper performance or sustained-encirclement performance is claimed.
+mrta/learning.py, mrta/rollout.py and mrta/training.py adapt the native HeteroMRTA
+worker/driver learning process; the full author network/environment are imported
+unchanged. Changes are an explicit training flag, serial execution, memory-only
+microbatch accumulation, finite run budgets, and complete group-boundary resume.
