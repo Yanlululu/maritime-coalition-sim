@@ -1,0 +1,304 @@
+{
+  "schema": "marine-foundation-execution-v1",
+  "date": "2026-12-27",
+  "parent_commit": "2b5687fc368a5e539ec38302f390a491359d4cd9",
+  "branch": "rebuild/native-baselines-20261227",
+  "scope": "integrated maritime physics, shared feedback learning and conditional coalition allocation; no proposed innovation modules",
+  "implemented_task": "moving marine targets, sustained ring coverage, actual occupied resources and event-driven release/reuse",
+  "native_reference_sources_unchanged": true,
+  "main_modified": false,
+  "proposal_numbers_are_configurable_defaults": true,
+  "own_marine_task_implemented": true,
+  "end_to_end_execution_completed": true,
+  "mature_policy_performance_established": false,
+  "full_default_training_executed": false,
+  "formal_test_split_used": false,
+  "convergence_established": false,
+  "execution_configuration": "configs/marine_diagnostic.yaml",
+  "default_research_configuration": "configs/marine.yaml",
+  "diagnostic_budget_not_research_budget": true,
+  "training_seeds": [
+    41
+  ],
+  "control_training": {
+    "fusion": {
+      "mode": "fusion",
+      "steps": 2048,
+      "new_steps": 2048,
+      "updates": 1921,
+      "episodes": 12,
+      "transitions": 8993,
+      "replay_size": 8192,
+      "latest_loss": {
+        "updates": 1921,
+        "critic_loss": 0.6449266672134399,
+        "actor_loss": -10.9480562210083,
+        "alpha": 0.8309045433998108,
+        "alpha_loss": 2.789961576461792
+      },
+      "declared_budget_steps": 2048,
+      "declared_budget_executed": true,
+      "seconds": 192.1339467350001,
+      "performance_validated": false,
+      "parent_checkpoint_sha256": null
+    },
+    "sac": {
+      "mode": "sac",
+      "steps": 2048,
+      "new_steps": 2048,
+      "updates": 1921,
+      "episodes": 18,
+      "transitions": 7365,
+      "replay_size": 7365,
+      "latest_loss": {
+        "updates": 1921,
+        "critic_loss": 13.748371124267578,
+        "actor_loss": -8.82554817199707,
+        "alpha": 0.8314449787139893,
+        "alpha_loss": 2.7856228351593018
+      },
+      "declared_budget_steps": 2048,
+      "declared_budget_executed": true,
+      "seconds": 189.98261688699995,
+      "performance_validated": false,
+      "parent_checkpoint_sha256": null
+    },
+    "residual": {
+      "mode": "residual",
+      "steps": 2048,
+      "new_steps": 2048,
+      "updates": 1921,
+      "episodes": 2,
+      "transitions": 9917,
+      "replay_size": 8192,
+      "latest_loss": {
+        "updates": 1921,
+        "critic_loss": 0.5042613744735718,
+        "actor_loss": -10.786072731018066,
+        "alpha": 0.8308476209640503,
+        "alpha_loss": 2.7861433029174805
+      },
+      "declared_budget_steps": 2048,
+      "declared_budget_executed": true,
+      "seconds": 193.47137499299993,
+      "performance_validated": false,
+      "parent_checkpoint_sha256": null
+    }
+  },
+  "allocation_training": {
+    "groups": 4,
+    "updates": 2,
+    "pending_trajectories": 0,
+    "declared_budget_groups": 4,
+    "declared_budget_executed": true,
+    "lower_id": "6944e7d029d38597472de03be60f155496ce5bd6591ccd78fdb3636cbf1fcba7",
+    "performance_validated": false
+  },
+  "allocation_actual_updates": [
+    {
+      "updates": 1,
+      "trajectories": 6,
+      "decisions": 61,
+      "loss": 3.7637776136398315,
+      "gradient_norm": 86.30587768554688,
+      "advantage_std": 2.2828489523648483
+    },
+    {
+      "updates": 2,
+      "trajectories": 6,
+      "decisions": 51,
+      "loss": 0.332022975635482,
+      "gradient_norm": 30.53652000427246,
+      "advantage_std": 1.031536349600849
+    }
+  ],
+  "paired_development_evaluation": {
+    "boids_distance": {
+      "schema": "marine-evaluation-v1",
+      "mode": "boids",
+      "split": "dev",
+      "count": 14,
+      "safe_successes": 9,
+      "collision_failures": 5,
+      "timeouts": 0,
+      "completed_tasks": 14,
+      "task_count": 26,
+      "success_time_mean": 40.96111111111032
+    },
+    "fusion_distance": {
+      "schema": "marine-evaluation-v1",
+      "mode": "fusion",
+      "split": "dev",
+      "count": 14,
+      "safe_successes": 9,
+      "collision_failures": 5,
+      "timeouts": 0,
+      "completed_tasks": 14,
+      "task_count": 26,
+      "success_time_mean": 40.96666666666587
+    },
+    "sac_distance": {
+      "schema": "marine-evaluation-v1",
+      "mode": "sac",
+      "split": "dev",
+      "count": 14,
+      "safe_successes": 0,
+      "collision_failures": 14,
+      "timeouts": 0,
+      "completed_tasks": 0,
+      "task_count": 26,
+      "success_time_mean": null
+    },
+    "fusion_attention": {
+      "schema": "marine-evaluation-v1",
+      "mode": "fusion",
+      "split": "dev",
+      "count": 14,
+      "safe_successes": 7,
+      "collision_failures": 7,
+      "timeouts": 0,
+      "completed_tasks": 9,
+      "task_count": 26,
+      "success_time_mean": 28.335714285714154
+    }
+  },
+  "success_time_comparison_requires_common_success_subset": true,
+  "real_multi_target_release_reuse_examples": [
+    {
+      "case": "boids/episode-00005",
+      "summary": {
+        "scene": "dev-6-3-510006",
+        "seed": 510006,
+        "split": "dev",
+        "vessels": 6,
+        "targets": 3,
+        "reason": "success",
+        "time": 91.99999999999649,
+        "safe_success": true,
+        "completed_tasks": 3,
+        "completion_times": [
+          55.699999999998546,
+          33.5999999999998,
+          91.99999999999649
+        ],
+        "min_vessel_separation": 8.248102048145547,
+        "hold_resets": [
+          0,
+          0,
+          0
+        ],
+        "collision": null,
+        "physics_steps": 1840,
+        "control_steps": 461,
+        "dispatch_count": 3,
+        "reinforcement_count": 0
+      },
+      "actual_released_members_redispatched": true,
+      "events_sha256": "f6b4faeab1894ba93c32f2071f9776cf5d32aa8da338e4b385633db6dd7fd5e1"
+    },
+    {
+      "case": "boids/episode-00013",
+      "summary": {
+        "scene": "dev-9-4-510014",
+        "seed": 510014,
+        "split": "dev",
+        "vessels": 9,
+        "targets": 4,
+        "reason": "success",
+        "time": 78.29999999999727,
+        "safe_success": true,
+        "completed_tasks": 4,
+        "completion_times": [
+          39.549999999999464,
+          44.69999999999917,
+          52.9499999999987,
+          78.29999999999727
+        ],
+        "min_vessel_separation": 5.758628908557203,
+        "hold_resets": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "collision": null,
+        "physics_steps": 1566,
+        "control_steps": 393,
+        "dispatch_count": 4,
+        "reinforcement_count": 0
+      },
+      "actual_released_members_redispatched": true,
+      "events_sha256": "b1d659d0302bf4b2b73183f3aff20e9ed19aa74d80e6afe682995d5d5f4784f2"
+    }
+  ],
+  "direct_marine_checks": {
+    "executed": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "d4aada5cd706cdbbe21ecc02e3ddc66ae1d22dca2badfc94d9b7d82ae2f9bb56",
+    "log_sha256": "34e7628f37cc21f9f60bd0f6094d8dfd6287dee25ee7681e9452a2dfd49c96c6"
+  },
+  "default_training_budget": {
+    "control_steps": 1000000,
+    "control_warm_steps": 50000,
+    "control_batch_size": 4096,
+    "control_width": 512,
+    "allocation_pomo": 10,
+    "allocation_groups": 2000,
+    "allocation_embedding": 128
+  },
+  "observed_limitations": [
+    "short-budget pure SAC failed all 14 paired development scenes",
+    "fusion did not show an advantage over Boids in the paired 14 cases",
+    "short-trained attention allocator did not outperform distance allocation",
+    "multi-coalition collisions remain",
+    "full default training and independent training-seed validation not executed",
+    "nonlinear integration sensitivity not yet measured; chord monitor is not exact ODE event detection"
+  ],
+  "source_signature": {
+    "config.py": "19116e86478c03e05f7acd97ff551f1cf4b70d354fffb64911a37f73b878443c",
+    "world.py": "7fc0b5a7c7cffb52f176cc694cabebbfa5d04e876c2edcf7e2e3ffa1f8a69ab3",
+    "geometry.py": "d70f2a44d879b966dc470d116c0555d12f23f353337b7c4d0c15d6643ce0f852",
+    "physics.py": "c9c6079e527a4b4761e42f4d9678617a4b618851022ec69d830399c2f48de1fb",
+    "control.py": "6b2ad12cd1b4f20d5a23e1b782ad85c98537d4e084f9b4d298ddd2d555f3f06e",
+    "observation.py": "08c09a0709ea2e139746f3e382d307609c6192192e941a38d3b5119e23dc0b78",
+    "learning.py": "4f70122f7bb6d6215c7db0aadb8d189263a44e4559c1c0bdbcad103048e2af86",
+    "allocation.py": "ec616a0e7696fe9ef0e5a6b401e3a3f5fbbacf28515e29c9db22fb6ca36ee0ab",
+    "runner.py": "bf4db20e647fe83f242e0ce1cdfaa3fb74bfd333c190ff774f6765090efd90ad",
+    "training.py": "82763aa1d3b1a068057df49d505397178265942c9c40feaf8e795b41ce1bd94c",
+    "scheduler_training.py": "4586bacaaf62087cfcc4d69cdde2022aa3a24cab059e2d429a0be3adbbc4671a",
+    "core/source.py": "127b325c344662bc268d1248c0e1fb55d3560f0cab472782bef221e9f7f22f7d",
+    "core/sac.py": "979c338f1e67eb7882d7a727fc0d8d2ca240f151c57f81df02af35181b628e6e",
+    "core/replay.py": "d18d8f1be384f39df2df571da2618df3bb602de1b0817e3546356d5bd7e390d2",
+    "core/training.py": "b73e520400a42798bc97fc1ae3719cce7cfcbe0578817ed2a0a58064a35b9e53",
+    "mrta/source.py": "4174e9c5d8672a800d63351c4b2b8d27b165538f1b6161301620ce6ac782e0c8"
+  },
+  "checkpoint_sha256": {
+    "fusion/latest.pt": "4d2efc71b1a90f3f2829ba3309901e5b95195c251a981f2861529fba44c9e8bd",
+    "fusion/actor.pt": "6944e7d029d38597472de03be60f155496ce5bd6591ccd78fdb3636cbf1fcba7",
+    "sac/latest.pt": "2e29a00421f3a973780b2365cff248eb09a58257981d07c2f3f755daa2ee3ab4",
+    "sac/actor.pt": "a94eec0fba3f050f9a9cff824db5144195fe33e8a0a294cebdf305082d6fa582",
+    "residual/latest.pt": "16e62ed1c402ed9d98181a2bc23610423d3ceb58529046b49313db665affcd9d",
+    "residual/actor.pt": "154436ecce6c910ba90724d80e125303e27372c193982e2db45d7551043b6521",
+    "allocation/latest.pt": "2dae380ee0fde380387572ef1a65e0a65338d12bac6dcc1f762198099c160648",
+    "allocation/actor.pt": "645c1655368fdb9b50cd81e6f99c7208050465396ecdafa689bee74568f4dc68"
+  },
+  "evidence_sha256": {
+    "allocation/protocol.json": "04cc21506b223ba98abf95c562c73581f8e779a0eedab771e546582362a59247",
+    "allocation/training.json": "e197d402f1a2a2c1353eb1b75304aab9997fcd5802f55307ba8a7724e585d544",
+    "boids/evaluation.json": "5d48ba98ff69d161c284adb3da4890caf5af440b0b6aa122631925ed5b760725",
+    "fusion/dev-00002048/evaluation.json": "d4f9863c8a994f9262d7f1d7cda54913f36448908258d6ea4988a6fa8dbb9a42",
+    "fusion/protocol.json": "5a4febb7433580a1fb2b479e9e07c0218682347d9a97ed13d63c93c3d7cdb3c7",
+    "fusion/training.json": "e666087021172784bf48ffe82cc2b6965c0b9cac55ce6e6d91914300872952d6",
+    "fusion_evaluation/evaluation.json": "ce1c697f856889de1bf53a645798152312439edf5d399a7edae27627c22ce7a5",
+    "joint_evaluation/evaluation.json": "bbb8d1058c8fe7617d9186ab0ad1ef49bf453c42a07161ee81ef41b332c24bed",
+    "residual/dev-00002048/evaluation.json": "e4107f1c36e61120a89544b023fc4165a066fc9d7b93c5c7ffbee8755c78065d",
+    "residual/protocol.json": "dc624764cbca6ba58c6408b26df0bedbf2daf4556a117029ec5c2ca8085223eb",
+    "residual/training.json": "d7c07c34f4ddd8bdc39ab0fc94cd5b92f2eaf5fe5d3ea007506941bec6ff174a",
+    "sac/dev-00002048/evaluation.json": "c83996cb071a80a9729715cfc145d7db87286df2ae749a04b05adba65c8e511b",
+    "sac/protocol.json": "345d351b305889971ad19a92d7aa1680de7366a45b7621aa5f926b90ec773fd9",
+    "sac/training.json": "7eb5e9a850d70f87d726e36ae4ba32602b1532d3278937db46a7bc24f04a4b75",
+    "sac_evaluation/evaluation.json": "3b6ce56c2c225c35aa833e7da5245776baddbbee0fe9dcae4e125e381152c807"
+  }
+}
