@@ -10,6 +10,7 @@ python -m pytest -q tests/test_batch_contract.py tests/test_thesis_*.py \
   tests/test_execution_diagnostics.py tests/test_feedback.py tests/test_relay_events.py \
   tests/test_audit_calibration_cohort.py tests/test_calibration_cohort.py tests/test_dispatch_alns.py tests/test_trained_course.py \
   tests/test_course_*.py tests/test_tracking_feedback.py tests/test_dispatch_baseline.py tests/test_midpoint.py \
+  tests/test_rolling_config.py tests/test_dispatch_portfolio.py tests/test_encounter_guard.py tests/test_crew_regret.py \
   ../evidence/test_diagnose_development.py --junitxml="$out/checks.xml"
 python - "$out" <<'PY'
 from hashlib import sha256
