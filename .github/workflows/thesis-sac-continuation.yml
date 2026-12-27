@@ -1,0 +1,133 @@
+name: Thesis SAC continuation
+on:
+  push:
+    branches: [foundation/phase-1-3-20261226]
+    paths: [.github/workflows/thesis-sac-continuation.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {seed: 41, artifact: 17929323907, archive_sha256: f6943570fc191ca4215ac794add123fac4d034461f2efdf4e0168b54597a3597}
+          - {seed: 73, artifact: 17928496560, archive_sha256: 20b268002ad49f84c07b236d19fd52c07a4483ee107bdb46f223055fc4719eac}
+          - {seed: 109, artifact: 17928368811, archive_sha256: 7dd0dbb68cf0e4294517064247b3422ed41ae64ff0020677de08db57bb43b8c8}
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+      TRAIN_SEED: ${{ matrix.seed }}
+      PARENT_ARTIFACT: ${{ matrix.artifact }}
+      PARENT_ARCHIVE_SHA256: ${{ matrix.archive_sha256 }}
+    defaults:
+      run:
+        working-directory: usv_marine_monitoring_base
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the unchanged numerical environment
+        run: |
+          python3 -m venv .venv-continuation
+          .venv-continuation/bin/python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          .venv-continuation/bin/python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8 pytest==9.0.2 jsonschema==4.26.0 PyYAML==6.0.3
+          mkdir -p "$RUNNER_TEMP/sac-continuation"
+          git archive --format=tar.gz HEAD > "$RUNNER_TEMP/sac-continuation/source.tar.gz"
+          git rev-parse HEAD > "$RUNNER_TEMP/sac-continuation/commit.txt"
+          .venv-continuation/bin/python -m pip freeze > "$RUNNER_TEMP/sac-continuation/environment.txt"
+      - name: Recover the exact 200000-step parent and declare continuation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$PARENT_ARTIFACT/zip" > "$RUNNER_TEMP/parent.zip"
+          .venv-continuation/bin/python - <<'PY'
+          import hashlib,json,os,pathlib,stat,zipfile
+          from control.sac import read_checkpoint
+          from data.records import file_sha256
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'sac-continuation'
+          archive=pathlib.Path(os.environ['RUNNER_TEMP'])/'parent.zip'
+          if file_sha256(archive)!=os.environ['PARENT_ARCHIVE_SHA256']:
+              raise RuntimeError('Parent archive differs from the preserved artifact')
+          prefix='sac_seed_'+os.environ['TRAIN_SEED']+'/'
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  p=pathlib.PurePosixPath(item.filename)
+                  if p.is_absolute() or '..' in p.parts or stat.S_ISLNK(item.external_attr>>16):
+                      raise RuntimeError('Unsafe parent archive path')
+                  if item.filename.startswith(prefix):z.extract(item,root/'parent')
+              z.extract('development/matrix.json',root/'parent')
+          checkpoint=root/'parent'/prefix/'final.pt'
+          state=read_checkpoint(checkpoint)
+          if state['counters']['rl_world_steps']!=200000 or state['counters']['bc_updates']!=0:
+              raise RuntimeError('Expected independently trained, zero-BC 200000-step SAC')
+          declaration={'schema':'thesis-sac-continuation-v1','source_commit':os.environ['GITHUB_SHA'],'run_id':os.environ['GITHUB_RUN_ID'],'seed':int(os.environ['TRAIN_SEED']),'parent_artifact':int(os.environ['PARENT_ARTIFACT']),'parent_archive_sha256':os.environ['PARENT_ARCHIVE_SHA256'],'parent_checkpoint_sha256':file_sha256(checkpoint),'parent_steps':200000,'new_steps':400000,'total_steps':600000,'recipe':'stabilized-v2','reward_and_physics_changed':False,'teacher_steps':0,'selection':'final declared 600000-step checkpoint; intermediate development measurements do not select weights','intermediate_steps':[300000,400000,500000,600000],'cases_per_group':6,'all_failures_retained':True,'formal_evaluation':False,'convergence_claim':False}
+          (root/'declaration.json').write_text(json.dumps(declaration,indent=2)+'\n')
+          PY
+      - name: Continue the exact learner, optimizer and replay without teacher data
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/sac-continuation"
+          .venv-continuation/bin/python -u thesis_foundation.py train-control --resume "$ROOT/parent/sac_seed_$TRAIN_SEED/final.pt" --out "$ROOT/sac_seed_$TRAIN_SEED" --mode sac --seed "$TRAIN_SEED" --steps 600000 --bc-steps 0 --bc-updates 0 --recipe stabilized-v2 --profile task-guidance-v3 --worlds 4 --threads 1 --checkpoint-every 100000 2>&1 | tee "$ROOT/training.log"
+          .venv-continuation/bin/python thesis_foundation.py export-actor --source "$ROOT/sac_seed_$TRAIN_SEED/final.pt" --out "$ROOT/sac_seed_$TRAIN_SEED/actor.pt"
+      - name: Measure every declared intermediate and final policy
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/sac-continuation"
+          for step in 300000 400000 500000 600000; do
+            SOURCE="$ROOT/sac_seed_$TRAIN_SEED/step-$(printf '%08d' "$step").pt"
+            if [ "$step" = 600000 ]; then SOURCE="$ROOT/sac_seed_$TRAIN_SEED/final.pt"; fi
+            WEIGHTS="$ROOT/evaluation_weights/$step"
+            .venv-continuation/bin/python thesis_foundation.py export-actor --source "$SOURCE" --out "$WEIGHTS/sac_seed_$TRAIN_SEED/actor.pt"
+            .venv-continuation/bin/python -u thesis_foundation.py diagnose --checkpoints "$WEIGHTS" --task-checkpoints "$WEIGHTS" --methods SAC --seeds "$TRAIN_SEED" --count 6 --profile task-guidance-v3 --workers 2 --out "$ROOT/development_$step" 2>&1 | tee "$ROOT/development_$step.log"
+          done
+          .venv-continuation/bin/python - <<'PY'
+          import json,os,pathlib
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'sac-continuation'
+          seed=os.environ['TRAIN_SEED']
+          training=json.loads((root/f'sac_seed_{seed}'/'training.json').read_text())
+          if training['counters']['rl_world_steps']!=600000 or training['new_rl_world_steps']!=400000:
+              raise RuntimeError('The declared continuation was not fully executed')
+          rows=[{'step':200000,**json.loads((root/'parent/development/matrix.json').read_text())}]
+          for step in (300000,400000,500000,600000):
+              item=json.loads((root/f'development_{step}/matrix.json').read_text())
+              if not item['complete'] or item['errors']:raise RuntimeError('Incomplete physical evaluation')
+              rows.append({'step':step,**item})
+          report={'declaration':json.loads((root/'declaration.json').read_text()),'training':training,'learning_curve':[{k:v for k,v in row.items() if k!='episodes'} for row in rows],'formal_performance_evaluation':False,'empirical_stability_not_automatically_convergence':True}
+          (root/'continuation.json').write_text(json.dumps(report,indent=2)+'\n')
+          PY
+      - name: Retain all results and the latest complete resumable learner
+        if: always()
+        run: |
+          ROOT="$RUNNER_TEMP/sac-continuation"
+          export ROOT
+          .venv-continuation/bin/python - <<'PY'
+          import os,pathlib,shutil
+          root=pathlib.Path(os.environ['ROOT'])
+          learner=root/('sac_seed_'+os.environ['TRAIN_SEED'])
+          if not (learner/'final.pt').exists():
+              available=sorted(learner.glob('step-*.pt'))
+              if available:shutil.copyfile(available[-1],learner/'last_available_full_state.pt')
+          PY
+          tar --exclude='step-*.pt' --exclude='initial.pt' -czf "$RUNNER_TEMP/sac-continuation-$TRAIN_SEED.tar.gz" -C "$RUNNER_TEMP" sac-continuation
+          sha256sum "$RUNNER_TEMP/sac-continuation-$TRAIN_SEED.tar.gz" > "$RUNNER_TEMP/sac-continuation-$TRAIN_SEED.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: thesis-sac-600000-seed-${{ matrix.seed }}
+          path: |
+            ${{ runner.temp }}/sac-continuation-${{ matrix.seed }}.tar.gz
+            ${{ runner.temp }}/sac-continuation-${{ matrix.seed }}.sha256
+            ${{ runner.temp }}/sac-continuation/declaration.json
+            ${{ runner.temp }}/sac-continuation/continuation.json
+          retention-days: 30
+          if-no-files-found: error
