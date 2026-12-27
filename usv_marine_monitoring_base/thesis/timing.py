@@ -312,6 +312,8 @@ def decode(state: Mapping[str, Any], decision: ScheduleDecision, estimator: Rema
                 positions[uid], max(0.0, when - releases[uid]))
             member_map[uid].update(predicted)
             member_map[uid].update(target_id=tid, status='APPROACHING')
+            if not active:
+                member_map[uid].update(status_since=when, reinforcement=False)
         target = task_map[tid]
         # Selected members are no longer members of any preceding task.
         for other_id, other in task_map.items():
@@ -321,6 +323,8 @@ def decode(state: Mapping[str, Any], decision: ScheduleDecision, estimator: Rema
         target['confirmed'] = False
         target['members'] = list(members)
         target['hold'] = float(target.get('hold', 0.0)) if active else 0.0
+        if not active:
+            target.update(started_at=when, completion_time=None)
         # Membership is determined from the evaluation-state geometry only.
         import numpy as np
         from env.geometry import coverage

@@ -110,3 +110,17 @@ def test_active_estimate_already_sees_simultaneous_new_coalition():
         assert all(not view['usvs'][i]['reinforcement'] for i in (6, 7, 8))
     assert decoded.timings[2].evaluation_time == state['time']
     assert state == before
+
+
+def test_future_dispatch_sets_task_and_member_clocks_to_the_common_available_time():
+    state = two_active_tasks(with_pending=True).global_state()
+    estimator = RecordingEstimator()
+    decision = ScheduleDecision(pending_order=[2], pending_coalitions={2: [0, 3, 4]})
+    decoded = decode(state, decision, estimator)
+    view = estimator.views[2]
+    assert view['time'] == 20.
+    assert view['targets'][2]['started_at'] == 20.
+    assert view['targets'][2]['completion_time'] is None
+    assert all(view['usvs'][uid]['status_since'] == 20. for uid in (0, 3, 4))
+    assert all(not view['usvs'][uid]['reinforcement'] for uid in (0, 3, 4))
+    assert decoded.timings[2].completion_time == 35.
