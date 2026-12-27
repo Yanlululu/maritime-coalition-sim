@@ -229,6 +229,34 @@ def _nominal_view(state, when, timings):
     return view
 
 
+
+def _immediate_view(state, decision):
+    """Apply all simultaneous instructions to a detached planning observation.
+
+    Each task estimator must see the same complete immediate allocation, even
+    when it is called before another task in the decoding loop. These are
+    proposed assignment changes only; physical positions and time are unchanged.
+    """
+    view = deepcopy(dict(state))
+    members, targets = state_maps(view)
+    now = float(state['time'])
+    for kind, instructions in (('new', decision.new_coalitions),
+                               ('reinforcement', decision.reinforcements)):
+        for instruction in instructions:
+            tid = int(instruction['target_id'])
+            added = [int(uid) for uid in instruction['members']]
+            target = targets[tid]
+            if kind == 'new':
+                target.update(members=sorted(added), hold=0.0, started_at=now,
+                              completion_time=None)
+            else:
+                target['members'] = sorted([*target['members'], *added])
+            for uid in added:
+                members[uid].update(target_id=tid, status='APPROACHING',
+                    status_since=now, reinforcement=kind == 'reinforcement')
+    return view
+
+
 def decode(state: Mapping[str, Any], decision: ScheduleDecision, estimator: RemainingEstimator,
            *, release_predictor=None, previous: Decoded | None = None,
            changed_from: int = 0, require_complete_plan: bool = True) -> Decoded:
@@ -246,6 +274,8 @@ def decode(state: Mapping[str, Any], decision: ScheduleDecision, estimator: Rema
         raise TypeError('An explicit RemainingEstimator is required; service-after-arrival is incompatible')
     validate_decision(state, decision, require_complete_plan=require_complete_plan)
     predictor = release_predictor or RelativeReleasePredictor()
+    immediate_state = _immediate_view(state, decision)
+    immediate_usvs, _ = state_maps(immediate_state)
     usvs, targets = state_maps(state)
     now = float(state['time'])
     deadline = float(state['config']['batch_deadline'])
@@ -266,7 +296,7 @@ def decode(state: Mapping[str, Any], decision: ScheduleDecision, estimator: Rema
         prefixes = deepcopy(previous._prefixes[:prefix + 1])
     else:
         releases = {uid: now for uid in usvs}
-        positions, timings, prefixes = deepcopy(usvs), {}, []
+        positions, timings, prefixes = deepcopy(immediate_usvs), {}, []
     recomputed = 0
 
     def append(tid, members, active):
@@ -275,10 +305,10 @@ def decode(state: Mapping[str, Any], decision: ScheduleDecision, estimator: Rema
         when = now if active else max(releases[uid] for uid in members)
         if when >= deadline:
             raise UnavailableEstimate('No positive remaining task time at planned dispatch')
-        view = _nominal_view(state, when, timings)
+        view = _nominal_view(immediate_state, when, timings)
         member_map, task_map = state_maps(view)
         for uid in members:
-            predicted = deepcopy(usvs[uid]) if active else _advance_observed(
+            predicted = deepcopy(immediate_usvs[uid]) if active else _advance_observed(
                 positions[uid], max(0.0, when - releases[uid]))
             member_map[uid].update(predicted)
             member_map[uid].update(target_id=tid, status='APPROACHING')

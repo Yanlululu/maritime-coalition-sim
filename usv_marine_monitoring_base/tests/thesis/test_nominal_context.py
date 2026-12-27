@@ -65,3 +65,48 @@ def test_future_view_recomputes_external_coverage_and_preserves_nonoverlapping_t
     assert view['targets'][1]['effective'] == [3, 4, 5]
     assert all(view['usvs'][i]['status'] == 'ENGAGED' for i in [3, 4, 5])
     assert decoded.timings[2].completion_time == 25.
+
+
+def with_idle_members(with_pending=False):
+    world = two_active_tasks(with_pending=with_pending)
+    source = deepcopy(world.scene)
+    source['n_usv'] = 9
+    source['usv_state'] += [[45., 0., 0., 0., 0., 0.],
+                            [145., 0., 0., 0., 0., 0.],
+                            [80., 80., 0., 0., 0., 0.]]
+    source['initial_assignments'] += [-1, -1, -1]
+    expanded = World(source)
+    expanded.hold[:2] = [2., 3.]
+    return expanded
+
+
+def test_each_active_estimate_sees_all_simultaneous_reinforcements():
+    state = with_idle_members().global_state()
+    before = deepcopy(state)
+    estimator = RecordingEstimator()
+    decision = ScheduleDecision(reinforcements=[
+        {'target_id': 0, 'members': [6]}, {'target_id': 1, 'members': [7]}])
+    decode(state, decision, estimator)
+    for view in estimator.views.values():
+        assert view['targets'][0]['members'] == [0, 1, 2, 6]
+        assert view['targets'][1]['members'] == [3, 4, 5, 7]
+        assert view['usvs'][6]['reinforcement'] is True
+        assert view['usvs'][7]['reinforcement'] is True
+        assert view['usvs'][6]['target_id'] == 0
+        assert view['usvs'][7]['target_id'] == 1
+    assert state == before
+
+
+def test_active_estimate_already_sees_simultaneous_new_coalition():
+    state = with_idle_members(with_pending=True).global_state()
+    before = deepcopy(state)
+    estimator = RecordingEstimator()
+    decision = ScheduleDecision(new_coalitions=[{'target_id': 2, 'members': [6, 7, 8]}])
+    decoded = decode(state, decision, estimator)
+    for view in estimator.views.values():
+        assert view['targets'][2]['members'] == [6, 7, 8]
+        assert view['targets'][2]['started_at'] == state['time']
+        assert all(view['usvs'][i]['target_id'] == 2 for i in (6, 7, 8))
+        assert all(not view['usvs'][i]['reinforcement'] for i in (6, 7, 8))
+    assert decoded.timings[2].evaluation_time == state['time']
+    assert state == before
