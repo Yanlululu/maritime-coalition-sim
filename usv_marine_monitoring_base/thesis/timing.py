@@ -195,9 +195,36 @@ def _nominal_view(state, when, timings):
             prior_members,_ = state_maps(last.nominal_state)
             member.update(_advance_observed(prior_members[uid],when-last.evaluation_time))
             member.update(target_id=last.target_id,status='APPROACHING')
+    # Rebuild geometry for every task, not only the one currently being scored.
+    # Otherwise evaluating tasks sequentially erased effective members of an
+    # earlier active coalition even when the evaluation time was exactly now.
+    import numpy as np
+    from env.geometry import coverage
+    config = state['config']
+    for task in task_map.values():
+        if task.get('confirmed', False):
+            task['members'], task['effective'] = [], []
+            continue
+        ids = [int(uid) for uid in task.get('members', [])]
+        relative = np.asarray([member_map[uid]['position'] for uid in ids], dtype=float).reshape(-1, 2)
+        relative -= np.asarray(task['position'], dtype=float)
+        valid, effective, gap = coverage(relative, float(config['r_min']),
+            float(config['r_max']), float(config['phi_gap_max']))
+        task['effective'] = [uid for uid, flag in zip(ids, effective) if flag]
+        task['max_gap'] = float(gap)
+        if len(ids) > 1:
+            first, second = np.triu_indices(len(ids), 1)
+            valid = bool(valid and np.all(np.linalg.norm(relative[first] - relative[second], axis=1)
+                                         >= float(config['r_safe'])))
+        if not valid:
+            task['hold'] = 0.0
+        for uid, flag in zip(ids, effective):
+            member_map[uid].update(target_id=int(task['id']),
+                                  status='ENGAGED' if flag else 'APPROACHING')
     view['active_target_ids'] = [tid for tid,t in task_map.items() if not t.get('confirmed',False)]
     view['nominal_state'] = {'source_time':now, 'evaluation_time':when,
         'prediction':'conditional_member_release_and_observed_constant_velocity',
+        'hold_prediction':'observed progress retained only under valid projected geometry; no forward accumulation',
         'physical_time_advanced':False}
     return view
 
