@@ -103,7 +103,7 @@ def predict(trees, x):
     return np.mean(values, axis=0)
 
 
-def check_trees(trees, outputs):
+def check_trees(trees, outputs, n_features=len(NAMES)):
     if not trees:
         raise ValueError("Empty estimator")
     for nodes in trees:
@@ -118,7 +118,7 @@ def check_trees(trees, outputs):
                 if outputs == 3 and row[0] < 0:
                     raise ValueError("Invalid time residual")
                 continue
-            if (len(row) != 4 or type(row[0]) is not int or not 0 <= row[0] < len(NAMES)
+            if (len(row) != 4 or type(row[0]) is not int or not 0 <= row[0] < n_features
                     or any(type(k) is not int or not i < k < len(nodes) for k in row[2:])):
                 raise ValueError("Invalid tree structure")
 

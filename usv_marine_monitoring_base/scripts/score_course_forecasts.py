@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 from data.records import atomic_json, file_sha256
 from env.dynamics import earth_velocity
-from scheduling.course_estimator import CourseEstimator
+from scheduling.conditional_estimator import load_estimator
 from scheduling.dispatch_baseline import MotionProxy
 from scheduling.model_core import estimate_current_efficacy, state_maps
 from scheduling.nominal_release import predict_releases
@@ -94,7 +94,7 @@ def run(folder, path, out):
     plan, records = read_sources(folder,"dev")
     controller, weight = {"trained":("course-trained-sac-v1",None),
                           "transfer-0.10":("formation-course-v1",.1)}[plan["policy"]]
-    model = CourseEstimator.load(path,controller_hash=plan["checkpoint_sha256"],
+    model = load_estimator(path,controller_hash=plan["checkpoint_sha256"],
                                  controller=controller,actor_weight=weight)
     if model.source_groups.intersection(r["source_group"] for r in records):
         raise ValueError("Development must exclude all fit/calibration groups")
