@@ -16,7 +16,7 @@ from .config import MarineConfig
 from .allocation import attention_network,SequentialAllocator
 from .world import MarineWorld,generate_scene
 from .runner import EpisodeRunner
-from .training import source_signature,write_json,digest,runtime,load_policy
+from .training import source_signature,write_json,digest,runtime,load_policy,rule_identity,execution_signature,stop_at_boundary
 
 
 def mission_return(world):
@@ -33,12 +33,12 @@ class SchedulerTrainer:
         self.device=torch.device(device); self.threads=threads
         torch.set_num_threads(threads); random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
         self.rng=np.random.default_rng(seed)
-        self.lower,self.lower_mode=None,'boids'; self.lower_id='boids-distance-guidance-v1'
+        self.lower,self.lower_mode=None,'boids'; self.lower_id=rule_identity(config)
         if lower:
             self.lower,lower_config,meta=load_policy(lower,device)
-            if lower_config.to_dict()!=config.to_dict(): raise ValueError('Lower policy and allocation task configurations differ')
+            if lower_config.control_contract()!=config.control_contract(): raise ValueError('Lower policy and allocation task configurations differ')
             if not meta['trained']: raise ValueError('Cannot silently use an untrained lower controller')
-            self.lower_mode=meta['mode']; self.lower_id=meta['checkpoint_sha256']
+            self.lower_mode=meta['mode']; self.lower_id=meta['policy_id']
         self.network=attention_network(config.allocation.embedding_dim,self.device)
         self.optimizer=torch.optim.Adam(self.network.parameters(),lr=config.allocation.learning_rate)
         self.groups=self.updates=0; self.pending=[]; self.history=[]
@@ -95,14 +95,15 @@ class SchedulerTrainer:
     def state_dict(self):
         if source_signature()!=self.learning_source:
             raise RuntimeError('Learning source changed during scheduling run')
-        return {'schema':'marine-allocation-training-v1','config':self.config.to_dict(),'seed':self.seed,
+        return {'schema':'marine-allocation-training-v2','config':self.config.to_dict(),'seed':self.seed,
                 'runtime':runtime(self.device,self.threads),'source_signature':source_signature(),'lower_id':self.lower_id,
+                'execution_signature':execution_signature(allocation=True),
                 'groups':self.groups,'updates':self.updates,'network':self.network.state_dict(),
                 'optimizer':self.optimizer.state_dict(),'pending':copy.deepcopy(self.pending),'history':copy.deepcopy(self.history),
                 'rng':rng_state(),'local_rng':copy.deepcopy(self.rng.bit_generator.state)}
 
     def restore(self,state):
-        if state.get('schema')!='marine-allocation-training-v1' or state['config']!=self.config.to_dict() or state['lower_id']!=self.lower_id or state['seed']!=self.seed:
+        if state.get('schema')!='marine-allocation-training-v2' or state['config']!=self.config.to_dict() or state['lower_id']!=self.lower_id or state['seed']!=self.seed:
             raise ValueError('Scheduling resume configuration or lower controller changed')
         if state['runtime']!=runtime(self.device,self.threads) or state['source_signature']!=source_signature():
             raise ValueError('Scheduling resume numerical environment/source changed')
@@ -113,18 +114,19 @@ class SchedulerTrainer:
     def save(self,out):
         out=Path(out); out.mkdir(parents=True,exist_ok=True)
         atomic_save(self.state_dict(),out/'latest.pt')
-        atomic_save({'schema':'marine-allocation-actor-v1','config':self.config.to_dict(),'groups':self.groups,
+        atomic_save({'schema':'marine-allocation-actor-v2','config':self.config.to_dict(),'groups':self.groups,
                      'updates':self.updates,'lower_id':self.lower_id,'network':self.network.state_dict(),
-                     'source_signature':source_signature()},out/'actor.pt')
+                     'source_signature':source_signature(),'execution_signature':execution_signature(allocation=True)},out/'actor.pt')
 
 
 def load_allocator(path,*,config,lower_id,device='cpu'):
     state=torch.load(path,map_location='cpu',weights_only=False)
-    if state.get('schema') not in ('marine-allocation-training-v1','marine-allocation-actor-v1'):
+    if state.get('schema') not in ('marine-allocation-training-v2','marine-allocation-actor-v2'):
         raise ValueError('Not a marine allocation checkpoint')
-    if state.get('source_signature')!=source_signature():
-        raise ValueError('Scheduling checkpoint belongs to changed marine source')
-    if state['config']!=config.to_dict() or state['lower_id']!=lower_id:
+    if state.get('execution_signature')!=execution_signature(allocation=True):
+        raise ValueError('Scheduling checkpoint belongs to changed physical or allocation semantics')
+    saved_config=MarineConfig.from_dict(state['config'])
+    if saved_config.allocation_contract()!=config.allocation_contract() or state['lower_id']!=lower_id:
         raise ValueError('Allocation policy belongs to a different task or lower controller')
     if state['updates']<1: raise ValueError('Allocation policy has not undergone any training updates')
     net=attention_network(config.allocation.embedding_dim,device); net.load_state_dict(state['network']); net.eval()
@@ -141,13 +143,15 @@ def train_scheduler(config,out,*,lower=None,seed=41,device='cpu',threads=1,stop_
     out.mkdir(parents=True)
     write_json(out/'protocol.json',{'config':config.to_dict(),'lower_id':trainer.lower_id,'seed':seed,
                'stop_at':end,'source_signature':source_signature(),'parent_sha256':digest(resume) if resume else None})
-    with (out/'training.jsonl').open('w') as f:
-        while trainer.groups<end:
+    with stop_at_boundary() as interruption, (out/'training.jsonl').open('w') as f:
+        while trainer.groups<end and interruption['signal'] is None:
             row=trainer.collect_group(); f.write(__import__('json').dumps(row)+'\n'); f.flush(); trainer.save(out)
     # Do not prematurely update partial groups at a segment boundary: otherwise
     # split runs would change the declared optimizer trajectory.
     report={'groups':trainer.groups,'updates':trainer.updates,'pending_trajectories':len(trainer.pending),
             'declared_budget_groups':config.allocation.groups,'declared_budget_executed':trainer.groups==config.allocation.groups,'lower_id':trainer.lower_id,
-            'performance_validated':False,'history':trainer.history}
+            'performance_validated':False,'history':trainer.history,
+            'requested_stop_at':end,'segment_complete':trainer.groups==end,
+            'interrupted_by_signal':interruption['signal']}
     write_json(out/'training.json',report)
     return report

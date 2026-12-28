@@ -104,4 +104,4 @@ allocation:
   reward_completion: 10.0
   reward_time: 1.0
   reward_collision: 10.0
-schema: marine-baseline-v1
+schema: marine-baseline-v2

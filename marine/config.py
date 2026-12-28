@@ -105,10 +105,29 @@ class MarineConfig:
     guidance: Guidance = field(default_factory=Guidance)
     learning: Learning = field(default_factory=Learning)
     allocation: Allocation = field(default_factory=Allocation)
-    schema: str = 'marine-baseline-v1'
+    schema: str = 'marine-baseline-v2'
 
     def to_dict(self):
         return asdict(self)
+
+    def execution_contract(self):
+        """Values that define the physical task and action/observation meaning.
+
+        Training budgets and scene sampling are intentionally not execution
+        semantics. Changing those must not invalidate the same trained policy.
+        Different physics or task thresholds still require an explicit new
+        experiment rather than silently reinterpreting a checkpoint.
+        """
+        data=self.to_dict()
+        return {k:data[k] for k in ('schema','physics','task','guidance')} | {
+            'observation_capacity': {'max_vessels':self.scenario.max_vessels,
+                                     'max_targets':self.scenario.max_targets}}
+
+    def control_contract(self):
+        return {'execution':self.execution_contract(),'hidden_dim':self.learning.hidden_dim}
+
+    def allocation_contract(self):
+        return {'execution':self.execution_contract(),'embedding_dim':self.allocation.embedding_dim}
 
     @classmethod
     def from_dict(cls, data):
@@ -126,7 +145,7 @@ class MarineConfig:
         return cls.from_dict(yaml.safe_load(Path(path).read_text(encoding='utf-8')))
 
     def validate(self):
-        if self.schema != 'marine-baseline-v1':
+        if self.schema != 'marine-baseline-v2':
             raise ValueError('Unsupported task/observation schema')
         def finite(value):
             if isinstance(value, dict): return all(finite(v) for v in value.values())
@@ -134,8 +153,37 @@ class MarineConfig:
             return math.isfinite(value) if isinstance(value, (int, float)) else True
         if not finite(self.to_dict()): raise ValueError('Configuration contains nonfinite values')
         p, t, s, g, l, a = self.physics, self.task, self.scenario, self.guidance, self.learning, self.allocation
-        if any(len(v) != 3 or min(v) <= 0 for v in (p.mass, p.linear_drag, p.quadratic_drag)):
-            raise ValueError('Positive three-dimensional inertia and damping required')
+        integers = {
+            'task': ('min_members','max_members'),
+            'scenario': ('max_vessels','max_targets','train_seed','dev_seed','test_seed'),
+            'learning': ('hidden_dim','batch_size','warm_steps','total_steps','replay_capacity',
+                         'evaluate_every','checkpoint_every','evaluation_scenes','curriculum_steps'),
+            'allocation': ('embedding_dim','pomo','groups_per_update','micro_batch','groups')}
+        for section, names in integers.items():
+            obj=getattr(self,section)
+            for name in names:
+                if type(getattr(obj,name)) is not int or getattr(obj,name)<0:
+                    raise ValueError(f'{section}.{name} must be a nonnegative integer')
+        for section in ('physics','task','guidance','learning','allocation'):
+            for name,value in asdict(getattr(self,section)).items():
+                if isinstance(value,str):
+                    if name not in ('reference_frame','idle_mode'):
+                        raise ValueError(f'{section}.{name} must be numeric')
+                elif isinstance(value,list):
+                    if any(type(v) not in (int,float) for v in value):
+                        raise ValueError(f'{section}.{name} requires a numeric list')
+                elif type(value) not in (int,float):
+                    raise ValueError(f'{section}.{name} must be numeric')
+        if any(not isinstance(size,list) or len(size)!=2 or any(type(v) is not int for v in size) for size in s.sizes):
+            raise ValueError('Scenario sizes must be integer [vessels, targets] pairs')
+        for name in ('target_speed','target_turn','approach_distance'):
+            interval=getattr(s,name)
+            if not isinstance(interval,list) or len(interval)!=2 or any(type(v) not in (int,float) for v in interval):
+                raise ValueError(f'scenario.{name} requires two numeric bounds')
+        if type(s.current_speed) not in (int,float):
+            raise ValueError('scenario.current_speed must be numeric')
+        if len(p.mass)!=3 or min(p.mass)<=0 or any(len(v)!=3 or min(v)<0 for v in (p.linear_drag,p.quadratic_drag)):
+            raise ValueError('Positive inertia and nonnegative three-dimensional damping required')
         if not (p.thrust_min < 0 < p.thrust_max and p.half_beam > 0 and 0 < p.integration_dt <= p.control_dt):
             raise ValueError('Invalid actuator/time settings')
         if not (3 <= t.min_members <= t.max_members <= s.max_vessels and s.max_targets >= 1):
@@ -155,7 +203,8 @@ class MarineConfig:
         if not set(s.modes) <= {'linear','circle','sine'} or not s.modes or s.current_speed < 0:
             raise ValueError('Invalid target modes or current')
         if len({s.train_seed,s.dev_seed,s.test_seed})!=3: raise ValueError('Different split seed roots required')
-        if any(v <= 0 for v in asdict(g).values()): raise ValueError('Guidance constants must be positive')
+        if any(v<=0 for k,v in asdict(g).items() if k not in ('separation_gain','alignment_gain')) or min(g.separation_gain,g.alignment_gain)<0:
+            raise ValueError('Servo gains/limits must be positive; optional Boids gains may be zero')
         if not (l.hidden_dim >= 16 and l.hidden_dim%4==0 and l.batch_size>0 and l.replay_capacity>=l.batch_size):
             raise ValueError('Invalid network/batch/replay configuration')
         if not (0<=l.warm_steps<l.total_steps and 0<=l.curriculum_steps<=l.total_steps):
@@ -163,7 +212,7 @@ class MarineConfig:
         if not (0<l.gamma<=1 and 0<l.tau<=1 and l.learning_rate>0 and l.initial_alpha>0 and 0<=l.lambda_noise<=1):
             raise ValueError('Invalid learning settings')
         if min(l.evaluate_every,l.checkpoint_every,l.evaluation_scenes)<1: raise ValueError('Invalid recording intervals')
-        if a.embedding_dim%8 or min(a.pomo,a.groups_per_update,a.micro_batch,a.groups)<1 or a.pomo<2:
+        if a.embedding_dim<8 or a.embedding_dim%8 or min(a.pomo,a.groups_per_update,a.micro_batch,a.groups)<1 or a.pomo<2:
             raise ValueError('Invalid allocation network/training settings')
         if min(a.learning_rate,a.gradient_clip,a.reward_completion,a.reward_time,a.reward_collision)<=0:
             raise ValueError('Invalid allocation objective')

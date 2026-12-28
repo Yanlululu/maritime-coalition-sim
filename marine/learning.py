@@ -80,7 +80,8 @@ class MarineReplay(ReplayBuffer):
         self.duration=np.zeros(capacity)
 
     def store_timed(self,s,a,r,successor,terminal,duration):
-        if not np.isfinite(duration) or duration<=0: raise ValueError('Replay requires real positive elapsed time')
+        if not np.isfinite(duration) or duration<0 or (duration==0 and not terminal):
+            raise ValueError('Zero elapsed time is valid only for an immediate physical terminal')
         pointer=self.count
         super().store(s,a,r,successor,terminal)
         self.duration[pointer]=duration
@@ -97,7 +98,7 @@ class MarineReplay(ReplayBuffer):
     def load_state_dict(self,state):
         super().load_state_dict(state)
         value=np.asarray(state['duration'])
-        if value.shape!=(self.size,) or not np.isfinite(value).all() or np.any(value<=0): raise ValueError('Invalid replay durations')
+        if value.shape!=(self.size,) or not np.isfinite(value).all() or np.any(value<0) or np.any((value==0)&(self.dw[:self.size]!=1)): raise ValueError('Invalid replay durations')
         self.duration[:self.size]=value
 
 

@@ -23,17 +23,22 @@ class EpisodeRunner:
 
     def run(self,*,record=False):
         w=self.world; frames=[]
-        def frame(details=None):
+        def frame(details=None, *, start=None, requested=0., reward=None):
             frames.append({'time':w.time,'state':w.state.copy(),'targets':w.targets.copy(),
                            'assignment':w.assignment.copy(),'hold':w.hold.copy(),'completed':w.completed.copy(),
-                           'actions':w.last_action.copy(),'weights':np.zeros(w.n) if details is None else details['weight'].copy()})
+                           'actions':w.last_action.copy(),'thrust':w.last_thrust.copy(),
+                           'weights':np.zeros(w.n) if details is None else details['weight'].copy(),
+                           'policy_controlled':np.zeros(w.n,dtype=bool) if details is None else ~details['idle_override'],
+                           'interval_start':w.time if start is None else start,'requested_duration':requested,
+                           'reward':np.zeros(w.n) if reward is None else reward.copy()})
         if record: frame()
         while not w.done:
             self.dispatch_due()
             details=execute_policy(w,self.agent,mode=self.mode)
             # Regular scheduling must happen at the requested physical time.
-            w.step(details['action'],max_dt=max(1e-9,self.next_schedule-w.time))
-            if record: frame(details)
+            start=w.time; requested=min(w.config.physics.control_dt,max(1e-9,self.next_schedule-w.time))
+            reward,_,_=w.step(details['action'],max_dt=requested)
+            if record: frame(details,start=start,requested=requested,reward=reward)
         return w.summary(),frames
 
 
